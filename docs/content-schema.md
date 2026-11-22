@@ -165,6 +165,15 @@ Both `tools/weekly_review.py` and the site compute these, and `tests/fixtures/jo
 - **Stop signs**: entries with `stop_sign` true. Any stop sign makes the review print the guardrail text and the 988 line first.
 - **Dependency check**: if the self-first rate fell from the previous window to this one, print: "The self-first share fell this week. Consider running H-08 again." When either rate is null, say there is not enough data to compare.
 
+Clarifications, settled when the Python review was built (the site follows them too):
+
+- A prediction counts in the window its `due` date falls in, whatever the date of the entry that made it.
+- The stop-sign guardrail text prints first when any entry in this window or the previous one has `stop_sign` true, in case last week's review was skipped.
+- Feeling words: strip whitespace and all punctuation, ASCII and Unicode (curly quotes, ellipsis, dashes), from both ends together, then lower-case. Internal spaces are not collapsed.
+- Trend of the self-first rate: `rising`, `falling` or `unchanged`, compared as exact fractions (1/2 equals 2/4), or `null` when either rate is null. `dependency_warning` is true only when it is `falling`.
+- An entry needs `date`, whole-number `minutes`, `ai_used` and `stop_sign`, and `self_first` when `ai_used` is true. A malformed entry is reported and left out of every count; a bad prediction makes its whole entry malformed.
+- In YAML front matter, quote times (`time: "23:30"`): unquoted, YAML reads 23:30 as a number.
+
 ## `site/data/content.js`
 
 Generated. It assigns one frozen object to `window.SIGNAL_LAB`:
