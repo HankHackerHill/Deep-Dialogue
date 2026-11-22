@@ -47,13 +47,14 @@ In scope: perceptual illusions, attention training, short meditation, awe walks,
 
 - `journal/`, `runs/private/` and `sources/private/` are never committed. The repository is public.
 - API keys live in environment variables only. They never go into a log, a file or the web app.
-- The site makes no network requests and stores practice data only in the browser. Keep it that way: no analytics, no CDN, no third-party script.
+- The site requests nothing but its own files and keeps practice data only in the browser. Keep it that way: no analytics, no CDN, no third-party script.
 
 ## Repository map
 
 | Path | Failure it prevents |
 | --- | --- |
 | `HANDOFF.md` | Losing the owner's brief and its registered hypotheses |
+| `docs/` | Builders working to different data shapes (`content-schema.md`, `harness-spec.md`) |
 | `guardrails.yaml` | Site, agents and kits disagreeing on what is allowed |
 | `prompts/` | Prompts drifting from their controls (P1 to P13, one file each) |
 | `experiments/` | Changing a hypothesis after seeing data (registered files plus a lock) |
@@ -66,7 +67,8 @@ In scope: perceptual illusions, attention training, short meditation, awe walks,
 | `tools/cite_check.py` | Citations and quotes that sound right and are wrong |
 | `tools/check_content.py` | Malformed or unlabelled content reaching the site |
 | `tools/build_site.py` | The site showing something other than the source files |
-| `tools/weekly_review.py` | Growth assumed instead of measured |
+| `tools/weekly_review.py`, `tools/journal.py`, `templates/` | Growth assumed instead of measured |
+| `tools/sources_build.py` | One paper under three keys, or a key that changes meaning |
 | `runs/` | Raw replies edited after the fact (append-only, hash-chained) |
 | `reports/` | Results without a record; includes the command log and defects |
 | `site/` | A practice that needs an account, a network or someone else's server |
@@ -78,7 +80,9 @@ In scope: perceptual illusions, attention training, short meditation, awe walks,
 python3 -m pytest -q                      # every Python tool
 node --test tests/js/                     # the site's logic
 python3 tools/check_content.py            # prompts, experiments, tracks, cards, kits, guardrails
-python3 tools/build_site.py --check       # site data matches the source files
+python3 tools/build_site.py --check       # site/data/content.js matches the source files
+node tests/e2e/site_check.js              # the site in headless Chromium
+python3 tools/weekly_review.py            # this week's review from journal/
 python3 tools/cite_check.py verify sources/references.json   # needs network
 python3 -m http.server 8000 --directory site                 # open http://localhost:8000
 python3 tools/ai_probe.py run experiments/H-02.yaml --model <model> --dry-run
@@ -89,5 +93,5 @@ python3 tools/ai_probe.py run experiments/H-02.yaml --model <model> --dry-run
 - Write original prompts. Never reproduce the creator's paid or paywalled prompts. Techniques adapted from his style are our adaptations, not his method and not validated psychology.
 - Register an experiment before any run. After a pilot, fix the final numbers in writing with `ai_probe.py register`, then run.
 - A repeat inside one conversation is never an independent run.
-- Edit source files, then run `python3 tools/build_site.py`. Never edit `site/data/` by hand.
+- Edit source files, then run `python3 tools/build_site.py`. Never edit `site/data/` by hand. New references go through `tools/sources_build.py`.
 - Commit after each milestone with a short message that starts with a verb. Push only to a remote and branch the owner named.

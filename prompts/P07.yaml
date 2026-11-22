@@ -1,0 +1,16 @@
+id: P7
+title: The opposite case
+technique: The opposite case
+fresh_chat: true
+experiments: []
+use: >-
+  Use it on a belief you hold, not one you already doubt.
+variants:
+  - id: opposite
+    label: "The opposite case"
+    text: |-
+      Pick the common belief about [TOPIC] that is most likely backwards. Make the strongest case that it is. Then list the best evidence on each side, give your verdict, and say how sure you are as a percentage.
+control: >-
+  Ask a fresh chat to make the strongest case that the belief is right. If both chats sound
+  equally sure, the confidence came from the instruction. Contrarian is not the same as correct.
+  Write the percentage down as a prediction if it can be checked.

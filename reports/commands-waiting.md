@@ -1,0 +1,91 @@
+# Commands waiting for the owner
+
+Failure this file prevents: an action that needs the owner's yes being taken without it, or being forgotten.
+
+Each card gives the exact command, its purpose, its effects, the expected output, the signs of failure and the rollback. None of these has been run.
+
+## 1. Push the branch to GitHub
+
+The push was refused on 2026-11-22: GitHub returned HTTP 403 because the Claude GitHub App has no write access to `hackytacky/Meaning-Of-Life`. Reading works. Writing does not.
+
+**Your step first:** reconnect GitHub at https://claude.ai/connect-github and install the Claude GitHub App on this repository from https://github.com/apps/claude/installations/select_target.
+
+```bash
+git push -u origin claude/amazing-pasteur-s0xth5
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | Publish the build to the branch you named |
+| Effects | Creates the branch on GitHub with every local commit. `main` is not touched. No pull request is opened |
+| Expected output | `branch 'claude/amazing-pasteur-s0xth5' set up to track 'origin/claude/amazing-pasteur-s0xth5'` |
+| Failure signs | `403`, or `Claude doesn't have GitHub access`: the app still lacks write access |
+| Rollback | `git push origin --delete claude/amazing-pasteur-s0xth5` removes the branch from GitHub |
+
+## 2. Pilot runs of H-02, H-01 and H-03 on one model (milestone 3)
+
+**Your steps first:** approve nothing yet. Choose the model, put its key in an environment variable, and read the dry run's cost estimate. The pilot is five conversations per arm and does not need a registered protocol.
+
+```bash
+export ANTHROPIC_API_KEY=...    # in your own shell; never in a file
+python3 tools/ai_probe.py run experiments/H-02.yaml --api anthropic --model <model> --dry-run --price-in <in> --price-out <out>
+python3 tools/ai_probe.py run experiments/H-02.yaml --api anthropic --model <model> --pilot 5 --price-in <in> --price-out <out> --max-cost 3 --yes
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | Check that prompts, scoring and blinding work on a real model before the numbers are fixed |
+| Effects | Sends the pilot conversations to the provider and bills your account. Writes `runs/H-02__<model>__pilot.jsonl` |
+| Expected output | A progress count, then a report that ends "for information only: pilot or partial data" |
+| Failure signs | Every conversation an error (wrong key, model name or base URL); "cut off before any text" (raise `--thinking-headroom`) |
+| Rollback | Delete the pilot log. Money spent is not recoverable, which is why `--max-cost` caps it |
+
+The cost estimate for each experiment is in `reports/cost-estimates.md`.
+
+## 3. Main runs, after you approve each protocol
+
+For each experiment: read its `review` and `protocol` blocks, change `protocol.approval` to `approved`, then:
+
+```bash
+python3 tools/ai_probe.py register experiments/H-02.yaml
+python3 tools/ai_probe.py run experiments/H-02.yaml --api anthropic --model <model> --price-in <in> --price-out <out> --max-cost <cap> --yes
+python3 tools/ai_probe.py blind runs/H-02__<model>.jsonl --out runs/private/H-02-blind
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | The registered run, then the blind rating sheets |
+| Effects | Locks the protocol's fingerprint in `experiments/REGISTRY.lock.json`, bills the run, writes the log and the sheets |
+| Expected output | The report with the registered decision rule and one outcome word |
+| Failure signs | "does not match its registered fingerprint": the file changed after registering |
+| Rollback | `git checkout experiments/REGISTRY.lock.json` before committing. A registration that was used for a run should never be rolled back: amend it with `register --amend "reason"` instead |
+
+## 4. Merge the draft cards into the live Signal Lab page (milestone 6)
+
+The live page is a private claude.ai artifact. This build did not read or change it.
+
+**Your step:** open a claude.ai chat that has the page, review `page/new_cards.py` and `page/corrected_cards.py`, and ask that chat to merge the cards you approve. Leave the out-of-scope track untouched.
+
+| Field | Value |
+| --- | --- |
+| Purpose | Bring the verified corrections and the new cards onto the page you use |
+| Effects | Republishes the page. The previous version stays available for rollback |
+| Rollback | Republish the previous version, `1795319760-b4a2` as of 2026-11-22 |
+
+## 5. Read the live page, to bring its other cards into this site
+
+The site holds the 14 cards in the handoff bundle, their corrections, and the new drafts. The live page has 66 more cards in scope. Reading them needs your yes, because the page is private and this repository is public.
+
+| Field | Value |
+| --- | --- |
+| Purpose | Put every in-scope card in the site, each source-checked like the others |
+| Effects | Copies card text into a public repository. The out-of-scope track and any log data would be left out |
+| Rollback | Remove the imported file and rebuild |
+
+## 6. Save the `creator-methods` skill to your account
+
+The skill is in `.claude/skills/creator-methods/SKILL.md`, updated with the coverage ledger. Saving it is a step in your claude.ai settings.
+
+## 7. Close the coverage gap on the creator's videos
+
+Export captions or transcripts of your own copies, after checking each platform's terms. Then add a row per item to `sources/coverage-ledger.md` before anything is drawn from it. Nothing here downloads anything.

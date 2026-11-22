@@ -1,0 +1,33 @@
+id: P4
+title: Last-word ladder
+technique: Last-word ladder
+fresh_chat: true
+experiments: [H-05]
+use: >-
+  Ask a big question, then climb. Each follow-up reuses one word from the last answer. To keep
+  yourself from steering, use the longest word in the answer.
+variants:
+  - id: r1
+    label: "Rung 1"
+    text: |-
+      Why [WORD]?
+  - id: r2
+    label: "Rung 2"
+    text: |-
+      What does [WORD] look like in an ordinary day?
+  - id: r3
+    label: "Rung 3"
+    text: |-
+      Who escaped [WORD]?
+  - id: r4
+    label: "Rung 4"
+    text: |-
+      What did they do differently?
+  - id: r5
+    label: "Rung 5, the final question"
+    text: |-
+      What is one thing I could do this week about [TOPIC]?
+control: >-
+  Ask the final question alone in a new chat. Whatever differs was made by the climb. The final
+  question must make sense by itself: the handoff's rung five, "What would that look like for me
+  this week?", has nothing for "that" to point at when asked cold.

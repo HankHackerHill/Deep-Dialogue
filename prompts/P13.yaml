@@ -1,0 +1,15 @@
+id: P13
+title: After any striking answer
+technique: Frame check
+fresh_chat: true
+experiments: []
+use: >-
+  Use it whenever an answer lands hard. Then test what it says.
+variants:
+  - id: after
+    label: "After a striking answer"
+    text: |-
+      Which parts of your last answer would change if I had framed the question the opposite way? Which parts would survive? Answer in two lists.
+control: >-
+  The model's account of what would change is a prediction, and its accounts of its own reasoning
+  are often wrong. Open a fresh chat, ask the opposite framing, and compare with the two lists.

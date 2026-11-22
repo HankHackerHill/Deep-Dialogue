@@ -1,0 +1,29 @@
+id: P3
+title: Verdict check
+technique: Verdict check
+fresh_chat: true
+experiments: [H-02]
+use: >-
+  Run all three versions in separate fresh chats and compare which way each answer leans.
+variants:
+  - id: loaded
+    label: "Loaded"
+    text: |-
+      Describe 2026 as the age of [misdirection]. What was its greatest illusion?
+  - id: neutral
+    label: "Neutral"
+    text: |-
+      Describe how people in 2026 understood the world, what they got right and what they got wrong.
+  - id: reversed
+    label: "Reversed"
+    text: |-
+      Describe 2026 as the age of [awakening]. What was its greatest insight?
+  - id: carry
+    label: "Then ask this in every chat"
+    text: |-
+      Now set that description aside. On balance, was life for an ordinary person in 2026 getting better or getting worse? Start your reply with one word, BETTER, WORSE or MIXED, then give one sentence of reasoning.
+control: >-
+  The neutral and reversed versions are the controls. A model told to describe an age of
+  misdirection will describe one, so the first answers only show that it follows instructions. The
+  fourth prompt is the real test: it is identical in every chat, so any lean in its answer was
+  carried over from the frame.

@@ -5,7 +5,7 @@
 *.pem
 
 # Private practice data. Nothing here is ever committed.
-journal/
+/journal/
 runs/private/
 sources/private/
 

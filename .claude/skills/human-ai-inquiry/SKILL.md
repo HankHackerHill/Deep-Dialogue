@@ -9,7 +9,7 @@ description: Runs a structured inquiry with the user into assumptions, meanings,
 
 Good questions change what a person notices. A model can help by holding a perspective steady, compressing an idea until its shape shows, and refusing to flatter. It can also produce fluent profundity on demand. This skill runs the first without mistaking it for the second.
 
-Three labels are used throughout. **Evidence**: checkable. **Interpretation**: a reading that could be otherwise. **Poetry**: resonant language that claims nothing. All three have a place. Only the first is a finding.
+Four labels are used throughout, the same as everywhere in this repository (CLAUDE.md). **Established**: replicated or meta-analytic support. **Contested**: credible evidence on both sides. **Speculative**: plausible, with little direct evidence; an interpretation that could be otherwise lives here. **Poetry**: resonant language that claims nothing. All four have a place. Only the first two are findings.
 
 ## Session shapes
 
@@ -67,11 +67,11 @@ INQUIRY  <question>   date   model and mode used
 MY TAKE FIRST      the user's sentence, before any AI answer
 MOVES USED         and the check run for each
 WHAT SURVIVED      claims that held across rooms, seats or re-expansion
-LABELS             evidence / interpretation / poetry for each kept line
+LABELS             established / contested / speculative / poetry for each kept line
 ASSUMPTIONS FOUND
 STILL OPEN         where the chain ran out of evidence
 PREDICTION         one checkable forecast, with a probability and a date
 HAND ON            claims worth testing, for hypothesis-design and ai-behavior-lab
 ```
 
-Techniques adapted from Seggy Said come from creator-methods and are described there with their coverage. They are our adaptations and candidate interventions. Commands and page fetches follow the review gate in discovery-director.
+Techniques adapted from Seggy Said come from creator-methods and are described there with their coverage. They are our adaptations and candidate interventions. Commands and page fetches follow the review gate in CLAUDE.md, rules 1 and 3.

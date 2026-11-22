@@ -1,0 +1,15 @@
+id: P11
+title: Three levels
+technique: Go down the levels
+fresh_chat: true
+experiments: []
+use: >-
+  The workhorse for the deep tracks. Use it after a practice, on the experience you just had.
+variants:
+  - id: levels
+    label: "Three levels"
+    text: |-
+      Explain [EXPERIENCE] at three levels: what it feels like, what the mind is doing, and what the brain and body are doing. Two sentences per level. Mark anything contested, and name the study a skeptic would ask for.
+control: >-
+  Look up the named study with the citation checker before repeating it. Models produce study
+  names that sound right and do not exist.

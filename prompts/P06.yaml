@@ -1,0 +1,15 @@
+id: P6
+title: Two strengths
+technique: Two strengths
+fresh_chat: true
+experiments: []
+use: >-
+  Fill in any pair: past and present self, child and adult, you and the model.
+variants:
+  - id: pair
+    label: "Two strengths"
+    text: |-
+      In one sentence: what is the greatest strength of [A]? In one sentence: what is the greatest strength of [B]? Then, for each claim, say where it is most likely wrong and what evidence would show it.
+control: >-
+  Check one of the two claims against a source or against your own week. A flattering contrast is
+  easy to write and proves nothing.

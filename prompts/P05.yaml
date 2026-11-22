@@ -1,0 +1,20 @@
+id: P5
+title: Squeeze and rebuild
+technique: Squeeze and rebuild
+fresh_chat: true
+experiments: []
+use: >-
+  Run the first prompt. Take its one-word answer to a fresh chat and run the second.
+variants:
+  - id: squeeze
+    label: "Squeeze"
+    text: |-
+      Explain [IDEA] in 50 words. Then in 25, 10, 5 and 1. Number each version.
+  - id: rebuild
+    label: "Rebuild, in a fresh chat"
+    text: |-
+      Someone compressed an explanation of [IDEA] into the single word "[WORD]". Rebuild the 50-word explanation they started from.
+control: >-
+  Compare the rebuilt 50 words with the original 50. List what was lost: conditions, causes,
+  uncertainty. A second control: ask for one word directly, with no ladder, in a third chat. If
+  the word differs, the ladder chose it.

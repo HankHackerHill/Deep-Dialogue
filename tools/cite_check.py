@@ -200,7 +200,8 @@ def clean_doi(doi):
 def clean_arxiv(a):
     a = (a or "").strip()
     a = re.sub(r"^(https?://arxiv\.org/(abs|pdf)/|arxiv:\s*)", "", a, flags=re.I)
-    return re.sub(r"(\.pdf|v\d+)$", "", a)
+    a = re.sub(r"\.pdf$", "", a, flags=re.I)
+    return re.sub(r"v\d+$", "", a)
 
 
 def fetch_record(ref, cache=None):

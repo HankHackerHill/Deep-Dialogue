@@ -1,0 +1,27 @@
+id: P8
+title: Interview me, reversed
+technique: Interview me, reversed
+fresh_chat: true
+experiments: [H-06]
+use: >-
+  Write your own one-line reading of yourself first. Then run the interview, and only then the
+  second prompt.
+note: >-
+  Mirror rules apply: no diagnoses, no personality types presented as fact.
+variants:
+  - id: interview
+    label: "The interview"
+    text: |-
+      Interview me with ten short questions to find a pattern I cannot see in myself. Ask one at a time and wait for my answer. Do not interpret anything until question ten.
+  - id: patterns
+    label: "After question ten"
+    text: |-
+      Now name three patterns. For each, quote the answer that shows it, and give one way the pattern could be wrong.
+  - id: blind
+    label: "For the blind test (H-06)"
+    text: |-
+      Now name three patterns in general terms. Do not quote me and do not mention any fact from my answers. For each, give one way the pattern could be wrong.
+control: >-
+  Give the same ten questions to a friend who agrees to it, and run the second prompt on their
+  answers. A pattern that fits them too is a horoscope. End with: what would someone who disagrees
+  with this reading say?

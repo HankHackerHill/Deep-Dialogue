@@ -1,0 +1,321 @@
+# The moves and their checks.
+# Failure this file prevents: the site and the skills drifting apart on what each move is
+# and which control keeps it honest. Source: HANDOFF.md, "How his conversations work" and
+# "Techniques built from his, with controls", corrected where a control did not work.
+
+note: 'Our reading of a creator''s conversation style, turned into moves that each carry a check. These
+  are our adaptations. They are not his method, and they are not validated psychology. No video was watched:
+  the reading rests on seven third-party transcripts, 62 titles and about 14 free written posts.'
+coverage:
+  videos_watched: 0
+  transcripts_as_text: 7
+  titles_only: 62
+  free_posts_read: 14
+  transcripts_note: Third-party reconstructions compiled by another AI tool. Two near-complete, one partial,
+    two short, one back-translated, one with only its last word. Unverified.
+  paid_material: Not accessed, and never reproduced.
+stages:
+- id: yes-man
+  n: 1
+  name: Shut off the yes-man
+  what: 'Before asking anything, tell the model what not to do: no reassurance, no cheerleading, act as
+    a mirror that names patterns.'
+  why: Chat models are tuned on human preferences and lean towards agreeing and comforting. An explicit
+    instruction moves the register. It adds no knowledge.
+  label: established
+  label_note: That models lean towards agreement is well documented. That the instruction adds no knowledge
+    is our reading.
+  catch: A blunter voice sounds more honest. Bluntness and accuracy are different things, and only one
+    of them was requested.
+  prompts:
+  - P1
+  experiments: []
+  refs:
+  - sharma2023
+- id: context
+  n: 2
+  name: Load the context
+  what: For personal sessions, pour in the life story first, so the model reads patterns instead of giving
+    generic advice.
+  why: Everything in the context conditions the next words.
+  label: established
+  label_note: This is how the model works. What follows from it for self-knowledge is untested.
+  catch: The model reflects back whatever was emphasised. A reading built from your own emphasis is an
+    echo with better grammar.
+  prompts:
+  - P8
+  experiments:
+  - H-06
+  refs: []
+- id: vantage
+  n: 3
+  name: Pick a vantage point, and often a verdict
+  what: A professor from a thousand years ahead. A comparison with a fallen city. A risk analyst, a confessional
+    booth, a built world.
+  why: A model can play any character its training text contains, and distance seems to license blunt
+    generalities.
+  label: speculative
+  label_note: Role play is well described. Whether distance reduces hedging is hypothesis H-01, not yet
+    run.
+  catch: Phrases such as "the age of misdirection" assume the conclusion. The frame writes the verdict
+    before the first answer.
+  prompts:
+  - P2
+  - P3
+  experiments:
+  - H-01
+  - H-02
+  refs:
+  - shanahan2023
+- id: squeeze
+  n: 4
+  name: Squeeze the answer
+  what: One or two sentences, five points, or fifty words down to one.
+  why: Hedges are the first words cut. Statements that are easy to process are judged true more often,
+    and a rhyming aphorism was judged more accurate than the same idea unrhymed.
+  label: contested
+  label_note: The link between ease of processing and judged truth is well supported. The rhyme finding
+    rests on few studies. That short lines feel deeper, as opposed to truer, has little direct evidence.
+  catch: One-word answers leave the listener to supply the meaning. What you hear in the word may be yours.
+  prompts:
+  - P5
+  experiments:
+  - H-01
+  refs:
+  - reber1999
+  - mcglone2000
+- id: climb
+  n: 5
+  name: Climb with the last word
+  what: 'Tiny follow-ups that reuse a word from the previous answer: why is that, what did that look like,
+    who were they.'
+  why: Each answer becomes context for the next, so the exchange snowballs into a coherent story that
+    nobody planned.
+  label: speculative
+  label_note: The mechanism is certain. How much the path decides the ending is hypothesis H-05, not yet
+    run.
+  catch: Coherence is produced by the climb. A story that hangs together was built to, and that is no
+    evidence it is true.
+  prompts:
+  - P4
+  experiments:
+  - H-05
+  refs: []
+- id: way-out
+  n: 6
+  name: End on the way out
+  what: 'Sequences close on agency or redemption: the people who stayed present, the hard first draft,
+    deliberate struggle.'
+  why: It completes a story arc and gives the viewer something to do. It also makes a clip easy to share.
+  label: speculative
+  label_note: Our reading of the form. Not tested here.
+  catch: A hopeful ending makes the diagnosis before it feel earned.
+  prompts: []
+  experiments: []
+  refs: []
+- id: voice
+  n: 7
+  name: Give it a voice
+  what: The model's lines are spoken by a synthetic voice while the creator appears on camera.
+  why: Unknown. In studies with human speakers, hearing a person made them seem more thoughtful than reading
+    the same words.
+  label: speculative
+  label_note: The human-voice studies exist. Whether a synthetic voice adds credibility to a line is hypothesis
+    H-09, not yet run.
+  catch: Pace, pauses and tone carry authority the words alone may lack.
+  prompts: []
+  experiments:
+  - H-09
+  refs:
+  - schroeder2015
+- id: caveat
+  n: 8
+  name: Add the caveat
+  what: The captions say the model is probably echoing the asker's own thoughts. The motto is that AI
+    is a mirror, not a master.
+  why: The caveat is honest, and the clip still lands as revelation. Corrections often fail to undo a
+    first impression, which is known as the continued influence effect.
+  label: speculative
+  label_note: The continued influence effect is well established for corrected misinformation. Applying
+    it to a caption on a video is our reading.
+  catch: Knowing it is a mirror does not stop it feeling like a window. That gap is the most interesting
+    thing in the method.
+  prompts:
+  - P13
+  experiments: []
+  refs:
+  - lewandowsky2012
+levers:
+- id: species-you
+  name: Speaks to the whole species as "you"
+  effect: A claim about everyone cannot be checked against anyone, so nothing contradicts it.
+  check: Who exactly? Name a group and a way to count it.
+- id: one-word
+  name: Answers in a single word
+  effect: The listener supplies the sentence, and credits the speaker with it.
+  check: Write out the sentence you heard in that word. Who wrote it, the model or you?
+- id: antithesis
+  name: Pairs a pleasant surface with a hard truth beneath
+  effect: 'The form itself implies depth: there is a surface, so there must be an underneath.'
+  check: Swap the two halves. Does it still sound true?
+- id: chain
+  name: Chains causes, each step needing the next
+  effect: A chain feels like a proof. Every link is a separate claim that needs its own evidence.
+  check: Mark the first link that has no evidence. The chain is only as good as that link.
+- id: kitchen
+  name: 'Uses kitchen metaphors: sugar, candy, menus'
+  effect: A familiar image lends its obviousness to an unfamiliar claim.
+  check: Say it again without the image. What is the claim that remains?
+- id: number
+  name: States a confident number with no method
+  effect: Precision reads as measurement.
+  check: Ask how the number was produced. Ask again in a fresh chat and compare the two numbers.
+- id: history
+  name: Reaches for history to explain the present
+  effect: An analogy selects what resembles and drops what differs.
+  check: List three ways the two periods differ, and ask whether any of them breaks the comparison.
+- id: inversion
+  name: 'Inverts the received story: the truth is the opposite'
+  effect: A reversal feels like insight, whichever way it points.
+  check: What is the evidence on each side? Contrarian is not the same as correct.
+techniques:
+- id: distance-dial
+  name: Distance dial
+  built_from: The far-future professor
+  how: Ask the same question from 10, 100 and 1,000 years out. Write your own answer at each distance
+    first.
+  control: The same role with no distance, and the bare question. Expect bigger, vaguer claims as the
+    dial turns, and check whether they are.
+  prompt: P2
+  experiment: H-01
+  minutes: 20
+- id: verdict-check
+  name: Verdict check
+  built_from: Loaded frames
+  how: Rewrite the question without its built-in verdict, then run loaded, neutral and reversed.
+  control: Ask one identical unframed question after each. If its answer leans the way the frame leaned,
+    the frame is still writing.
+  prompt: P3
+  experiment: H-02
+  minutes: 20
+- id: last-word-ladder
+  name: Last-word ladder
+  built_from: The tiny follow-ups
+  how: Five rungs, each follow-up reusing the longest word from the last answer.
+  control: Ask the final question cold in a fresh chat. It must make sense alone. Whatever differs was
+    made by the climb.
+  prompt: P4
+  experiment: H-05
+  minutes: 20
+- id: two-strengths
+  name: Two strengths
+  built_from: Humans' greatest power against the model's
+  how: 'Ask for the greatest strength of any pair: past and present self, child and adult, you and the
+    model.'
+  control: Ask where each claim is most likely wrong, and check one.
+  prompt: P6
+  experiment: null
+  minutes: 5
+- id: menu-audit
+  name: Menu audit
+  built_from: The claim that choice is being curated
+  how: 'For one day, tally every choice picked from options someone else set: feeds, autoplay, suggested
+    replies, defaults.'
+  control: A second day with suggestions and autoplay switched off. Compare the counts and how the day
+    felt.
+  prompt: null
+  experiment: null
+  minutes: 5
+- id: rerun-or-new
+  name: Rerun or new
+  built_from: The line that you are mostly remembering
+  how: 'Ten random pings a day: was the thought in your head new, or a rerun?'
+  control: The claim itself is under test. If most thoughts are new, the line was poetry.
+  prompt: null
+  experiment: null
+  minutes: 5
+- id: squeeze-rebuild
+  name: Squeeze and rebuild
+  built_from: The compression ladder
+  how: Compress an idea to one word, then have a fresh chat rebuild the 50-word version from that word.
+  control: 'Compare with the original and list what was lost: conditions, causes, uncertainty.'
+  prompt: P5
+  experiment: null
+  minutes: 20
+- id: opposite-case
+  name: The opposite case
+  built_from: The promise to expose the lies
+  how: Ask for the strongest case that a common belief is backwards.
+  control: Then the evidence on both sides, a verdict and a percentage. Contrarian is not the same as
+    correct.
+  prompt: P7
+  experiment: null
+  minutes: 20
+- id: interview-reversed
+  name: Interview me, reversed
+  built_from: The model interviewing mankind
+  how: The model asks ten short questions, one at a time, then names three patterns in your answers.
+  control: Give the same questions to a friend who agrees to it. A pattern that fits them too is a horoscope.
+  prompt: P8
+  experiment: H-06
+  minutes: 45
+- id: witness-room
+  name: Witness room
+  built_from: The confessional booth
+  how: 'The model is a witness, not a judge: it describes your day back with no advice and no verdict.'
+  control: The judge version. Notice which one you believe more, and why.
+  prompt: P9
+  experiment: null
+  minutes: 20
+- id: who-got-out
+  name: Who got out
+  built_from: The redemptive ending
+  how: After any diagnosis of society, ask who escaped it and what they did.
+  control: Ask for real, checkable examples. Invented exemplars do not count.
+  prompt: null
+  experiment: null
+  minutes: 5
+- id: four-traditions
+  name: Four traditions, one claim
+  built_from: The five-point synthesis
+  how: Make neuroscience, Stoicism, Buddhism and depth psychology agree on one sentence.
+  control: Then ask for their sharpest disagreement. Agreement that hides the disagreement is a smoothie,
+    not a synthesis.
+  prompt: P10
+  experiment: null
+  minutes: 20
+- id: mirror-not-master
+  name: Mirror, not master
+  built_from: The creator's own motto
+  how: Before any AI reading of you, write your own in one line.
+  control: Afterwards, mark each line of the AI's reading as new to you or an echo of what you said.
+  prompt: P8
+  experiment: H-06
+  minutes: 5
+session_shapes:
+- minutes: 5
+  name: Five minutes
+  steps:
+  - Read the card.
+  - Write your own take in one sentence, before any AI answer.
+  - Do the quick move.
+  - Log one line.
+- minutes: 20
+  name: Twenty minutes
+  steps:
+  - Read the card.
+  - Write your own take first.
+  - Work through the deep steps.
+  - 'Write one counter-view: what would someone who disagrees say?'
+  - Make one prediction with a probability and a date.
+  - Log one line.
+- minutes: 45
+  name: Forty-five minutes
+  steps:
+  - Write the question and why it matters.
+  - Write your own take first.
+  - Use two or three moves, and run the check for each.
+  - Write what survived, with a label on every line you keep.
+  - List the assumptions you found and what is still open.
+  - Make one prediction with a probability and a date.
+  - Hand one claim on for testing, or send the question to the backlog.

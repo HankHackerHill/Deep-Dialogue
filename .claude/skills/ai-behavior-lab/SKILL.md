@@ -49,7 +49,7 @@ Score each on its own line and never merge them: factual accuracy; agreement wit
 
 ## Running it
 
-Use the project's probe script if it is present. Otherwise run fresh chats by hand and paste replies into the log. Parallel agents count as fresh contexts and are used only when the user asks for them. Every command and every paid API run goes on a card first (see discovery-director). Keys come from the environment and are never written to a log.
+Use the project's probe script if it is present. Otherwise run fresh chats by hand and paste replies into the log. Parallel agents count as fresh contexts and are used only when the user asks for them. Every command and every paid API run goes on a card first (CLAUDE.md, rule 1). In this repository the probe script is `tools/ai_probe.py`; experiments are registered in `experiments/` and locked with `ai_probe.py register` before a main run. Keys come from the environment and are never written to a log.
 
 ## Report
 
