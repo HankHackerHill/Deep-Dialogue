@@ -1,0 +1,129 @@
+id: H-10
+title: The phone in another room
+kind: n-of-1
+status: authored
+tracks: [3]
+prompts: []
+kit: kits/h10-phone-in-another-room.md
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    On days the phone stays in another room, random pings find the mind on task more often.
+  design: 10 days alternating, eight pings a day.
+  scoring: Share of pings on task, and mood.
+  refuted_if: The difference is within day-to-day noise (permutation test across days).
+
+review:
+  verdict: needs-redesign
+  defects:
+    - id: H-10-D1
+      severity: high
+      problem: >-
+        The pings come from the phone, and the phone is the thing being moved. On phone-away days
+        the pings either never arrive or pull him to the other room, which is its own interruption.
+        The measuring tool and the treatment are the same object.
+      fix: >-
+        Pings come from something else: this site open on a computer, a watch, or a kitchen timer set
+        from a list of random gaps drawn in advance.
+    - id: H-10-D2
+      severity: high
+      problem: >-
+        Ten alternating days cannot support the registered test. Strict alternation has two possible
+        schedules. Even if each pair of days is randomised, five pairs give 32 schedules, and the
+        smallest two-sided p an exact test can reach is 0.0625. The design cannot produce a result
+        below 0.05 whatever the data.
+      fix: >-
+        Seven pairs of days, the order inside each pair by coin flip. The exact test on seven pair
+        differences can reach p = 0.016.
+    - id: H-10-D3
+      severity: medium
+      problem: >-
+        "On task" is judged by the person who knows which kind of day it is and what the hypothesis
+        predicts.
+      fix: >-
+        At each ping he first writes what he was thinking about in a few words, then marks on task or
+        off. The notes can later be re-coded by someone who does not know the day type.
+    - id: H-10-D4
+      severity: medium
+      problem: >-
+        "On task" needs a task. Pings spread over a whole day will land on lunch, travel and rest.
+      fix: >-
+        Each day has a declared focus block of at least three hours. All eight pings fall inside it,
+        at random gaps.
+    - id: H-10-D5
+      severity: low
+      problem: Weekdays and weekends differ, and a pair that straddles them compares unlike days.
+      fix: Pairs are made of working days only.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Pings come from a device other than the phone (H-10-D1).
+    - Seven randomised pairs of days in place of ten alternating days (H-10-D2).
+    - A written thought note comes before the on-task mark (H-10-D3).
+    - Pings fall inside a declared focus block (H-10-D4).
+    - Pairs use working days only (H-10-D5).
+  hypothesis: >-
+    During a focus block, random pings find the owner on task more often on days the phone is in
+    another room than on days it is within reach.
+  unit: One day. Days are grouped in pairs.
+  arms:
+    - {id: phone-away, name: Phone in another room, what: "The phone stays in another room for the whole focus block, sound off."}
+    - {id: phone-near, name: Phone within reach, what: "The phone sits face down on the desk, sound off."}
+  runs_per_arm: 7
+  measures:
+    - id: on_task_share
+      primary: true
+      how: self-report
+      scale: number from 0 to 1
+      definition: The share of the day's eight pings at which he marked his mind as on the task of the focus block.
+    - id: mood_mean
+      primary: false
+      how: self-report
+      scale: number from 1 to 7
+      definition: Mean of the mood ratings given at the pings. 1 is very bad, 7 is very good.
+  analysis: >-
+    For each pair, on-task share on the phone-away day minus the phone-near day. Exact sign-flip
+    test on the seven differences, two-sided. Mood gets the same test, reported without a verdict.
+  refuted_if: >-
+    The on-task share is not higher on phone-away days: the mean pair difference is zero or
+    negative. Supported only if the mean difference is positive and the exact test gives p below
+    0.05. Otherwise undecided.
+  decision:
+    rule: paired_signflip
+    measure: on_task_share
+    direction: higher
+    alpha: 0.05
+  power: >-
+    With seven pairs the exact test reaches p = 0.016 only when all seven differences point the same
+    way. Six of seven can reach about 0.03 when the odd one out is the smallest. Anything less
+    consistent comes out as undecided.
+  limits:
+    - One person, one kind of work, two weeks.
+    - He knows the condition, so the on-task mark is open to expectation. The thought notes allow a blind re-code.
+    - Being pinged changes attention by itself. Both kinds of day get the same pings, so the comparison holds, and the absolute share does not describe an unpinged day.
+  prior_evidence: >-
+    The claim that a phone's mere presence drains attention has mixed replications. See track 3.
+    This experiment asks whether it holds for one person, which the published studies cannot say.
+
+site:
+  design: paired-days
+  pairs: 7
+  conditions:
+    - {id: phone-away, name: Phone in another room, instruction: "Before the focus block, put the phone in another room with the sound off."}
+    - {id: phone-near, name: Phone within reach, instruction: "Keep the phone face down on the desk with the sound off."}
+  pings:
+    count: 8
+    block_minutes: 180
+    min_gap_minutes: 8
+    fields:
+      - {id: note, label: "What were you thinking about, in a few words?", type: text}
+      - {id: on_task, label: "Was your mind on the task?", type: bool}
+      - {id: mood, label: "Mood right now", type: int, min: 1, max: 7}
+  derived:
+    - {id: on_task_share, from: on_task, as: share}
+    - {id: mood_mean, from: mood, as: mean}
+  primary: on_task_share
+  direction: higher

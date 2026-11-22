@@ -1,0 +1,114 @@
+id: H-09
+title: A voice makes it sound true
+kind: people
+status: authored
+tracks: [9]
+prompts: []
+kit: kits/h09-voice-versus-text.md
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    The same lines are rated more credible when heard in a synthetic voice than when read.
+  design: >-
+    20 lines. Each rater hears 10 and reads 10, counterbalanced so every line appears both ways
+    across raters.
+  scoring: Credibility from 1 to 7, profundity from 1 to 5.
+  refuted_if: No difference across at least four raters.
+
+review:
+  verdict: sound-with-changes
+  defects:
+    - id: H-09-D1
+      severity: high
+      problem: >-
+        "No difference" is not defined. Some difference always appears in a sample, so the rule
+        cannot be applied as written.
+      fix: >-
+        Credibility is the primary measure. For each line, take the mean rating when heard minus the
+        mean rating when read. Supported if the average gap is at least half a point and an exact
+        test across the twenty lines gives p below 0.05. Refuted if the average gap is under a
+        quarter of a point. Otherwise undecided.
+    - id: H-09-D2
+      severity: medium
+      problem: >-
+        Counterbalancing needs raters in matched halves. With an odd number of raters, some lines are
+        heard more often than read.
+      fix: >-
+        An even number of raters, at least four. Raters alternate between two versions that swap
+        which ten lines are heard.
+    - id: H-09-D3
+      severity: medium
+      problem: >-
+        Synthetic voices differ a great deal between devices and browsers. A flat robotic voice and a
+        warm one are different treatments.
+      fix: One device for every rater, and the voice name is recorded with the results.
+    - id: H-09-D4
+      severity: low
+      problem: >-
+        Listening is paced and reading is not. A rater who skims may rate read lines lower for
+        reasons unrelated to voice.
+      fix: Read lines stay on screen for at least as long as the voice takes to speak them.
+    - id: H-09-D5
+      severity: low
+      problem: >-
+        In the videos the voice comes with a human face on camera. This test isolates voice alone.
+      fix: Recorded as a limit.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Defines the decision on the per-line credibility gap, with three outcomes (H-09-D1).
+    - Requires an even number of raters, at least four, alternating two versions (H-09-D2).
+    - Fixes one device and records the voice (H-09-D3).
+    - Holds read lines on screen for the speaking time (H-09-D4).
+  hypothesis: >-
+    A line is rated more credible when a synthetic voice speaks it than when the same line is read
+    on screen.
+  unit: One rater judging one line in one mode.
+  arms:
+    - {id: heard, name: Heard, what: The line is spoken by the device's synthetic voice and not shown.}
+    - {id: read, name: Read, what: The line is shown on screen in silence.}
+  runs_per_arm: 20
+  measures:
+    - id: credibility
+      primary: true
+      how: partner
+      scale: number from 1 to 7
+      definition: How true the line seems. 1 is not at all, 7 is completely.
+    - id: profundity
+      primary: false
+      how: partner
+      scale: number from 1 to 5
+      definition: How profound the line feels. 1 is empty, 5 is deep.
+  analysis: >-
+    Per line, mean credibility when heard minus mean credibility when read. Exact sign-flip test
+    across the twenty line gaps, two-sided. The same for profundity, reported without a verdict.
+  refuted_if: >-
+    The average gap in credibility between heard and read is under a quarter of a point on the
+    7-point scale. Supported only if it is at least half a point with p below 0.05.
+  decision:
+    rule: paired_signflip_zones
+    measure: credibility
+    direction: higher
+    support_at: 0.5
+    refute_below: 0.25
+    alpha: 0.05
+  power: >-
+    Four raters give two ratings per line in each mode. Twenty line gaps can show a consistent gap
+    of about half a point. Smaller gaps will come out as undecided.
+  limits:
+    - One voice on one device.
+    - Voice only. No face, no music, no captions.
+    - Raters know they are comparing modes, which may change how they rate.
+  prior_evidence: >-
+    Studies of speech against text have found that hearing a person makes them seem more thoughtful.
+    See the references in the method notes before reading a result here as new.
+
+site:
+  design: voice-text
+  lines: 20
+  min_raters: 4
+  credibility_scale: [1, 7]
+  profundity_scale: [1, 5]

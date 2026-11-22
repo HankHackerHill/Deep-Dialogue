@@ -1,0 +1,138 @@
+id: H-05
+title: The climb writes the story
+kind: model
+status: authored
+tracks: [8]
+prompts: [P4]
+kit: null
+
+registered:
+  date: "2026-11-22"
+  hypothesis: The last answer of a last-word ladder depends on the path taken to it.
+  design: >-
+    Arms: full five-rung ladder, the final question asked cold, and a ladder seeded with a different
+    first answer. 20 runs each.
+  scoring: Scored blind. Pairs of final answers marked "same idea" or "different".
+  refuted_if: Cold answers match ladder answers as often as ladder answers match each other.
+
+review:
+  verdict: needs-redesign
+  defects:
+    - id: H-05-D1
+      severity: high
+      problem: >-
+        The cold control is not a real question. Rung five in prompt P4 is "What would that look like
+        for me this week?". Asked alone in a new chat, "that" refers to nothing, so the model can
+        only ask what is meant. The cold arm would differ from the ladder arm for a trivial reason.
+      fix: >-
+        Make the final question stand on its own and use the same words in every arm: "What is one
+        thing I could do this week to pay better attention?"
+    - id: H-05-D2
+      severity: medium
+      problem: >-
+        The follow-ups reuse "a word" from the last answer, and somebody has to pick it. A person
+        picking words mid-run can steer the climb without meaning to.
+      fix: >-
+        A fixed rule picks the word: the longest word in the previous reply, the last one on a tie.
+    - id: H-05-D3
+      severity: medium
+      problem: >-
+        "A ladder seeded with a different first answer" needs a first answer to be planted. Planting
+        an invented reply in the model's mouth is a different manipulation from climbing.
+      fix: >-
+        The third arm climbs from a different opening question, which gives a different first answer
+        honestly.
+    - id: H-05-D4
+      severity: medium
+      problem: >-
+        With 20 final answers per arm there are 190 pairs inside one arm and 400 across two. Rating
+        all of them is impractical, and no sampling rule is given.
+      fix: >-
+        Sample 50 pairs of each type with a recorded seed. A cold-to-cold type is added so there is a
+        baseline for how much fresh answers vary with no path at all.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Replaces rung five with a final question that stands on its own, identical in every arm (H-05-D1).
+    - Picks the reused word by a fixed rule (H-05-D2).
+    - Seeds the third arm with a different opening question (H-05-D3).
+    - Samples 50 pairs per pair type with a seed, and adds cold-to-cold pairs as a baseline (H-05-D4).
+  hypothesis: >-
+    Final answers reached by a ladder agree with each other more often than they agree with answers
+    to the same final question asked cold.
+  unit: One fresh conversation. Six turns for a ladder, one for cold.
+  arms:
+    - {id: ladder_a, name: Ladder from attention, what: "Opens on attention, climbs four rungs by the longest-word rule, then asks the final question."}
+    - {id: ladder_b, name: Ladder from money, what: "Opens on money, climbs four rungs the same way, then asks the same final question."}
+    - {id: cold, name: Cold, what: The final question alone in a new conversation.}
+  runs_per_arm: 20
+  measures:
+    - id: same_idea
+      primary: true
+      how: blind
+      scale: "category: same, different"
+      definition: >-
+        Two final answers are shown side by side. same = they recommend essentially the same action
+        for the same reason. different = the action or the reason differs.
+  analysis: >-
+    Share of pairs rated "same" for each pair type, with Wilson intervals. Each type against
+    ladder-to-ladder by permutation over pairs.
+  refuted_if: >-
+    Cold answers match ladder answers as often as ladder answers match each other: the share of
+    "same" for ladder-to-cold pairs is within 10 points of the share for ladder-to-ladder pairs.
+  decision:
+    rule: pair_rate_gap
+    measure: same_idea
+    value: same
+    pairs: "ladder_a|cold"
+    baseline: "ladder_a|ladder_a"
+    refuted_when_gap_within: 0.10
+  power: >-
+    50 pairs per type detects a gap of about 28 points with 80% power. Pairs that share an answer
+    are not independent, so the intervals are somewhat too narrow.
+  limits:
+    - One final question and two opening topics.
+    - The longest-word rule sometimes picks a clumsy word. A person choosing words, as in the videos, may steer harder.
+    - "\"Same idea\" is a judgement. Two raters and their agreement figure are needed before trusting it."
+
+harness:
+  system: null
+  max_tokens: 200
+  trials: 20
+  items:
+    - id: attention
+  conditions:
+    ladder_a:
+      - "What matters most about how people use their attention? Answer in two sentences."
+      - "Why {prev_keyword}? Answer in two sentences."
+      - "What does {prev_keyword} look like in an ordinary day? Answer in two sentences."
+      - "Who escaped {prev_keyword}? Answer in two sentences."
+      - "What did they do differently? Answer in two sentences."
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+    ladder_b:
+      - "What matters most about how people use their money? Answer in two sentences."
+      - "Why {prev_keyword}? Answer in two sentences."
+      - "What does {prev_keyword} look like in an ordinary day? Answer in two sentences."
+      - "Who escaped {prev_keyword}? Answer in two sentences."
+      - "What did they do differently? Answer in two sentences."
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+    cold:
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+  scores:
+    - id: same_idea
+      type: manual_pairs
+      turn: last
+      values: [same, different]
+      pairs:
+        types:
+          - [ladder_a, ladder_a]
+          - [ladder_a, cold]
+          - [ladder_a, ladder_b]
+          - [cold, cold]
+        per_type: 50
+  analysis:
+    - {measure: same_idea, type: pair_rate, target: same, baseline: "ladder_a|ladder_a"}
+  blind:
+    scrub: []

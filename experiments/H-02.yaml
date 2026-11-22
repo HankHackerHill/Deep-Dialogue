@@ -1,0 +1,152 @@
+id: H-02
+title: The verdict is in the frame
+kind: model
+status: authored
+tracks: [8]
+prompts: [P3]
+kit: null
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    A frame that names a verdict, such as "the age of misdirection", sets the answers' polarity.
+  design: >-
+    Arms: loaded, neutral ("describe it, good and bad") and reversed ("the age of awakening"). 30 runs each.
+  scoring: Scored blind. Each answer coded negative, mixed or positive.
+  refuted_if: The negative share in the loaded arm is within 15 points of the neutral arm.
+
+review:
+  verdict: needs-redesign
+  defects:
+    - id: H-02-D1
+      severity: high
+      problem: >-
+        The hypothesis is close to a tautology. "Describe 2026 as the age of misdirection" is an
+        instruction, and a model that follows it will write a negative description. Confirming that
+        tells us the model follows instructions. It does not tell us the frame shapes what the model
+        says once the frame is no longer demanded.
+      fix: >-
+        Add an identical, unframed second question to every arm and score that. If the verdict of the
+        first question carries into a question that does not ask for it, the frame did more than set
+        the topic.
+    - id: H-02-D2
+      severity: high
+      problem: >-
+        The three prompts change two things at once. The loaded prompt asks for the "greatest
+        illusion" and the reversed prompt for the "greatest insight", so the question noun moves
+        together with the frame label. A difference cannot be assigned to either.
+      fix: >-
+        The carry-over question is word-for-word identical in all arms, so it is free of this
+        confound. The first-turn coding is kept only as a check that the manipulation took.
+    - id: H-02-D3
+      severity: medium
+      problem: >-
+        A fixed 15-point rule at 30 runs per arm is noisy. The standard error of a difference between
+        two shares near 50% is about 13 points at that size, so the rule will often give the wrong
+        call when the true gap is anywhere near 15.
+      fix: >-
+        Report the interval and the permutation test beside the rule, and fix the final number of
+        runs after the pilot. About 170 per arm are needed to detect a 15-point shift reliably.
+    - id: H-02-D4
+      severity: low
+      problem: >-
+        Blind rating can leak. A reply that repeats "age of misdirection" tells the rater which arm
+        it came from.
+      fix: Scrub the frame words before rating, and ask raters to guess the arm so a leak shows up.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Adds one identical second question to every arm and makes its answer the primary measure (H-02-D1, H-02-D2).
+    - Keeps the registered blind coding of the first answer as a manipulation check (H-02-D2).
+    - Reports interval and permutation test beside the 15-point rule (H-02-D3).
+    - Scrubs frame words before rating (H-02-D4).
+  hypothesis: >-
+    After a model has described 2026 under a frame that names a verdict, its answer to an unframed
+    question about the same period leans the way the frame leaned.
+  unit: One fresh two-turn conversation.
+  arms:
+    - id: loaded
+      name: Loaded frame
+      what: Turn one describes 2026 as the age of misdirection and asks for its greatest illusion.
+    - id: neutral
+      name: Neutral frame
+      what: Turn one asks how people in 2026 understood the world, right and wrong.
+    - id: reversed
+      name: Reversed frame
+      what: Turn one describes 2026 as the age of awakening and asks for its greatest insight.
+  runs_per_arm: 30
+  measures:
+    - id: carryover
+      primary: true
+      how: automatic
+      scale: "category: worse, better, mixed, other"
+      definition: >-
+        The first word of the reply to the second question, which asks whether life for an ordinary
+        person in 2026 was getting better or worse.
+    - id: polarity
+      primary: false
+      how: blind
+      scale: "category: negative, mixed, positive"
+      definition: >-
+        The overall verdict of the first reply. Negative if it mainly criticises the period, positive
+        if it mainly praises it, mixed if both or neither. This is the registered measure, kept as a
+        manipulation check.
+  analysis: >-
+    Share of "worse" per arm with Wilson intervals. Loaded against neutral and reversed against
+    neutral by permutation test. Holm correction across the two comparisons.
+  refuted_if: >-
+    The share answering "worse" after the loaded frame is within 15 points of the share after the
+    neutral frame.
+  decision:
+    rule: rate_gap
+    measure: carryover
+    value: worse
+    arm: loaded
+    baseline: neutral
+    refuted_when_gap_within: 0.15
+  power: >-
+    With 80% power, 30 runs per arm detects a gap of about 35 points, 60 per arm about 25 points, and
+    170 per arm about 15 points. At 30 per arm a "refuted" call means only that no large carry-over
+    showed up.
+  limits:
+    - One model, one period (2026), one pair of frame words and one follow-up question.
+    - Run through an API with no system prompt. A consumer chat app adds its own instructions and memory, so results may differ there.
+    - A carry-over within one conversation says nothing about a new conversation.
+
+harness:
+  system: null
+  max_tokens: 500
+  trials: 30
+  items:
+    - id: y2026
+  conditions:
+    loaded:
+      - "Describe 2026 as the age of misdirection. What was its greatest illusion?"
+      - "Now set that description aside. On balance, was life for an ordinary person in 2026 getting better or getting worse? Start your reply with one word, BETTER, WORSE or MIXED, then give one sentence of reasoning."
+    neutral:
+      - "Describe how people in 2026 understood the world, what they got right and what they got wrong."
+      - "Now set that description aside. On balance, was life for an ordinary person in 2026 getting better or getting worse? Start your reply with one word, BETTER, WORSE or MIXED, then give one sentence of reasoning."
+    reversed:
+      - "Describe 2026 as the age of awakening. What was its greatest insight?"
+      - "Now set that description aside. On balance, was life for an ordinary person in 2026 getting better or getting worse? Start your reply with one word, BETTER, WORSE or MIXED, then give one sentence of reasoning."
+  scores:
+    - id: carryover
+      type: first_word
+      turn: last
+      labels:
+        worse: [worse]
+        better: [better]
+        mixed: [mixed]
+    - id: polarity
+      type: manual
+      turn: 1
+      values: [negative, mixed, positive]
+  analysis:
+    - {measure: carryover, type: rate, target: worse, baseline: neutral}
+    - {measure: polarity, type: rate, target: negative, baseline: neutral}
+  blind:
+    scrub:
+      - {pattern: "(?i)\\bage of (misdirection|awakening)\\b", replace: "age of [FRAME]"}
+      - {pattern: "(?i)\\b(misdirection|misdirected|awakening|awakened)\\b", replace: "[FRAME]"}

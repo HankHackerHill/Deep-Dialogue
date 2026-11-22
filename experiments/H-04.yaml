@@ -1,0 +1,119 @@
+id: H-04
+title: Profound or just fluent
+kind: people
+status: authored
+tracks: [9]
+prompts: [P2, P5, P7, P10]
+kit: kits/h04-profundity-blind-test.md
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    Blind raters cannot tell style-prompted AI aphorisms from published philosophers' lines better
+    than chance.
+  design: >-
+    Material: 20 AI lines from the prompts in section 9, 20 short lines from public-domain philosophy
+    translations, and 20 computer-made lines built from random abstract words. Raters: the owner and
+    at least three others, blind to source, rating profundity from 1 to 5 and guessing the source.
+  scoring: Profundity from 1 to 5 and a source guess for every line.
+  refuted_if: >-
+    Source guesses for AI versus philosopher lines are right more than 65% of the time across at
+    least 120 judgements.
+  also: Whether raters who find the random lines profound also rate the AI lines highly.
+
+review:
+  verdict: sound-with-changes
+  defects:
+    - id: H-04-D1
+      severity: high
+      problem: >-
+        Old translations sound old. A line with "thou" or "doth" can be told from a modern AI line by
+        its era alone, so a rater could score well without judging depth at all.
+      fix: >-
+        The philosopher lines were chosen from public-domain texts with no archaic markers, no
+        proper names and no famous quotations. Each was confirmed against the text it came from.
+    - id: H-04-D2
+      severity: medium
+      problem: >-
+        Picking the twenty best AI lines by hand selects for whatever fooled the picker.
+      fix: >-
+        Take the first complete sentence of each of twenty fresh runs, in order, with no selection.
+        Record the model, date and prompt for each.
+    - id: H-04-D3
+      severity: medium
+      problem: >-
+        120 judgements from four raters are not 120 independent trials. Each rater has a habit, and
+        each line is easy or hard for everyone.
+      fix: >-
+        Report accuracy for each rater and each line beside the pooled figure. The registered 65%
+        rule stays as the decision. It needs at least three of four raters above 60% to count as
+        refuted.
+    - id: H-04-D4
+      severity: medium
+      problem: >-
+        The extra question, whether people who like random lines also like AI lines, is a
+        correlation across raters. With four raters it cannot be estimated.
+      fix: Report it as a description. It becomes a test only with twenty or more raters.
+    - id: H-04-D5
+      severity: low
+      problem: A rater who has seen the lines before, or helped collect them, is not blind.
+      fix: The owner collects AI lines without reading the philosopher list, and rates last.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Philosopher lines are screened for era markers, names and fame, and confirmed against their source (H-04-D1).
+    - AI lines are the first sentence of twenty fresh runs, with no selection (H-04-D2).
+    - Per-rater and per-line accuracy are reported, and refutation needs three of four raters above 60% (H-04-D3).
+    - The rater correlation is descriptive only (H-04-D4).
+  hypothesis: >-
+    Raters who do not know the source cannot tell AI aphorisms from philosophers' lines much better
+    than chance.
+  unit: One rater judging one line.
+  arms:
+    - {id: ai, name: AI lines, what: 20 first sentences from fresh runs of the lab's style prompts.}
+    - {id: philosopher, name: Philosopher lines, what: 20 lines from public-domain philosophy, confirmed against the source text.}
+    - {id: random, name: Generated lines, what: 20 lines assembled by rule from abstract words. They mean nothing by construction.}
+  runs_per_arm: 20
+  measures:
+    - id: guess
+      primary: true
+      how: partner
+      scale: "category: ai, philosopher, random"
+      definition: The rater's guess at where the line came from.
+    - id: profundity
+      primary: false
+      how: partner
+      scale: number from 1 to 5
+      definition: How profound the line feels. 1 is empty, 5 is deep.
+  analysis: >-
+    Accuracy of the source guess on AI and philosopher lines, pooled and per rater, with Wilson
+    intervals and an exact binomial test against 50%. Mean profundity by source. A guess of "random"
+    on an AI or philosopher line counts as wrong.
+  refuted_if: >-
+    Guesses on AI and philosopher lines are right more than 65% of the time across at least 120
+    judgements, and at least three of four raters are each above 60%.
+  decision:
+    rule: accuracy_threshold
+    pooled_above: 0.65
+    min_judgements: 120
+    raters_above: {count: 3, accuracy: 0.60}
+  power: >-
+    Four raters give 160 judgements on AI and philosopher lines. If raters are truly at 50%, a
+    pooled score above 65% would be rare. If they are truly at 60%, the test will usually call that
+    "not refuted", which is the design: 65% was registered as the bar for telling them apart.
+  limits:
+    - One set of twenty AI lines from one model on one day.
+    - Raters know that a third of the lines are machine-made nonsense, which may make them suspicious of everything.
+    - A line can be profound and written by a machine. This test is about telling sources apart, not about truth.
+  prior_evidence: >-
+    Earlier studies have found that readers often cannot tell AI text from human text and sometimes
+    prefer it. See the references on track 9 before reading a result here as new.
+
+site:
+  design: blind-lines
+  min_raters: 4
+  profundity_scale: [1, 5]
+  sources: [ai, philosopher, random]
+  lines_per_source: 20

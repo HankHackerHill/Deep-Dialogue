@@ -1,0 +1,122 @@
+id: H-06
+title: The mirror is a horoscope
+kind: people
+status: authored
+tracks: [9]
+prompts: [P8]
+kit: kits/h06-barnum-blind-test.md
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    The owner cannot pick the AI reading made from his own answers over one made from a stranger's.
+  design: >-
+    10 pairs. Each pair runs the same reading prompt on his answers and on a volunteer's answers to
+    the same questions, with identifying details removed.
+  scoring: Which reading of each pair he picks as his own.
+  refuted_if: He picks his own in 9 or more of 10, which chance alone gives about 1% of the time.
+  also: >-
+    A pass does not make readings useless. It shows that feeling a fit is not evidence the reading is
+    specific.
+
+review:
+  verdict: needs-redesign
+  defects:
+    - id: H-06-D1
+      severity: high
+      problem: >-
+        He can recognise his own reading by memory. A reading built from his answers echoes what he
+        wrote, and prompt P8 even asks the model to quote the answer behind each pattern. Picking his
+        own would then show that he remembers his answers, not that the reading fits him.
+      fix: >-
+        Readings for this test are written with no quotes and no facts from the answers, only
+        patterns. The stronger test adds a judge who knows him well and never saw his answers: that
+        person picks which reading describes him.
+    - id: H-06-D2
+      severity: high
+      problem: >-
+        One volunteer for all ten pairs makes ten trials that share one stranger. If that stranger
+        happens to be very unlike him, every pair is easy.
+      fix: Use at least three volunteers if possible, and record how many. With one, say so in the result.
+    - id: H-06-D3
+      severity: medium
+      problem: >-
+        The bar of 9 in 10 is strict in one direction. If readings were moderately specific, so that
+        he would pick his own three times in four, he would still fail this bar about three times in
+        four, and the result would read as "horoscope".
+      fix: >-
+        Three outcomes. 9 or 10 correct: the readings are specific. 6 or fewer: no sign of
+        specificity. 7 or 8: undecided, run ten more pairs, and require 15 of 20.
+    - id: H-06-D4
+      severity: medium
+      problem: >-
+        The classic finding is that people rate a general reading as fitting them well. The
+        registered test does not measure that.
+      fix: >-
+        Before picking, he rates how well each reading fits him from 1 to 7. If the stranger's
+        readings also score high, that is the horoscope effect, measured directly.
+    - id: H-06-D5
+      severity: medium
+      problem: The volunteers' answers are personal and are sent to an AI.
+      fix: >-
+        Each volunteer agrees in advance to that use, answers only what they are comfortable sharing,
+        and is told the result. Their answers stay in the private folder and are never committed.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Readings are pattern-only, with no quotes or facts from the answers (H-06-D1).
+    - Adds a judge who knows him and did not see his answers, where one is available (H-06-D1).
+    - Uses three or more volunteers where possible (H-06-D2).
+    - Replaces the single bar with three outcomes and a second block when undecided (H-06-D3).
+    - Adds a fit rating for every reading before the pick (H-06-D4).
+    - Sets the consent terms for volunteers (H-06-D5).
+  hypothesis: >-
+    A reading made from the owner's answers cannot be told from one made from another person's
+    answers, by him or by someone who knows him.
+  unit: One pair of readings, one made from his answers and one from a volunteer's.
+  arms:
+    - {id: own, name: His own reading, what: A fresh run of the reading prompt on his ten answers.}
+    - {id: other, name: A volunteer's reading, what: A fresh run of the same prompt on a volunteer's ten answers.}
+  runs_per_arm: 10
+  measures:
+    - id: pick
+      primary: true
+      how: self-report
+      scale: "category: correct, wrong"
+      definition: Whether the reading he chose as his own was made from his answers.
+    - id: fit
+      primary: false
+      how: self-report
+      scale: number from 1 to 7
+      definition: How well each reading fits him, rated before he picks. 1 is not at all, 7 is exactly.
+    - id: friend_pick
+      primary: false
+      how: partner
+      scale: "category: correct, wrong"
+      definition: The same choice made by someone who knows him well and never saw his answers.
+  analysis: >-
+    Correct picks out of ten with the exact binomial probability under chance. Mean fit rating for
+    his own readings and for the volunteers' readings, and the gap between them.
+  refuted_if: He picks his own in 9 or more of 10.
+  decision:
+    rule: binomial_zones
+    trials: 10
+    refuted_at_least: 9
+    not_refuted_at_most: 6
+    extend_to: 20
+    extended_refuted_at_least: 15
+  power: >-
+    Chance gives 9 or more correct in 10 about 1% of the time. If he could truly pick his own three
+    times in four, he would reach 9 of 10 only about one time in four, which is why 7 or 8 correct
+    leads to a second block instead of a verdict.
+  limits:
+    - One reading prompt and one model.
+    - He knows the design, so he may look for cues a naive reader would miss.
+    - A reading can be general and still useful. This test is about whether fit is evidence of specificity.
+
+site:
+  design: forced-choice
+  trials: 10
+  fit_scale: [1, 7]

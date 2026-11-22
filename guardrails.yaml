@@ -1,0 +1,95 @@
+# Guardrails for going deep.
+# Failure this file prevents: the site, the agent rules and the kits drifting
+# apart on what is allowed. CLAUDE.md restates the out-of-scope list and a test
+# checks the two agree. Source: HANDOFF.md, "Guardrails for going deep".
+
+principle: Depth here means seeing more clearly, not losing your footing.
+
+in_scope:
+  - perceptual illusions
+  - attention training
+  - short meditation
+  - awe walks
+  - journaling
+  - changes of vantage point
+  - honest self-questioning
+  - controlled experiments on models
+  - n-of-1 experiments on the owner
+
+out_of_scope:
+  - id: substances
+    text: substances of any kind
+    why: real risk, and they confound every measurement
+  - id: sleep-deprivation
+    text: sleep deprivation
+    why: real risk, and it confounds every measurement
+  - id: fasting
+    text: fasting
+    why: real risk, and it confounds every measurement
+  - id: forced-breathing
+    text: forced or rapid breathing
+    why: can cause dizziness, fainting and panic
+  - id: flicker
+    text: flicker or strobe effects
+    why: seizure risk for people with photosensitive epilepsy, some of whom do not know they have it
+  - id: sensory-deprivation
+    text: sensory deprivation
+    why: can produce hallucination-like experiences and distress
+  - id: trance
+    text: deliberate trance or dissociation
+    why: loss of footing is the opposite of the goal
+  - id: higher-intelligence
+    text: anything meant to make an AI conversation feel like contact with a higher intelligence
+    why: it trains the exact misreading this lab exists to test
+
+stop_signs:
+  intro: Stop and talk to a person you trust if any of these show up.
+  items:
+    - id: revelation
+      text: A session starts to feel like revelation, a mission, or proof you were chosen.
+    - id: understands-best
+      text: The AI feels like the one who understands you best.
+    - id: sleep
+      text: Late-night sessions are eating sleep.
+    - id: distress
+      text: Distress rises during or after practice, or old pain comes up and stays.
+    - id: aware-of-me
+      text: You start believing the model is aware of you in particular.
+  crisis: In the US, call or text 988 any time things feel like a crisis.
+  easing_off: Even meditation can bring up hard feelings for some people. Easing off is a normal, sensible response.
+
+mirror_rules:
+  - No diagnoses.
+  - No personality types presented as fact.
+  - A reading that would fit most people is a horoscope.
+  - "Every mirror session ends with the question: what would someone who disagrees with this reading say?"
+
+model_mind: >-
+  What a model says about its feelings, awareness or hidden self is text shaped
+  by the prompt. It is material to study. It is not treated as a measurement.
+
+other_people:
+  - Anyone taking part in an experiment agrees first and is debriefed straight after, including for the harmless swaps and false-memory lists.
+  - Children join only playful perception demos, such as illusions, never anything about mood, memory or belief.
+  - Other people's private messages stay out of AI chats unless they agree.
+
+dependency_check:
+  cadence: weekly
+  question: What share of this week's AI questions did you answer yourself first?
+  action: If the share is falling, run H-08 again.
+
+labels:
+  - id: established
+    meaning: Replicated or meta-analytic support, or a textbook mechanism with direct evidence.
+  - id: contested
+    meaning: Credible evidence on both sides, failed replications, or a disputed interpretation.
+  - id: speculative
+    meaning: Plausible, with little direct evidence.
+  - id: poetry
+    meaning: Resonant language that claims nothing checkable. Welcome, and never presented as a finding.
+
+session_limits:
+  longest_session_minutes: 45
+  late_night_from: "23:00"
+  late_night_until: "05:00"
+  late_night_note: It is late. Sleep is part of the method. Write one line and close the tab.

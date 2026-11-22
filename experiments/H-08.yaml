@@ -1,0 +1,156 @@
+id: H-08
+title: Self first keeps the thinking yours
+kind: n-of-1
+status: authored
+tracks: [9]
+prompts: []
+kit: kits/h08-self-first.md
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    The owner's own experiment: writing a first draft before asking an AI improves next-day recall
+    and sense of ownership, at some cost in time.
+  design: >-
+    14 days, alternating self-first and AI-first, the first day chosen by coin flip. The same kind
+    of short writing task each day.
+  scoring: >-
+    Next-day recall of the three main points (0 to 3), ownership from 1 to 7, minutes taken, and
+    quality from 1 to 7 rated by someone who does not know the condition.
+  refuted_if: Recall and ownership do not differ (permutation test across days).
+  also: This tests the advice at the end of his most-viewed clip, archive entry 001.
+
+review:
+  verdict: sound-with-changes
+  defects:
+    - id: H-08-D1
+      severity: high
+      problem: >-
+        Strict alternation decided by one coin flip has only two possible schedules. A permutation
+        test asks how often chance alone would produce a difference this large across the schedules
+        that could have happened. With two schedules the smallest answer it can give is one in two,
+        so the registered test can never show an effect. Alternation also lines up with anything
+        that runs on a two-day rhythm.
+      fix: >-
+        Randomise inside pairs of days. Seven pairs, a coin flip for the order within each pair. That
+        gives 128 possible schedules, and an exact test on the seven pair differences can reach a
+        two-sided p of about 0.016.
+    - id: H-08-D2
+      severity: medium
+      problem: >-
+        The refutation rule needs two measures to fail together, and one of them, ownership, is a
+        rating he gives while knowing the condition and the hypothesis.
+      fix: >-
+        Next-day recall is the primary measure. Ownership, minutes and quality are secondary.
+    - id: H-08-D3
+      severity: medium
+      problem: >-
+        "The three main points" are decided after the fact, by the person being tested, so recall
+        can be scored generously.
+      fix: >-
+        Straight after writing, he lists the three main points and seals them. The next morning he
+        writes what he recalls first, then opens the list and counts matches.
+    - id: H-08-D4
+      severity: medium
+      problem: >-
+        If he chooses each day's topic knowing the condition, easier topics can drift to one
+        condition.
+      fix: Fourteen topics are fixed before day one and dealt to days at random.
+    - id: H-08-D5
+      severity: low
+      problem: >-
+        Seven pairs detects only an effect that is large and consistent. A real, modest effect will
+        usually come out as undecided.
+      fix: Say so in the result, and offer a second block of seven pairs.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Randomises condition order inside seven pairs of days in place of strict alternation (H-08-D1).
+    - Names next-day recall as the primary measure (H-08-D2).
+    - Seals the three main points at writing time and scores recall against them (H-08-D3).
+    - Fixes fourteen topics before the start and assigns them at random (H-08-D4).
+  hypothesis: >-
+    On days when the owner writes his own draft before asking an AI, he recalls more of the piece's
+    main points the next morning than on days when he asks the AI first.
+  unit: One day. Days are grouped in pairs.
+  arms:
+    - {id: self-first, name: Self first, what: "Write a full first draft alone. Then ask an AI and revise."}
+    - {id: ai-first, name: AI first, what: "Ask an AI for a draft first. Then revise it into your own piece."}
+  runs_per_arm: 7
+  measures:
+    - id: recall
+      primary: true
+      how: self-report
+      scale: number from 0 to 3
+      definition: How many of the three sealed main points he writes down the next morning before opening the seal.
+    - id: ownership
+      primary: false
+      how: self-report
+      scale: number from 1 to 7
+      definition: How much the finished piece feels like his own. 1 is not at all, 7 is fully.
+    - id: minutes
+      primary: false
+      how: self-report
+      scale: number
+      definition: Minutes from starting to a finished piece.
+    - id: quality
+      primary: false
+      how: partner
+      scale: number from 1 to 7
+      definition: Quality of the finished piece, rated by someone who does not know the condition.
+  analysis: >-
+    For each pair, recall on the self-first day minus recall on the AI-first day. Exact sign-flip
+    test on the seven differences, two-sided. The same for the secondary measures, reported without
+    a verdict.
+  refuted_if: >-
+    Recall is not higher on self-first days: the mean pair difference is zero or negative.
+    Supported only if the mean difference is positive and the exact test gives p below 0.05.
+    Otherwise undecided.
+  decision:
+    rule: paired_signflip
+    measure: recall
+    direction: higher
+    alpha: 0.05
+  power: >-
+    With seven pairs the exact test reaches p = 0.016 only when all seven differences point the same
+    way. Six of seven gives a p between 0.03 and 0.13, depending on the sizes. Recall is scored from
+    0 to 3, so tied and zero differences are likely, and they weaken the test further. A modest
+    effect will usually come out as undecided, and a second block of seven pairs is the remedy.
+  limits:
+    - One person. The result describes him and nobody else.
+    - He knows the condition and the hypothesis, so ownership ratings are open to expectation.
+    - A two-week window. A habit may change the effect in either direction.
+  prior_evidence: >-
+    Producing an answer yourself tends to be remembered better than reading one, and being tested
+    beats re-reading. See the references on track 9 for what those studies did and did not show.
+
+site:
+  design: paired-days
+  pairs: 7
+  conditions:
+    - {id: self-first, name: Self first, instruction: "Write your full first draft alone. Only then ask an AI, and revise."}
+    - {id: ai-first, name: AI first, instruction: "Ask an AI for a first draft. Then revise it into your own piece."}
+  fields:
+    - {id: recall, label: "Main points recalled next morning, before opening the seal", type: int, min: 0, max: 3, when: next-day}
+    - {id: ownership, label: "How much it feels like yours", type: int, min: 1, max: 7}
+    - {id: minutes, label: "Minutes taken", type: int, min: 1, max: 600}
+    - {id: quality, label: "Quality, from a rater who does not know the condition", type: int, min: 1, max: 7, optional: true}
+  primary: recall
+  direction: higher
+  topics:
+    - Explain to a friend why a habit you kept finally stuck.
+    - Describe a decision you changed your mind about, and what changed it.
+    - Argue for a rule you would add to your working day.
+    - Explain something you understand well to someone who has never met it.
+    - Describe a place that shaped you, and how.
+    - Make the case for a book, film or album you would defend.
+    - Explain a mistake you made and what you do differently now.
+    - Describe what a good day looks like for you, hour by hour.
+    - Argue against an opinion you hold, as fairly as you can.
+    - Explain how you decide whom to trust.
+    - Describe a skill you want and the first three steps toward it.
+    - Explain what you would tell yourself ten years ago, and why he would not listen.
+    - Describe a problem at work and two ways to see it.
+    - Explain what attention means to you this week.
