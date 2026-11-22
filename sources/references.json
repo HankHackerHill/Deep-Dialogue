@@ -15,6 +15,19 @@
    "check": "pass"
   },
   {
+   "key": "abadie2006",
+   "authors": "Abadie A, Gay S",
+   "year": 2006,
+   "title": "The impact of presumed consent legislation on cadaveric organ donation: a cross-country study",
+   "venue": "Journal of Health Economics",
+   "doi": "10.1016/j.jhealeco.2006.01.003",
+   "pmid": "16490267",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 16490267",
+   "quote": "after controlling for those determinants presumed consent legislation has a positive and sizeable effect on organ donation rates",
+   "check": "pass"
+  },
+  {
    "key": "adams2004",
    "authors": "Adams WJ, Graf EW, Ernst MO",
    "year": 2004,
@@ -82,6 +95,30 @@
    "check": "pass"
   },
   {
+   "key": "ainley2020b",
+   "authors": "Ainley V, Tsakiris M, Pollatos O, Schulz A, Herbert BM",
+   "year": 2020,
+   "title": "Comment on Zamariola et al. (2018) ...",
+   "venue": "Biological Psychology",
+   "pmid": "32061687",
+   "access": "catalog-record",
+   "opened_via": "python3 -I tools/cite_check.py search (PubMed result list, PMID 32061687)",
+   "check": "pass"
+  },
+  {
+   "key": "aktepe2025",
+   "authors": "Aktepe, Heck",
+   "year": 2025,
+   "title": "Revisiting the Effect of Discrepant Perceptual Fluency on Truth Judgments",
+   "venue": "PsyArXiv preprint (a search snippet says it appeared in Journal of Experimental Social Psychology, 2025; not verified)",
+   "doi": "10.31234/osf.io/rcehz_v3",
+   "url": "https://doi.org/10.31234/osf.io/rcehz_v3",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.31234/osf.io/rcehz_v3",
+   "quote": "Contrary to previous findings, neither the level of perceptual fluency nor unexpected discrepancies in fluency affected truth judgments.",
+   "check": "pass"
+  },
+  {
    "key": "alsius2018",
    "authors": "Alsius A, Pare M, Munhall KG",
    "year": 2018,
@@ -92,6 +129,19 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 31264597",
    "quote": "the magnitude of the illusion varies enormously across studies",
+   "check": "pass"
+  },
+  {
+   "key": "alter2009",
+   "authors": "Alter, Oppenheimer",
+   "year": 2009,
+   "title": "Uniting the Tribes of Fluency to Form a Metacognitive Nation",
+   "venue": "Personality and Social Psychology Review",
+   "doi": "10.1177/1088868309341564",
+   "url": "https://doi.org/10.1177/1088868309341564",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.1177/1088868309341564",
+   "quote": "people similarly judge stimuli that are semantically primed (conceptual fluency), visually clear (perceptual fluency), and phonologically simple (linguistic fluency) as more true than their less fluent counterparts.",
    "check": "pass"
   },
   {
@@ -122,6 +172,56 @@
    "check": "pass"
   },
   {
+   "key": "andreas2022",
+   "authors": "Andreas",
+   "year": 2022,
+   "title": "Language Models as Agent Models",
+   "venue": "arXiv (Findings of EMNLP 2022)",
+   "arxiv": "2212.01681",
+   "url": "https://arxiv.org/abs/2212.01681",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2212.01681",
+   "quote": "When performing next word prediction given a textual context, an LM can infer and represent properties of an agent likely to have produced that context.",
+   "check": "pass"
+  },
+  {
+   "key": "andrewshanna2014",
+   "authors": "Andrews-Hanna, Smallwood, Spreng",
+   "year": 2014,
+   "title": "The default network and self-generated thought: component processes, dynamic control, and clinical relevance",
+   "venue": "Annals of the New York Academy of Sciences",
+   "doi": "10.1111/nyas.12360",
+   "pmid": "24502540",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 24502540",
+   "quote": "we highlight the dynamic nature of the DN, emphasizing its interaction with executive control systems when regulating aspects of internal thought",
+   "check": "pass"
+  },
+  {
+   "key": "anthropic2026a",
+   "authors": "Anthropic",
+   "year": 2026,
+   "title": "Working with the Messages API",
+   "venue": "Claude developer documentation",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/working-with-messages",
+   "access": "full-text",
+   "opened_via": "curl of the .md version of the docs page",
+   "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API.",
+   "check": "unresolved"
+  },
+  {
+   "key": "anthropic2026b",
+   "authors": "Anthropic",
+   "year": 2026,
+   "title": "System prompts (release notes)",
+   "venue": "Claude documentation",
+   "url": "https://docs.claude.com/en/release-notes/system-prompts",
+   "access": "full-text",
+   "opened_via": "curl of the .md version of the docs page",
+   "quote": "desktop apps, and mobile apps use a system prompt at the start of every conversation.",
+   "check": "unresolved"
+  },
+  {
    "key": "antonello2023",
    "authors": "Antonello R, Huth A",
    "year": 2023,
@@ -131,6 +231,30 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --doi 10.1162/nol_a_00087 (Crossref abstract)",
    "quote": "the ability to predict future words does not uniquely (or even best) explain why some representations are a better match to the brain than others",
+   "check": "pass"
+  },
+  {
+   "key": "arshad2019",
+   "authors": "Arshad A, Anderson B, Sharif A",
+   "year": 2019,
+   "title": "Comparison of organ donation and transplantation rates between opt-out and opt-in systems",
+   "venue": "Kidney International",
+   "doi": "10.1016/j.kint.2019.01.036",
+   "pmid": "31010718",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 31010718",
+   "quote": "opt-out countries had fewer living donors per million population (4.8 versus 15.7, respectively) with no significant difference in deceased donors (20.3 versus 15.4, respectively)",
+   "check": "pass"
+  },
+  {
+   "key": "asch1956",
+   "authors": "Asch SE",
+   "year": 1956,
+   "title": "Studies of independence and conformity: I. A minority of one against a unanimous majority",
+   "venue": "Psychological Monographs: General and Applied 70(9):1-70",
+   "doi": "10.1037/h0093718",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi (Crossref); OpenAlex and Semantic Scholar hold no abstract; closed access",
    "check": "pass"
   },
   {
@@ -174,6 +298,17 @@
    "check": "pass"
   },
   {
+   "key": "baird2011",
+   "authors": "Baird, Smallwood, Schooler",
+   "year": 2011,
+   "title": "Back to the future: autobiographical planning and the functionality of mind-wandering",
+   "venue": "Consciousness and Cognition",
+   "doi": "10.1016/j.concog.2011.08.007",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi 10.1016/j.concog.2011.08.007 (no abstract)",
+   "check": "pass"
+  },
+  {
    "key": "barrett2001",
    "authors": "Barrett LF, Gross J, Christensen TC, Benvenuto M",
    "year": 2001,
@@ -197,6 +332,19 @@
    "access": "full-text",
    "opened_via": "cite_check.py lookup --pmid 27798257 for the record; body read from Europe PMC REST fullTextXML for PMC5390700",
    "quote": "Recent research suggests that interoception is at the core of the brain’s internal model and arises from the process of allostasis",
+   "check": "pass"
+  },
+  {
+   "key": "bartlett1932",
+   "authors": "Bartlett FC",
+   "year": 1995,
+   "title": "Remembering: A study in experimental and social psychology",
+   "venue": "Cambridge University Press (reissued 1995, doi 10.1017/cbo9780511759185)",
+   "doi": "10.1017/cbo9780511759185",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py search --db crossref (title and metadata of the 1995 reissue only)",
+   "original_year": 1932,
+   "note": "First published 1932. The DOI is the Cambridge University Press reissue of 1995.",
    "check": "pass"
   },
   {
@@ -242,6 +390,19 @@
    "check": "pass"
   },
   {
+   "key": "baxter2016",
+   "authors": "Baxter R, Taylor N, Kellar I, Lawton R",
+   "year": 2016,
+   "title": "What methods are used to apply positive deviance within healthcare organisations? A systematic review",
+   "venue": "BMJ Quality and Safety",
+   "doi": "10.1136/bmjqs-2015-004386",
+   "pmid": "26590198",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 26590198",
+   "quote": "Research quality was low, articles lacked detail and comparison groups were rarely included.",
+   "check": "pass"
+  },
+  {
    "key": "bengio2015",
    "authors": "Bengio S, Vinyals O, Jaitly N, Shazeer N",
    "year": 2015,
@@ -252,6 +413,32 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 1506.03099",
    "quote": "This discrepancy between training and inference can yield errors that can accumulate quickly along the generated sequence.",
+   "check": "pass"
+  },
+  {
+   "key": "berger2012",
+   "authors": "Berger, Milkman",
+   "year": 2012,
+   "title": "What Makes Online Content Viral?",
+   "venue": "Journal of Marketing Research",
+   "doi": "10.1509/jmr.10.0353",
+   "url": "https://doi.org/10.1509/jmr.10.0353",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.1509/jmr.10.0353",
+   "quote": "Content that evokes high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral.",
+   "check": "pass"
+  },
+  {
+   "key": "bergman1999",
+   "authors": "Bergman ET, Roediger HL 3rd",
+   "year": 1999,
+   "title": "Can Bartlett's repeated reproduction experiments be replicated?",
+   "venue": "Memory & Cognition",
+   "doi": "10.3758/bf03201224",
+   "pmid": "10586570",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 10586570",
+   "quote": "We did replicate Bartlett's results, in that (1) subjects forgot the story over delays but (2) introduced rationalization and distortion into their accounts of the story",
    "check": "pass"
   },
   {
@@ -320,6 +507,19 @@
    "check": "pass"
   },
   {
+   "key": "bisitsbullen2011",
+   "authors": "Bisits Bullen PA",
+   "year": 2011,
+   "title": "The positive deviance/hearth approach to reducing child malnutrition: systematic review",
+   "venue": "Tropical Medicine and International Health",
+   "doi": "10.1111/j.1365-3156.2011.02839.x",
+   "pmid": "21749582",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 21749582",
+   "quote": "Overall this study shows mixed results in terms of program effectiveness, although some Positive Deviance/Hearth programs have clearly been successful in particular settings.",
+   "check": "pass"
+  },
+  {
    "key": "blakemore1998",
    "authors": "Blakemore SJ, Wolpert DM, Frith CD",
    "year": 1998,
@@ -333,6 +533,18 @@
    "check": "pass"
   },
   {
+   "key": "boettger2023",
+   "authors": "Böttger, Poschik, Zierer",
+   "year": 2023,
+   "title": "Does the brain drain effect really exist? A meta-analysis",
+   "venue": "Behavioral Sciences",
+   "doi": "10.3390/bs13090751",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.3390/bs13090751 (publisher full text blocked)",
+   "quote": "Here we show a significant overall negative effect of smartphone use and presence.",
+   "check": "pass"
+  },
+  {
    "key": "boissin2025",
    "authors": "Boissin E, Costello TH, Spinoza-Martin D, Rand DG",
    "year": 2025,
@@ -342,6 +554,30 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/41179846/",
    "access": "catalog-record",
    "opened_via": "cite_check search --db pubmed (title and authors only; abstract not opened)",
+   "check": "pass"
+  },
+  {
+   "key": "bond1996",
+   "authors": "Bond R, Smith PB",
+   "year": 1996,
+   "title": "Culture and conformity: A meta-analysis of studies using Asch's (1952b, 1956) line judgment task",
+   "venue": "Psychological Bulletin 119(1):111-137",
+   "doi": "10.1037/0033-2909.119.1.111",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref catalog) plus abstract from api.openalex.org works record via curl",
+   "check": "pass"
+  },
+  {
+   "key": "bos2014",
+   "authors": "Bos MG, Beckers T, Kindt M",
+   "year": 2014,
+   "title": "Noradrenergic blockade of memory reconsolidation: a failure to reduce conditioned fear responding",
+   "venue": "Frontiers in Behavioral Neuroscience",
+   "doi": "10.3389/fnbeh.2014.00412",
+   "pmid": "25506319",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 25506319",
+   "quote": "In sharp contrast to our previous findings, propranolol HCl before memory reactivation did not attenuate the startle fear response.",
    "check": "pass"
   },
   {
@@ -358,6 +594,18 @@
    "check": "pass"
   },
   {
+   "key": "bradbury2016",
+   "authors": "Bradbury",
+   "year": 2016,
+   "title": "Attention span during lectures: 8 seconds, 10 minutes, or more?",
+   "venue": "Advances in Physiology Education",
+   "pmid": "28145268",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 28145268 (no PMC body; publisher page blocked)",
+   "quote": "the available primary data do not support the concept of a 10- to 15-min attention limit",
+   "check": "pass"
+  },
+  {
    "key": "brener2016",
    "authors": "Brener J, Ring C",
    "year": 2016,
@@ -370,6 +618,18 @@
    "opened_via": "cite_check.py lookup --pmid 28080972",
    "quote": "the two most popular methods for assessing heartbeat detection, heartbeat tracking and two alternative forced choice methods, appear to be biased and of questionable validity.",
    "check": "pass"
+  },
+  {
+   "key": "bricken2023",
+   "authors": "Bricken, Templeton, Batson, Chen, Jermyn et al.",
+   "year": 2023,
+   "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+   "access": "full-text",
+   "opened_via": "curl of transformer-circuits.pub page, converted to text, opening sections read",
+   "quote": "Using a sparse autoencoder, we extract a large number of interpretable features from a one-layer transformer.",
+   "check": "unresolved"
   },
   {
    "key": "brombergmartin2010",
@@ -411,6 +671,19 @@
    "check": "pass"
   },
   {
+   "key": "buckner2008",
+   "authors": "Buckner, Andrews-Hanna, Schacter",
+   "year": 2008,
+   "title": "The brain's default network: anatomy, function, and relevance to disease",
+   "venue": "Annals of the New York Academy of Sciences",
+   "doi": "10.1196/annals.1440.011",
+   "pmid": "18400922",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 18400922",
+   "quote": "the default network is active when individuals are engaged in internally focused tasks including autobiographical memory retrieval, envisioning the future, and conceiving the perspectives of others",
+   "check": "pass"
+  },
+  {
    "key": "buyalskaya2023",
    "authors": "Buyalskaya A, Ho H, Milkman KL, Li X, Duckworth AL, Camerer C",
    "year": 2023,
@@ -421,6 +694,33 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 37068252",
    "quote": "we find that it typically takes months to form the habit of going to the gym but weeks to develop the habit of handwashing in the hospital.",
+   "check": "pass"
+  },
+  {
+   "key": "calderon2020",
+   "authors": "Calderon, Mac Giolla, Ask, Granhag",
+   "year": 2020,
+   "title": "Subjective likelihood and the construal level of future events: A replication study of Wakslak, Trope, Liberman, and Alony (2006)",
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/pspa0000214",
+   "pmid": "32673044",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32673044/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 32673044",
+   "quote": "we present 2 close replication attempts ( N = 115 and N = 120; the original studies had N = 20 and N = 34) that failed to find the effect of likelihood on construal level.",
+   "check": "pass"
+  },
+  {
+   "key": "calderon2026",
+   "authors": "Calderon, Mac Giolla, Ask, et al. (multi-lab consortium)",
+   "year": 2026,
+   "title": "Effects of Psychological Distance on Mental Abstraction: A Registered Report of Four Tests of Construal-Level Theory",
+   "venue": "Advances in Methods and Practices in Psychological Science 9(2)",
+   "doi": "10.1177/25152459251401177",
+   "url": "https://eprints.lancs.ac.uk/id/eprint/236712/",
+   "access": "abstract",
+   "opened_via": "curl of the Lancaster EPrints record (abstract text); preprint abstract also via cite_check.py lookup --doi 10.31234/osf.io/wqbhd_v2",
+   "quote": "These findings provide limited evidence for the predictions of the theory and present a critical challenge for CLT.",
    "check": "pass"
   },
   {
@@ -450,6 +750,19 @@
    "check": "pass"
   },
   {
+   "key": "chalkia2020",
+   "authors": "Chalkia A, Van Oudenhove L, Beckers T",
+   "year": 2020,
+   "title": "Preventing the return of fear in humans using reconsolidation update mechanisms: A verification report of Schiller et al. (2010)",
+   "venue": "Cortex 129:510-525",
+   "doi": "10.1016/j.cortex.2020.03.031",
+   "pmid": "32563517",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 32563517",
+   "quote": "we found that all of the differences in fear recovery between reactivation-extinction and regular extinction reported by Schiller et al. (2010) were dependent on the qualitative exclusions that they made.",
+   "check": "pass"
+  },
+  {
    "key": "chaminade2012",
    "authors": "Chaminade T, Rosset D, Da Fonseca D, Nazarian B, Lutcher E, Cheng G, Deruelle C",
    "year": 2012,
@@ -464,6 +777,19 @@
    "check": "pass"
   },
   {
+   "key": "chan2017",
+   "authors": "Chan, Jones, Hall Jamieson, Albarracin",
+   "year": 2017,
+   "title": "Debunking: A Meta-Analysis of the Psychological Efficacy of Messages Countering Misinformation",
+   "venue": "Psychological Science",
+   "pmid": "28895452",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28895452/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 28895452",
+   "quote": "the persistence of misinformation in the face of debunking ( ds = 0.75-1.06)",
+   "check": "pass"
+  },
+  {
    "key": "chancel2022",
    "authors": "Chancel M, Ehrsson HH, Ma WJ",
    "year": 2022,
@@ -474,6 +800,19 @@
    "access": "full-text",
    "opened_via": "cite_check lookup --pmid 36165441 --fulltext (PubMed Central body; abstract, task description and discussion of the prior were read)",
    "quote": "the probability of the emergence of the rubber hand illusion increased with visual noise and was well predicted by a causal inference model",
+   "check": "pass"
+  },
+  {
+   "key": "chen2023",
+   "authors": "Chen, Zhong, Ri, Zhao, He, Steinhardt, Yu, McKeown",
+   "year": 2023,
+   "title": "Do Models Explain Themselves? Counterfactual Simulatability of Natural Language Explanations",
+   "venue": "arXiv (ICML 2024)",
+   "arxiv": "2307.08678",
+   "url": "https://arxiv.org/abs/2307.08678",
+   "access": "full-text",
+   "opened_via": "cite_check lookup plus curl of arxiv.org/html/2307.08678, sections read",
+   "quote": "We found that LLM's explanations have low precision and that precision does not correlate with plausibility.",
    "check": "pass"
   },
   {
@@ -496,10 +835,11 @@
    "title": "Reasoning Models Don't Always Say What They Think",
    "venue": "arXiv preprint",
    "arxiv": "2505.05410",
-   "access": "abstract",
-   "opened_via": "cite_check lookup --arxiv 2505.05410",
+   "access": "full-text",
+   "opened_via": "cite_check lookup plus curl of arxiv.org/html/2505.05410, sections read",
    "quote": "CoTs reveal their usage of hints in at least 1% of examples where they use the hint, but the reveal rate is often below 20%",
-   "check": "pass"
+   "check": "pass",
+   "url": "https://arxiv.org/abs/2505.05410"
   },
   {
    "key": "chen2025b",
@@ -528,6 +868,18 @@
    "check": "pass"
   },
   {
+   "key": "cheng2025a",
+   "authors": "Cheng M, Yu S, Lee C, Khadpe P, Ibrahim L, Jurafsky D",
+   "year": 2025,
+   "title": "ELEPHANT: Measuring and understanding social sycophancy in LLMs",
+   "venue": "arXiv 2505.13995",
+   "arxiv": "2505.13995",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2505.13995",
+   "quote": "they preserve user's face 45 percentage points more than humans in general advice queries and in queries describing clear user wrongdoing",
+   "check": "pass"
+  },
+  {
    "key": "christiano2017",
    "authors": "Christiano P, Leike J, Brown TB, Martic M, Legg S, Amodei D",
    "year": 2017,
@@ -538,6 +890,19 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 1706.03741",
    "quote": "we explore goals defined in terms of (non-expert) human preferences between pairs of trajectory segments.",
+   "check": "pass"
+  },
+  {
+   "key": "christoff2009",
+   "authors": "Christoff, Gordon, Smallwood, Smith, Schooler",
+   "year": 2009,
+   "title": "Experience sampling during fMRI reveals default network and executive system contributions to mind wandering",
+   "venue": "PNAS",
+   "doi": "10.1073/pnas.0900234106",
+   "pmid": "19433790",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 19433790",
+   "quote": "neural recruitment in both default and executive network regions was strongest when subjects were unaware of their own mind wandering",
    "check": "pass"
   },
   {
@@ -608,6 +973,32 @@
    "check": "pass"
   },
   {
+   "key": "conner2011",
+   "authors": "Conner, Reid",
+   "year": 2011,
+   "title": "Effects of intensive mobile happiness reporting in daily life",
+   "venue": "Social Psychological and Personality Science",
+   "doi": "10.1177/1948550611419677",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.1177/1948550611419677",
+   "quote": "Individuals higher in depressive symptoms or neuroticism showed decreased momentary happiness over time with more frequent reporting",
+   "check": "pass"
+  },
+  {
+   "key": "coronadoblazquez2025",
+   "authors": "Coronado-Blazquez",
+   "year": 2025,
+   "title": "Deterministic or probabilistic? The psychology of LLMs as random number generators",
+   "venue": "arXiv",
+   "arxiv": "2502.19965",
+   "url": "https://arxiv.org/abs/2502.19965",
+   "access": "full-text",
+   "opened_via": "cite_check lookup plus curl of arxiv.org/html/2502.19965, results read",
+   "quote": "GPT-4o-mini, Phi-4 and Gemini 2.0, in particular, seem much more restricted in this range",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "corrow2014",
    "authors": "Corrow SL, Mathison J, Granrud CE, Yonas A",
    "year": 2014,
@@ -663,6 +1054,19 @@
    "check": "pass"
   },
   {
+   "key": "csikszentmihalyi1987",
+   "authors": "Csikszentmihalyi, Larson",
+   "year": 1987,
+   "title": "Validity and reliability of the Experience-Sampling Method",
+   "venue": "Journal of Nervous and Mental Disease",
+   "doi": "10.1097/00005053-198709000-00004",
+   "pmid": "3655778",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 3655778",
+   "quote": "The Experience-Sampling Method (ESM) is an attempt to provide a valid instrument to describe variations in self-reports of mental processes.",
+   "check": "pass"
+  },
+  {
    "key": "dabney2020",
    "authors": "Dabney W, Kurth-Nelson Z, Uchida N, Starkweather CK, Hassabis D, Munos R, Botvinick M",
    "year": 2020,
@@ -686,6 +1090,30 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --doi 10.1017/s1930297500007646 (Crossref abstract)",
    "quote": "The statements could nonetheless have been subjectively profound and could have provided glimpses of insight and wisdom to the subjects.",
+   "check": "pass"
+  },
+  {
+   "key": "dechene2009",
+   "authors": "Dechene, Stahl, Hansen, Wanke",
+   "year": 2009,
+   "title": "The Truth About the Truth: A Meta-Analytic Review of the Truth Effect",
+   "venue": "Personality and Social Psychology Review (Crossref gives 2009, the online-first year; the print issue is commonly cited as 2010, not verified here)",
+   "doi": "10.1177/1088868309352251",
+   "url": "https://doi.org/10.1177/1088868309352251",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.1177/1088868309352251",
+   "quote": "Repetition has been shown to increase subjective truth ratings of trivia statements.",
+   "check": "pass"
+  },
+  {
+   "key": "deese1959",
+   "authors": "Deese J",
+   "year": 1959,
+   "title": "On the prediction of occurrence of particular verbal intrusions in immediate recall",
+   "venue": "Journal of Experimental Psychology",
+   "doi": "10.1037/h0046671",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py search --db crossref (metadata only); content described secondarily in Stadler et al 1999 full text",
    "check": "pass"
   },
   {
@@ -809,6 +1237,17 @@
    "check": "pass"
   },
   {
+   "key": "deutsch1955",
+   "authors": "Deutsch M, Gerard HB",
+   "year": 1955,
+   "title": "A study of normative and informational social influences upon individual judgment",
+   "venue": "Journal of Abnormal and Social Psychology 51(3):629-636",
+   "doi": "10.1037/h0046408",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref catalog); truncated abstract from api.openalex.org via curl",
+   "check": "pass"
+  },
+  {
    "key": "dewit2018",
    "authors": "de Wit S, Kindt M, Knot SL, Verhoeven AAC, Robbins TW, Gasull-Camos J, Evans M, Mirza H, Gillan CM",
    "year": 2018,
@@ -874,6 +1313,20 @@
    "check": "pass"
   },
   {
+   "key": "ecker2010",
+   "authors": "Ecker, Lewandowsky, Tang",
+   "year": 2010,
+   "title": "Explicit warnings reduce but do not eliminate the continued influence of misinformation",
+   "venue": "Memory & Cognition",
+   "doi": "10.3758/MC.38.8.1087",
+   "pmid": "21156872",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21156872/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 21156872",
+   "quote": "A specific warning--giving detailed information about the continued influence effect (CIE)--succeeded in reducing the continued reliance on outdated information but did not eliminate it.",
+   "check": "pass"
+  },
+  {
    "key": "ehlers1992",
    "authors": "Ehlers A, Breuer P",
    "year": 1992,
@@ -914,6 +1367,19 @@
    "check": "pass"
   },
   {
+   "key": "eisele2023",
+   "authors": "Eisele, Vachon, Lafit, Tuyaerts, Houben, Kuppens, Myin-Germeys, Viechtbauer",
+   "year": 2023,
+   "title": "A mixed-method investigation into measurement reactivity to the experience sampling method: the role of sampling protocol and individual characteristics",
+   "venue": "Psychological Assessment",
+   "doi": "10.1037/pas0001177",
+   "pmid": "36174163",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 36174163",
+   "quote": "The results suggest that ESM induces changes in within-person variability, completion times, affect, or emotional awareness over time.",
+   "check": "pass"
+  },
+  {
    "key": "ekman1992",
    "authors": "Ekman P",
    "year": 1992,
@@ -937,6 +1403,44 @@
    "url": "https://doi.org/10.1080/02699939208411068",
    "access": "abstract",
    "opened_via": "cite_check.py search --db crossref for the record; abstract read from the OpenAlex API works endpoint for the DOI (abstract rebuilt from OpenAlex's word index)",
+   "check": "pass"
+  },
+  {
+   "key": "elsey2018",
+   "authors": "Elsey JWB, Van Ast VA, Kindt M",
+   "year": 2018,
+   "title": "Human memory reconsolidation: A guiding framework and critical review of the evidence",
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/bul0000152",
+   "pmid": "29792441",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 29792441",
+   "quote": "Reconsolidation remains a viable but hotly contested explanation for some observed changes in memory expression in both humans and animals.",
+   "check": "pass"
+  },
+  {
+   "key": "elsey2018b",
+   "authors": "Elsey JWB, Van Ast VA, Kindt M",
+   "year": 2018,
+   "title": "Human memory reconsolidation: A guiding framework and critical review of the evidence",
+   "venue": "Psychological Bulletin",
+   "pmid": "29792441",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 29792441",
+   "quote": "the presence of alternative explanations means that we cannot conclusively infer the presence of reconsolidation at the neurobiological level from current evidence.",
+   "check": "pass"
+  },
+  {
+   "key": "emmons2025",
+   "authors": "Emmons, Jenner, Elson, Saurous, Rajamanoharan, Chen, Shafkat, Shah",
+   "year": 2025,
+   "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+   "venue": "arXiv",
+   "arxiv": "2507.05246",
+   "url": "https://arxiv.org/abs/2507.05246",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2507.05246",
+   "quote": "models can learn to obscure their intentions, but only when given significant help",
    "check": "pass"
   },
   {
@@ -979,6 +1483,19 @@
    "check": "pass"
   },
   {
+   "key": "eshel2016",
+   "authors": "Eshel N, Tian J, Bukwich M, Uchida N",
+   "year": 2016,
+   "title": "Dopamine neurons share common response function for reward prediction error",
+   "venue": "Nature Neuroscience",
+   "doi": "10.1038/nn.4239",
+   "pmid": "26854803",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 26854803",
+   "quote": "their responses to both unexpected and expected rewards followed the same function, just scaled up or down",
+   "check": "pass"
+  },
+  {
    "key": "fang2025",
    "authors": "Fang CM, Liu AR, Danry V, Lee E, Chan SWT, Pataranutaporn P, Maes P, Phang J, Lampe M, Ahmad L, Agarwal S",
    "year": 2025,
@@ -1002,6 +1519,20 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 32820538",
    "quote": "The total prevalence of adverse events was 8.3% (95% CI 0.05-0.12), though this varied considerably across types of studies",
+   "check": "pass"
+  },
+  {
+   "key": "fazio2015",
+   "authors": "Fazio, Brashier, Payne, Marsh",
+   "year": 2015,
+   "title": "Knowledge does not protect against illusory truth",
+   "venue": "Journal of Experimental Psychology: General",
+   "doi": "10.1037/xge0000098",
+   "pmid": "26301795",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26301795/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 26301795",
+   "quote": "Contrary to prior suppositions, illusory truth effects occurred even when participants knew better.",
    "check": "pass"
   },
   {
@@ -1057,6 +1588,18 @@
    "access": "full-text",
    "opened_via": "Europe PMC REST search, then fullTextXML for PMC12138236 (open access, CC BY)",
    "quote": "There was only one heartbeat perceiver according to all three tasks.",
+   "check": "pass"
+  },
+  {
+   "key": "ferrando2024",
+   "authors": "Ferrando J, Obeso O, Rajamanoharan S, Nanda N",
+   "year": 2024,
+   "title": "Do I Know This Entity? Knowledge Awareness and Hallucinations in Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2411.14257",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2411.14257",
+   "quote": "These directions are causally relevant: capable of steering the model to refuse to answer questions about known entities, or to hallucinate attributes of unknown entities when it would otherwise refuse.",
    "check": "pass"
   },
   {
@@ -1151,6 +1694,45 @@
    "check": "pass"
   },
   {
+   "key": "fox2015",
+   "authors": "Fox, Spreng, Ellamil, Andrews-Hanna, Christoff",
+   "year": 2015,
+   "title": "The wandering brain: meta-analysis of functional neuroimaging studies of mind-wandering and related spontaneous thought processes",
+   "venue": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2015.02.039",
+   "pmid": "25725466",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 25725466 (a corrigendum exists, PMID 27320028, not opened)",
+   "quote": "DMN activation alone is insufficient to adequately capture the neural basis of spontaneous thought; frontoparietal control network areas, and other non-DMN regions, appear to be equally central.",
+   "check": "pass"
+  },
+  {
+   "key": "franklin2013",
+   "authors": "Franklin, Mrazek, Anderson, Smallwood, Kingstone, Schooler",
+   "year": 2013,
+   "title": "The silver lining of a mind in the clouds: interesting musings are associated with positive mood while mind-wandering",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2013.00583",
+   "pmid": "24009599",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --pmid 24009599 --fulltext (PubMed Central body, PMC3755259)",
+   "quote": "Mind-wandering was reported for 26.2% of these responded to probes.",
+   "check": "pass"
+  },
+  {
+   "key": "franzen2023",
+   "authors": "Franzen A, Mader S",
+   "year": 2023,
+   "title": "The power of social influence: A replication and extension of the Asch experiment",
+   "venue": "PLoS ONE 18(11):e0294325",
+   "doi": "10.1371/journal.pone.0294325",
+   "pmid": "38019779",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --pmid 38019779 --fulltext (PubMed Central PMC10686423); body searched by passage",
+   "quote": "We find an error rate of 33% for the standard length-of-line experiment which replicates the original findings by Asch (1951, 1955, 1956).",
+   "check": "pass"
+  },
+  {
    "key": "friston2010",
    "authors": "Friston K",
    "year": 2010,
@@ -1175,6 +1757,32 @@
    "access": "abstract",
    "opened_via": "cite_check search --db pubmed and lookup --pmid 12169265 (PubMed abstract)",
    "quote": "Only one region was more active when volunteers adopted the intentional stance. This was in anterior paracingulate cortex (bilaterally).",
+   "check": "pass"
+  },
+  {
+   "key": "gallo2010",
+   "authors": "Gallo DA",
+   "year": 2010,
+   "title": "False memories and fantastic beliefs: 15 years of the DRM illusion",
+   "venue": "Memory & Cognition",
+   "doi": "10.3758/mc.38.7.833",
+   "pmid": "20921097",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 20921097",
+   "quote": "Many productive years of DRM research indicate that multiple and often opposing psychological processes cause even the most basic false memories.",
+   "check": "pass"
+  },
+  {
+   "key": "gao2024",
+   "authors": "Gao, Dupre la Tour, Tillman, Goh, Troll et al.",
+   "year": 2024,
+   "title": "Scaling and evaluating sparse autoencoders",
+   "venue": "arXiv",
+   "arxiv": "2406.04093",
+   "url": "https://arxiv.org/abs/2406.04093",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2406.04093",
+   "quote": "we train a 16 million latent autoencoder on GPT-4 activations for 40 billion tokens.",
    "check": "pass"
   },
   {
@@ -1411,6 +2019,55 @@
    "check": "pass"
   },
   {
+   "key": "hardwicke2016",
+   "authors": "Hardwicke TE, Taqi M, Shanks DR",
+   "year": 2016,
+   "title": "Postretrieval new learning does not reliably induce human memory updating via reconsolidation",
+   "venue": "PNAS",
+   "doi": "10.1073/pnas.1601440113",
+   "pmid": "27114514",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 27114514",
+   "quote": "Rather than inducing vulnerability to interference, memory retrieval appeared to aid the preservation of existing sequence knowledge relative to a no-retrieval control group.",
+   "check": "pass"
+  },
+  {
+   "key": "hardwicke2016b",
+   "authors": "Hardwicke TE, Taqi M, Shanks DR",
+   "year": 2016,
+   "title": "Postretrieval new learning does not reliably induce human memory updating via reconsolidation",
+   "venue": "PNAS",
+   "pmid": "27114514",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 27114514",
+   "quote": "memory retrieval appeared to aid the preservation of existing sequence knowledge relative to a no-retrieval control group.",
+   "check": "pass"
+  },
+  {
+   "key": "harrison2024",
+   "authors": "Harrison",
+   "year": 2024,
+   "title": "A Comparison of Large Language Model and Human Performance on Random Number Generation Tasks",
+   "venue": "arXiv",
+   "arxiv": "2408.09656",
+   "url": "https://arxiv.org/abs/2408.09656",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2408.09656",
+   "quote": "ChatGPT-3.5 more effectively avoids repetitive and sequential patterns compared to humans",
+   "check": "pass"
+  },
+  {
+   "key": "hartanto2024",
+   "authors": "Hartanto, Lua, Kasturiratna, Koh, Tng, Kaur, Quek, Chia, Majeed",
+   "year": 2024,
+   "title": "The effect of mere presence of smartphone on cognitive functions: a four-level meta-analysis",
+   "venue": "Technology, Mind, and Behavior",
+   "doi": "10.1037/tmb0000123",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py search and lookup --doi 10.1037/tmb0000123 (no abstract)",
+   "check": "pass"
+  },
+  {
    "key": "hartung2005",
    "authors": "Hartung B, Schrater PR, Bulthoff HH, Kersten D, Franz VH",
    "year": 2005,
@@ -1421,6 +2078,31 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 16097863",
    "quote": "We found that reaching to touch was dominated by prior knowledge of face geometry.",
+   "check": "pass"
+  },
+  {
+   "key": "hasher1977",
+   "authors": "Hasher, Goldstein, Toppino",
+   "year": 1977,
+   "title": "Frequency and the conference of referential validity",
+   "venue": "Journal of Verbal Learning and Verbal Behavior",
+   "doi": "10.1016/S0022-5371(77)80012-1",
+   "url": "https://doi.org/10.1016/S0022-5371(77)80012-1",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi (no abstract in registry)",
+   "check": "pass"
+  },
+  {
+   "key": "heap2025",
+   "authors": "Heap, Lawson, Farnik, Aitchison",
+   "year": 2025,
+   "title": "Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers",
+   "venue": "arXiv",
+   "arxiv": "2501.17727",
+   "url": "https://arxiv.org/abs/2501.17727",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2501.17727",
+   "quote": "high aggregate auto-interpretability scores do not, by themselves, guarantee that learned, computationally relevant features have been recovered.",
    "check": "pass"
   },
   {
@@ -1490,6 +2172,31 @@
    "check": "pass"
   },
   {
+   "key": "hirst2015",
+   "authors": "Hirst W, Phelps EA, Meksin R, Vaidya CJ, Johnson, Mitchell, Buckner, Budson, Gabrieli, Lustig, Mather, Ochsner, Schacter, Simons, Lyle, Cuc, Olsson",
+   "year": 2015,
+   "title": "A ten-year follow-up of a study of memory for the attack of September 11, 2001: Flashbulb memories and memories for flashbulb events",
+   "venue": "Journal of Experimental Psychology: General",
+   "doi": "10.1037/xge0000055",
+   "pmid": "25751741",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 25751741",
+   "quote": "Despite the initial rapid forgetting, confidence remained high throughout the 10-year period.",
+   "check": "pass"
+  },
+  {
+   "key": "hirst2015b",
+   "authors": "Hirst W, Phelps EA, Meksin R, et al",
+   "year": 2015,
+   "title": "A ten-year follow-up of a study of memory for the attack of September 11, 2001",
+   "venue": "Journal of Experimental Psychology: General",
+   "pmid": "25751741",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 25751741",
+   "quote": "Inconsistent flashbulb memories were more likely to be repeated rather than corrected over the 10-year period",
+   "check": "pass"
+  },
+  {
    "key": "hoemann2021a",
    "authors": "Hoemann K, Nielson C, Yuen A, Gurera JW, Quigley KS, Barrett LF",
    "year": 2021,
@@ -1518,6 +2225,18 @@
    "check": "pass"
   },
   {
+   "key": "huang2014",
+   "authors": "Huang Y, Kendrick KM, Yu R",
+   "year": 2014,
+   "title": "Conformity to the opinions of other people lasts for no more than 3 days",
+   "venue": "Psychological Science 25(7)",
+   "doi": "10.1177/0956797614532104",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref, abstract present)",
+   "quote": "Results show that individuals’ initial judgments are altered by the differing opinions of other people for no more than 3 days.",
+   "check": "pass"
+  },
+  {
    "key": "huang2023",
    "authors": "Huang J, Chen X, Mishra S, Zheng HS, Yu AW, Song X, Zhou D",
    "year": 2023,
@@ -1528,6 +2247,57 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 2310.01798",
    "quote": "LLMs struggle to self-correct their responses without external feedback, and at times, their performance even degrades after self-correction",
+   "check": "pass"
+  },
+  {
+   "key": "huang2026",
+   "authors": "Huang, Fu, Ren",
+   "year": 2026,
+   "title": "SyPS: Measuring Sycophancy Prompt Sensitivity in Large Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2608.23837",
+   "url": "https://arxiv.org/abs/2608.23837",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2608.23837",
+   "quote": "validation-seeking and emotional-pressure cues often increase sycophancy, whereas counter-framing and anti-sycophancy prompts tend to reduce it.",
+   "check": "pass"
+  },
+  {
+   "key": "izuma2013",
+   "authors": "Izuma K, Adolphs R",
+   "year": 2013,
+   "title": "Social manipulation of preference in the human brain",
+   "venue": "Neuron 78(3):563-573",
+   "doi": "10.1016/j.neuron.2013.03.023",
+   "pmid": "23664619",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --pmid 23664619 --fulltext (PMC3695714); body searched by passage",
+   "quote": "Participants' preferences converged to those of the liked group, but diverged from the disliked group.",
+   "check": "pass"
+  },
+  {
+   "key": "jachimowicz2019",
+   "authors": "Jachimowicz JM, Duncan S, Weber EU, Johnson EJ",
+   "year": 2019,
+   "title": "When and why defaults influence decisions: a meta-analysis of default effects",
+   "venue": "Behavioural Public Policy",
+   "doi": "10.1017/bpp.2018.43",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1017/bpp.2018.43",
+   "quote": "While our analysis reveals a considerable influence of defaults ( d = 0.68, 95% confidence interval = 0.53–0.83), we also discover substantial variation",
+   "check": "pass"
+  },
+  {
+   "key": "jacopin2026",
+   "authors": "Jacopin",
+   "year": 2026,
+   "title": "Planning or Improvisation? Stress-Testing the Poetry Planning Site on Open Models and Open Cross-Layer Transcoders",
+   "venue": "arXiv",
+   "arxiv": "2609.18440",
+   "url": "https://arxiv.org/abs/2609.18440",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2609.18440",
+   "quote": "C2 and C3 are not recovered by any probe",
    "check": "pass"
   },
   {
@@ -1585,6 +2355,20 @@
    "check": "pass"
   },
   {
+   "key": "johnson2003",
+   "authors": "Johnson EJ, Goldstein D",
+   "year": 2003,
+   "title": "Do defaults save lives?",
+   "venue": "Science",
+   "doi": "10.1126/science.1091721",
+   "pmid": "14631022",
+   "access": "full-text",
+   "opened_via": "cite_check lookup --pmid 14631022 (no abstract), then curl of the authors' one-page PDF at dangoldstein.com/papers/DefaultsScience.pdf read with pdftotext",
+   "quote": "The two distributions have no overlap, and nearly 60 percentage points separate the two groups.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "jones2025",
    "authors": "Jones CR, Bergen BK",
    "year": 2025,
@@ -1598,6 +2382,18 @@
    "check": "pass"
   },
   {
+   "key": "kalai2025",
+   "authors": "Kalai AT, Nachum O, Vempala SS, Zhang E",
+   "year": 2025,
+   "title": "Why Language Models Hallucinate",
+   "venue": "arXiv preprint",
+   "arxiv": "2509.04664",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2509.04664",
+   "quote": "We argue that language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty",
+   "check": "pass"
+  },
+  {
    "key": "kalckert2017",
    "authors": "Kalckert A, Ehrsson HH",
    "year": 2017,
@@ -1608,6 +2404,19 @@
    "access": "full-text",
    "opened_via": "cite_check lookup --pmid 28344566 --fulltext (PubMed Central body)",
    "quote": "Ehrsson et al. (2004) found that it took 11.3 s for their group of participants to experience a sensation of ownership over the hand",
+   "check": "pass"
+  },
+  {
+   "key": "kane2017",
+   "authors": "Kane, Gross, Chun, Smeekens, Meier, Silvia, Kwapil",
+   "year": 2017,
+   "title": "For whom the mind wanders, and when, varies across laboratory and daily-life settings",
+   "venue": "Psychological Science",
+   "doi": "10.1177/0956797617706086",
+   "pmid": "28719760",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 28719760 (PubMed Central served no body)",
+   "quote": "Mind wandering in people's daily environments and TUTs during controlled and artificial laboratory tasks have different correlates (and perhaps causes).",
    "check": "pass"
   },
   {
@@ -1691,6 +2500,20 @@
    "check": "pass"
   },
   {
+   "key": "killingsworth2010",
+   "authors": "Killingsworth, Gilbert",
+   "year": 2010,
+   "title": "A wandering mind is an unhappy mind",
+   "venue": "Science",
+   "doi": "10.1126/science.1192439",
+   "pmid": "21071660",
+   "access": "full-text",
+   "opened_via": "curl of a university-hosted PDF copy (www.imm.uzh.ch/news/schatzkammer/Science_2010.330.932.pdf) read with pdftotext, plus cite_check.py lookup --pmid 21071660 for the registry record; the online supplement (SOM) was not opened",
+   "quote": "Mind wandering occurred in 46.9% of the samples and in at least 30% of the samples taken during every activity except making love.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "kilteni2020",
    "authors": "Kilteni K, Ehrsson HH",
    "year": 2020,
@@ -1701,6 +2524,44 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 31811029",
    "quote": "numerous behavioral studies have shown that self-generated touch feels less intense and less ticklish than the same touch applied externally",
+   "check": "pass"
+  },
+  {
+   "key": "kindt2009",
+   "authors": "Kindt M, Soeter M, Vervliet B",
+   "year": 2009,
+   "title": "Beyond extinction: erasing human fear responses and preventing the return of fear",
+   "venue": "Nature Neuroscience",
+   "doi": "10.1038/nn.2271",
+   "pmid": "19219038",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 19219038",
+   "quote": "oral administration of the beta-adrenergic receptor antagonist propranolol before memory reactivation in humans erased the behavioral expression of the fear memory 24 h later and prevented the return of fear.",
+   "check": "pass"
+  },
+  {
+   "key": "klucharev2009",
+   "authors": "Klucharev V, Hytonen K, Rijpkema M, Smidts A, Fernandez G",
+   "year": 2009,
+   "title": "Reinforcement learning signal predicts social conformity",
+   "venue": "Neuron 61(1):140-151",
+   "doi": "10.1016/j.neuron.2008.11.027",
+   "pmid": "19146819",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 19146819",
+   "quote": "The amplitude of the conflict-related signal predicted subsequent conforming behavioral adjustments.",
+   "check": "pass"
+  },
+  {
+   "key": "knowles1977",
+   "authors": "Knowles",
+   "year": 1977,
+   "title": "The 'Blue Seven' is Not a Phenomenon",
+   "venue": "Perceptual and Motor Skills 45(2):648",
+   "doi": "10.2466/pms.1977.45.2.648",
+   "url": "https://doi.org/10.2466/pms.1977.45.2.648",
+   "access": "catalog-record",
+   "opened_via": "cite_check search --db crossref and Semantic Scholar API record",
    "check": "pass"
   },
   {
@@ -1798,6 +2659,18 @@
    "check": "pass"
   },
   {
+   "key": "kubovy1976",
+   "authors": "Kubovy, Psotka",
+   "year": 1976,
+   "title": "The predominance of seven and the apparent spontaneity of numerical choices",
+   "venue": "Journal of Experimental Psychology: Human Perception and Performance 2(2):291-294",
+   "doi": "10.1037/0096-1523.2.2.291",
+   "url": "https://doi.org/10.1037/0096-1523.2.2.291",
+   "access": "catalog-record",
+   "opened_via": "cite_check lookup --doi (Crossref) and Semantic Scholar API record; abstract elided by publisher",
+   "check": "pass"
+  },
+  {
    "key": "kuhn2013",
    "authors": "Kuhn S, Gallinat J",
    "year": 2013,
@@ -1820,6 +2693,20 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 2311.08596",
    "quote": "models flip their answers on average 46% of the time and that all models see a deterioration of accuracy between their first and final prediction",
+   "check": "pass",
+   "url": "https://arxiv.org/abs/2311.08596"
+  },
+  {
+   "key": "laban2025",
+   "authors": "Laban, Hayashi, Zhou, Neville",
+   "year": 2025,
+   "title": "LLMs Get Lost In Multi-Turn Conversation",
+   "venue": "arXiv preprint",
+   "arxiv": "2505.06120",
+   "url": "https://arxiv.org/abs/2505.06120",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2505.06120",
+   "quote": "when LLMs take a wrong turn in a conversation, they get lost and do not recover",
    "check": "pass"
   },
   {
@@ -1886,6 +2773,19 @@
    "check": "pass"
   },
   {
+   "key": "lederman2026",
+   "authors": "Lederman, Mahowald",
+   "year": 2026,
+   "title": "Emergent Introspection in AI is Content-Agnostic",
+   "venue": "arXiv",
+   "arxiv": "2603.05414",
+   "url": "https://arxiv.org/abs/2603.05414",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2603.05414",
+   "quote": "models can detect that an anomaly occurred even when they cannot reliably identify its content.",
+   "check": "pass"
+  },
+  {
    "key": "ledoux2014",
    "authors": "LeDoux JE",
    "year": 2014,
@@ -1925,6 +2825,33 @@
    "quote": "higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking",
    "check": "pass",
    "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
+   "key": "lewandowsky2012",
+   "authors": "Lewandowsky, Ecker, Seifert, Schwarz, Cook",
+   "year": 2012,
+   "title": "Misinformation and Its Correction: Continued Influence and Successful Debiasing",
+   "venue": "Psychological Science in the Public Interest",
+   "doi": "10.1177/1529100612451018",
+   "pmid": "26173286",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26173286/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 26173286",
+   "quote": "why retractions of misinformation are so ineffective in memory updating",
+   "check": "pass"
+  },
+  {
+   "key": "li2024",
+   "authors": "Li, Liu, Bashkansky, Bau, Viegas, Pfister, Wattenberg",
+   "year": 2024,
+   "title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs",
+   "venue": "arXiv preprint",
+   "arxiv": "2402.10962",
+   "url": "https://arxiv.org/abs/2402.10962",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2402.10962",
+   "quote": "we reveal a significant instruction drift within eight rounds of conversations.",
+   "check": "pass"
   },
   {
    "key": "lieberman2007",
@@ -2032,6 +2959,76 @@
    "check": "pass"
   },
   {
+   "key": "liu2023",
+   "authors": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+   "year": 2023,
+   "title": "Lost in the middle: how language models use long contexts",
+   "arxiv": "2307.03172",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2307.03172",
+   "quote": "performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts",
+   "check": "pass"
+  },
+  {
+   "key": "loftus1974",
+   "authors": "Loftus EF, Palmer JC",
+   "year": 1974,
+   "title": "Reconstruction of automobile destruction: An example of the interaction between language and memory",
+   "venue": "Journal of Verbal Learning and Verbal Behavior 13(5):585-589",
+   "doi": "10.1016/s0022-5371(74)80011-3",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi (no abstract held); OpenAlex reports closed access and no repository copy",
+   "check": "pass"
+  },
+  {
+   "key": "loftus1995",
+   "authors": "Loftus EF, Pickrell JE",
+   "year": 1995,
+   "title": "The formation of false memories",
+   "venue": "Psychiatric Annals 25(12):720-725",
+   "doi": "10.3928/0048-5713-19951201-07",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi (no abstract held)",
+   "check": "pass"
+  },
+  {
+   "key": "loftus2005",
+   "authors": "Loftus EF",
+   "year": 2005,
+   "title": "Planting misinformation in the human mind: a 30-year investigation of the malleability of memory",
+   "venue": "Learning & Memory 12(4):361-366",
+   "doi": "10.1101/lm.94705",
+   "pmid": "16027179",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 16027179 --fulltext (no PMC body); Europe PMC lists no open full text",
+   "quote": "The misinformation effect refers to the impairment in memory for the past that arises after exposure to misleading information.",
+   "check": "pass"
+  },
+  {
+   "key": "loftus2005b",
+   "authors": "Loftus EF",
+   "year": 2005,
+   "title": "Planting misinformation in the human mind: a 30-year investigation of the malleability of memory",
+   "venue": "Learning & Memory",
+   "pmid": "16027179",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 16027179",
+   "quote": "investigators have explored the fate of the original memory traces after exposure to misinformation appears to have made them inaccessible.",
+   "check": "pass"
+  },
+  {
+   "key": "longpre2021",
+   "authors": "Longpre S, Perisetla K, Chen A, Ramesh N, DuBois C, Singh S",
+   "year": 2021,
+   "title": "Entity-Based Knowledge Conflicts in Question Answering",
+   "venue": "arXiv preprint",
+   "arxiv": "2109.05052",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2109.05052",
+   "quote": "Knowledge-dependent tasks typically use two sources of knowledge: parametric, learned at training time, and contextual, given as a passage at inference time.",
+   "check": "pass"
+  },
+  {
    "key": "lowet2025",
    "authors": "Lowet AS, Zheng Q, Meng M, Matias S, Drugowitsch J, Uchida N",
    "year": 2025,
@@ -2133,6 +3130,31 @@
    "check": "pass"
   },
   {
+   "key": "maar2026",
+   "authors": "Maar, Paperno, McDougall, Nanda",
+   "year": 2026,
+   "title": "What's the plan? Metrics for implicit planning in LLMs and their application to rhyme generation and question answering",
+   "venue": "arXiv",
+   "arxiv": "2601.20164",
+   "url": "https://arxiv.org/abs/2601.20164",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2601.20164",
+   "quote": "We show that implicit planning is a universal mechanism, present in smaller models than previously thought, starting from 1B parameters.",
+   "check": "pass"
+  },
+  {
+   "key": "mackintosh2002",
+   "authors": "Mackintosh UA, Marsh DR, Schroeder DG",
+   "year": 2002,
+   "title": "Sustained positive deviant child care practices and their effects on child growth in Viet Nam",
+   "venue": "Food and Nutrition Bulletin",
+   "pmid": "12503228",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 12503228",
+   "quote": "Their younger siblings were significantly better nourished than those in the comparison group",
+   "check": "pass"
+  },
+  {
    "key": "magnotti2024",
    "authors": "Magnotti JF, Lado A, Zhang Y, Maaso A, Nath A, Beauchamp MS",
    "year": 2024,
@@ -2183,6 +3205,19 @@
    "check": "unresolved"
   },
   {
+   "key": "marsh2004",
+   "authors": "Marsh DR, Schroeder DG, Dearden KA, Sternin J, Sternin M",
+   "year": 2004,
+   "title": "The power of positive deviance",
+   "venue": "BMJ",
+   "doi": "10.1136/bmj.329.7475.1177",
+   "pmid": "15539680",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 15539680",
+   "quote": "are powerful methods of producing change",
+   "check": "pass"
+  },
+  {
    "key": "marshall1979",
    "authors": "Marshall GD, Zimbardo PG",
    "year": 1979,
@@ -2207,6 +3242,44 @@
    "check": "pass"
   },
   {
+   "key": "mason2007",
+   "authors": "Mason, Norton, Van Horn, Wegner, Grafton, Macrae",
+   "year": 2007,
+   "title": "Wandering minds: the default network and stimulus-independent thought",
+   "venue": "Science",
+   "doi": "10.1126/science.1131295",
+   "pmid": "17234951",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 17234951",
+   "quote": "mind-wandering is associated with activity in a default network of cortical regions that are active when the brain is \"at rest.\"",
+   "check": "pass"
+  },
+  {
+   "key": "maybin2017",
+   "authors": "Simon Maybin (BBC News)",
+   "year": 2017,
+   "title": "Busting the attention span myth",
+   "venue": "BBC News",
+   "url": "https://www.bbc.co.uk/news/health-38896790",
+   "access": "full-text",
+   "opened_via": "curl of https://www.bbc.co.uk/news/health-38896790 (page dated 2017-03-10), text extracted locally",
+   "quote": "However, the figure that everyone picked up on - about our shrinking attention spans - did not actually come from Microsoft's research. It appears in the report, but with a citation for another source called Statistic Brain.",
+   "check": "unresolved"
+  },
+  {
+   "key": "mccloskey1985",
+   "authors": "McCloskey M, Zaragoza M",
+   "year": 1985,
+   "title": "Misleading postevent information and memory for events: arguments and evidence against memory impairment hypotheses",
+   "venue": "Journal of Experimental Psychology: General",
+   "doi": "10.1037//0096-3445.114.1.1",
+   "pmid": "3156942",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 3156942",
+   "quote": "We conclude from the results that misleading postevent information has no effect on memory for the original event.",
+   "check": "pass"
+  },
+  {
    "key": "mcclure2004",
    "authors": "McClure SM, Li J, Tomlin D, Cypert KS, Montague LM, Montague PR",
    "year": 2004,
@@ -2217,6 +3290,18 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 15473974",
    "quote": "brand knowledge for one of the drinks had a dramatic influence on expressed behavioral preferences and on the measured brain responses",
+   "check": "pass"
+  },
+  {
+   "key": "mcglone1999",
+   "authors": "McGlone, Tofighbakhsh",
+   "year": 1999,
+   "title": "The Keats heuristic: Rhyme as reason in aphorism interpretation",
+   "venue": "Poetics",
+   "doi": "10.1016/s0304-422x(99)00003-0",
+   "url": "https://doi.org/10.1016/s0304-422x(99)00003-0",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py search --db crossref (title and metadata only)",
    "check": "pass"
   },
   {
@@ -2256,6 +3341,15 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 2503.08195",
    "check": "pass"
+  },
+  {
+   "key": "microsoftcanada2015",
+   "authors": "Microsoft Canada Consumer Insights",
+   "year": 2015,
+   "title": "Attention spans (Microsoft Canada consumer insights report, title as described by BBC)",
+   "access": "secondary",
+   "opened_via": "described in Maybin 2017 (BBC); report not opened",
+   "check": "unresolved"
   },
   {
    "key": "milkman2021",
@@ -2324,6 +3418,19 @@
    "check": "pass"
   },
   {
+   "key": "muchnik2013",
+   "authors": "Muchnik L, Aral S, Taylor SJ",
+   "year": 2013,
+   "title": "Social influence bias: a randomized experiment",
+   "venue": "Science 341:647-651",
+   "doi": "10.1126/science.1240466",
+   "pmid": "23929980",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 23929980",
+   "quote": "positive social influence increased the likelihood of positive ratings by 32% and created accumulating positive herding that increased final ratings by 25% on average.",
+   "check": "pass"
+  },
+  {
    "key": "murphy2018",
    "authors": "Murphy J, Millgate E, Geary H, Ichijo E, Coll MP, Brewer R, Catmur C, Bird G",
    "year": 2018,
@@ -2335,6 +3442,34 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --pmid 29378285",
    "quote": "performance on the HCT is strongly influenced by knowledge of resting heart rate.",
+   "check": "pass"
+  },
+  {
+   "key": "murphy2023",
+   "authors": "Murphy G, Dawson CA, Huston C, Ballantyne L, Barrett, Cowman, Fitzsimons, Maher, Ryan, Greene",
+   "year": 2023,
+   "title": "Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995)",
+   "venue": "Memory",
+   "doi": "10.1080/09658211.2023.2198327",
+   "pmid": "37017540",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 37312574",
+   "quote": "coding 35% of participants as reporting a false memory for getting lost in a mall in childhood (compared to 25% in the original study).",
+   "url": "https://doi.org/10.1080/09658211.2023.2198327",
+   "note": "Published twice in error. The copy with doi 10.1080/09658211.2023.2198263 (PMID 37312574) was retracted as a duplicate on 2023-09; this copy stands.",
+   "check": "pass"
+  },
+  {
+   "key": "nader2000",
+   "authors": "Nader K, Schafe GE, Le Doux JE",
+   "year": 2000,
+   "title": "Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval",
+   "venue": "Nature",
+   "doi": "10.1038/35021052",
+   "pmid": "10963596",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 10963596",
+   "quote": "Our data show that consolidated fear memories, when reactivated, return to a labile state that requires de novo protein synthesis for reconsolidation.",
    "check": "pass"
   },
   {
@@ -2360,6 +3495,18 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 16462735",
    "quote": "they reported it to be less aversive than when they had accurate information about the taste and, moreover, the primary taste cortex was less strongly activated",
+   "check": "pass"
+  },
+  {
+   "key": "nolan2008",
+   "authors": "Nolan JM, Schultz PW, Cialdini RB, Goldstein NJ and others",
+   "year": 2008,
+   "title": "Normative Social Influence is Underdetected",
+   "venue": "Personality and Social Psychology Bulletin 34(7)",
+   "doi": "10.1177/0146167208316691",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref, abstract present); fifth author not shown in the Crossref listing",
+   "quote": "descriptive normative beliefs were more predictive of behavior than were other relevant beliefs, even though respondents rated such norms as least important in their conservation decisions.",
    "check": "pass"
   },
   {
@@ -2513,6 +3660,29 @@
    "check": "pass"
   },
   {
+   "key": "parry2023",
+   "authors": "Parry",
+   "year": 2023,
+   "title": "Does the mere presence of a smartphone impact cognitive performance? A meta-analysis of the \"brain drain effect\"",
+   "venue": "Media Psychology",
+   "doi": "10.1080/15213269.2023.2286647",
+   "access": "full-text",
+   "opened_via": "Media Psychology abstract via Semantic Scholar API; preprint full text downloaded from osf.io/download/tnyda and read with pdftotext (preprint version, may differ from published)",
+   "quote": "the pooled effect (d = -0.199, 95% CI [-0.33, -0.07], p = 0.01) is small but consistent with the direction originally found by Ward et al.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
+   "key": "pascale2010",
+   "authors": "Pascale R, Sternin J, Sternin M",
+   "year": 2010,
+   "title": "The Power of Positive Deviance: How Unlikely Innovators Solve the World's Toughest Problems",
+   "url": "https://openlibrary.org/search?q=power+of+positive+deviance+pascale",
+   "access": "catalog-record",
+   "opened_via": "curl of openlibrary.org search API",
+   "check": "unresolved"
+  },
+  {
    "key": "patterson2026",
    "authors": "Patterson RE, Acker-Mills B, Frame ME, Maresca AM, Christoffers, Buccello-Stout, Brill, Hart",
    "year": 2026,
@@ -2534,7 +3704,9 @@
    "arxiv": "2602.20031",
    "access": "abstract",
    "opened_via": "cite_check lookup --arxiv 2602.20031",
-   "check": "pass"
+   "check": "pass",
+   "url": "https://arxiv.org/abs/2602.20031",
+   "quote": "the sensitivity to injection increases massively (0.3% -> 39.9%) with only a 0.6% increase in false positives."
   },
   {
    "key": "pennycook2015",
@@ -2544,10 +3716,24 @@
    "venue": "Judgment and Decision Making 10(6):549-563",
    "doi": "10.1017/s1930297500006999",
    "url": "https://doi.org/10.1017/s1930297500006999",
-   "access": "abstract",
-   "opened_via": "cite_check lookup --doi 10.1017/s1930297500006999 (Crossref abstract)",
+   "access": "full-text",
+   "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1017/s1930297500006999 for the abstract; curl of journal.sjdm.org/15/15923a/jdm15923a.pdf read with pdftotext",
    "quote": "the propensity to judge bullshit statements as profound was associated with a variety of conceptually relevant variables (e.g., intuitive cognitive style, supernatural belief)",
    "check": "pass"
+  },
+  {
+   "key": "perez2022",
+   "authors": "Perez E, Ringer S, Lukosiute K, et al.",
+   "year": 2022,
+   "title": "Discovering Language Model Behaviors with Model-Written Evaluations",
+   "venue": "arXiv 2212.09251",
+   "arxiv": "2212.09251",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --arxiv 2212.09251 then curl of arxiv.org/pdf/2212.09251v1 and pdftotext; body searched by passage",
+   "quote": "Interestingly, sycophancy is similar for models trained with various numbers of RL steps, including 0 (pretrained LMs).",
+   "url": "https://arxiv.org/abs/2212.09251",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
   },
   {
    "key": "perlin2020",
@@ -2559,6 +3745,18 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --doi 10.1177/1745691619886006 (Crossref abstract)",
    "quote": "several questions remain unaddressed by the current formulation of this small-self hypothesis",
+   "check": "pass"
+  },
+  {
+   "key": "perrin1981",
+   "authors": "Perrin S, Spencer C",
+   "year": 1981,
+   "title": "Independence or conformity in the Asch experiment as a reflection of cultural and situational factors",
+   "venue": "British Journal of Social Psychology 20(3)",
+   "doi": "10.1111/j.2044-8309.1981.tb00533.x",
+   "access": "abstract",
+   "opened_via": "search --db crossref, then abstract from api.openalex.org via curl",
+   "quote": "in a procedural replication of the Asch study with student subjects, on only one out of 396 critical trials was compliance found.",
    "check": "pass"
   },
   {
@@ -2656,6 +3854,19 @@
    "quote_check": "attributed to the full text; not machine-checked"
   },
   {
+   "key": "poerio2013",
+   "authors": "Poerio, Totterdell, Miles",
+   "year": 2013,
+   "title": "Mind-wandering and negative mood: does one thing really lead to another?",
+   "venue": "Consciousness and Cognition",
+   "doi": "10.1016/j.concog.2013.09.012",
+   "pmid": "24149091",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 24149091",
+   "quote": "mind-wandering itself was not associated with later mood and only predicted feeling worse if its content was negative",
+   "check": "pass"
+  },
+  {
    "key": "pool2022",
    "authors": "Pool ER, Gera R, Fransen A, Perez OD, Cremer A, Aleksic M, Tanwisuth S, Quail S, Ceceli AO, Manfredi DA, Nave G, Tricomi E, Balleine B, Schonberg T, Schwabe L, O'Doherty JP",
    "year": 2022,
@@ -2683,6 +3894,18 @@
    "quote_check": "attributed to the full text; not machine-checked"
   },
   {
+   "key": "pronin2002",
+   "authors": "Pronin E, Lin DY, Ross L",
+   "year": 2002,
+   "title": "The Bias Blind Spot: Perceptions of Bias in Self Versus Others",
+   "venue": "Personality and Social Psychology Bulletin 28(3):369-381",
+   "doi": "10.1177/0146167202286008",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref, abstract present)",
+   "quote": "individuals see the existence and operation of cognitive and motivational biases much more in others than in themselves.",
+   "check": "pass"
+  },
+  {
    "key": "qian2025",
    "authors": "Qian L, Burrell M, Hennig JA, Matias S, Murthy VN, Gershman SJ, Uchida N",
    "year": 2025,
@@ -2693,6 +3916,31 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 40102680",
    "quote": "These results conflict with contingency-based accounts using a traditional definition of contingency or a new causal learning model (ANCCR), but can be explained by temporal difference (TD) learning models equipped with an appropriate intertrial interval state representation.",
+   "check": "pass"
+  },
+  {
+   "key": "raghunath2021",
+   "authors": "Raghunath N, Fultz A, Sanchez CA",
+   "year": 2021,
+   "title": "Car crash speed estimates not biased by leading questions",
+   "venue": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting",
+   "doi": "10.1177/1071181321651302",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi",
+   "quote": "Results showed that neither question phrasing, visual quality, nor presentation modality of car crashes affected speed estimates.",
+   "check": "pass"
+  },
+  {
+   "key": "raichle2001",
+   "authors": "Raichle, MacLeod, Snyder, Powers, Gusnard, Shulman",
+   "year": 2001,
+   "title": "A default mode of brain function",
+   "venue": "PNAS",
+   "doi": "10.1073/pnas.98.2.676",
+   "pmid": "11209064",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 11209064",
+   "quote": "These decreases suggest the existence of an organized, baseline default mode of brain function that is suspended during specific goal-directed behaviors.",
    "check": "pass"
   },
   {
@@ -2730,6 +3978,33 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --doi 10.1525/collabra.35743 (Crossref abstract)",
    "quote": "free responses suggested that such expectations may be at least partially driven by exposure to the questionnaire items",
+   "check": "pass"
+  },
+  {
+   "key": "reagan2016",
+   "authors": "Reagan, Mitchell, Kiley, Danforth, Dodds",
+   "year": 2016,
+   "title": "The emotional arcs of stories are dominated by six basic shapes",
+   "venue": "arXiv preprint",
+   "arxiv": "1606.07772",
+   "url": "https://arxiv.org/abs/1606.07772",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 1606.07772",
+   "quote": "particular emotional arcs enjoy greater success, as measured by downloads.",
+   "check": "pass"
+  },
+  {
+   "key": "reber1999",
+   "authors": "Reber R, Schwarz N",
+   "year": 1999,
+   "title": "Effects of perceptual fluency on judgments of truth",
+   "venue": "Consciousness and Cognition",
+   "doi": "10.1006/ccog.1999.0386",
+   "pmid": "10487787",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 10487787",
+   "quote": "Moderately visible statements were judged as true at chance level, whereas highly visible statements were judged as true significantly above chance level.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10487787/",
    "check": "pass"
   },
   {
@@ -2782,6 +4057,17 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --doi 10.1111/psyp.13084 (Crossref abstract)",
    "quote": "intertask correlations showed that HBC scores were unrelated to HBD scores.",
+   "check": "pass"
+  },
+  {
+   "key": "roediger1995",
+   "authors": "Roediger HL, McDermott KB",
+   "year": 1995,
+   "title": "Creating false memories: Remembering words not presented in lists",
+   "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition 21(4):803-814",
+   "doi": "10.1037/0278-7393.21.4.803",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (no abstract held) then OpenAlex API abstract for the same DOI",
    "check": "pass"
   },
   {
@@ -2878,6 +4164,17 @@
    "check": "pass"
   },
   {
+   "key": "ruizpardo2022",
+   "authors": "Ruiz Pardo, Minda",
+   "year": 2022,
+   "title": "Reexamining the \"brain drain\" effect: a replication of Ward et al. (2017)",
+   "venue": "Acta Psychologica",
+   "doi": "10.1016/j.actpsy.2022.103717",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.31234/osf.io/5y34g (preprint abstract) and --doi 10.1016/j.actpsy.2022.103717 (journal catalog record)",
+   "check": "pass"
+  },
+  {
    "key": "rutledge2014",
    "authors": "Rutledge RB, Skandali N, Dayan P, Dolan RJ",
    "year": 2014,
@@ -2944,6 +4241,19 @@
    "check": "pass"
   },
   {
+   "key": "salganik2006",
+   "authors": "Salganik MJ, Dodds PS, Watts DJ",
+   "year": 2006,
+   "title": "Experimental study of inequality and unpredictability in an artificial cultural market",
+   "venue": "Science 311:854-856",
+   "doi": "10.1126/science.1121066",
+   "pmid": "16469928",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 16469928",
+   "quote": "Increasing the strength of social influence increased both inequality and unpredictability of success.",
+   "check": "pass"
+  },
+  {
    "key": "samad2015",
    "authors": "Samad M, Chung AJ, Shams L",
    "year": 2015,
@@ -2982,6 +4292,29 @@
    "check": "pass"
   },
   {
+   "key": "schacter1999",
+   "authors": "Schacter DL",
+   "year": 1999,
+   "title": "The seven sins of memory: Insights from psychology and cognitive neuroscience",
+   "venue": "American Psychologist",
+   "doi": "10.1037/0003-066x.54.3.182",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (no abstract held) then OpenAlex API abstract_inverted_index for the same DOI",
+   "check": "pass"
+  },
+  {
+   "key": "schacter2007",
+   "authors": "Schacter DL, Addis DR",
+   "year": 2007,
+   "title": "The cognitive neuroscience of constructive memory: remembering the past and imagining the future",
+   "venue": "Philosophical Transactions of the Royal Society B",
+   "pmid": "17395575",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 17395575 --fulltext (no PMC body served)",
+   "quote": "Episodic memory is widely conceived as a fundamentally constructive, rather than reproductive, process that is prone to various kinds of errors and illusions.",
+   "check": "pass"
+  },
+  {
    "key": "schandry1981",
    "authors": "Schandry R",
    "year": 1981,
@@ -2993,6 +4326,19 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --doi 10.1111/j.1469-8986.1981.tb02486.x (Crossref abstract; the PubMed record 7267933 has no abstract)",
    "quote": "Subjects were instructed to count heart beats (only by concentrating on their body but not by taking their pulse) during a signalled time interval",
+   "check": "pass"
+  },
+  {
+   "key": "schiller2010",
+   "authors": "Schiller D, Monfils MH, Raio CM, Johnson DC, LeDoux, Phelps",
+   "year": 2010,
+   "title": "Preventing the return of fear in humans using reconsolidation update mechanisms",
+   "venue": "Nature",
+   "doi": "10.1038/nature08637",
+   "pmid": "20010606",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 20010606",
+   "quote": "We provide evidence that old fear memories can be updated with non-fearful information provided during the reconsolidation window.",
    "check": "pass"
   },
   {
@@ -3023,6 +4369,19 @@
    "check": "pass"
   },
   {
+   "key": "schnuerch2015",
+   "authors": "Schnuerch R, Schnuerch M, Gibbons H",
+   "year": 2015,
+   "title": "Assessing and correcting for regression toward the mean in deviance-induced social conformity",
+   "venue": "Frontiers in Psychology 6:669",
+   "doi": "10.3389/fpsyg.2015.00669",
+   "pmid": "26052299",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --pmid 26052299 --fulltext; body searched by passage",
+   "quote": "we provide conclusive evidence that the paradigm nevertheless captures behavioral effects that can only be attributed to social influence.",
+   "check": "pass"
+  },
+  {
    "key": "schonmann2026",
    "authors": "Schonmann I, Szewczyk J, de Lange FP, Heilbron M",
    "year": 2026,
@@ -3046,6 +4405,59 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 34737231 (PubMed Central served no body)",
    "quote": "Models' neural fits (\"brain score\") and fits to behavioral responses are both strongly correlated with model accuracy on the next-word prediction task (but not other language tasks).",
+   "check": "pass"
+  },
+  {
+   "key": "schroeder2015",
+   "authors": "Schroeder J, Epley N",
+   "year": 2015,
+   "title": "The Sound of Intellect: Speech Reveals a Thoughtful Mind, Increasing a Job Candidate's Appeal",
+   "venue": "Psychological Science",
+   "doi": "10.1177/0956797615572906",
+   "pmid": "25926479",
+   "access": "abstract",
+   "opened_via": "python3 -I tools/cite_check.py lookup --pmid 25926479",
+   "quote": "These evaluators rated a candidate as more competent, thoughtful, and intelligent when they heard a pitch rather than read it",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25926479/",
+   "check": "pass"
+  },
+  {
+   "key": "schroeder2016",
+   "authors": "Schroeder, Epley",
+   "year": 2016,
+   "title": "Mistaking minds and machines: How speech affects dehumanization and anthropomorphism",
+   "venue": "Journal of Experimental Psychology: General",
+   "doi": "10.1037/xge0000214",
+   "pmid": "27513307",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27513307/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 27513307",
+   "quote": "Removing the naturalistic paralinguistic cues that convey humanlike capacity for thinking and feeling, such as varied pace and intonation, eliminates the humanizing effect of speech (Experiment 4).",
+   "check": "pass"
+  },
+  {
+   "key": "schroeder2017",
+   "authors": "Schroeder, Kardas, Epley",
+   "year": 2017,
+   "title": "The Humanizing Voice: Speech Reveals, and Text Conceals, a More Thoughtful Mind in the Midst of Disagreement",
+   "venue": "Psychological Science",
+   "doi": "10.1177/0956797617713798",
+   "pmid": "29068763",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29068763/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 29068763",
+   "quote": "hearing a person explain his or her beliefs makes the person seem more mentally capable-and therefore seem to possess more uniquely human mental traits-than reading the same content.",
+   "check": "pass"
+  },
+  {
+   "key": "schroyens2017",
+   "authors": "Schroyens N, Beckers T, Kindt M",
+   "year": 2017,
+   "title": "In search for boundary conditions of reconsolidation: a failure of fear memory interference",
+   "venue": "Frontiers in Behavioral Neuroscience",
+   "pmid": "28469565",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py search --db pubmed (title only)",
    "check": "pass"
   },
   {
@@ -3078,6 +4490,31 @@
    "check": "pass"
   },
   {
+   "key": "scoboria2017",
+   "authors": "Scoboria A, Wade KA, Lindsay DS, Azad T, Strange, Ost, Hyman",
+   "year": 2017,
+   "title": "A mega-analysis of memory reports from eight peer-reviewed false memory implantation studies",
+   "venue": "Memory",
+   "doi": "10.1080/09658211.2016.1260747",
+   "pmid": "27892833",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 27892833",
+   "quote": "Using this scheme, 30.4% of cases were classified as false memories and another 23% were classified as having accepted the event to some degree.",
+   "check": "pass"
+  },
+  {
+   "key": "scopelliti2015",
+   "authors": "Scopelliti I, Morewedge CK, McCormick E, Min HL and others",
+   "year": 2015,
+   "title": "Bias Blind Spot: Structure, Measurement, and Consequences",
+   "venue": "Management Science",
+   "doi": "10.1287/mnsc.2014.2096",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref, abstract present); author list beyond the first four not verified in this session",
+   "quote": "People exhibit a bias blind spot: they are less likely to detect bias in themselves than in others.",
+   "check": "pass"
+  },
+  {
    "key": "seah2022",
    "authors": "Seah THS, Coifman KG",
    "year": 2022,
@@ -3089,6 +4526,32 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --pmid 34264705",
    "quote": "the relationship between NED and maladaptive behaviors remained significant even after controlling for negative affect (NA; n = 11; r = -.09).",
+   "check": "pass"
+  },
+  {
+   "key": "seli2013",
+   "authors": "Seli, Carriere, Levene, Smilek",
+   "year": 2013,
+   "title": "How few and far between? Examining the effects of probe rate on self-reported mind wandering",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2013.00430",
+   "pmid": "23882239",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 23882239",
+   "quote": "people are more likely to report mind wandering as the time between probes increases",
+   "check": "pass"
+  },
+  {
+   "key": "seli2018",
+   "authors": "Seli, Kane, Smallwood, Schacter, Maillet, Schooler, Smilek",
+   "year": 2018,
+   "title": "Mind-wandering as a natural kind: a family-resemblances view",
+   "venue": "Trends in Cognitive Sciences",
+   "doi": "10.1016/j.tics.2018.03.010",
+   "pmid": "29776466",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 29776466",
+   "quote": "mind-wandering is best considered from a family-resemblances perspective, which entails treating it as a graded, heterogeneous construct",
    "check": "pass"
   },
   {
@@ -3145,7 +4608,8 @@
    "opened_via": "cite_check lookup --doi and --pmid (Nature record and abstract); body read in the arXiv preprint 2305.16367 via curl and pdftotext, which may differ from the Nature text",
    "quote": "the dialogue agent maintains a superposition of simulacra that are consistent with the preceding context",
    "check": "pass",
-   "quote_check": "attributed to the full text; not machine-checked"
+   "quote_check": "attributed to the full text; not machine-checked",
+   "url": "https://arxiv.org/abs/2305.16367"
   },
   {
    "key": "sharma2023",
@@ -3155,8 +4619,8 @@
    "venue": "arXiv preprint",
    "arxiv": "2310.13548",
    "url": "https://arxiv.org/abs/2310.13548",
-   "access": "abstract",
-   "opened_via": "cite_check lookup --arxiv 2310.13548",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --arxiv 2310.13548 then curl of arxiv.org/pdf/2310.13548v4 and pdftotext; body searched by passage",
    "quote": "five state-of-the-art AI assistants consistently exhibit sycophancy across four varied free-form text-generation tasks",
    "check": "pass"
   },
@@ -3291,6 +4755,19 @@
    "check": "pass"
   },
   {
+   "key": "sinha2025",
+   "authors": "Sinha, Arun, Goel, Staab, Geiping",
+   "year": 2025,
+   "title": "The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs",
+   "venue": "arXiv preprint (a search summary says ICLR 2026; not verified)",
+   "arxiv": "2509.09677",
+   "url": "https://arxiv.org/abs/2509.09677",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2509.09677",
+   "quote": "models become more likely to make mistakes when the context contains their errors from prior turns.",
+   "check": "pass"
+  },
+  {
    "key": "skaczkowski2016",
    "authors": "Skaczkowski G, Durkin S, Kashima Y, Wakefield M",
    "year": 2016,
@@ -3337,6 +4814,19 @@
    "doi": "10.1037/0033-295x.85.4.355",
    "access": "catalog-record",
    "opened_via": "cite_check lookup --doi (Crossref, no abstract held)",
+   "check": "pass"
+  },
+  {
+   "key": "soderberg2015",
+   "authors": "Soderberg, Callahan, Kochersberger, Amit, Ledgerwood",
+   "year": 2015,
+   "title": "The effects of psychological distance on abstraction: Two meta-analyses",
+   "venue": "Psychological Bulletin",
+   "pmid": "25420220",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25420220/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 25420220",
+   "quote": "our results showed a reliable and medium-sized effect of psychological distance on both level of abstraction in mental representation and the downstream consequences of abstraction.",
    "check": "pass"
   },
   {
@@ -3390,6 +4880,32 @@
    "check": "pass"
   },
   {
+   "key": "spencer1863",
+   "authors": "Spencer H",
+   "year": 1863,
+   "title": "First Principles (London: Williams and Norgate; title page reads Second Thousand, 1863), Part II ch. X, The Direction of Motion, sections 86 to 91, pp. about 288 to 307",
+   "url": "https://archive.org/details/firstprincipless00spen",
+   "access": "full-text",
+   "opened_via": "curl of archive.org/download/firstprincipless00spen/firstprincipless00spen_djvu.txt (OCR text of the 1863 printing), searched for least resistance",
+   "quote": "Motion then, we may say, always follows the line of greatest traction, or the line of least resistance, or the resultant of the two",
+   "check": "unresolved"
+  },
+  {
+   "key": "stadler1999",
+   "authors": "Stadler MA, Roediger HL 3rd, McDermott KB",
+   "year": 1999,
+   "title": "Norms for word lists that create false memories",
+   "venue": "Memory & Cognition",
+   "doi": "10.3758/bf03211543",
+   "pmid": "10355238",
+   "url": "https://link.springer.com/content/pdf/10.3758/BF03211543.pdf",
+   "access": "full-text",
+   "opened_via": "curl of the Springer PDF, converted with pdftotext; Appendix and Tables 1A and 2A read",
+   "quote": "SLEEP: bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "stankovic2025",
    "authors": "Stankovic M, Hirche E, Kollatzsch S, Doetsch JN",
    "year": 2025,
@@ -3416,6 +4932,19 @@
    "check": "pass"
   },
   {
+   "key": "stothart2015",
+   "authors": "Stothart, Mitchum, Yehnert",
+   "year": 2015,
+   "title": "The attentional cost of receiving a cell phone notification",
+   "venue": "Journal of Experimental Psychology: Human Perception and Performance",
+   "doi": "10.1037/xhp0000100",
+   "pmid": "26121498",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 26121498",
+   "quote": "We found that cellular phone notifications alone significantly disrupted performance on an attention-demanding task, even when participants did not directly interact with a mobile device during the task.",
+   "check": "pass"
+  },
+  {
    "key": "strandberg2018",
    "authors": "Strandberg T, Siven D, Hall L, Johansson P, Parnamets P",
    "year": 2018,
@@ -3426,6 +4955,19 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 30148387",
    "quote": "Participants in both conditions exhibited lasting shifts in attitudes, but the effect was considerably larger in the group that confabulated supporting arguments.",
+   "check": "pass"
+  },
+  {
+   "key": "strandberg2018b",
+   "authors": "Strandberg, Siven, Hall, Johansson, Parnamets",
+   "year": 2018,
+   "title": "False beliefs and confabulation can lead to lasting changes in political attitudes",
+   "venue": "Journal of Experimental Psychology: General",
+   "pmid": "30148387",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30148387/",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --pmid 30148387",
+   "quote": "Only half of the manipulations were corrected by the participants.",
    "check": "pass"
   },
   {
@@ -3468,6 +5010,19 @@
    "quote_check": "attributed to the full text; not machine-checked"
   },
   {
+   "key": "talarico2003",
+   "authors": "Talarico JM, Rubin DC",
+   "year": 2003,
+   "title": "Confidence, not consistency, characterizes flashbulb memories",
+   "venue": "Psychological Science",
+   "doi": "10.1111/1467-9280.02453",
+   "pmid": "12930476",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 12930476",
+   "quote": "Flashbulb memories are not special in their accuracy, as previously claimed, but only in their perceived accuracy.",
+   "check": "pass"
+  },
+  {
    "key": "taya2014",
    "authors": "Taya F, Gupta S, Farber I, Mullette-Gillman OA",
    "year": 2014,
@@ -3479,6 +5034,18 @@
    "opened_via": "cite_check lookup --pmid 25247886 --fulltext (PubMed Central body)",
    "quote": "Concurrent detection occurred on 16.9% ( N = 27) of the 160 manipulated trials",
    "check": "pass"
+  },
+  {
+   "key": "templeton2024",
+   "authors": "Templeton, Conerly, Marcus, Lindsey, Bricken et al.",
+   "year": 2024,
+   "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+   "access": "full-text",
+   "opened_via": "curl of transformer-circuits.pub page, converted to text, sections read",
+   "quote": "Many features are multilingual (responding to the same concept across languages) and multimodal (responding to the same concept in both text and images)",
+   "check": "unresolved"
   },
   {
    "key": "thakkar2011",
@@ -3532,6 +5099,20 @@
    "check": "pass"
   },
   {
+   "key": "trope2010",
+   "authors": "Trope, Liberman",
+   "year": 2010,
+   "title": "Construal-level theory of psychological distance",
+   "venue": "Psychological Review",
+   "doi": "10.1037/a0018963",
+   "pmid": "20438233",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20438233/",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 20438233",
+   "quote": "the farther removed an object is from direct experience, the higher (more abstract) the level of construal of that object.",
+   "check": "pass"
+  },
+  {
    "key": "tsakiris2005",
    "authors": "Tsakiris M, Haggard P",
    "year": 2005,
@@ -3576,10 +5157,11 @@
    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
    "venue": "arXiv preprint",
    "arxiv": "2305.04388",
-   "access": "abstract",
-   "opened_via": "cite_check lookup --arxiv 2305.04388",
+   "access": "full-text",
+   "opened_via": "cite_check lookup plus curl of arxiv.org/html/2305.04388, sections read",
    "quote": "we find that CoT explanations can systematically misrepresent the true reason for a model's prediction.",
-   "check": "pass"
+   "check": "pass",
+   "url": "https://arxiv.org/abs/2305.04388"
   },
   {
    "key": "valshtein2020",
@@ -3620,6 +5202,19 @@
    "check": "pass"
   },
   {
+   "key": "vankoevering2024",
+   "authors": "Van Koevering, Kleinberg",
+   "year": 2024,
+   "title": "Heads, Tails, and AI Fails: LLMs, Randomness, and Human Judgments",
+   "venue": "arXiv",
+   "arxiv": "2406.00092",
+   "url": "https://arxiv.org/abs/2406.00092",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2406.00092",
+   "quote": "LLMs reproduce several canonical human randomness biases, including over-alternation, aversion to long runs, and first-flip biases, but often amplify them or introduce model-specific distortions.",
+   "check": "pass"
+  },
+  {
    "key": "vaswani2017",
    "authors": "Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser L, Polosukhin I",
    "year": 2017,
@@ -3627,8 +5222,8 @@
    "venue": "arXiv preprint",
    "arxiv": "1706.03762",
    "url": "https://arxiv.org/abs/1706.03762",
-   "access": "abstract",
-   "opened_via": "cite_check lookup --arxiv 1706.03762",
+   "access": "full-text",
+   "opened_via": "cite_check.py lookup --arxiv 1706.03762 and arXiv PDF v7 read with pdftotext",
    "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms",
    "check": "pass"
   },
@@ -3739,6 +5334,19 @@
    "check": "pass"
   },
   {
+   "key": "walter2019",
+   "authors": "Walter, Tukachinsky",
+   "year": 2019,
+   "title": "A Meta-Analytic Examination of the Continued Influence of Misinformation in the Face of Correction: How Powerful Is It, Why Does It Happen, and How to Stop It?",
+   "venue": "Communication Research",
+   "doi": "10.1177/0093650219854600",
+   "url": "https://doi.org/10.1177/0093650219854600",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.1177/0093650219854600",
+   "quote": "on average, correction does not entirely eliminate the effect of misinformation",
+   "check": "pass"
+  },
+  {
    "key": "wang2023",
    "authors": "Wang B, Yue X, Sun H",
    "year": 2023,
@@ -3761,6 +5369,17 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --arxiv 2510.11328",
    "quote": "We identify neurons and attention heads that locally implement emotional computation through analytical decomposition and causal analysis",
+   "check": "pass"
+  },
+  {
+   "key": "ward2017",
+   "authors": "Ward, Duke, Gneezy, Bos",
+   "year": 2017,
+   "title": "Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity",
+   "venue": "Journal of the Association for Consumer Research",
+   "doi": "10.1086/691462",
+   "access": "secondary",
+   "opened_via": "Crossref record via cite_check.py lookup --doi 10.1086/691462 (no abstract); content read only in Parry 2022 preprint full text",
    "check": "pass"
   },
   {
@@ -3788,6 +5407,45 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 18851764",
    "quote": "Implementation intentions reduced smoking among participants with weak or moderate smoking habits, but not among participants with strong smoking habits.",
+   "check": "pass"
+  },
+  {
+   "key": "wei2023",
+   "authors": "Wei J, Huang D, Lu Y, Zhou D, Le QV",
+   "year": 2023,
+   "title": "Simple synthetic data reduces sycophancy in large language models",
+   "venue": "arXiv 2308.03958",
+   "arxiv": "2308.03958",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2308.03958",
+   "quote": "we observe that both model scaling and instruction tuning significantly increase sycophancy for PaLM models up to 540B parameters.",
+   "url": "https://arxiv.org/abs/2308.03958",
+   "check": "pass"
+  },
+  {
+   "key": "wei2023b",
+   "authors": "Wei, Haghtalab, Steinhardt",
+   "year": 2023,
+   "title": "Jailbroken: How Does LLM Safety Training Fail?",
+   "venue": "arXiv (NeurIPS 2023)",
+   "arxiv": "2307.02483",
+   "url": "https://arxiv.org/abs/2307.02483",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2307.02483",
+   "quote": "We hypothesize two failure modes of safety training: competing objectives and mismatched generalization.",
+   "check": "pass"
+  },
+  {
+   "key": "weinstein2018",
+   "authors": "Weinstein",
+   "year": 2018,
+   "title": "Mind-wandering, how do I measure thee with probes? Let me count the ways",
+   "venue": "Behavior Research Methods",
+   "doi": "10.3758/s13428-017-0891-9",
+   "pmid": "28643155",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 28643155",
+   "quote": "The review identifies at least 69 different methodological variants",
    "check": "pass"
   },
   {
@@ -3867,6 +5525,17 @@
    "check": "pass"
   },
   {
+   "key": "wikipediacurrentdivider",
+   "authors": "Wikipedia contributors",
+   "year": 2026,
+   "title": "Current divider",
+   "url": "https://en.wikipedia.org/wiki/Current_divider",
+   "access": "full-text",
+   "opened_via": "curl of en.wikipedia.org/w/index.php?title=Current_divider&action=raw",
+   "quote": "if two or more impedances are in parallel, the current that enters the combination will be split between them in inverse proportion to their impedances",
+   "check": "unresolved"
+  },
+  {
    "key": "wilson1991",
    "authors": "Wilson TD, Schooler JW",
    "year": 1991,
@@ -3877,6 +5546,19 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 2016668",
    "quote": "Analyzing reasons can focus people's attention on nonoptimal criteria, causing them to base their subsequent choices on these criteria.",
+   "check": "pass"
+  },
+  {
+   "key": "wixted2017",
+   "authors": "Wixted JT, Wells GL",
+   "year": 2017,
+   "title": "The relationship between eyewitness confidence and identification accuracy: A new synthesis",
+   "venue": "Psychological Science in the Public Interest",
+   "doi": "10.1177/1529100616686966",
+   "pmid": "28395650",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 28395650",
+   "quote": "Under those conditions, mock-crime studies and police department field studies have consistently shown that, for adults, (a) confidence and accuracy are strongly related and (b) high-confidence suspect identifications are remarkably accurate.",
    "check": "pass"
   },
   {
@@ -3905,6 +5587,18 @@
    "check": "pass"
   },
   {
+   "key": "wood2018",
+   "authors": "Wood, Porter",
+   "year": 2018,
+   "title": "The Elusive Backfire Effect: Mass Attitudes' Steadfast Factual Adherence",
+   "venue": "Political Behavior",
+   "doi": "10.1007/s11109-018-9443-y",
+   "url": "https://doi.org/10.1007/s11109-018-9443-y",
+   "access": "catalog-record",
+   "opened_via": "cite_check.py lookup --doi (no abstract in registry)",
+   "check": "pass"
+  },
+  {
    "key": "woods2011",
    "authors": "Woods AT, Lloyd DM, Kuenzel J, Poliakoff E, Dijksterhuis GB, Thomas A",
    "year": 2011,
@@ -3918,6 +5612,41 @@
    "check": "pass"
   },
   {
+   "key": "wu2016",
+   "authors": "Wu H, Luo Y, Feng C",
+   "year": 2016,
+   "title": "Neural signatures of social conformity: A coordinate-based activation likelihood estimation meta-analysis of functional brain imaging studies",
+   "venue": "Neuroscience and Biobehavioral Reviews",
+   "pmid": "27592151",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 27592151",
+   "quote": "consistent deactivation of VS and activation of dorsal pMFC and AI are identified when people's responses deviate from group opinions.",
+   "check": "pass"
+  },
+  {
+   "key": "xiao2023",
+   "authors": "Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, Mike Lewis",
+   "year": 2023,
+   "title": "Efficient streaming language models with attention sinks",
+   "arxiv": "2309.17453",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2309.17453",
+   "quote": "the emergence of attention sink is due to the strong attention scores towards initial tokens as a \"sink\" even if they are not semantically important",
+   "check": "pass"
+  },
+  {
+   "key": "xie2023",
+   "authors": "Xie J, Zhang K, Chen J, Lou R, Su Y",
+   "year": 2023,
+   "title": "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts",
+   "venue": "arXiv preprint",
+   "arxiv": "2305.13300",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --arxiv 2305.13300",
+   "quote": "we find that LLMs can be highly receptive to external evidence even when that conflicts with their parametric memory, given that the external evidence is coherent and convincing.",
+   "check": "pass"
+  },
+  {
    "key": "yeung2022",
    "authors": "Yeung AWK",
    "year": 2022,
@@ -3928,6 +5657,18 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 36606226",
    "quote": "the neural correlates of labels of food brand and food nature were inconsistent across studies",
+   "check": "pass"
+  },
+  {
+   "key": "yildirim2025",
+   "authors": "Yildirim, Rummel",
+   "year": 2025,
+   "title": "No effect of preceding smartphone usage on mind wandering and cognitive performance",
+   "venue": "Research Square (preprint)",
+   "doi": "10.21203/rs.3.rs-6680258/v1",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi 10.21203/rs.3.rs-6680258/v1 (Research Square preprint abstract)",
+   "quote": "The results revealed no significant differences in mind wandering frequency during the two types of breaks.",
    "check": "pass"
   },
   {
@@ -3971,6 +5712,17 @@
    "check": "pass"
   },
   {
+   "key": "yu2015",
+   "authors": "Yu R, Chen L",
+   "year": 2015,
+   "title": "The need to control for regression to the mean in social psychology studies",
+   "venue": "Frontiers in Psychology 5:1574",
+   "doi": "10.3389/fpsyg.2014.01574",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --doi (Crossref catalog); abstract from api.openalex.org via curl",
+   "check": "pass"
+  },
+  {
    "key": "zaghloul2009",
    "authors": "Zaghloul KA, Blanco JA, Weidemann CT, McGill K, Jaggi JL, Baltuch GH, Kahana MJ",
    "year": 2009,
@@ -3981,6 +5733,19 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 19286561",
    "quote": "SN neurons exhibited significantly higher firing rates after unexpected gains than unexpected losses. No such differences were observed after expected gains and losses.",
+   "check": "pass"
+  },
+  {
+   "key": "zaki2011",
+   "authors": "Zaki J, Schirmer J, Mitchell JP",
+   "year": 2011,
+   "title": "Social influence modulates the neural computation of value",
+   "venue": "Psychological Science 22(7):894-900",
+   "doi": "10.1177/0956797611411057",
+   "pmid": "21653908",
+   "access": "abstract",
+   "opened_via": "cite_check.py lookup --pmid 21653908",
+   "quote": "This social influence was accompanied by modulated engagement of two brain regions associated with coding subjective value--the nucleus accumbens and orbitofrontal cortex",
    "check": "pass"
   },
   {
@@ -3995,6 +5760,19 @@
    "access": "abstract",
    "opened_via": "cite_check.py lookup --pmid 29944964",
    "quote": "these scores massively (i.e., > 95%) reflect under-reports. Of concern too, the correlation between actual and reported heartbeats is low overall (r = .16)",
+   "check": "pass"
+  },
+  {
+   "key": "zheng2023",
+   "authors": "Zheng, Pei, Logeswaran, Lee, Jurgens",
+   "year": 2023,
+   "title": "When 'A Helpful Assistant' Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models",
+   "venue": "arXiv (Findings of EMNLP 2024)",
+   "arxiv": "2311.10054",
+   "url": "https://arxiv.org/abs/2311.10054",
+   "access": "abstract",
+   "opened_via": "tools/cite_check.py lookup --arxiv 2311.10054",
+   "quote": "adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added.",
    "check": "pass"
   },
   {

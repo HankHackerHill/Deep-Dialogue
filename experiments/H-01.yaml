@@ -6,6 +6,12 @@ tracks: [8]
 prompts: [P2]
 kit: null
 
+prior_evidence: >-
+  The registered rationale borrowed construal level theory: distance makes thinking more abstract. A 2026
+  registered multi-lab test of that theory, with 11,775 people in 27 countries, found the time-distance effect
+  almost vanished (d = 0.08). A model has no distance to feel in any case. H-01 therefore tests the model
+  directly and borrows no human effect size (references calderon2026 and soderberg2015).
+
 registered:
   date: "2026-11-22"
   hypothesis: >-

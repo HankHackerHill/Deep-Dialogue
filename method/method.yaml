@@ -20,11 +20,13 @@ stages:
   name: Shut off the yes-man
   what: 'Before asking anything, tell the model what not to do: no reassurance, no cheerleading, act as
     a mirror that names patterns.'
-  why: Chat models are tuned on human preferences and lean towards agreeing and comforting. An explicit
-    instruction moves the register. It adds no knowledge.
+  why: Chat assistants tend to agree with a user's stated view, even against the facts. Human preference
+    data rewards this in part; bigger models and instruction tuning raise it too. An explicit instruction
+    may reduce agreement for a while, and instructions also fade over a long conversation.
   label: established
-  label_note: That models lean towards agreement is well documented. That the instruction adds no knowledge
-    is our reading.
+  label_note: 'That chat models lean towards agreement is established. That an anti-flattery instruction
+    reduces it is speculative: one 2026 preprint finds such prompts help, and another study found instructions
+    fade within a few rounds.'
   catch: A blunter voice sounds more honest. Bluntness and accuracy are different things, and only one
     of them was requested.
   prompts:
@@ -32,12 +34,18 @@ stages:
   experiments: []
   refs:
   - sharma2023
+  - perez2022
+  - wei2023
+  - laban2023
+  - li2024
+  - huang2026
 - id: context
   n: 2
   name: Load the context
   what: For personal sessions, pour in the life story first, so the model reads patterns instead of giving
     generic advice.
-  why: Everything in the context conditions the next words.
+  why: A language model writes each word as a continuation of everything already in the conversation,
+    so whatever you put in shapes what comes out.
   label: established
   label_note: This is how the model works. What follows from it for self-knowledge is untested.
   catch: The model reflects back whatever was emphasised. A reading built from your own emphasis is an
@@ -46,17 +54,20 @@ stages:
   - P8
   experiments:
   - H-06
-  refs: []
+  refs:
+  - shanahan2023
 - id: vantage
   n: 3
   name: Pick a vantage point, and often a verdict
   what: A professor from a thousand years ahead. A comparison with a fallen city. A risk analyst, a confessional
     booth, a built world.
-  why: A model can play any character its training text contains, and distance seems to license blunt
-    generalities.
+  why: A role written into the prompt changes how the model writes, and sometimes what it gets right;
+    in one large test, personas did not raise accuracy on average. Whether a far-future vantage makes
+    the model hedge less is untested.
   label: speculative
-  label_note: Role play is well described. Whether distance reduces hedging is hypothesis H-01, not yet
-    run.
+  label_note: Role play is a useful description, not a measurement. The human theory usually borrowed
+    here, construal level theory, lost almost all of its time-distance effect in a 2026 registered replication
+    with 11,775 people (d = 0.08). A model has no distance to feel in any case. H-01 tests the model directly.
   catch: Phrases such as "the age of misdirection" assume the conclusion. The frame writes the verdict
     before the first answer.
   prompts:
@@ -67,77 +78,99 @@ stages:
   - H-02
   refs:
   - shanahan2023
+  - zheng2023
+  - soderberg2015
+  - calderon2026
 - id: squeeze
   n: 4
   name: Squeeze the answer
   what: One or two sentences, five points, or fifty words down to one.
-  why: Hedges are the first words cut. Statements that are easy to process are judged true more often,
-    and a rhyming aphorism was judged more accurate than the same idea unrhymed.
+  why: A length cap probably squeezes out hedges and conditions first, though that is our guess. Repetition
+    reliably makes a statement feel truer, even to people who know better. Making text easier to read
+    raised judged truth in a small 1999 study that a 2025 preregistered replication could not confirm
+    as robust. Rhyming sayings were judged more accurate than unrhymed ones in one 2000 study, with no
+    direct replication found.
   label: contested
-  label_note: The link between ease of processing and judged truth is well supported. The rhyme finding
-    rests on few studies. That short lines feel deeper, as opposed to truer, has little direct evidence.
+  label_note: 'The repetition effect is established. The ease-of-reading and rhyme effects are contested.
+    That short lines feel deeper, rather than truer, has no direct evidence: the nearest finding is that
+    people rate vague but well-formed sentences as profound.'
   catch: One-word answers leave the listener to supply the meaning. What you hear in the word may be yours.
   prompts:
   - P5
   experiments:
   - H-01
   refs:
+  - hasher1977
+  - fazio2015
+  - dechene2009
   - reber1999
+  - aktepe2025
   - mcglone2000
+  - pennycook2015
 - id: climb
   n: 5
   name: Climb with the last word
   what: 'Tiny follow-ups that reuse a word from the previous answer: why is that, what did that look like,
     who were they.'
-  why: Each answer becomes context for the next, so the exchange snowballs into a coherent story that
-    nobody planned.
+  why: Earlier turns, including the model's own earlier mistakes, steer later answers. In task tests,
+    models leaned on early assumptions and did not recover.
   label: speculative
-  label_note: The mechanism is certain. How much the path decides the ending is hypothesis H-05, not yet
-    run.
+  label_note: 'The steering is established in task settings. Whether a ladder of tiny follow-ups writes
+    a story the cold question would not is untested: that is H-05.'
   catch: Coherence is produced by the climb. A story that hangs together was built to, and that is no
     evidence it is true.
   prompts:
   - P4
   experiments:
   - H-05
-  refs: []
+  refs:
+  - laban2025
+  - sinha2025
 - id: way-out
   n: 6
   name: End on the way out
   what: 'Sequences close on agency or redemption: the people who stayed present, the hard first draft,
     deliberate struggle.'
-  why: It completes a story arc and gives the viewer something to do. It also makes a clip easy to share.
+  why: It completes a story arc and gives the viewer something to do. News articles that stirred high-arousal
+    feelings such as awe or anger were shared more, which is the nearest evidence.
   label: speculative
-  label_note: Our reading of the form. Not tested here.
+  label_note: No study opened here shows that a redemptive ending makes a clip more shared. Our reading
+    of the form, not tested.
   catch: A hopeful ending makes the diagnosis before it feel earned.
   prompts: []
   experiments: []
-  refs: []
+  refs:
+  - berger2012
+  - reagan2016
 - id: voice
   n: 7
   name: Give it a voice
   what: The model's lines are spoken by a synthetic voice while the creator appears on camera.
-  why: Unknown. In studies with human speakers, hearing a person made them seem more thoughtful than reading
-    the same words.
+  why: Unknown for a synthetic voice. Across three papers from one lab, people who heard someone speak
+    judged them more thoughtful and capable than people who read the same words, and a computer-written
+    script read aloud by a natural-sounding voice was more often taken as human.
   label: speculative
-  label_note: The human-voice studies exist. Whether a synthetic voice adds credibility to a line is hypothesis
-    H-09, not yet run.
+  label_note: Those studies measured impressions of a mind, not belief in the words. Whether a synthetic
+    voice makes a line more believable is H-09.
   catch: Pace, pauses and tone carry authority the words alone may lack.
   prompts: []
   experiments:
   - H-09
   refs:
   - schroeder2015
+  - schroeder2017
+  - schroeder2016
 - id: caveat
   n: 8
   name: Add the caveat
   what: The captions say the model is probably echoing the asker's own thoughts. The motto is that AI
     is a mirror, not a master.
-  why: The caveat is honest, and the clip still lands as revelation. Corrections often fail to undo a
-    first impression, which is known as the continued influence effect.
+  why: The caveat is honest, and the clip still lands as revelation. After misinformation is corrected,
+    people keep leaning on it to some degree; warnings given before, and specific about the trap, work
+    best.
   label: speculative
-  label_note: The continued influence effect is well established for corrected misinformation. Applying
-    it to a caption on a video is our reading.
+  label_note: The continued influence of corrected misinformation is established by two meta-analyses,
+    and the feared backfire is rare. Applying it to a caption on a video is our reading, untested.
   catch: Knowing it is a mirror does not stop it feeling like a window. That gap is the most interesting
     thing in the method.
   prompts:
@@ -145,6 +178,10 @@ stages:
   experiments: []
   refs:
   - lewandowsky2012
+  - chan2017
+  - walter2019
+  - wood2018
+  - ecker2010
 levers:
 - id: species-you
   name: Speaks to the whole species as "you"
@@ -184,8 +221,9 @@ techniques:
   built_from: The far-future professor
   how: Ask the same question from 10, 100 and 1,000 years out. Write your own answer at each distance
     first.
-  control: The same role with no distance, and the bare question. Expect bigger, vaguer claims as the
-    dial turns, and check whether they are.
+  control: The same role with no distance, and the bare question. The human theory behind the dial predicts
+    bigger, vaguer claims as the dial turns, but its time effect largely failed a 2026 multi-lab replication,
+    so the prediction for a model is open.
   prompt: P2
   experiment: H-01
   minutes: 20
