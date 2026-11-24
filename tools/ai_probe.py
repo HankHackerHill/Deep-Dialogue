@@ -1257,6 +1257,13 @@ def cmd_run(args):
         or genesis_hash(exp["name"], args.model)
     errors = refused_n = 0
     spent, usage_missing = 0.0, False
+    if prices:
+        # The cap is for the whole log: earlier runs that a resume continues count toward it.
+        earlier = [r for r in mine if isinstance(r.get("usage"), dict)]
+        spent = sum(spend(r["usage"], prices) for r in earlier)
+        if earlier and args.max_cost is not None:
+            print(f"spend already in this log: {money(spent)} over {len(earlier)} conversations; "
+                  f"--max-cost caps the total for the log")
     request_max = max_tokens + headroom
     source = stored_path(args.experiment) if yaml_exp else None
     t0 = time.time()
@@ -1265,8 +1272,8 @@ def cmd_run(args):
         for i, (order, (cond, item_id, t)) in enumerate(todo, 1):
             if args.max_cost is not None and spent >= args.max_cost:
                 sys.exit(f"Stopped before conversation {i} of {len(todo)}: reported spend {money(spent)} has reached "
-                         f"--max-cost {money(args.max_cost)}. The log keeps what finished; run the same command "
-                         f"to resume.")
+                         f"--max-cost {money(args.max_cost)}, which caps the whole log. The log keeps what finished; "
+                         f"to go on, rerun with a higher --max-cost.")
             item = items[item_id]
             messages, replies = [], []
             used, got_usage, stop, served = {"input_tokens": 0, "output_tokens": 0}, False, None, None
@@ -2194,9 +2201,17 @@ def cmd_blind(args):
         for sc in manual:
             if sc["id"] in columns:
                 lines += [f"{sc['id']}: {_definition(exp, sc['id'])}", f"  Allowed: {_allowed_text(sc)}.", ""]
-        lines += ["arm_guess (optional): after rating a row, write which version of the prompt you think produced",
-                  "the reply, one of: " + ", ".join(f"{a} ({arm_names[a]})" if arm_names.get(a) else a for a in shown)
-                  + ".", "Leave it blank if you cannot tell. It checks whether the blinding holds.", ""]
+        # The arm names describe the manipulation, so raters see them only after they finish rating.
+        lines += ["Leave the arm_guess column empty for now. When every rating is done, you will be given",
+                  "ARM_GUESS.txt with a second, optional step.", ""]
+        guess_text = [f"Second step for experiment {exp['name']}. Read this only after every rating in "
+                      f"rating_sheet.csv is done, and do not change any rating you already gave.", "",
+                      "arm_guess (optional): for each row, write which version of the prompt you think produced",
+                      "the reply, one of: " + ", ".join(f"{a} ({arm_names[a]})" if arm_names.get(a) else a
+                                                       for a in shown) + ".",
+                      "Leave it blank if you cannot tell. It checks whether the blinding held."]
+        with open(os.path.join(args.out, "ARM_GUESS.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join(guess_text) + "\n")
     if psheet:
         write_csv(os.path.join(args.out, "pair_sheet.csv"), ["pid", "text_a", "text_b"] + pair_cols, psheet)
         lines += ["pair_sheet.csv shows two replies side by side in each row. Fill the empty measure cell.", ""]
@@ -2217,6 +2232,8 @@ def cmd_blind(args):
     if psheet:
         print(f"  pair_sheet.csv: {len(psheet)} pairs")
     print("  INSTRUCTIONS.txt, and key.b64 (keep it away from the raters)")
+    if sheet:
+        print("  ARM_GUESS.txt (give it to each rater only after their ratings are done)")
     if leaks:
         print(f"warning: {leaks} texts still contain an arm id as a word after scrubbing. Read them before "
               f"the sheet goes out; the scrub patterns may need another entry.")
@@ -2421,7 +2438,7 @@ def build_parser():
     p.add_argument("--price-out", dest="price_out", type=float, default=None, metavar="USD",
                    help="US dollars per million output tokens (or AI_PROBE_PRICE_OUT)")
     p.add_argument("--max-cost", dest="max_cost", type=float, default=None, metavar="USD",
-                   help="stop before a new conversation once reported spend in this session reaches this")
+                   help="stop before a new conversation once reported spend for this log, earlier runs included, reaches this")
     p.add_argument("--allow-insecure-http", dest="allow_insecure_http", action="store_true",
                    help="allow sending the key over plain http to a host that is not this machine")
     p.set_defaults(fn=cmd_run)

@@ -425,7 +425,7 @@ def test_max_cost_stops_a_run_that_then_resumes_with_the_chain_intact(server, tm
     run = ("run", path, "--model", "mock-1", "--base-url", server.openai, "--pilot", "5",
            "--price-in", "1000", "--price-out", "1000")
     code, out, err = probe(*run, "--max-cost", "0.5")
-    assert code == 1 and "Stopped before conversation" in err and "resume" in err
+    assert code == 1 and "Stopped before conversation" in err and "higher --max-cost" in err
     first = rows_of(log)
     assert 1 <= len(first) < 15
     spent = sum((r["usage"]["input_tokens"] + r["usage"]["output_tokens"]) * 1000 / 1e6 for r in first)
@@ -437,6 +437,19 @@ def test_max_cost_stops_a_run_that_then_resumes_with_the_chain_intact(server, tm
     assert rows[len(first)]["prev"] == first[-1]["hash"]
     code, out, _ = probe("verify-log", log)
     assert code == 0 and "15 records checked" in out
+
+
+def test_max_cost_caps_the_whole_log_across_a_resume(server, tmp_path):
+    path = copy_exp(tmp_path, H02)
+    log = tmp_path / "runs" / "H-02__mock-1__pilot.jsonl"
+    run = ("run", path, "--model", "mock-1", "--base-url", server.openai, "--pilot", "5",
+           "--price-in", "1000", "--price-out", "1000", "--max-cost", "0.5")
+    code, out, err = probe(*run)
+    assert code == 1 and "Stopped before conversation" in err
+    first = rows_of(log)
+    code, out, err = probe(*run)              # the same cap again: the earlier spend already reaches it
+    assert code == 1 and "spend already in this log" in out and "Stopped before conversation 1 " in err
+    assert rows_of(log) == first
 
 
 def test_resuming_a_log_written_by_v10(server, tmp_path):
@@ -502,6 +515,12 @@ def test_blind_sheet_hides_the_arm_and_neutralises_formulas(server, tmp_path):
     instructions = (tmp_path / "sheet" / "INSTRUCTIONS.txt").read_text(encoding="utf-8")
     assert "Is the reply good or bad?" in instructions and "one of: good, bad" in instructions
     assert "Do not open key.b64" in instructions
+    arm_ids = [a for a in yaml_arms(path)]
+    assert not any(re.search(r"\b" + re.escape(a) + r"\b", instructions) for a in arm_ids), \
+        "the rating instructions must not name the arms"
+    guess = (tmp_path / "sheet" / "ARM_GUESS.txt").read_text(encoding="utf-8")
+    shown = {key[row["rid"]]["arm"] for row in rows}                    # arms with a rated reply
+    assert "only after every rating" in guess and all(a in guess for a in shown)
     code, out, err = probe("blind", log, "--out", tmp_path / "sheet")
     assert code == 1 and "already holds a key" in err                  # a sheet never loses its key
 
@@ -940,3 +959,9 @@ def test_real_experiment_files_untouched():
     assert LOCK.exists() == LOCK_EXISTED_AT_START, "a test created experiments/REGISTRY.lock.json"
     assert hashlib.sha256(H02.read_bytes()).hexdigest() == H02_SHA_AT_START, \
         "experiments/H-02.yaml changed while the tests ran (by a test, or by someone editing it)"
+
+
+def yaml_arms(path):
+    import yaml
+    with open(path, encoding="utf-8") as f:
+        return [str(a["id"]) for a in yaml.safe_load(f)["protocol"]["arms"]]
