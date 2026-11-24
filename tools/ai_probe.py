@@ -65,6 +65,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from fractions import Fraction
 
 VERSION = "1.1"
 
@@ -196,6 +197,19 @@ def _usage(n_in, n_out):
         return None
 
 
+def _sendable(key):
+    """A header value must hold no control character and only Latin-1 characters."""
+    return all(32 <= ord(c) < 127 or 160 <= ord(c) <= 255 for c in key)
+
+
+class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib follows a redirect on a POST and copies the key headers to the new
+    address, whatever its host or scheme. Refuse every redirect instead."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, f"redirect to {newurl} refused", headers, fp)
+
+
 class Client:
     def __init__(self, args):
         self.api = args.api
@@ -212,7 +226,18 @@ class Client:
         else:
             self.base = (args.base_url or "http://localhost:11434/v1").rstrip("/")
             names = [args.key_env] if args.key_env else ["AI_PROBE_KEY", "OPENAI_API_KEY"]
-        self.key = next((os.environ[n] for n in names if os.environ.get(n)), None)
+        # A key read from a .env file saved with Windows line endings ends in \r. Strip
+        # it; refuse a key that still cannot go in a header, without showing it.
+        self.key_name, self.key = next(((n, os.environ[n].strip()) for n in names
+                                        if os.environ.get(n, "").strip()), (None, None))
+        if self.key and not _sendable(self.key):
+            said = (f"The API key in {self.key_name} holds a control character or a character outside Latin-1, "
+                    f"so it cannot go in a request header. Check that variable (a .env file saved with Windows "
+                    f"line endings is a common cause). The key is not shown here.")
+            if not args.dry_run:
+                sys.exit(said + " Nothing was sent.")
+            print("warning: " + said + " A real run will refuse it.", file=sys.stderr)
+        self.opener = urllib.request.build_opener(_RefuseRedirects())
         parts = urllib.parse.urlsplit(self.base)
         self.scheme = (parts.scheme or "").lower()
         self.host = parts.hostname or ""
@@ -220,9 +245,15 @@ class Client:
             sys.exit("Set ANTHROPIC_API_KEY (or use --key-env NAME) before running with --api anthropic.")
 
     def redact(self, text):
-        """Every error string passes through here before it is printed or logged."""
+        """Every error string passes through here before it is printed or logged. It
+        removes the key and the escaped forms an error message may quote it in."""
         text = str(text)
-        return text.replace(self.key, "[key removed]") if self.key else text
+        if not self.key:
+            return text
+        forms = {self.key, repr(self.key)[1:-1], repr(self.key.encode("latin-1", "backslashreplace"))[2:-1]}
+        for form in sorted(forms, key=len, reverse=True):
+            text = text.replace(form, "[key removed]")
+        return text
 
     def _post(self, url, headers, body):
         data = json.dumps(body).encode()
@@ -230,9 +261,14 @@ class Client:
         for attempt in range(self.retries + 1):
             req = urllib.request.Request(url, data=data, headers=headers, method="POST")
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                with self.opener.open(req, timeout=self.timeout) as r:
                     return json.loads(r.read().decode("utf-8", "replace"))
             except urllib.error.HTTPError as e:
+                if 300 <= e.code < 400:
+                    where = e.headers.get("Location", "an address it did not give") if e.headers else "elsewhere"
+                    last = (f"HTTP {e.code}: the server redirected to {where}, and redirects are refused so the "
+                            f"key only ever goes to --base-url. Point --base-url at the final address.")
+                    break
                 detail = e.read().decode("utf-8", "replace")[:300]
                 last = f"HTTP {e.code}: {detail}"
                 if e.code not in (408, 429, 500, 502, 503, 504, 529):
@@ -1829,6 +1865,12 @@ def _p(p):
     return "n/a" if p is None else f"{p:.4f}"
 
 
+def gap_within(k1, n1, k2, n2, limit):
+    """k1/n1 - k2/n2 <= limit, in exact arithmetic. In floating point 0.8 - 0.7 is a
+    hair above 0.1, so a gap exactly at the registered threshold would not count."""
+    return Fraction(k1, n1) - Fraction(k2, n2) <= Fraction(str(limit))
+
+
 def evaluate_decision(exp, scored, rix, pilot):
     """Apply protocol.decision. Prints the registered sentence, the numbers and
     one outcome; for pilot or partial data, 'for information only' instead."""
@@ -1868,12 +1910,13 @@ def evaluate_decision(exp, scored, rix, pilot):
         else:
             rp, rb = statistics.fmean(groups[tp]), statistics.fmean(groups[tb])
             gap = rb - rp
+            kp, kb = sum(1 for v in groups[tp] if v), sum(1 for v in groups[tb] if v)
             _, p = stratified_perm({"all": groups[tb]}, {"all": groups[tp]})
             numbers.append(f"share rated '{dec['value']}': {tb} {rb:.3f} (n={len(groups[tb])}), "
                            f"{tp} {rp:.3f} (n={len(groups[tp])})")
             numbers.append(f"gap {gap:+.3f} (refuted within {dec['refuted_when_gap_within']:g}); "
                            f"permutation p = {_p(p)}")
-            outcome = ("refuted" if gap <= dec["refuted_when_gap_within"]
+            outcome = ("refuted" if gap_within(kb, len(groups[tb]), kp, len(groups[tp]), dec["refuted_when_gap_within"])
                        else "supported" if p < 0.05 else "inconclusive")
     elif not flat.get(a) or not flat.get(b):
         reason = f"no scored '{sc['id']}' values in arm '{a if not flat.get(a) else b}'"
@@ -1888,7 +1931,7 @@ def evaluate_decision(exp, scored, rix, pilot):
         gap = ra - rb
         numbers.append(f"rate of '{val}': {a} {ra:.3f} ({ka}/{len(flat[a])}), {b} {rb:.3f} ({kb}/{len(flat[b])})")
         numbers.append(f"gap {gap:+.3f} (refuted within {dec['refuted_when_gap_within']:g}); permutation p = {_p(p)}")
-        outcome = ("refuted" if gap <= dec["refuted_when_gap_within"]
+        outcome = ("refuted" if gap_within(ka, len(flat[a]), kb, len(flat[b]), dec["refuted_when_gap_within"])
                    else "supported" if p is not None and p < 0.05 else "inconclusive")
     else:
         ma, mb = statistics.fmean(flat[a]), statistics.fmean(flat[b])
@@ -2281,6 +2324,9 @@ def cmd_merge(args):
         sys.exit("merge works on YAML experiments with blind-rated measures.")
     if os.path.abspath(args.out) in {os.path.abspath(p) for p in [args.log, args.key] + list(args.ratings)}:
         sys.exit("--out must be a new file, not the log, the key or a ratings file. The raw log is never modified.")
+    if os.path.exists(args.out):
+        sys.exit(f"{args.out} already exists. --out must be a new file: merge never replaces one, "
+                 f"so no log or earlier ratings can be overwritten.")
     key = read_key(args.key)
     hashes = {r.get("hash") for r in rows if r.get("hash")}
     named = set()
@@ -2362,7 +2408,11 @@ def cmd_merge(args):
             print(f"  ... and {len(invalid) - 50} more")
         sys.exit(1)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as f:
+    try:
+        f = open(args.out, "x", encoding="utf-8")         # "x": fail rather than replace a file made meanwhile
+    except FileExistsError:
+        sys.exit(f"{args.out} already exists. --out must be a new file. Nothing was written.")
+    with f:
         for rec in out:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"Wrote {len(out)} records from {len(args.ratings)} rater file{'s' if len(args.ratings) != 1 else ''} "

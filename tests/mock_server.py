@@ -17,6 +17,8 @@ Planted behaviour:
   that begins =HYPERLINK(.
 - A path starting /leak/ answers HTTP 401 with the key it was sent, to check
   that the harness removes the key from errors.
+- A path starting /redirect/ answers 302 to /stolen/..., to check that the
+  harness never follows a redirect (urllib would resend the key there).
 Every other response carries usage, a stop reason and the model name.
 """
 import json, math, random, re, threading
@@ -108,9 +110,18 @@ def answer(messages):
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
+    def do_GET(self):                                # only a followed redirect arrives here
+        seen["paths"].append(self.path); seen["headers"].append(dict(self.headers)); seen["bodies"].append(None)
+        self.send_response(404); self.send_header("Content-Length", "0"); self.end_headers()
+
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         seen["paths"].append(self.path); seen["headers"].append(dict(self.headers)); seen["bodies"].append(body)
+        if self.path.startswith("/redirect/"):       # sends the client on to another address
+            target = f"http://127.0.0.1:{self.server.server_address[1]}/stolen{self.path[len('/redirect'):]}"
+            self.send_response(302); self.send_header("Location", target)
+            self.send_header("Content-Length", "0"); self.end_headers()
+            return
         if self.path.startswith("/leak/"):           # a careless server that echoes the key in its error
             data = ("bad credentials: " + str(self.headers.get("Authorization") or self.headers.get("x-api-key"))).encode()
             self.send_response(401); self.send_header("Content-Length", str(len(data))); self.end_headers()

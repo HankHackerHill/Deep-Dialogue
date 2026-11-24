@@ -590,6 +590,21 @@ def test_merge_and_report_recover_the_planted_carryover(server, tmp_path):
     assert f"guessed the arm right in {len(guesses)} of {len(guesses)} guesses" in out
 
 
+def test_merge_never_replaces_an_existing_file(server, tmp_path):
+    """SEC-5: --out pointing at another experiment's raw log must not overwrite it."""
+    path, log = _h02_main_run(server, tmp_path)
+    sheet = tmp_path / "sheet"
+    assert probe("blind", log, "--out", sheet)[0] == 0
+    alice, _ = _raters(sheet, decode_key(sheet / "key.b64"))
+    other = tmp_path / "runs" / "H-09__other.jsonl"
+    other.write_text('{"exp": "H-09", "hash": "abc"}\n', encoding="utf-8")
+    before = other.read_bytes()
+    code, out, err = probe("merge", log, "--key", sheet / "key.b64", "--ratings", alice, "--out", other)
+    assert code == 1 and "already exists" in err and other.read_bytes() == before
+    code, out, err = probe("merge", log, "--key", sheet / "key.b64", "--ratings", alice, "--out", tmp_path / "new.jsonl")
+    assert code == 0 and (tmp_path / "new.jsonl").exists()
+
+
 def test_merge_rejects_an_invalid_rating(server, tmp_path):
     path, log = _h02_main_run(server, tmp_path)
     sheet = tmp_path / "sheet"
@@ -646,6 +661,49 @@ def test_the_key_never_reaches_output_or_logs(server, tmp_path, monkeypatch):
     logs = "".join(p.read_text(encoding="utf-8") for p in tmp_path.glob("*.jsonl"))
     assert "[key removed]" in logs
     assert SECRET not in out + err + out2 + err2 + out3 + err3 + logs
+
+
+def test_a_key_with_a_line_ending_is_cleaned_and_a_broken_key_is_never_shown(server, tmp_path, monkeypatch):
+    """SEC-1: a key read from a CRLF .env file ends in \\r. http.client then raises an
+    error holding repr(key), which plain redaction does not catch."""
+    path = copy_exp(tmp_path, FIX / "markers.yaml")
+    core = "sk-test-crlf-0123456789"
+    monkeypatch.setenv("AI_PROBE_KEY", core + "\r\n")
+    code, out, err = probe("run", path, "--model", "mock-1", "--base-url", server.openai, "--pilot", "1",
+                           "--retries", "0", "--out", tmp_path / "crlf.jsonl")
+    log = (tmp_path / "crlf.jsonl").read_text(encoding="utf-8")
+    assert core not in out + err + log
+    assert code == 0 and all("error" not in r for r in rows_of(tmp_path / "crlf.jsonl"))
+    assert mock_server.seen["headers"][-1]["Authorization"] == "Bearer " + core      # stripped, then sent
+    for broken in ("sk-test-\x01-0123456789", "sk-test-\u20ac-0123456789"):
+        monkeypatch.setenv("AI_PROBE_KEY", broken)
+        before = server.sent()
+        code, out, err = probe("run", path, "--model", "mock-1", "--base-url", server.openai, "--pilot", "1",
+                               "--out", tmp_path / "broken.jsonl")
+        assert code == 1 and "AI_PROBE_KEY" in err and "0123456789" not in out + err
+        assert server.sent() == before and not (tmp_path / "broken.jsonl").exists()
+    monkeypatch.setenv("AI_PROBE_KEY", core)
+    client = ai_probe.Client(ai_probe.build_parser().parse_args(["run", "x", "--model", "m", "--dry-run"]))
+    client.key = "sk-test-\u00e9\r-77"                               # backstop: escaped forms are removed too
+    for text in (repr(client.key), repr(("Bearer " + client.key).encode("latin-1"))):
+        assert "sk-test" not in client.redact(f"Invalid header value {text}")
+
+
+def test_a_redirect_is_refused_so_the_key_stays_with_base_url(server, tmp_path, monkeypatch):
+    """SEC-3: urllib follows a 302 on a POST and copies the key headers to the new address."""
+    path = copy_exp(tmp_path, FIX / "markers.yaml")
+    monkeypatch.setenv("AI_PROBE_KEY", SECRET)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", SECRET)
+    for api, base in (("openai", f"http://127.0.0.1:{server.port}/redirect/v1"),
+                      ("anthropic", f"http://127.0.0.1:{server.port}/redirect")):
+        out_file = tmp_path / f"{api}.jsonl"
+        code, out, err = probe("run", path, "--model", "mock-1", "--api", api, "--base-url", base, "--pilot", "1",
+                               "--retries", "0", "--out", out_file)
+        assert code == 0
+        assert not [p for p in mock_server.seen["paths"] if p.startswith("/stolen")]
+        rows = rows_of(out_file)
+        assert rows and all("redirect" in r["error"] and "refused" in r["error"] for r in rows)
+        assert SECRET not in out + err + out_file.read_text(encoding="utf-8")
 
 
 def test_a_remote_host_needs_yes_after_the_estimate(server, tmp_path):
@@ -948,6 +1006,22 @@ def test_pair_rate_gap_rule():
     assert _decide(exp, *_pair_ratings(5, 5))[0]["shown"] == "refuted"
     res, text = _decide(exp, *_pair_ratings(6, 4))
     assert res["shown"] == "inconclusive" and "gap +0.200" in text and "fixed threshold" in text
+
+
+def test_a_gap_exactly_at_the_threshold_is_refuted():
+    """STAT-1: 0.8 - 0.7 and 0.65 - 0.5 land a hair above 0.1 and 0.15 in floating point."""
+    assert 0.8 - 0.7 > 0.1 and 0.65 - 0.5 > 0.15                           # the trap itself
+    exp = ai_probe.load_experiment(str(ROOT / "experiments" / "H-05.yaml"))
+    recs = [{"condition": arm, "item": "attention", "trial": t, "replies": ["x"], "hash": f"{arm}{t}", "scores": {}}
+            for arm in ("ladder_a", "ladder_b", "cold") for t in range(20)]
+    ratings = [{"sheet": "pair", "rater": "r1", "pid": f"{ty}{i}", "measure": "same_idea", "type": ty,
+                "values": {"same_idea": "same" if i < k else "different"}}
+               for ty, k in (("ladder_a|ladder_a", 40), ("ladder_a|cold", 35)) for i in range(50)]
+    res, text = _decide(exp, recs, ratings)
+    assert res["shown"] == "refuted" and "gap +0.100 (refuted within 0.1)" in text
+    exp = ai_probe.load_experiment(str(H02))
+    res, text = _decide(exp, _carry({"loaded": 26, "neutral": 20, "reversed": 5}, n=40))
+    assert res["shown"] == "refuted" and "gap +0.150 (refuted within 0.15)" in text
 
 
 def test_holm_adjustment():
