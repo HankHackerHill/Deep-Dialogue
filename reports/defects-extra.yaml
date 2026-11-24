@@ -53,8 +53,8 @@
   area: method
   problem: >-
     Two label vocabularies were in use: four labels in the handoff, and evidence, interpretation and
-    poetry in the human-ai-inquiry skill.
-  fix: The four labels everywhere. The skill now uses them.
+    poetry in the human-ai-inquiry skill and on live card m21.
+  fix: The four labels everywhere. The skill and the corrected m21 now use them.
 - id: HD-08
   severity: medium
   area: document

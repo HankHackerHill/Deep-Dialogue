@@ -83,6 +83,33 @@ safety: Optional. Anything the practice must avoid.
 
 `access` is how far the source was opened: `full-text`, `abstract`, `catalog-record`, `secondary`, `not-opened`. `check` is the result of `tools/cite_check.py verify`: `pass`, `fail`, or `unresolved` (no machine-checkable identifier).
 
+## Philosopher lines: `sources/lines.json`
+
+The lines for the H-04 blind test. Each was copied from the page at its `url`, then fetched again and confirmed verbatim.
+
+```json
+{"version": 1, "purpose": "...", "checked": "2026-11-22", "method": "...",
+ "lines": [{"id": "MA-1", "text": "8 to 28 words, verbatim", "author": "Marcus Aurelius", "work": "Meditations",
+            "translator": "George Long", "translation_year": 1873, "location": "Book 6", "url": "https://...",
+            "words": 22, "verified": "fetched again on ... and found verbatim at the url", "public_domain_basis": "..."}]}
+```
+
+## Status: `reports/status.yaml`
+
+One entry per deliverable, at the highest of the six rungs its evidence reaches. `tools/report_status.py` writes `reports/status.md` from it, and the site's Status page shows it.
+
+```yaml
+as_of: "2026-11-24"
+summary: One paragraph.
+items:
+  - id: site
+    name: Signal Lab web app
+    milestone: build plan
+    rung: tested          # authored | installed | executed | tested | reproduced | externally-validated
+    evidence: What shows it reached that rung, with numbers.
+    next: The step that would take it to the next rung.
+```
+
 ## Kits: `kits/<id>.md`
 
 Markdown with a YAML front-matter block. The body is the step-by-step sheet: materials, steps, a scoring table, a debrief script. The site renders headings, paragraphs, lists, check lists, tables, block quotes, `**bold**`, `*italic*` and `` `code` ``, and nothing else (no links, no images, no HTML).
@@ -173,6 +200,7 @@ Clarifications, settled when the Python review was built (the site follows them 
 - Trend of the self-first rate: `rising`, `falling` or `unchanged`, compared as exact fractions (1/2 equals 2/4), or `null` when either rate is null. `dependency_warning` is true only when it is `falling`.
 - An entry needs `date`, whole-number `minutes`, `ai_used` and `stop_sign`, and `self_first` when `ai_used` is true. A malformed entry is reported and left out of every count; a bad prediction makes its whole entry malformed.
 - In YAML front matter, quote times (`time: "23:30"`): unquoted, YAML reads 23:30 as a number.
+- The site's import restores a backup, so it is all or nothing: it lists every malformed entry and refuses the file. The Python review reads a journal, so it skips malformed entries and reports them.
 
 ## `site/data/content.js`
 

@@ -64,7 +64,7 @@ The handoff's version counted by feel, then counted again with a finger on the p
 9. Rate how sure you are of that count, from 0 (a pure guess) to 10 (certain), and write it on paper before anything else.
 10. Leave the measured-beats box empty. You fill it in after session four.
 11. Repeat steps 7 to 10 for the next two windows.
-12. Time-estimation control: run the three windows once more and count seconds, not beats, from start tone to stop tone. Write those three numbers on paper. Enter nothing in the heartbeat boxes, or delete that run afterwards, so seconds are never stored as beats.
+12. Time-estimation control: press **Start the time-estimation control** in the tool. It runs the three windows again, and you count seconds, not beats, from start tone to stop tone. The tool keeps these counts apart from your heartbeat counts, so seconds are never stored as beats. On paper, write the three numbers instead.
 13. Stop the recorder's log without looking at it. Note the date.
 
 ### After session four (about 20 minutes, once)

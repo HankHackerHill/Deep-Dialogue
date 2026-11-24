@@ -78,7 +78,10 @@ protocol:
       primary: true
       how: self-report
       scale: number from 0 to 1
-      definition: The share of the day's eight pings at which he marked his mind as on the task of the focus block.
+      definition: >-
+        The share of the day's answered pings at which he marked his mind as on the task of the focus
+        block. Missed pings are counted and reported beside it, and a day with fewer than six answered
+        pings is flagged.
     - id: mood_mean
       primary: false
       how: self-report

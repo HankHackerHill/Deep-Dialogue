@@ -89,3 +89,11 @@ def test_new_cards_do_not_touch_live_ids():
         if c["_file"].endswith("/new_cards.py"):
             n = int(c["id"][1:])
             assert n > content.LIVE_CARD_MAX[c["id"][0]], c["id"]
+
+
+def test_track_checker_catches_a_claim_id_that_does_not_exist():
+    good = {"id": "T1", "n": 1, "claims": [{"id": "T1-C1", "text": "x", "label": "speculative", "level": "mind"}],
+            "levels": {"human": {"mind": "Known [T1-C1]."}}, "_file": "tracks/T01-x.yaml"}
+    bad = dict(good, rhyme="As the note says (established, T1-C9), and so on.")
+    assert not any("T1-C9" in p for p in content.check_tracks([good], set(), set(), set()))
+    assert any("T1-C9" in p for p in content.check_tracks([bad], set(), set(), set()))

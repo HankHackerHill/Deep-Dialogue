@@ -353,6 +353,7 @@ def check_experiments(exps, prompt_ids, kit_files):
 
 def check_tracks(tracks, ref_keys, experiment_ids, kit_files):
     out = []
+    all_claim_ids = {c.get("id") for t in tracks for c in (t.get("claims") or [])}
     if tracks and [t.get("n") for t in tracks] != list(range(1, len(tracks) + 1)):
         out.append(f"tracks: numbers must run 1..{len(tracks)} in file order")
     for t in tracks:
@@ -384,11 +385,13 @@ def check_tracks(tracks, ref_keys, experiment_ids, kit_files):
             for r in refs:
                 if r not in ref_keys:
                     out.append(f"{cw}: unknown reference {r}")
-        # every claim id cited in the level text must exist
-        text = json.dumps(t.get("levels"), ensure_ascii=False)
-        for cid in re.findall(r"\[(T\d+-C\d+)\]", text):
-            if cid not in seen:
-                out.append(f"{w}: the levels text cites {cid}, which is not a claim")
+        # every claim id cited anywhere in the track, bracketed or not, must name a real claim
+        body = {k: v for k, v in t.items() if k not in ("claims", "_file")}
+        body["claim_notes"] = [c.get("note") for c in t.get("claims") or []]
+        text = json.dumps(body, ensure_ascii=False)
+        for cid in sorted(set(re.findall(r"\b(T\d+-C\d+)\b", text))):
+            if cid not in all_claim_ids:
+                out.append(f"{w}: the text cites {cid}, which is not a claim in any track")
         test = t.get("test") or {}
         if test.get("experiment") and test["experiment"] not in experiment_ids:
             out.append(f"{w}: test names unknown experiment {test['experiment']}")

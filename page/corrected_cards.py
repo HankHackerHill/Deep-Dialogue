@@ -143,7 +143,7 @@ CORRECTED_CARDS = [
          deep=["Before the first ping, write your rule for 'new', for example a thought you cannot remember having before this week, and keep it fixed.",
                "Set eight random pings a day for a week. At each, write the thought in a few words and mark it new or rerun by your rule.",
                "At the end of the week, count both.",
-               "Decide whether the line was evidence, interpretation or poetry for you."],
+               "Decide which label the line earns for you: established, contested, speculative or poetry."],
          ask="Someone claimed most human thoughts are reruns, not new. Argue for it, then against it, then design the simplest experiment I could run on myself this week to find out.",
          src="Killingsworth and Gilbert, 2010"),
     dict(id="m22",
