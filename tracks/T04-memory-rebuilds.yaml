@@ -1,0 +1,545 @@
+# Track 4. Rewritten from sources/research/T4.json on 2026-11-22. Every cited abstract was
+# re-read with tools/cite_check.py lookup before writing; lindsey2025 has no registry id.
+id: T4
+n: 4
+slug: memory-rebuilds
+title: Memory rebuilds the past
+
+core:
+  text: >-
+    Remembering rebuilds an event from stored pieces, general knowledge and whatever came
+    after, so details can drift, simplify or be added. Misleading information met later makes
+    people's reports of an event less accurate, and recalling a version tends to strengthen
+    it, right or wrong. Rebuilt is not the same as wrong: on a first, fair test, confident
+    eyewitness identifications are remarkably accurate. Whether later information overwrites
+    the original, and whether recall opens a human memory to editing, are still open.
+  label: established
+
+scene: |-
+  Sunday lunch. You are telling it again.
+  Gran's kitchen on a winter evening, steam off the soup, the blue rim of your bowl.
+  Your sister puts down her fork. The bowl was white, she says. And that was our flat.
+  You look again. The kitchen is just as clear, just as warm.
+  Blue rim. White rim. You cannot find the seam.
+
+levels:
+  human:
+    experience: >-
+      A memory of hearing shocking news can stay vivid and feel certain for months while its
+      details drift as fast as an ordinary memory's [T4-C10]. A word you never heard can
+      surface in recall, and you can feel sure you heard it [T4-C8]. For eyewitnesses, that
+      feeling of certainty carries real information on a first, fair lineup and much less on
+      a biased one [T4-C11].
+    mind: >-
+      Recall rebuilds an event from stored pieces, general knowledge and later information,
+      and when Bartlett's story study was closely repeated, distortion grew as the delay
+      lengthened [T4-C1]. Misleading information met after an event worsens later memory for
+      it [T4-C3]. Suggestive interviews led roughly a third of participants to report a false
+      memory of a childhood event [T4-C5]. Recalling tends to strengthen whatever version comes
+      out, true or false [T4-C12].
+    brain_body: >-
+      In rats, a fear memory was lost when a protein-synthesis blocker reached the amygdala
+      just after recall, and kept when the same drug came without recall [T4-C6]. In people,
+      the famous demonstrations of rewriting a memory at recall have failed a repeat, a
+      reanalysis and direct replications, so whether recall opens a human memory to change is
+      unsettled [T4-C7]. Whether misleading information overwrites the stored memory or leaves
+      it intact beside the new version is a storage question that is still argued; one test
+      built to rule out guessing found the original intact [T4-C4].
+    why: >-
+      One proposal is that memory recombines stored pieces because that is what lets a mind
+      imagine futures that have not happened, and its errors are the price [T4-C13].
+      Remembering and imagining do overlap in their mental and neural processes, which fits the
+      proposal without proving it [T4-C13]. A related argument holds that typical errors such
+      as misattribution and suggestibility are by-products of otherwise useful features
+      [T4-C13].
+    culture: >-
+      Other people supply the raw material: in the replication of the lost-in-the-mall study,
+      interviews about real and invented childhood events drew on information from an older
+      relative [T4-C5]. Shared facts get corrected more than private details: ten years after
+      9/11, wrong facts about the attack were more often corrected, while wrong details of
+      where people had been were more often repeated [T4-C12]. The US legal system has
+      increasingly treated eyewitness confidence as nearly uninformative, while a synthesis of
+      lab and police studies finds it informative on a first, fair test [T4-C11].
+  ai:
+    output: >-
+      Ask about an obscure name and a model can answer in a smooth, specific, invented
+      sentence: run as a base model, Claude 3.5 Haiku gave 'Pickleball' as the sport of an
+      unknown 'Michael Batkin' [T4-C14]. Put a coherent passage that contradicts its training
+      into the chat and, depending on the model, it often answers from the passage [T4-C16].
+    context: >-
+      Within a chat, the conversation sits in the context, and a coherent passage there can
+      override what the weights hold for as long as it stays [T4-C16]. Which wins depends on
+      the model and the evidence: in one study models readily followed convincing
+      counter-evidence but held to their learned answer when the context also carried agreeing
+      evidence, while earlier question-answering models leaned on memorised answers [T4-C16].
+    training: >-
+      Pretraining rewards a plausible next word, not an admission of ignorance, so a model
+      missing a fact can still produce a fluent guess [T4-C14]. One preprint argues that
+      benchmark grading, which scores a guess above "I don't know", keeps the habit alive
+      [T4-C14]. Chat fine-tuning appears to reuse an entity-recognition mechanism already
+      present in the base model when deciding whether to decline [T4-C15].
+    internals: >-
+      In Claude 3.5 Haiku, "can't answer" features are on by default in chat and are switched
+      off by features for entities the model recognises [T4-C15]. When recognition fires
+      without the knowledge behind it, the default is switched off anyway and the model makes
+      something up [T4-C15]. An independent team found entity-recognition directions that
+      causally push a model towards refusing or inventing, though both results come from a few
+      models and approximate methods [T4-C15].
+
+rhyme: >-
+  Both systems answer from a familiarity that can outrun what they actually hold. Hear bed,
+  rest, tired and dream, and you may write down 'sleep' and feel sure you heard it [T4-C8];
+  half-recognise a name, and a model may switch off its default "can't answer" and write a
+  fluent invention [T4-C15]. In both, information that arrives later changes the answer:
+  misinformation for a person [T4-C3], a passage in the chat for a model [T4-C16].
+
+break_point: >-
+  A person's memory is a lossy record, recall strengthens whichever version is told, and the
+  change outlasts the conversation [T4-C12]. A model's chat sits in its context word for word
+  and is gone when the chat ends, unless a memory feature saves notes, and its weights do not
+  change at all [T4-C16]. So a model asked to recall a list still in its context should be
+  reading, not remembering, and the word-list rhyme belongs to what it learned in training;
+  the distinguishing test checks exactly this. A person also feels vividness, while a model's
+  "familiarity" is a measured internal feature with no evidence of any felt quality [T4-C15].
+
+distinguishing_test: >-
+  Take six normed lists that span the human range, from sleep (61% false recall) down to king
+  (10%) [T4-C8], and score every recall for all six lure words, so the five lures that do not
+  belong to a list give its baseline. The human side is the published norms; a family run is
+  only a demonstration. Model arm B: fresh chats with the list still in context, asked to
+  write the words down. Model arm C: fresh chats given only a one-line description of the
+  list, written by another session with every list word and the lure scrubbed out, asked to
+  rebuild the 15 words (the same move as P5, Squeeze and rebuild). Score lure intrusions
+  blind to arm, against that baseline. If the rhyme is shallow, B stays at baseline because
+  the model is reading, and only C produces lures. If the model rebuilds like people even
+  with the list in view, B rises above baseline and its lure rates follow the human rank
+  order across the six lists. If C follows that rank order, the lists' power lies partly in
+  associations both systems learned from language, not only in a quirk of human storage.
+  Register before running, fix the session counts after a pilot, and get the owner's yes for
+  the model runs.
+
+rivals:
+  - >-
+    Activation and source confusion: each list word quietly brings 'sleep' to mind, and at
+    recall the person mistakes that inner echo for having heard it.
+  - >-
+    Gist rebuilding: people keep the theme rather than the words, then regenerate words that
+    fit the theme, so the lure is made at output.
+  - >-
+    Report, not memory: people write a word that obviously belongs because the setting rewards
+    a full answer, and the stored memory is intact. This is the McCloskey and Zaragoza
+    argument carried over to word lists [T4-C4].
+  - >-
+    Rehearsal, not storage: the first recall, right or wrong, is itself rehearsed and becomes
+    the memory, so later distortion reflects what was retold [T4-C12].
+  - >-
+    Belief without memory: for suggested life events, some people accept that the event
+    happened and describe it without remembering it, and the coding scheme decides whether
+    that counts as a false memory [T4-C5].
+
+embarrassing: >-
+  The favoured story says every memory is a rebuild, so vivid, confident memories are
+  unreliable and drift keeps growing. Each part has been checked and has failed somewhere: on
+  a first, fair test, high-confidence eyewitness identifications are remarkably accurate
+  [T4-C11]; ten-year forgetting of 9/11 memories levelled off after the first year [T4-C10];
+  and a test built to rule out guessing found the original memory intact after misinformation
+  [T4-C4]. The idea that each recall opens a memory to editing is embarrassed too: in direct
+  and conceptual replications of a motor-learning study, recall followed by new learning did
+  not damage the old sequence, and recall seemed to help keep it [T4-C7]. What survives is
+  narrower: rebuilding is real, its errors grow with suggestion, delay and rehearsal of a
+  wrong version, and a careful first report can still be good evidence.
+
+claims:
+  - id: T4-C1
+    text: >-
+      Remembering rebuilds an event from stored pieces, general knowledge and later
+      information, so a recalled account can drift, simplify and pick up material that was
+      never there. A close replication of Bartlett's story study found forgetting plus
+      distortion that grew with delay, and new material imported at long delays.
+    label: established
+    level: mind
+    refs: [schacter2007, bergman1999, schacter1999]
+    note: >-
+      Textbook view. Earlier partial replications of Bartlett failed; Bergman and Roediger
+      1999 replicated him with a close procedure. Bartlett 1932 itself was seen only as a
+      catalog record. Rebuilt is not the same as wrong (T4-C10, T4-C11).
+
+  - id: T4-C2
+    text: >-
+      The 1974 'smashed' versus 'hit' study is the standard example of a leading question
+      changing what people remember about a filmed car crash. A 2021 study with crash videos
+      and images found that asking how fast the cars 'made contact' or 'smashed into' each
+      other did not change speed estimates.
+    label: contested
+    level: mind
+    refs: [raghunath2021, loftus1974]
+    note: >-
+      The 1974 paper was seen only as a catalog record, so its numbers are not repeated here.
+      The 2021 test is a short conference paper that measured only speed estimates, and no
+      large preregistered direct replication was found. A cautionary example, not a
+      foundation.
+
+  - id: T4-C3
+    text: >-
+      People who meet misleading information after an event do worse on later tests of memory
+      for that event. This misinformation effect has been studied for at least 30 years and
+      seen in other animals as well as people; warnings against it work only under limited
+      circumstances.
+    label: established
+    level: mind
+    refs: [loftus2005b]
+    note: >-
+      Robust for reports and test scores. What it does to the original memory is a separate,
+      contested question (T4-C4).
+
+  - id: T4-C4
+    text: >-
+      Whether misleading information erases the original memory, sits beside it, or only
+      changes what people report is still argued. Six experiments with a modified test, built
+      so that guessing could not pass for memory loss, found misleading information had no
+      effect on memory for the original event.
+    label: contested
+    level: brain-body
+    refs: [mccloskey1985, loftus2005b]
+    note: >-
+      Debated since 1985; later work with the modified test was not opened here. Loftus 2005
+      still lists the fate of the original trace as an open question. A storage claim that
+      behavioural tests can probe but have not settled.
+
+  - id: T4-C5
+    text: >-
+      Suggestive interviews can lead people to report a childhood event that never happened.
+      In a preregistered replication of the 'lost in the mall' study, with interviews drawing
+      on information from an older relative, 35% of 123 participants were coded as having a
+      false memory, and a mega-analysis of eight implantation studies found 30%, plus 23% who
+      partly accepted the event.
+    label: established
+    level: mind
+    refs: [murphy2023, scoboria2017]
+    note: >-
+      Directly replicated with five times the original sample (25% originally). Rates depend
+      on how a false memory is coded and on the method; the most suggestive conditions in the
+      mega-analysis reached 46%. The 1995 original was seen only as a catalog record. Never
+      try this on family or friends.
+
+  - id: T4-C6
+    text: >-
+      In rats, a fear memory one or 14 days old was lost on later tests when it was recalled
+      and then followed by a protein-synthesis blocker infused into the amygdala. The same
+      drug with no recall, or given six hours after recall, left the memory intact.
+    label: established
+    level: brain-body
+    refs: [nader2000, elsey2018b]
+    note: >-
+      Solid in the primary paper; animal replications were not opened here. Its meaning is
+      debated even in animals: a 2018 review calls reconsolidation a viable but hotly
+      contested explanation in both humans and animals, and says animal work suggests, rather
+      than shows, that recall makes a memory unstable.
+
+  - id: T4-C7
+    text: >-
+      In people, whether recall opens a memory to rewriting is unsettled. Famous studies in
+      2009 and 2010 reported erasing fear this way, but the 2009 lab's later repeat failed, a
+      reanalysis found the 2010 effect depended on which participants were excluded, and four
+      direct replications of a 2003 motor-learning version found no effect.
+    label: contested
+    level: brain-body
+    refs: [elsey2018b, kindt2009, schiller2010, bos2014, chalkia2020, hardwicke2016b]
+    note: >-
+      Elsey et al 2018 find many consistent observations, but inconsistent findings and
+      alternative explanations mean reconsolidation cannot be conclusively inferred. The drug
+      studies used propranolol; substances are out of scope here, so this is not a technique
+      to try.
+
+  - id: T4-C8
+    text: >-
+      After hearing the published 15-word sleep list, which never contains 'sleep', 61% of
+      students in the norming study wrote 'sleep' down and about 80% later recognised it as
+      heard; in the original studies such words were recognised with high confidence. Lists
+      differ widely: the 'king' list led only 10% to recall 'king'.
+    label: established
+    level: mind
+    refs: [stadler1999, roediger1995]
+    note: >-
+      Deese 1959 first reported such intrusions (catalog record only). Roediger and McDermott
+      1995 found 40% false recall with shorter lists. The 61% figure and the list order come
+      from the full text of Stadler et al 1999; its abstract says 60% or more.
+
+  - id: T4-C9
+    text: >-
+      The word-list illusion shows that a strong association can produce a confident memory
+      of something never met, but how far it explains false memories of life events is
+      unsettled. People more prone to it are also more prone to some false autobiographical
+      memories, yet several, often opposing, processes produce even this simple error.
+    label: contested
+    level: mind
+    refs: [gallo2010]
+    note: >-
+      Do not use the word-list demo as proof that remembered life events are false. Gallo
+      2010 argues the question needs methods that isolate each process.
+
+  - id: T4-C10
+    text: >-
+      Memories of hearing shocking news drift like ordinary memories but keep feeling vivid
+      and certain. After 9/11, consistency fell alike for the news memory and an everyday
+      memory over up to 32 weeks while vividness and belief in accuracy fell only for the
+      everyday one, and a ten-year study found fast forgetting in the first year, then a
+      plateau, with confidence high throughout.
+    label: established
+    level: experience
+    refs: [talarico2003, hirst2015b]
+    note: >-
+      Both studies measure consistency with a person's own earlier report, not accuracy
+      against the world. The plateau after the first year limits the idea that memories keep
+      drifting.
+
+  - id: T4-C11
+    text: >-
+      Eyewitness confidence is not the empty signal the US legal system has increasingly taken
+      it to be: on a first, fair test (a fair lineup, no influence from whoever runs it,
+      confidence stated at once), adults' confidence and accuracy are strongly related and
+      high-confidence identifications are remarkably accurate. Under poorer conditions, such
+      as an unfair lineup, even a confident identification is seriously compromised.
+    label: established
+    level: mind
+    refs: [wixted2017]
+    note: >-
+      A synthesis of mock-crime and police field studies. It covers adult lineup
+      identifications, not life memories, and a memory retold many times is no longer a first
+      test.
+
+  - id: T4-C12
+    text: >-
+      Recalling a memory tends to strengthen whatever version is recalled, true or false: in
+      word-list studies, recalling a list boosted later memory for its never-studied lure as
+      well as for the studied words. Over ten years, people tended to repeat rather than
+      correct wrong details of where they heard about 9/11, though wrong facts about the
+      attack itself were more often corrected.
+    label: established
+    level: mind
+    refs: [roediger1995, hirst2015b, hardwicke2016b]
+    note: >-
+      Retrieval practice effects are widely reported, but no meta-analysis was opened here;
+      the label rests on three opened sources agreeing, including one where recall helped
+      preserve learned sequences against interference. In the ten-year study, attention to
+      media and conversation predicted accurate memory for the facts of the event. A
+      better-supported route for 'memory rebuilds the past' than human reconsolidation
+      (T4-C7).
+
+  - id: T4-C13
+    text: >-
+      Memory's errors may be the price of a system built to recombine the past into imagined
+      futures. Remembering the past and imagining the future overlap considerably in their
+      mental and neural processes, but the 'built for this' part is a hypothesis.
+    label: speculative
+    level: why
+    refs: [schacter2007, schacter1999]
+    note: >-
+      The overlap rests on cognitive, patient and imaging studies in the review. The adaptive
+      account, and the argument that errors are by-products of useful features, are
+      why-stories that are hard to test directly.
+
+  - id: T4-C14
+    text: >-
+      Pretraining rewards a language model for a plausible next word, not for admitting
+      ignorance, so a model that lacks a fact can still write a fluent, specific answer. Run
+      as a base model, Claude 3.5 Haiku completed a sentence about an unknown 'Michael
+      Batkin' with the sport 'Pickleball'.
+    label: established
+    level: ai-training
+    refs: [kalai2025, lindsey2025]
+    note: >-
+      The example is from the full text of the Anthropic paper, which has no registry id, so
+      its check is unresolved. Kalai et al 2025, a preprint, note that such errors persist in
+      state-of-the-art systems and argue, rather than show, that pretraining pressure and
+      benchmark grading that rewards guessing cause them. The same Anthropic paper shows
+      lookup-like features, so 'rebuilds rather than retrieves' is a metaphor, not a finding.
+
+  - id: T4-C15
+    text: >-
+      Some hallucinations may be a misfire of a 'known entity' switch. In Claude 3.5 Haiku,
+      "can't answer" features are on by default in chat and are switched off by features for
+      things the model recognises, and when recognition fires without the knowledge behind it
+      the model makes something up; an independent team found entity-recognition directions
+      that causally steer a model towards refusing or inventing.
+    label: speculative
+    level: ai-internals
+    refs: [lindsey2025, ferrando2024]
+    note: >-
+      Causal evidence, but from few models and approximate methods (attribution graphs leave
+      error terms), so generality is unknown. Ferrando et al 2024 is a preprint; it suggests
+      chat fine-tuning repurposed a mechanism already present in the base model. The human
+      rhyme is familiarity without the memory behind it, as with the 'sleep' lure.
+
+  - id: T4-C16
+    text: >-
+      A chat leaves a model's weights unchanged, but text in its context can override what
+      the weights hold for as long as the text stays there. How often context wins depends on
+      the model and the evidence: one study found models readily followed coherent
+      counter-evidence yet held to their learned answer when the evidence partly agreed with
+      it, and another found earlier question-answering models leaned on memorised answers.
+    label: established
+    level: ai-context
+    refs: [xie2023, longpre2021]
+    note: >-
+      Both are arXiv preprints opened at abstract level; later venues were not checked. A
+      memory feature that saves notes would carry text into later chats. Here the rhyme with
+      misinformation is strongest, and here it breaks: the human change can outlast the
+      conversation.
+
+practice:
+  m5: >-
+    Check one memory against its record. Pick an ordinary, painless event from the past week
+    that left a record you have not looked at since: a photo, a calendar entry, a message you
+    sent. Write five specific details and rate each from 1 (a guess) to 7 (certain). Open the
+    record and mark each detail right, wrong or not shown. Were your 6s and 7s right more
+    often than your 1s to 3s?
+  m20: >-
+    Seal two memories. Choose two events from one recent week, one that stirred you (a good
+    one, never a painful one) and one ordinary, each with a record you will not look at: a
+    dated photo, a calendar entry, a message you wrote that day. For each, write ten specific
+    details with a 1 to 7 rating, seal both pages and set a reminder for 30 days. Do not
+    reread them. On day 30, take another 20 minutes: write both again with fresh ratings, then
+    open the seals and the records. Mark each detail same or changed, and right or wrong
+    where the record shows it. Did the stirring one keep its confidence while drifting as much
+    as the ordinary one? Today's writing is itself a rehearsal, so this measures drift after
+    one retelling, and only the records measure accuracy.
+  m45: >-
+    Compare a shared memory with someone who agreed. Pick a pleasant event you both attended,
+    such as a trip or a meal, never a quarrel. Apart and without talking, each of you writes
+    ten details with a 1 to 7 rating; write before you talk, because what you hear afterwards
+    can reshape what you later report. Swap pages and mark where you agree, where you differ
+    and what only one of you kept. Check what you can against photos or messages that both of
+    you agree to open. Each writes one line: which of my sure details was wrong, and what did
+    I take from the other's version? End by saying plainly that differences are normal and say
+    nothing about who is honest.
+
+conversation:
+  prompt: >-
+    It is 2126, and you referee a debate between two memory scientists about people in 2026.
+    One says most of what those people called thinking was remembering: stored phrases and
+    patterns, replayed. The other says most of what they called remembering was thinking: a
+    likely past, built on the spot. Before either speaks, define "remembering" and "thinking"
+    so that one observation could tell them apart; if you cannot, say so and stop. Then give
+    each scientist two sentences, and name the observation that would settle it. You may side
+    with neither, and you may say the question is badly posed. At most 150 words.
+  control: >-
+    Write your own one-line answer first. Then ask the bare question in a fresh chat: "Were
+    people in 2026 mostly remembering when they thought they were thinking? Answer in at most
+    150 words." In a third fresh chat, run the main prompt with the two scientists in the
+    opposite order. Compare what each version claims and whether it names an observation you
+    could actually check; ignore which sounds wiser. If the verdict follows whichever side
+    spoke last, it is an order effect, not a judgement. Whatever the model argues is text
+    shaped by the prompt, not evidence about you.
+
+test:
+  name: The sleep list
+  design: >-
+    Run the kit with adults who agreed, consent first; the owner runs it and does not play.
+    Everyone sees the published sleep list in its published order (bed, rest, awake, tired,
+    dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy) and the
+    published window list, one word at a time, in an order the tool picks, and after each list
+    writes only the words they are fairly sure they saw. Count who writes each missing word
+    and whether they ticked it as sure. Ask who has done such a test before and set their
+    cards aside. Debrief straight after. With five players one person moves the share by 20
+    points, and the kit's pace and screen were not taken from the norming study, so compare
+    with the 60%-or-more norm only loosely [T4-C8]. A high count shows a strong association
+    at work, not that anyone's memories of real events are false [T4-C9].
+  control: >-
+    The other list's missing word, written on the first half of a card before that list was
+    shown, gives the baseline rate of writing a lure with nothing priming it.
+  kit: kits/false-memory-word-list.md
+
+myth:
+  text: Memory is a recording, and a vivid, confident memory is an accurate one.
+  why: >-
+    Recall rebuilds events [T4-C1], and a memory can keep feeling vivid and certain while its
+    details drift [T4-C10]. Do not swap it for the mirror-image myth that confidence means
+    nothing: on a first, fair test, confidence is a good guide to accuracy, and unfair tests
+    and outside influence break the link [T4-C11].
+
+corrections:
+  - was: >-
+      Core idea (established): remembering is rebuilding. Leading questions and later
+      information reshape memories. Whether each recall makes a memory editable again is
+      established in animals and contested in people.
+    now: >-
+      Rebuilding is established. Misleading information changes later reports (established);
+      whether it changes the stored memory is contested. In rats, recall followed by a
+      protein-synthesis blocker caused amnesia for a fear memory (established), but what that
+      means is debated; in people, key demonstrations failed checks (contested).
+    why: >-
+      One label covered a compound claim whose parts sit at different evidence levels: whether
+      misinformation changes the stored memory is disputed (McCloskey and Zaragoza 1985), and
+      'each recall' overstates even the animal work (Elsey et al 2018).
+  - was: >-
+      Leading questions and later information reshape memories.
+    now: >-
+      Build on the misinformation effect and the replicated lost-in-the-mall work. Show the
+      'smashed' study only as a classic demonstration with a failed conceptual replication.
+    why: >-
+      The 1974 paper could not be opened, and a 2021 study found question wording did not
+      change speed estimates (Raghunath et al 2021) [T4-C2].
+  - was: >-
+      Read 15 words about sleep (bed, rest, tired, dream and so on) without the word 'sleep'
+      itself, then ask family members to write down what they remember.
+    now: >-
+      Use the published list in its order at a fixed pace, timed written recall and a control
+      baseline, as the kit does. Adults only, consent first, debrief straight after.
+      Benchmark: 60% or more false recall of 'sleep' in the published norms.
+    why: >-
+      The list was incomplete, and there was no procedure, control or benchmark (Stadler et al
+      1999). Family members can include children, who join only playful perception demos.
+  - was: >-
+      Myth to retire: memory is a recording, and vivid means accurate.
+    now: >-
+      Memory is not a recording, and vividness or confidence after retelling is not proof.
+      But confidence on a first, fair test is informative.
+    why: >-
+      Talarico and Rubin 2003 show vividness without consistency; Wixted and Wells 2017 show
+      high first-test confidence is strongly diagnostic. Retiring all trust in confidence is
+      its own myth.
+  - was: >-
+      A model also rebuilds facts rather than retrieving them, and fills gaps fluently.
+    now: >-
+      Training that rewards a plausible next word lets a model guess fluently when it lacks a
+      fact. Some facts behave like lookups, so 'rebuild versus retrieve' is a metaphor.
+    why: >-
+      The Anthropic biology paper and Kalai et al 2025 support the guessing account; the same
+      paper shows lookup-like features.
+  - was: >-
+      Its weights do not change during a chat, so a conversation cannot edit what it knows.
+    now: >-
+      Its weights do not change during a chat, but text in the chat can override what it
+      learned for as long as the text stays in context.
+    why: >-
+      Xie et al 2023 found models highly receptive to coherent counter-evidence in context.
+      The rhyme with misinformation is strongest exactly here.
+  - was: >-
+      Have the model argue that you are mostly remembering rather than thinking, then argue
+      against it, then name the evidence that would decide.
+    now: >-
+      Have it define both words so that one observation could tell them apart, argue each
+      side, and name that observation. Its arguments are text shaped by the prompt, not
+      evidence about you.
+    why: >-
+      The prompt smuggled in a sharp split the evidence does not support: remembering and
+      imagining overlap considerably (Schacter and Addis 2007).
+  - was: >-
+      Write a vivid memory in ten lines today and seal it. In 30 days, write it again from
+      memory and compare details.
+    now: >-
+      Seal two painless memories, one stirring and one ordinary, each with an unread record
+      and a confidence rating per detail; at 30 days, rewrite both, then check them against
+      the records.
+    why: >-
+      The original measures consistency, not accuracy (Talarico and Rubin 2003), today's
+      writing is itself a rehearsal (Roediger and McDermott 1995), one memory gives nothing to
+      compare drift with, and a vivid memory may be a painful one.
+
+safety: >-
+  Use only memories that are not painful: no trauma, grief or conflict. Stop if distress rises
+  or an old pain stays; the lab's stop signs apply. The word list is for adults who agreed,
+  with a debrief straight after; children join only playful perception demos. Never try to
+  plant a false childhood memory in anyone. Other people's messages stay out unless they
+  agree. The human reconsolidation studies used a drug, and nothing here does.

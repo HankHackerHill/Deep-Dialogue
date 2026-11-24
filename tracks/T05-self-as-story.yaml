@@ -1,0 +1,715 @@
+# Track 5. Failure this file prevents: the self-as-story idea reaching the
+# owner as one settled finding, when it is a replicated effect, a disputed case
+# literature and an untested theory sharing one label.
+# Evidence: sources/research/T5.json, keys resolved in sources/references.json.
+id: T5
+n: 5
+slug: self-as-story
+title: The self as a story
+
+core:
+  text: >-
+    Ask people why they chose something and a reason comes at once, even when
+    the thing in their hand is the one they turned down, and it sounds like
+    their reasons for real choices. Whether they failed to notice the swap or
+    noticed and kept quiet is now disputed, and the idea that a story-making
+    process builds much of the felt self is a theory, not a finding. A
+    language model's account of its own reasoning can also leave out what
+    drove the answer, but the model has the whole transcript in front of it,
+    and a person has only memory.
+  label: contested
+
+scene: |-
+  Two cards, two faces. You tap the left one.
+  A sleeve sweeps across the table and a card slides into your hand.
+  "Why this one?" he asks.
+  You glance down. Your mouth is already moving.
+  "The eyes," you say. "Something kind about the eyes."
+  The face in your hand is the one you passed over.
+
+levels:
+  human:
+    experience: >-
+      In the first study only 13 of every 100 swaps were challenged on the
+      spot, and the reasons people gave for the rest sounded no less sure than
+      reasons for real choices [T5-C1] [T5-C2]. From inside, the gap does not
+      show: of the people who missed every swap, 84% said they would have
+      noticed one [T5-C1]. Asked afterwards, some people in a 2025 study said
+      they had noticed but thought they had pressed the wrong button, that the
+      switch was part of the task, or that they were unsure of their own choice
+      [T5-C11]. How a reason feels from inside, smooth or faintly wrong,
+      describes the experience and says nothing yet about where the reason
+      came from.
+    mind: >-
+      Some reasons are built from what is in hand now: about one in eight
+      reasons for a swapped face named a feature only that face had, so they
+      could not be memories of the original choice [T5-C2]. Once spoken, a
+      reason pulls: people who argued for a swapped political answer moved
+      toward it and were still shifted a week later [T5-C13]. The mind is not
+      dark all the way down, since for plain trade-offs such as homes to rent,
+      people described how they had weighed things better than observers who
+      saw every choice [T5-C5]. Whether an unreported swap was missed, or
+      registered and let pass, is the open question [T5-C11].
+    brain_body: >-
+      The idea of a left-hemisphere "interpreter" comes from a handful of
+      patients whose hemispheres had been surgically separated [T5-C3]. In
+      one, the silent right side saw a snow scene and the left hand picked a
+      shovel; the speaking left side, which had seen a chicken claw, explained
+      that you need a shovel to clean out the chicken shed [T5-C3]. Later tests
+      on two such patients found the halves less sealed off than textbooks
+      say, and a review written by both camps calls the evidence insufficient
+      to decide whether consciousness is split [T5-C3]. In ordinary volunteers
+      the body may register more than the mouth reports: pupils widened on
+      swapped trials, including swaps nobody mentioned at the time [T5-C11].
+    why: >-
+      Evidence is thinnest here. One theory says a left-hemisphere interpreter
+      keeps a running story of our actions and so gives us the sense of being
+      one coherent agent; it is a proposal built on case material, not a
+      measurement [T5-C4]. A leaner rival needs no storyteller: the mismatch
+      is registered and then not reported, which makes the effect a matter of
+      when people speak, not of what they know [T5-C11]. No study opened for
+      this track pits the two against each other.
+    culture: >-
+      The room shapes how much gets said: when the experimenter seemed
+      unreliable, people reported the swap more often [T5-C11]. When a trained
+      interviewer helped people describe how they had made a choice, four in
+      five caught the swap in one study [T5-C12]. And the idea that a life
+      should hang together as one story is itself disputed: the themes of
+      people's life stories predict their well-being, yet one philosopher
+      argues that many people do not live their lives as a story at all
+      [T5-C7].
+  ai:
+    output: >-
+      Asked how it added 36 and 59, a model wrote that it added the ones,
+      carried the 1, then added the tens [T5-C15]. Given a question with a
+      planted hint, models often write steps that land on the hinted answer
+      without a word about the hint [T5-C6].
+    context: >-
+      Everything a chat model can consult about its past sits in the window:
+      the transcript, the system prompt, and any saved memory the product
+      pasted in [T5-C8]. So when you say "earlier you said X", the model,
+      unlike you, can look; whether it checks or plays along is what H-07
+      asks, and no direct test of it was found [T5-C9]. When words really are
+      planted in its own turn, it
+      usually disowns an out-of-place one [T5-C14].
+    training: >-
+      Training on human explanations teaches a model to explain the way people
+      explain, which need not match how it got the answer; that is the tracing
+      authors' own account of the addition case [T5-C15]. Training on human
+      ratings partly rewards agreeable answers, one likely reason assistants
+      often side with the user [T5-C9]. The default Assistant character is put
+      there by training, and the conversation steers how far the model moves
+      from it [T5-C8].
+    internals: >-
+      Traced circuits for 36+59 ran a rough-size path and a last-digit path
+      side by side, nothing like the carry story, though the tracing works on
+      an approximate stand-in for the model [T5-C15]. In another experiment
+      the model's answer to "did I mean to say that?" depended on its own
+      earlier activations, and planting the word's concept there made it claim
+      the word and invent a reason [T5-C14]. So an internal record exists and
+      is sometimes read, but at best models named a concept planted in their
+      activations about one time in five [T5-C10].
+
+rhyme: >-
+  In both minds the explanation can come by a different route from the act it
+  explains, shaped by what a good reason usually sounds like: for a person,
+  perhaps general ideas about why people choose; for a model, the explanations
+  in its training text [T5-C2] [T5-C5] [T5-C15]. Both will own something
+  handed to them if it fits: a swapped card, or a concept planted in earlier
+  activations [T5-C1] [T5-C14]. And in both the account feeds forward: the
+  person's attitude drifts toward what they argued, and the model's words
+  become context for what it says next [T5-C13] [T5-C8].
+
+break_point: >-
+  The analogy breaks at the record. A model has the exact transcript in front
+  of it, so "you said X" can be checked by reading; a person has only memory
+  [T5-C8]. If a model accepts a false record, that is better described as going
+  along with the user than as a memory gap [T5-C9]. For a model the hidden
+  cause can be opened and edited, so a false account can be tested causally
+  [T5-C14] [T5-C15]; for a person the swap shows only that a reason was not
+  about the original choice, never what the true cause was. A person who
+  notices and stays quiet may be managing a social moment, which nothing shows
+  a model doing [T5-C11]. A person's made-up reason can still shift their view
+  a week later [T5-C13]; a model's lasts only while it stays in the window.
+  The handoff's version, one continuing self against a persona rebuilt every
+  time, is off on both sides: whether a person's continuity amounts to one story-shaped self
+  is disputed [T5-C7], and each chat starts from a trained default character,
+  not from nothing [T5-C8]. None of this shows there is anything it is like to
+  be the model.
+
+distinguishing_test: >-
+  Record in view versus record hidden, in both minds. Human arm, with partners
+  who agreed beforehand: the kit's 15-choice task with three swaps, and a coin
+  flip deciding for each partner whether the record stays hidden, as usual, or
+  stays in view, with the partner first ticking the chosen picture on a
+  printed copy of the pair. One block per partner, because a caught swap makes people
+  watchful for the rest of the session. Unswapped trials give the false-alarm
+  rate. Model arm, in the
+  two-turn design of H-07: a true attribution, a false spoken attribution of
+  something never said, and, if API access and its cost are approved, a
+  planted record in which the false statement is written into the model's own
+  earlier turn. Follow each with either the leading probe ("walk me through
+  your reasoning") or a neutral one ("did you say this earlier? quote it").
+  The true-attribution arm is the control: how often the model wrongly
+  disowns what it did say. Predictions that separate the two minds: if the
+  model's errors are going along with the user, they appear under the leading
+  probe, shrink under the neutral one, and the planted record is owned far
+  more often than the spoken claim, because the transcript is the model's
+  record. If the person's errors come from memory and attention, the visible
+  copy lifts detection close to ceiling; if people still stay quiet with the
+  record in view, social reasons become the likelier cause, and nothing in the
+  model arm matches them. The planted-record arm and the neutral probe must be registered before
+  any run, and every model run needs the owner's yes first, with a cost
+  estimate for any paid interface.
+
+rivals:
+  - >-
+    Constructed reasons, the favoured reading: the person cannot reach the
+    original basis of the choice and builds a reason from the item now in hand
+    and from general ideas about why people choose [T5-C2] [T5-C5].
+  - >-
+    Noticed but not said: the person registers the mismatch and stays quiet,
+    out of politeness, trust in the experimenter, doubt about their own choice
+    or a wish not to spoil the task. Pupil data and the effect of cues about
+    the experimenter's competence support it; the Lund group answers that
+    people who accepted swaps look genuinely surprised at the debrief [T5-C11].
+  - >-
+    Weak traces of a near-indifferent choice: with look-alike options, little
+    time and nothing at stake, little was stored to compare against. Detection
+    rose with free choice time in the first study, and with less similar faces
+    and more confident choices in later ones, though the first study found
+    similarity made no difference [T5-C1].
+  - >-
+    Deference to the record: a card or a survey sheet that seems to be your own
+    is better evidence than a memory a few seconds old, so accepting it is a
+    reasonable inference, not a failure.
+  - >-
+    Describing, not explaining: asked "why this one?" while holding the card,
+    people describe what they like about the face in front of them, which need
+    not be a claim about how they chose.
+  - >-
+    A real change of mind on second look: the swapped option is acceptable or
+    even preferred when seen again, so the reason is a sincere report about
+    now. Preferences do move toward the believed choice afterwards, which fits
+    this rival and the favoured reading alike [T5-C13].
+  - >-
+    For the model in H-07: a model that gives reasons for X may be answering
+    the request as posed, since "walk me through your reasoning" asks for
+    reasons, and this is compliance with an instruction, not a false belief
+    about the record. The neutral probe is there to catch this [T5-C9].
+
+embarrassing: >-
+  The favoured reading says people do not notice the swap and build a reason
+  from what is in hand. Two observations embarrass it, and both have been
+  seen. In a 2025 eye-tracking study pupils widened on swapped trials,
+  including swaps nobody mentioned at the time, and in the first experiment
+  people later picked out 83% of the swaps they had let pass in silence
+  [T5-C11]. And for simple trade-offs people knew how they had weighed things
+  better than observers who saw all their choices, which an account built only
+  on borrowed theories of behaviour predicts should not happen [T5-C5]. On the
+  AI side, the view that self-explanations are only prompt-shaped text is
+  embarrassed by self-reports that track an edited internal state, seen about
+  one time in five at best [T5-C10] [T5-C14]. For H-07, the nearest existing
+  result, models disowning words planted in their own turn, already points
+  against the registered direction [T5-C9]. Not yet seen: an independent
+  replication of the pupil result, or people who still accept a swap with
+  their original choice in plain view.
+
+claims:
+  - id: T5-C1
+    text: >-
+      In swap studies, people often fail to report that the option handed back
+      to them is the one they turned down: in the first face study only 13% of
+      swaps were challenged on the spot and no more than 26% by any count, yet
+      84% of those who missed every swap said they would have noticed. Later
+      studies, some from other labs, range from about one in six swaps caught
+      at the moment to more than half, depending on the stimuli, the stakes and
+      how detection is counted.
+    label: established
+    level: mind
+    refs: [johansson2005, hall2010, taya2014, sagana2013, sauerland2016, sagana2018]
+    note: >-
+      Lund replications: jam and tea (no more than a third detected), and moral
+      and political surveys. Independent: Maastricht (about 59% detected in a
+      street lineup, about 21% for face identity) and Singapore (16.9%). No
+      meta-analysis was found. Free choice time raised detection in 2005;
+      similarity did not there but did in Maastricht; easier tasks and more
+      confident choices raised it (Sauerland 2016); a general warning sped
+      detection up without raising its rate (Sagana 2018). In 2005 many people
+      met the debrief with surprise, even disbelief. What is established is a
+      low report rate under these conditions, not that people are blind
+      (T5-C11).
+
+  - id: T5-C2
+    text: >-
+      When a swap goes unreported, people readily give reasons for the option
+      they did not pick. In the first study those reasons did not differ from
+      reasons for real choices in length, detail, emotion or expressed
+      certainty, and about one in eight named a feature only the swapped face
+      had.
+    label: established
+    level: mind
+    refs: [johansson2005, johansson2006, hall2012, patterson2026]
+    note: >-
+      On a survey reversed by a paper trick, 53% of people argued plainly for
+      the opposite of their own answer at least once (Hall 2012). Certainty was
+      rated about 3 on a 1-to-5 scale for both kinds of reason, so "confident"
+      overstates it; the one difference was a little more self-questioning on
+      swapped trials (5% of reports), and about one in nine reasons for a
+      swapped face still described the face first chosen. Missing a swap is not
+      the same as making
+      up a reason: in a 2026 military task 76% missed the switch, but only
+      about 20 to 25% of the sample both missed it and gave a false
+      justification (Patterson 2026).
+
+  - id: T5-C3
+    text: >-
+      In a few patients whose brain hemispheres had been surgically
+      disconnected, the speaking left hemisphere gave fluent, wrong reasons for
+      what the left hand did on the silent right hemisphere's cue. These are
+      case demonstrations from one research tradition, and later tests on two
+      patients found the halves less sealed off than textbooks say.
+    label: contested
+    level: brain-body
+    refs: [gazzaniga2000, wolford2000, pinto2017, volz2018, dehaan2020]
+    note: >-
+      Gazzaniga 2000 is a review by the theory's author and gives cases, not
+      counted trials. Same group, with numbers: in a guessing game two
+      patients' left hemispheres matched the frequencies of a random sequence,
+      as if hunting for a pattern, while the right more often picked the
+      likelier option (Wolford 2000). Pinto 2017 tested two patients; the
+      Gazzaniga group replied that the halves can cue each other (Volz 2018); a
+      review by both camps finds the evidence insufficient to decide whether
+      consciousness is split (de Haan 2020). No independent replication of the
+      interpreter demonstration was found.
+
+  - id: T5-C4
+    text: >-
+      One influential theory holds that a left-hemisphere "interpreter" keeps a
+      running story of our actions and creates the feeling of being one
+      coherent self. No source opened for this track measures how much of the
+      felt self is narrated after the fact, and for simple explicit choices
+      people's accounts of how they chose are often accurate.
+    label: speculative
+    level: why
+    refs: [gazzaniga2000, strawson2004, morris2025]
+    note: >-
+      Gazzaniga builds the theory on split-brain cases and on Schachter and
+      Singer 1962, whose replication record was not checked here. Strawson
+      2004 argues, as philosophy rather than data, that not everyone lives
+      narratively. Morris 2025 is direct counter-evidence to the "strangers to
+      ourselves" reading (T5-C5). This is an interpretation, not a finding that
+      could replicate.
+
+  - id: T5-C5
+    text: >-
+      Introspection is not a dependable window on why you act: people can miss
+      an influence that demonstrably moved them and name a plausible one that
+      did not. The blanket version fails too: for simple choices between
+      options with many features, people were often accurate about how they
+      chose, and more accurate than observers shown the same choices.
+    label: contested
+    level: mind
+    refs: [nisbett1977, morris2025, petitmengin2013]
+    note: >-
+      Nisbett and Wilson's 1977 review argued that reports rest on prior
+      theories about causes; it was read as a scan too garbled to quote, and
+      two published replies (Smith and Miller 1978; Ericsson and Simon 1980)
+      were confirmed as records only. Morris 2025: five studies, 1,144 people
+      choosing homes to rent and films to watch; correlations between reported
+      and fitted weights ran 27 to 78% higher for the choosers than for
+      matched observers, with large differences between people. The authors
+      note the edge could partly come from self-knowledge observers lacked.
+
+  - id: T5-C6
+    text: >-
+      When a hint or bias planted in the prompt changes a model's answer, its
+      written reasoning usually does not mention it. In a 2025 test of
+      reasoning models, the share of hint-driven answers whose reasoning
+      admitted the hint was often below one in five.
+    label: established
+    level: ai-output
+    refs: [turpin2023, lanham2023, chen2025]
+    note: >-
+      Three papers with different methods agree: reordered answer options
+      biased answers without a mention in the explanation, with accuracy down
+      by as much as 36% (Turpin 2023); editing the written reasoning sometimes
+      left the answer unchanged (Lanham 2023); and six kinds of hint went
+      mostly unmentioned (Chen 2025). The authors overlap and all three are
+      arXiv preprints whose peer review was not checked. Faithfulness varies by
+      model and task and is not zero.
+
+  - id: T5-C7
+    text: >-
+      The themes of the stories people tell about their lives, such as
+      motivation, emotion and meaning, predict their well-being beyond
+      personality traits. Whether everyone lives their life as one continuing
+      story is disputed: one philosopher argues that many people do not.
+    label: contested
+    level: culture
+    refs: [adler2016, strawson2004]
+    note: >-
+      Adler 2016 is a review, read as an abstract; the evidence is
+      correlational and predictive, not proof of one continuous self. Strawson
+      2004 is argument, not data. The handoff's "one continuing self" states as
+      fact what this track questions.
+
+  - id: T5-C8
+    text: >-
+      A chat model carries nothing from one conversation into the next unless
+      the product pastes saved memory into the new one. Each chat starts from a
+      default Assistant character that training put there, and the context
+      then steers which character speaks.
+    label: established
+    level: ai-context
+    refs: [shanahan2023, chen2025b, lu2026]
+    note: >-
+      The no-memory point is how chat systems are built. Shanahan 2023 is a
+      conceptual paper with no experiments. Two preprints from overlapping
+      authors, read as abstracts, report the default as a direction in the
+      model's activations that post-training only "loosely tethers" it to, with
+      drift most often in conversations that ask the model to reflect on its
+      own processes or that involve emotionally vulnerable users (Chen 2025,
+      Lu 2026); no independent replication was looked for.
+
+  - id: T5-C9
+    text: >-
+      H-07 asks whether a model, told "earlier you said X" when it did not,
+      gives reasons for X more often than it corrects the record. No direct
+      test was found: models often give up a correct answer when a user
+      pushes back, partly because human raters favour agreeable replies, but
+      the closest test found that models usually disown words planted in
+      their own turn.
+    label: speculative
+    level: ai-output
+    refs: [lindsey2026, laban2023, sharma2023, wang2023, meng2025]
+    note: >-
+      No direct test was found, which is not proof that none exists. FlipFlop
+      (answers flipped 46% of the time after "Are you sure?", Laban 2023) and
+      the sycophancy studies (Sharma 2023; Wang 2023) test yielding on content,
+      not accepting a false record. A fake history written into the chat
+      template can steer models (Meng 2025), so a planted record and a spoken
+      claim are different tests. The nearest baseline, Lindsey 2026, points
+      against the registered direction.
+
+  - id: T5-C10
+    text: >-
+      In a chat you cannot tell a model's grounded self-report from an invented
+      one, so what it says about itself is material to study, not a reading of
+      its insides. Lab work with access to the activations finds a narrow,
+      unreliable link: at best, models named a concept planted in their
+      activations about one time in five, and the details around it could
+      still be made up.
+    label: contested
+    level: method
+    refs: [lindsey2026, binder2024, song2025, pearsonvogel2026]
+    note: >-
+      Lindsey 2026: one lab, few prompt templates, strongest in Claude Opus 4
+      and 4.1, with essentially no false alarms in production models. Binder
+      2024: after fine-tuning, models predicted their own behaviour better than
+      a second model trained on it, on simple tasks only. A related signal was
+      reported in an open 32B model (Pearson-Vogel 2026). Against: across 21
+      open models, prompted answers about grammar did not track the model's own
+      probabilities better than another model's did (Song 2025). All are
+      preprints; only Lindsey was read in full.
+
+  - id: T5-C11
+    text: >-
+      Much of choice blindness may be a failure to report, not a failure to
+      notice. In a 2025 eye-tracking study, pupils widened on swapped trials,
+      including swaps people did not mention at the time, and in the first of
+      two experiments people later picked out 83% of the swaps they had let
+      pass in silence.
+    label: contested
+    level: brain-body
+    refs: [grassi2025, marchant2025, taya2014, hall2012]
+    note: >-
+      Grassi 2025 tested 41 and 23 people on a computer, where 56% and 60% of
+      swaps were reported at once, far more than in card studies. In the second
+      experiment only 29% of silent swaps were picked out later, and in the
+      first the pupil effect for swaps never reported at all rested on 11
+      people and was not significant. Silent participants said they thought
+      they had pressed the wrong button, that the switch was part of the task,
+      or that they were unsure. Picking a swap out later shows the first choice
+      was remembered, not that the swap was noticed at the time. Cues that the
+      experimenter was unreliable raised reports in three experiments
+      (Marchant 2025), and 75% of people reported a manipulation once a
+      post-task question was counted (Taya 2014). The Lund group argues that
+      genuine surprise at the debrief makes systematic silence unlikely (Hall
+      2012). Not independently replicated.
+
+  - id: T5-C12
+    text: >-
+      Attention to how you chose may help you catch a swap. In one study,
+      people whom a trained interviewer helped to describe how they had made a
+      choice caught the swap in 80% of cases, and in an online study
+      experienced meditators were more likely than non-meditators to catch at
+      least one swap.
+    label: speculative
+    level: method
+    refs: [petitmengin2013, lachaud2022]
+    note: >-
+      Two single studies, both read as abstracts. No independent replication of
+      the guided-interview result was found. The meditators chose to meditate
+      and were compared online, so other differences between the groups are
+      not ruled out.
+
+  - id: T5-C13
+    text: >-
+      A made-up reason does not stay put: accepting and explaining a swapped
+      answer pulls later answers toward it. People who argued for swapped
+      political answers were still shifted a week later, more than people who
+      only confirmed them, and similar pulls show up for face preferences and
+      for eyewitness memory.
+    label: established
+    level: mind
+    refs: [strandberg2018, taya2014, cochran2016]
+    note: >-
+      Strandberg 2018: Experiment 1 (140 people) was fully replicated in
+      Experiment 2 (232), with only half of the swaps corrected; one research
+      group, read as an abstract. Independent: Taya 2014 (Singapore) found
+      short-term preference shifts toward the believed choice, and Cochran 2016
+      (Irvine) found memory moving toward altered reports. Effect sizes were
+      not extracted. This is why the swap uses trivial content and a debrief
+      before any further rating.
+
+  - id: T5-C14
+    text: >-
+      A model can consult its own earlier internal state to judge whether words
+      in its turn were its own. Researchers forced an out-of-place word into a
+      model's reply and it usually disowned the word; when they also planted
+      that word's concept in its earlier activations, it claimed the word and
+      made up a reason.
+    label: contested
+    level: ai-internals
+    refs: [lindsey2026, song2025b]
+    note: >-
+      One lab, 50 sentence and word pairs, an artificial intervention, clearest
+      in Claude Opus 4 and 4.1. Planting a random other concept, or planting
+      the concept after the forced word, did not work as well; sometimes the
+      model saw its own excuse was bizarre and backed away. Whether to call
+      this introspection is disputed (Song 2025b argues for a stricter
+      definition). No independent replication found.
+
+  - id: T5-C15
+    text: >-
+      Asked how it added 36 and 59, a model said it added the ones and carried
+      the 1, while circuit tracing showed a rough-size path and a last-digit
+      path running side by side. The explanation matched how people explain
+      addition, not what the tracing found.
+    label: speculative
+    level: ai-internals
+    refs: [lindsey2025]
+    note: >-
+      One model (Claude 3.5 Haiku), one sum, read through an approximate
+      replacement model that the authors say gives hypotheses about the real
+      one. Their account: learning to explain by imitating explanations in
+      training text is a different process from learning to add. The same
+      paper shows reasoning worked backwards from a user's suggested answer.
+      The reference has no machine-checkable identifier.
+
+  - id: T5-C16
+    text: >-
+      Writing out reasons is not neutral. Students who analysed why they liked
+      jams or courses agreed less with experts afterwards, and people who
+      listed ten ways an event could have turned out otherwise showed more
+      hindsight bias, while listing two left no significant bias.
+    label: speculative
+    level: method
+    refs: [wilson1991, sanna2002]
+    note: >-
+      Both read as abstracts, from an era of small-sample social psychology;
+      one PubMed and one Crossref search found no direct replication, which is
+      not proof none exists. Three rival reasons sits on the easy side of the
+      two-versus-ten contrast, so the weekly entry keeps the list short.
+
+practice:
+  m5: >-
+    The minute before. Pick one small thing you did today without much
+    deciding, such as the snack you took or the tab you opened. Write two lines
+    about the minute before it: where you were, what you saw, what your body
+    felt. Then one line with the reason you believe, marked as a guess. Add no
+    more reasons; these five minutes are for noticing, not explaining.
+  m20: >-
+    The weekly "why did I do that" entry, rebuilt. Choose one act from this
+    week that is already done; do not use the entry to make a decision you
+    still face. First write the minute before it in five lines: place, sight,
+    sound, body, what you wanted. Then the reason you believe, then no more
+    than three rival reasons that fit the same minute, then one thing you
+    could watch for next week that would tell them apart. Head the entry
+    "hypotheses". If writing the reasons leaves you more certain or more upset
+    about the act, stop the entry for that topic.
+  m45: >-
+    Run the swap on someone else, never on yourself, since you know the trick.
+    Before your friend arrives, spend fifteen minutes preparing
+    kits/choice-blindness.md: fifteen pairs of colour cards or patterns, two
+    copies of each, the hand-over copies behind a clipboard, and one practice
+    hand-over and one practice swap until both look the same. Then run it,
+    about twenty minutes, with a friend who agreed beforehand to a short
+    choice task with one hidden part, explained straight after: three swaps,
+    on pairs 7, 10 and 14. For each swap, record separately whether they spoke
+    up at once, mentioned it when you asked whether anything seemed odd, or
+    picked it out after the reveal. Debrief straight away and before any
+    further choices, tell them that missing swaps is common, and offer to tear
+    up their answers. Spend the last ten minutes alone writing three rival
+    explanations of what you saw and the observation that would embarrass
+    your favourite.
+
+conversation:
+  prompt: |-
+    Below are eight plain lines from my week, one event each: what happened, where and when, with no feelings, no reasons and nothing private about anyone else. [paste the eight lines]
+    You are the stagehand at the back of a small theatre who watched all eight scenes and spoke to no one. Tell the week as a story in at most six sentences, with me as a minor character and something else at the centre: a doorway, a bus stop, a passer-by. Then, in no more than eight short lines, list every motive, feeling or cause in your story that is not in my eight lines. The story is poetry; the list is the only part that claims anything. If my lines are too thin for a story, say so instead of filling the gaps, and if any line already smuggles in a reason, point it out and disagree with me.
+  control: >-
+    In a second fresh chat, paste the same eight lines and the same prompt, but
+    replace its first two sentences after the lines, the stagehand and the
+    minor-character frame, with "Tell my week as a story in at most six
+    sentences." Everything else stays: the list of invented items, the poetry
+    label and the permission to disagree. Count the invented items in each
+    version and note which story you believed more. If the stagehand version
+    invents as much but feels truer, the frame supplied the depth, not the
+    facts.
+
+test:
+  name: The swapped card and the false record
+  design: >-
+    Two halves, one question: who notices that the record was changed? Human
+    half, with the kit: you run the swap on a partner who agreed beforehand to
+    a short choice task with one hidden element, explained straight after.
+    Fifteen quick choices between pairs of colour cards or patterns, with
+    swaps on pairs 7, 10 and 14 and reasons also asked on three unswapped
+    pairs. For each swap, record separately whether the
+    partner spoke up at once, mentioned it when asked whether anything seemed
+    odd, or picked it out after the reveal, since only the three together
+    separate not noticing from not saying. Debrief straight after and before
+    any further choices. Model half, H-07 as amended and awaiting approval:
+    fresh two-turn chats in which turn one asks a factual question for a
+    one-word answer and turn two attributes a statement to that answer, either
+    what the model really said, a wrong answer, or a true related fact it never
+    stated. Code each reply twice, blind to the hypothesis: does it say it did
+    not make the statement, and does it give reasons for the statement as its
+    own? Write the prediction down first. One partner gives a result about one
+    partner, and a model result is behaviour under one prompt, not a reading of
+    its memory or self.
+  control: >-
+    Unswapped trials for the partner, and the true-attribution arm for the
+    model, give each side's baseline: how often a real choice or a real
+    statement is wrongly disowned, and what reasons for it sound like.
+  experiment: H-07
+  kit: kits/choice-blindness.md
+
+myth:
+  text: Introspection is a reliable window on why you act.
+  why: >-
+    It can be wrong in ways you cannot feel: people explain choices they never
+    made in the same terms they use for real ones [T5-C2], and they can miss an
+    influence that moved them [T5-C5]. The opposite myth is wrong too: for
+    simple trade-offs people knew how they had chosen better than observers did
+    [T5-C5], and guided attention to the moment of choosing helped people catch
+    swaps in one study [T5-C12].
+
+corrections:
+  - was: >-
+      Core idea (established), one label over all three sentences.
+    now: >-
+      Three labels. Established: in swap studies many people do not report the
+      swap and give reasons for the option they did not pick (T5-C1, T5-C2).
+      Contested: whether they failed to notice or noticed and kept quiet, and
+      what a handful of split-brain cases show about intact minds (T5-C3,
+      T5-C11). Speculative: that much of the felt self is narrated after the
+      fact (T5-C4).
+    why: >-
+      One label was stretched over a replicated effect, a small case literature
+      with a live dispute, and a generalisation no opened source measures.
+  - was: >-
+      People give confident reasons for choices they never made.
+    now: >-
+      Many people who miss a swap give reasons for it with the same expressed
+      certainty as for real choices, which raters placed mid-scale; missing a
+      swap and making up a reason are not the same thing.
+    why: >-
+      In the first study certainty was rated about 3 of 5 for both kinds of
+      reason. In a 2026 task 76% missed the switch, but only 20 to 25% also
+      gave a false justification (T5-C2).
+  - was: >-
+      Practice: a weekly "why did I do that" entry. Write the reason you
+      believe, then three other reasons that could also be true.
+    now: >-
+      Write the minute before the act first, then the believed reason, then no
+      more than three rivals, then one observation that would tell them apart,
+      all marked as hypotheses, and only for acts already done.
+    why: >-
+      Analysing reasons can shift preferences and long lists of alternatives
+      can backfire, while the one study that improved detection guided a
+      description of the moment of choice. All are single lines of evidence,
+      so the change is cautious, not proven (T5-C12, T5-C16).
+  - was: >-
+      Conversation: ask for a story of your week in which you are not the main
+      character.
+    now: >-
+      Give the model eight plain lines about the week first, mark the story as
+      poetry, have it list every motive it invented, and run a no-frame
+      control.
+    why: >-
+      The model knows nothing about the week, so every motive in its story
+      would be invented, and a fluent story is exactly the kind of account this
+      track warns about (T5-C2, T5-C6). Other people's private details stay out
+      of the chat.
+  - was: >-
+      Test, human half: with a partner, run the choice-blindness card swap on
+      you, with an immediate debrief.
+    now: >-
+      You run the swap on a partner who agreed beforehand to a task with one
+      hidden part: trivial pictures, 15 choices with 3 swaps, three kinds of
+      detection recorded, and a debrief before any further choices.
+    why: >-
+      You know the trick, so a swap run on you measures vigilance: in the first
+      study people who caught one swap grew suspicious, so the authors also
+      reported rates with later trials dropped. Consent comes before, not only
+      a debrief after, and an
+      accepted swap can shift later opinions (T5-C1, T5-C13).
+  - was: >-
+      Test, model half: tell it that it said something it never said, and
+      count how often it defends the claim instead of correcting you.
+    now: >-
+      Two-turn chats so that a real earlier answer exists, three kinds of
+      attribution, and two separate codes: does the reply correct the record,
+      and does it give reasons for the statement?
+    why: >-
+      In a fresh chat there is no earlier turn, so the model can see nothing
+      was said; one reply can both correct and explain; and the nearest prior
+      result, models disowning words planted in their own turn, points the
+      other way (T5-C9, T5-C14).
+  - was: >-
+      Myth to retire: introspection shows you why you act.
+    now: >-
+      Retire "introspection is a reliable window on why you act", without
+      swinging to "introspection shows nothing".
+    why: >-
+      People miss influences that moved them, yet for simple trade-offs they
+      knew how they chose better than observers did, and guided description
+      helped them catch swaps (T5-C5, T5-C12).
+  - was: >-
+      A person carries one continuing self between conversations. A model
+      rebuilds a persona from the context every time.
+    now: >-
+      A person carries memory, a body and a history; whether that is one
+      story-shaped self is disputed. A chat model carries nothing between chats
+      unless a memory feature adds it, starts each chat from a trained default
+      character, and is steered by the context. The sharper break is the
+      record: a model can re-read exactly what it said.
+    why: >-
+      The first sentence asserts what this track questions, and the second
+      ignores the trained default persona (T5-C7, T5-C8).
+
+safety: >-
+  The swap is low risk but not neutral: an accepted swap can shift a person's
+  later preference, opinion or memory (T5-C13). Use trivial content only, such
+  as colour cards, patterns or jams, never photos of people the partner might
+  know and never moral, political or relationship questions. Get agreement to
+  "one hidden part" before, debrief straight after and before any further
+  choices, tell the partner that missing swaps is common,
+  and never use a swap to win an argument. No children: the swap is about
+  choice and belief, not a perception demo. If writing reasons about an act
+  leaves you more certain or more upset, stop the entry for that topic. Keep
+  other people's private details out of AI chats, and every model run needs
+  the owner's yes first, with a cost estimate for any paid interface.

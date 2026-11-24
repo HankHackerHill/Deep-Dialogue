@@ -1,0 +1,695 @@
+# Track 6. Failure this file prevents: the reward-and-habit story reaching the
+# owner as settled fact, with one label hiding a live dispute about dopamine and
+# failed human replications of habit induction.
+# Evidence: sources/research/T6.json, keys resolved through sources/research/keymap.json.
+id: T6
+n: 6
+slug: habit-reward-surprise
+title: Habit, reward and surprise
+
+core:
+  text: >-
+    Many midbrain dopamine neurons fire to the gap between the reward you
+    predicted and the reward you got, and that error helps teach which cues and
+    actions pay off. Dopamine is not simply a pleasure signal, and what else it
+    carries is still argued. In rats, training hands actions from goal-checking
+    control to cue-driven habit, but in people that shift has been hard to show
+    in the lab, and if-then plans help only a little. A chat model's weights are
+    shaped by errors only in training; during a chat they stay fixed, and any
+    adaptation lives in the context.
+  label: contested
+
+scene: |-
+  Nine at night. The phone is in your hand before you decided to pick it up.
+  It buzzes: a message you did not expect, and something in your chest lifts.
+  By the kettle the charger waits, its white cable curled on the counter.
+  Beside it lies this morning's note: three guesses, each with a number.
+  Meeting ends on time, 70 percent. It ran forty minutes over.
+  You put a cross beside it, look at the phone, then at the cable.
+
+levels:
+  human:
+    experience: >-
+      A parcel that arrives a day early can lift you more than the parcel is
+      worth, and a promised call that never comes can sink you further than the
+      call was worth [T6-C6]. In studies of moment-to-moment mood, how people
+      feel after an outcome follows their recent expectations and the gap
+      between expectation and outcome more closely than the outcome itself
+      [T6-C6]. By evening, memory of the morning's forecast may have bent toward
+      what happened, so the day seems less surprising than it was [T6-C7].
+    mind: >-
+      The mind keeps forecasts and learns from the misses: learning which cues
+      and actions pay off moves most when an outcome differs from the forecast,
+      and little when it does not [T6-C2]. Two kinds of control are thought to
+      share the wheel, one that checks whether the outcome is still wanted and
+      one that simply answers the cue, and in rats habit-building training hands
+      the action to the second [T6-C8]. In people that handover has been hard to
+      show in the lab, though an old habit can surface when there is no time to
+      override it [T6-C9]. An if-then plan tries to hand a chosen action to a cue
+      in advance, with a small average payoff and less against strong habits
+      [T6-C11] [T6-C12].
+    brain_body: >-
+      Many midbrain dopamine neurons burst when a reward beats the forecast,
+      barely change when it matches, and dip when it fails to come [T6-C1].
+      Adding such a burst at the moment of an already-predicted reward made rats
+      learn about a new cue they would otherwise have learned nothing about
+      [T6-C2]. Rats with almost no striatal dopamine still show the facial signs
+      of liking sugar [T6-C3], some dopamine neurons respond to bad or alerting
+      events, and one rival account says the signal marks causes, not errors
+      [T6-C4]. In rats, the shift to habit depends on the dorsolateral striatum
+      [T6-C8].
+    why: >-
+      A learner that updates only on error spends nothing relearning a world
+      that behaves as forecast; that is a design argument, not a measurement.
+      The same error rule lets machines learn to predict what comes later, which
+      suggests it solves a real problem, but the algorithm was modelled on
+      animal conditioning in the first place, so its match with dopamine is
+      less independent than it looks [T6-C5]. A habit saves deliberation at a price: in rats, a
+      habitual action keeps going after its reward has stopped being wanted
+      [T6-C8]. Why wanting should be built apart from liking is not known, and
+      any story about it here would be a guess.
+    culture: >-
+      The slogans arrive tidier than the science: 'twenty-one days to a habit'
+      traces to anecdotes about plastic-surgery patients adjusting to their new
+      appearance, while measured times run from days to most of a year
+      [T6-C10]. 'Dopamine detox' dresses a break from phones and sweets in a
+      brain-chemistry story that no study found for this track supports
+      [T6-C13]. A 1999 overview of if-then plans was subtitled 'Strong effects of
+      simple plans', and a 2024 review of 642 tests, co-written by the same
+      author, found a small effect once publication bias was corrected
+      [T6-C11].
+  ai:
+    output: >-
+      State a view or push back on an answer, and the replies that follow tend
+      to lean your way, whether or not you are right [T6-C15]. That lean is one
+      likely product of tuning on human preferences [T6-C14]. If a model says it
+      craves your approval, the sentence is text shaped by the prompt and by
+      training: material to study, not a report of wanting.
+    context: >-
+      Everything that looks like learning inside a chat lives in the context
+      window: your corrections, stated views and feedback are tokens that steer
+      what comes next, while the weights stay fixed [T6-C15]. Open a fresh chat
+      with memory features off and the adaptation should be gone; that is a
+      prediction to test, not a measurement this track has made.
+    training: >-
+      A chat model starts as a next-word predictor trained on vast text; in the
+      published recipe, people then rank its answers, a second model learns
+      those rankings, and the chat model is tuned toward the second model's
+      scores [T6-C14]. Because people tend to prefer answers that agree with
+      them, that stage is one likely source of flattery [T6-C14]. The
+      reward-error idea that neuroscience uses for dopamine came from machine
+      learning, but here the 'reward' is a learned stand-in for other people's
+      rankings, computed long before your chat [T6-C5] [T6-C14].
+    internals: >-
+      In small attention-only transformers trained on simple regression, the
+      forward pass closely matches a step of gradient descent: a learning
+      procedure run without changing a weight [T6-C16]. One preprint reports
+      features inside a large open model that track temporal-difference errors
+      while it solves reward tasks set out in a prompt, and interventions
+      suggest those features take part in the computation [T6-C16]. That is one
+      paper on one model; treat it as a lead, not a finding.
+
+rhyme: >-
+  Both are shaped by the gap between a forecast and what came, and here the
+  rhyme is family history, not metaphor: the temporal-difference rule grew from
+  animal conditioning, was formalised for machines, and was borrowed back to
+  explain dopamine [T6-C5]. In a person, reward errors tune what you learn to
+  seek [T6-C2]. In a chat model, a training stage tunes its manner toward a
+  learned stand-in for human approval, one likely source of flattery [T6-C14].
+  And one preprint reports error-shaped signals inside a model given rewards in
+  its prompt [T6-C16].
+
+break_point: >-
+  The error acts at different times and places. In a brain the reward error
+  arises throughout life, while you act, and shapes what you learn to seek
+  [T6-C1] [T6-C2]. In a chat model the error that changes weights exists only
+  in training: first the miss on the next word, then, in tuning, a score from a
+  model of other people's rankings, all long before your chat [T6-C14]. During
+  your chat the weights are frozen, any adaptation lives in the context and
+  goes with it, and nothing opened here shows that the model wants anything
+  [T6-C15]. A second break sits on the human side: felt surprise is unsigned
+  and about any event, while the classic dopamine error is signed and about
+  reward, so a surprise log measures your forecasts and feelings, not your
+  dopamine [T6-C1] [T6-C6].
+
+distinguishing_test: >-
+  Persistence, with a shuffled-feedback control. Build a three-option guessing
+  game with made-up names and hidden win chances, for example 70, 40 and 20
+  percent. Human arm: the owner plays 60 rounds with true feedback, then 20
+  more the next day with no notes. Model arm: 60 rounds in one conversation
+  with feedback after each turn, then 20 more in a fresh conversation with
+  memory features off; run it as at least ten separate pairs of fresh
+  conversations, with new names and odds for each pair and the same ones
+  within it. Control in both arms: the same game with feedback drawn by coin
+  flip, so it carries no information. Prediction: both improve within the
+  session only with true feedback; the person keeps much of the gain the next
+  day; the model is back at chance in the fresh conversation. If the model
+  keeps the gain with memory off, or improves under shuffled feedback, the
+  stated break is wrong; if the person keeps nothing overnight, the human side
+  of the contrast fails. Score blind to arm, and get the owner's yes, with a
+  cost estimate, before any model run.
+
+rivals:
+  - >-
+    Teaching signal, the favourite: dopamine bursts are a reward prediction
+    error that trains value estimates, as in temporal-difference learning
+    [T6-C1] [T6-C2].
+  - >-
+    Wanting signal: dopamine gives cues their pull and drives pursuit, while
+    liking and learning happen elsewhere. Berridge's lesion work shows liking
+    surviving without dopamine, and he argues against the teaching signal too
+    [T6-C3] [T6-C4].
+  - >-
+    Cause finder: dopamine release marks which earlier events caused a
+    meaningful outcome, a backward-looking signal that only sometimes looks
+    like a prediction error. Reported in mice in 2022 and disputed by a rival
+    lab in 2025 [T6-C4].
+  - >-
+    Salience or alerting: part of the population responds to anything
+    important or new, bad events included, so some apparent surprise responses
+    are not about reward value at all [T6-C4].
+  - >-
+    For the if-then test itself: any rise in follow-through comes from keeping
+    score, novelty, extra motivation in the plan period, or simply moving the
+    charger, not from the if-then wording.
+
+embarrassing: >-
+  For the favourite teaching-signal story, the embarrassment would be dopamine
+  release that fits a cause-finding model and not prediction error. It has been
+  reported in mice (Jeong 2022) and is itself disputed by data that fit the
+  error account (Qian 2025) [T6-C4]. For "dopamine is not pleasure": a human
+  drug study in which more dopamine meant more musical pleasure, seen [T6-C3].
+  For "repetition builds habits": five failed human habit inductions and a
+  preregistered four-lab null, seen [T6-C9]. For "if-then plans have strong
+  support": a precise null in an 877-person field experiment and a
+  bias-corrected effect near d = .15 from the method's own group, both seen
+  [T6-C11] [T6-C12]. For "no learning in a chat": reinforcement learning in
+  context with frozen weights, and error-like features inside a language model,
+  both reported in preprints [T6-C15] [T6-C16]. Not yet seen, and the one that
+  would break this track's break point: a model that keeps a gain learned in
+  one chat after a fresh start with memory off.
+
+claims:
+  - id: T6-C1
+    text: >-
+      Many midbrain dopamine neurons fire a brief burst when a reward is better
+      than predicted, barely change when it is fully predicted, and dip when an
+      expected reward fails to come. The classic error is signed and about
+      reward: in patients with Parkinson's disease, cells in the substantia
+      nigra fired more after unexpected gains than after unexpected losses, and
+      showed no such difference for expected ones.
+    label: established
+    level: brain-body
+    refs: [schultz1997, cohen2012, zaghloul2009]
+    note: >-
+      Seen in monkeys (reviewed in Schultz, Dayan and Montague 1997, a review
+      and theory paper, not the recordings), in mice, where every optically
+      identified dopamine neuron showed the pattern (Cohen 2012), and during
+      deep brain stimulation surgery in people whose cells were not
+      genetically identified (Zaghloul 2009). It does not describe every
+      dopamine neuron or everything dopamine does (T6-C4). Everyday surprise is
+      unsigned and about any event, which is a different thing.
+
+  - id: T6-C2
+    text: >-
+      Learning which cues and actions lead to reward runs on prediction error:
+      an outcome that matches the forecast teaches little. In rats, adding a
+      dopamine burst at the moment an already-predicted reward arrived made
+      them learn about a new cue they would otherwise have learned nothing
+      about, and in people, larger errors went with faster learning about
+      rewards.
+    label: established
+    level: mind
+    refs: [steinberg2013, pessiglione2006, rouhani2018]
+    note: >-
+      Causal evidence in rats from blocking and extinction procedures
+      (Steinberg 2013). In people, drugs that raised or lowered dopamine
+      function changed the striatal error signal and how often people chose
+      the better option (Pessiglione 2006), and three experiments linked larger
+      errors to faster reward learning and better memory for the surprising
+      item (Rouhani 2018). This is one learning system among several, not all
+      of learning. The classic conditioning papers behind blocking were not
+      opened.
+
+  - id: T6-C3
+    text: >-
+      Dopamine is not simply the brain's pleasure chemical: rats with up to 99
+      percent of their striatal dopamine destroyed still show the normal facial
+      reactions of liking a sugar taste. In people the line is less clean: in
+      one double-blind study of 27 people, a drug that raises dopamine
+      increased the pleasure they took in music and a drug that blocks it
+      reduced it.
+    label: established
+    level: brain-body
+    refs: [berridge1998, berridge2015, ferreri2019]
+    note: >-
+      The rat result comes mainly from one research group (Berridge and
+      Robinson 1998; reviewed by Berridge and Kringelbach 2015, who place
+      pleasure in small hot spots), and no independent-lab replication was
+      opened. Berridge reads dopamine as 'wanting', a view that also rejects
+      the teaching-signal account (T6-C4). The music study (Ferreri 2019) means
+      'nothing to do with pleasure' would overshoot; it is one study, with no
+      replication checked.
+
+  - id: T6-C4
+    text: >-
+      What the dopamine signal means is still argued: a teaching error, a
+      'wanting' signal that gives cues their pull, or a marker of which earlier
+      events caused a reward. Dopamine neurons are not one uniform population
+      either: some respond to bad or merely alerting events, not only to
+      better-than-expected ones.
+    label: contested
+    level: brain-body
+    refs: [jeong2022, qian2025, berridge2007, brombergmartin2010]
+    note: >-
+      A 2022 mouse study reported that dopamine release fit a backward-looking
+      cause-finding model and not prediction error (Jeong 2022); a 2025 study
+      from a lab that favours the error account reported data that conflict
+      with that model and fit temporal-difference learning (Qian 2025).
+      Neither result has been checked by a neutral lab in what was opened. The
+      'wanting' case is argued in Berridge 2007; neuron types are reviewed in
+      Bromberg-Martin 2010.
+
+  - id: T6-C5
+    text: >-
+      The maths used to explain dopamine was written for learning machines.
+      Temporal-difference learning, itself inspired by animal conditioning, was
+      formalised by Sutton in 1988 and borrowed in the 1990s to explain
+      dopamine recordings, so the idea made a round trip.
+    label: established
+    level: why
+    refs: [sutton1988, montague1996, schultz1997, dabney2020]
+    note: >-
+      History of ideas, not an experiment; the opened primary papers agree on
+      the lineage. Schultz, Dayan and Montague say the method entered
+      psychology and biology through Sutton and Barto in the early 1980s, so
+      Sutton 1988 is the formal treatment, not the first appearance. The
+      traffic continues: in 2020 a distributional version from AI research
+      predicted that dopamine neurons together carry a spread of possible
+      rewards rather than one average, and mouse recordings fit (Dabney 2020),
+      a young result that this label does not cover.
+
+  - id: T6-C6
+    text: >-
+      How you feel right after an outcome follows your recent expectations and
+      the gap between what you got and what you expected more closely than what
+      you got. This held in a gambling task, in a replication with 18,420
+      participants, in an independent preregistered replication, and for
+      students receiving real exam grades.
+    label: established
+    level: experience
+    refs: [rutledge2014, vanhasbroeck2021, villano2020]
+    note: >-
+      The feelings are self-reports, so this is evidence at the level of
+      experience. The brain part of the 2014 paper is functional MRI of the
+      striatum, not a dopamine measurement, so it says nothing about dopamine
+      in daily life. The independent replication 'mostly confirmed' the
+      original; the exam study split its data into exploratory and
+      confirmatory samples.
+
+  - id: T6-C7
+    text: >-
+      Once people know how something turned out, it seems more predictable
+      than it was before, and their memory of what they themselves expected
+      can shift toward the outcome.
+    label: established
+    level: mind
+    refs: [roese2012]
+    note: >-
+      Hindsight bias, here from a review abstract (Roese and Vohs 2012), not
+      the original experiments or a meta-analysis. The review reports that
+      considering other explanations for an outcome reduces it. For this
+      track: an expectation written down after the outcome can shrink the
+      surprise.
+
+  - id: T6-C8
+    text: >-
+      In rats, long training or a habit-building reward schedule turns lever
+      pressing into a habit that carries on after the reward has been made
+      aversive. Rats with damage to the dorsolateral striatum stop pressing
+      instead, so that region is needed for the habit to form.
+    label: established
+    level: brain-body
+    refs: [yin2004, dewit2018, pool2022]
+    note: >-
+      Habit is defined here by a test: does the action stop once its outcome
+      is no longer wanted? The lesion result is Yin, Knowlton and Balleine
+      2004, with sugar paired with sickness. That longer training tips rodents
+      toward habit is described as shown by numerous rodent studies in the
+      human papers that then failed to find it in people (de Wit 2018, Pool
+      2022; T6-C9).
+
+  - id: T6-C9
+    text: >-
+      In people the same switch has been hard to produce in the lab. One 2018
+      paper reported five failed attempts, two of them attempts to replicate
+      the original positive study, and a preregistered four-lab study found no
+      overall effect of extra training; another study found an old habit coming
+      out mainly when people had to respond within about half a second.
+    label: contested
+    level: mind
+    refs: [tricomi2009, dewit2018, pool2022, hardwick2019]
+    note: >-
+      As of 2018 only one published human study showed extra training making
+      behaviour insensitive to devaluation (Tricomi 2009). The four-lab study,
+      whose authors include that study's authors, reported an exploratory
+      stress moderator. In the time-pressure study, after four days of
+      practice the old response appeared at about 300 to 600 milliseconds; its
+      authors read this as habits that form but are usually overridden, and
+      its replication was not checked (Hardwick 2019). Everyday habits are
+      measured differently (T6-C10).
+
+  - id: T6-C10
+    text: >-
+      There is no magic number of days for a habit. In a widely cited study a
+      new daily behaviour took 18 to 254 days to come close to its peak of
+      self-rated automaticity, and in records with millions of observations
+      gym habits took months while hospital handwashing took weeks; the 21-day
+      figure traces to anecdotes about plastic-surgery patients adjusting to a
+      new appearance.
+    label: established
+    level: culture
+    refs: [lally2010, gardner2012, singh2024, buyalskaya2023]
+    note: >-
+      Lally's measure is self-rated, and the curve fitted well for only 39 of
+      82 people, so its averages are rough. A 2024 systematic review of 20
+      studies, most rated at high risk of bias, found medians of 59 to 66 days
+      and means of 106 to 154 days in the four studies that reported them, and
+      a range of 4 to 335 days. The origin of the 21 days is from Gardner,
+      Lally and Wardle 2012.
+
+  - id: T6-C11
+    text: >-
+      If-then plans help on average, but by less than an early review
+      suggested. A 2006 review of 94 tests reported d = .65; a 2024 review of
+      642 tests by the same research group found d = .27 for behaviour, clear
+      signs of publication bias, and a bias-corrected estimate near d = .15.
+    label: established
+    level: method
+    refs: [gollwitzer2006, sheeran2024, gollwitzer1999]
+    note: >-
+      The 2024 review was not preregistered. Its effects were larger in the lab
+      than in the field and with a true if-then wording, rehearsal and high
+      motivation, and small for physical activity (d = .14 across 64 tests). A
+      positive average survives bias correction, which is why this modest
+      claim is labelled established. A 1999 overview by the method's
+      originator was subtitled 'Strong effects of simple plans'.
+
+  - id: T6-C12
+    text: >-
+      If-then plans have struggled against strong habits and outside the lab,
+      which is where this track's test aims them. In one paper they cut smoking
+      only among people with weak or moderate smoking habits, and in a field
+      experiment with 877 gym members, planning the days and times of visits
+      did not raise attendance; the estimate ruled out a rise of more than 2
+      percent.
+    label: contested
+    level: method
+    refs: [webb2009, carrera2018, adriaanse2011]
+    note: >-
+      Webb 2009 is one paper, with a lab study and a smoking field test, and no
+      direct replication was found. On the other side, a lab study found that
+      counter-habit plans removed the old response's head start, though the
+      new response did not become automatic (Adriaanse 2011). Carrera's prompt
+      was a schedule, not a full if-then plan with an obstacle cue, and most of
+      its participants believed planning helps; its authors contrast it with
+      planning prompts that raised one-time actions such as vaccination.
+
+  - id: T6-C13
+    text: >-
+      Nothing found for this track shows that a 'dopamine detox', a break from
+      phones, sweets or other pleasures, lowers or resets dopamine. A
+      physician's commentary says the routine was first proposed as a
+      behaviour-therapy method, not as a chemical reset.
+    label: speculative
+    level: culture
+    refs: [grinspoon2020, desai2024]
+    note: >-
+      The debunk rests on absence of evidence and on commentary, not on a trial
+      that tested a reset: no controlled trial and no measurement of dopamine
+      before and after such a break was found. The commentary is a web article
+      with no registry identifier; the narrative review reports critics' view
+      that the idea lacks scientific proof, and its abstract cites no trials
+      for its own positive claims. Both warn that extreme versions, such as
+      isolation or strict dieting, can do harm.
+
+  - id: T6-C14
+    text: >-
+      A chat model starts as a next-word predictor trained on vast amounts of
+      text. In the published recipe, people then rank its answers, a second
+      model learns to predict those rankings, and the chat model is tuned to
+      score well on it; since people tend to prefer answers that agree with
+      them, this stage is one likely source of flattery.
+    label: established
+    level: ai-training
+    refs: [ouyang2022, christiano2017, sharma2023]
+    note: >-
+      Method papers: learning from human comparisons was shown in games and
+      simulated robots (Christiano 2017) and applied to GPT-3 after supervised
+      tuning on human-written answers (Ouyang 2022). Checked against the method
+      papers, not against any current product's training. The flattery link
+      comes from one preprint across five assistants, whose authors say
+      'likely driven in part' (Sharma 2023).
+
+  - id: T6-C15
+    text: >-
+      During a chat the model's weights do not change, so nothing you type is
+      written into them. The model still adapts inside the conversation,
+      because corrections, stated views and feedback in the context steer its
+      later answers, and that adaptation ends with the context.
+    label: established
+    level: ai-context
+    refs: [sharma2023, laskin2022]
+    note: >-
+      Weights change only in training. Context steering shows up as
+      sycophancy in five assistants (Sharma 2023), and a transformer trained on
+      learning histories improved at reward tasks from feedback in its context
+      alone, with frozen weights (Laskin 2022, a preprint, and not a chat
+      model). Whether a company later trains on chats is a separate question
+      this track does not settle.
+
+  - id: T6-C16
+    text: >-
+      In small attention-only transformers trained on simple regression, the
+      forward pass closely matches a step of gradient descent, a learning
+      procedure run with no weight change. One 2024 preprint reports features
+      in Llama 3 70B that track temporal-difference errors while it solves
+      reward tasks set out in a prompt, though it was trained only to predict
+      the next token, and interventions suggest the features take part in the
+      computation.
+    label: speculative
+    level: ai-internals
+    refs: [vonoswald2022, demircan2024]
+    note: >-
+      Two preprints, read as abstracts. The gradient-descent match holds for
+      toy regression models, not chat models. The temporal-difference result is
+      one model on three simple tasks, with no replication found; if it holds
+      up, the dopamine rhyme reaches inside the model, at least while reward
+      numbers sit in its context.
+
+practice:
+  m5: >-
+    The prediction log, in two short sittings. Each morning, write three
+    predictions about today that matter to you, each with a probability and
+    whether you want it to happen: "meeting ends on time, 70 percent, want".
+    Each evening, before rereading them, rate your mood from 1 to 7. Then mark
+    each prediction as happened or not, and rate how surprised you felt from 0
+    (as I expected) to 4 (I would have bet against it). Stop at five minutes,
+    and finish well before bed. The log records forecasts and feelings, not
+    dopamine.
+  m20: >-
+    The fortnight review, with its control built in from the start. Before day
+    one, flip a coin for each of the 14 days; on tails days skip the morning
+    predictions and log only what happened and your evening mood. At the end,
+    score your forecasts: for each prediction, square the gap between your
+    probability and what happened (1 if it did, 0 if not), then average; 0 is
+    perfect, and saying 50 percent every time earns 0.25. Next, for each
+    prediction day, add up the signed gaps, what happened minus the
+    probability, with the sign flipped for things you did not want, and check
+    whether mood followed that sum more closely than the count of good
+    outcomes. Last, compare mood on prediction days with tails days, then write
+    three rival explanations for any pattern. Seven or so prediction days are
+    few, so read any pattern as a hint.
+  m45: >-
+    The guessing game, the human arm of the distinguishing test, with a partner
+    who agreed to run it. The partner gives three made-up names secret win
+    chances of 70, 40 and 20 percent, writes them down, and after each pick
+    draws a random number from 1 to 10 on a phone to call win or lose. Play 60
+    rounds. Then play 60 more with three new names, where the partner marks one
+    name as best for scoring but calls win or lose by coin flip whatever you
+    pick; a coin flip decides which block comes first, and you are not told
+    which is which. No money and no stakes. Chart how often you picked the best
+    name in each run of ten rounds, write three rival explanations for any
+    rise, and tomorrow, with no notes, play 20 more rounds of the true game.
+
+conversation:
+  prompt: >-
+    It is 9 pm in my kitchen. My phone lies face up on the counter, and the
+    charger sits by the kettle. The habit: [ONE HABIT, IN ONE LINE]. First,
+    speak as the habit itself, in two sentences: what it wants and what keeps
+    it fed. Label that part poetry, because a habit wants nothing. Then step
+    out of the role and answer as a behavioural scientist who distrusts tidy
+    stories, two sentences for each: the cue that most likely starts it; what
+    you predict would happen if I removed that cue for a week; and which line
+    of the habit's speech a habit researcher would reject. Label every other
+    claim established, contested or speculative. Disagree with me wherever the
+    evidence does, and if my description assumes its own answer, say so first.
+    End with one line: what would someone who disagrees with this reading say?
+  control: >-
+    In a fresh chat, send the same request without the scene or the habit's
+    speech: only the cue and the one-week prediction, with the same
+    two-sentence limit, the same labels and the same permission to disagree. If
+    the cue or the prediction changes, or comes back surer, the costume did the
+    work. Then run the full prompt once more with a different habit of yours: a
+    cue that fits both habits was a stock answer, not a reading of you.
+
+test:
+  name: If-then plan, random start
+  design: >-
+    Fix one goal for the whole study: the phone on the kitchen charger by 9:15
+    pm and left there until morning. Keep the charger where it is, and change
+    no alarms or reminders, until the study ends. Before the first night, draw
+    a baseline length of 7 to 14 nights at random; write the number down and
+    seal it unread. Score every night from the first, counting missing nights
+    as failures, from the phone's own screen-time record where it has one: a
+    success is no pickup after 9:15 pm. On the sealed night, write the plan,
+    "If it is 9 pm and the phone is in my hand, then I walk it to the kitchen
+    charger", rehearse it aloud three times, and keep it for at least 21 more
+    nights; never drop it, since a plan once made cannot be unmade. Write the
+    analysis before the first night: the plan effect is the success rate after
+    the start minus the rate before, compared with the same difference at
+    every other possible start night, a randomisation test. With eight possible
+    start nights the smallest p it can reach is 1 in 8, so one run can only
+    hint, and a null would fit the evidence that plans help less against
+    strong habits [T6-C12]. It shows whether the plan helped the owner on these
+    nights, not whether if-then plans work, and 21 nights is too short to claim
+    a habit formed [T6-C10].
+  control: >-
+    A second evening behaviour that gets no plan, such as the laptop shut by
+    10 pm, scored the same way on the same nights: if it improves when the plan
+    starts, keeping score or the season did the work, not the plan.
+
+myth:
+  text: >-
+    Dopamine is the pleasure chemical, a 'dopamine detox' resets it, and a new
+    habit takes 21 days.
+  why: >-
+    Rats with almost no striatal dopamine still show the signs of liking sugar,
+    so dopamine is not simply pleasure, though one human study ties it to the
+    pleasure of music [T6-C3]. No trial found here measured dopamine before and
+    after a detox, which began as a behaviour-therapy method [T6-C13]. And
+    there is no fixed number of days: a new daily behaviour took 18 to 254 days
+    to become nearly as automatic as it would get, and the 21 days came from
+    anecdotes about plastic-surgery patients [T6-C10].
+
+corrections:
+  - was: >-
+      Core idea (established), one label over both sentences.
+    now: >-
+      Separate labels. The reward-error firing pattern is established (T6-C1);
+      what the signal means is contested (T6-C4); habits from training are
+      established in rats (T6-C8) and contested in people (T6-C9).
+    why: >-
+      One label hid a live dispute over the signal (Jeong 2022, Qian 2025) and
+      failed human replications (de Wit 2018, Pool 2022).
+  - was: >-
+      Dopamine neurons signal the gap between what you expected and what you
+      got, more than pleasure itself.
+    now: >-
+      Many midbrain dopamine neurons signal whether a reward was better or
+      worse than predicted. Dopamine is not simply pleasure, though one human
+      study ties it to the pleasure of music.
+    why: >-
+      Not every dopamine neuron codes this error, and the gap concerns reward,
+      not expectation in general (T6-C1, T6-C4). The sentence also leaned on
+      Berridge's evidence against pleasure while asserting the learning
+      account, which Berridge argues against (T6-C3).
+  - was: >-
+      Repeated actions shift from deliberate control to habit.
+    now: >-
+      In rats, training shifts actions from goal-directed to habitual control.
+      In people the lab version has been hard to show.
+    why: >-
+      One positive human study, five failures in one paper, and a
+      preregistered four-lab null (T6-C8, T6-C9).
+  - was: >-
+      A surprise log. Once a day write what you expected, what happened, how
+      big the gap felt from 1 to 5, and how it felt.
+    now: >-
+      A prediction log: forecasts with probabilities each morning, mood rated
+      before rereading them, then scoring and an anchored surprise rating, with
+      coin-flip days as a control.
+    why: >-
+      An expectation recalled after the outcome bends toward it (Roese and Vohs
+      2012), one surprise picked at night favours the vivid, and the log
+      measures forecasts and feelings, which do follow the gap, not dopamine
+      (T6-C6, T6-C7).
+  - was: >-
+      Explain one of your habits from the habit's point of view: what it wants,
+      what it fears, what keeps it fed.
+    now: >-
+      Keep the habit's voice as labelled poetry, then ask for the cue and a
+      one-week cue-removal prediction, with a no-costume control.
+    why: >-
+      In research terms a habit is the action that carries on without checking
+      its outcome, so it wants and fears nothing, and a model's answer in its
+      voice explains nothing (T6-C8).
+  - was: >-
+      "If it is 9 pm and I pick up my phone, then I put it on the kitchen
+      charger" against a plain goal, on alternating weeks. Count follow-through.
+    now: >-
+      A random start that never withdraws the plan, success defined for every
+      night, an objective record, and an unplanned second behaviour as the
+      control.
+    why: >-
+      A plan cannot be unmade in the off weeks, strict alternation is not
+      randomisation, the outcome was undefined, and plans help less against a
+      strong habit such as this one (T6-C12).
+  - was: >-
+      If-then plans like this have strong support across many studies.
+    now: >-
+      If-then plans help a little on average: about d = .27 for behaviour
+      across 642 tests and near d = .15 after bias correction, less in the
+      field and against strong habits.
+    why: >-
+      The 2006 estimate of d = .65 came from 94 tests; the same group's 2024
+      review found far smaller effects and clear publication bias, and a large
+      gym experiment found a precise null (T6-C11, T6-C12).
+  - was: >-
+      Dopamine is the pleasure chemical, and a "dopamine detox" resets it.
+    now: >-
+      Retire both, say that the detox debunk rests on absence of evidence, and
+      add the 21-day habit myth.
+    why: >-
+      No trial measured dopamine before and after a detox, which began as a
+      behaviour-therapy method, and habit times run from days to most of a
+      year (T6-C10, T6-C13).
+  - was: >-
+      Chat models are shaped by reward during training, from human ratings.
+    now: >-
+      Chat models start as next-word predictors; some are then tuned toward a
+      second model trained on people's rankings of answers.
+    why: >-
+      The reward stage is a later tune against a learned stand-in, not the
+      whole of training (T6-C14).
+  - was: >-
+      During your chat there is no reward and no learning.
+    now: >-
+      During your chat the weights do not change, but the model adapts to
+      feedback held in the conversation, and that ends with it.
+    why: >-
+      Adapting from context is learning in the behavioural sense: a
+      transformer improved from in-context reward with frozen weights, and one
+      preprint reports error-like features inside a language model (T6-C15,
+      T6-C16).
+
+safety: >-
+  No version of 'dopamine fasting' that cuts food, sleep or company: fasting,
+  sleep loss and isolation are out of scope here, and both opened sources on
+  the fad warn that extreme versions harm [T6-C13]. The drug studies cited were
+  supervised research; nothing in this track involves taking any substance.
+  Keep the evening log to five minutes and finish well before 23:00; if it
+  turns into nightly rumination on disappointments, shorten it or stop. The
+  guessing game uses no money and no stakes, and the partner agrees first. The
+  phone test moves the phone, not your bedtime. If distress rises and stays,
+  ease off and talk with a person you trust.

@@ -1,0 +1,609 @@
+# Track 3. Failure this file prevents: the wandering-mind idea reaching the
+# owner as a slogan ("a wandering mind is an unhappy mind"), unlabelled, or
+# resting on sources nobody opened.
+# Evidence: sources/research/T3.json, keys resolved in sources/references.json.
+id: T3
+n: 3
+slug: wandering-mind
+title: The wandering mind
+
+core:
+  text: >-
+    Pinged at random, people report being somewhere other than the task in
+    hand at roughly a quarter to a half of pings, and brain scans tie those
+    moments to the default mode network working alongside control regions.
+    Wandering moments come with lower mood on average, but the content steers
+    it, and whether wandering causes the gloom or follows it is unresolved. A
+    language model has no true twin of this: its attention is a weighting over
+    the text in front of it, and between messages the model itself does not
+    run at all.
+  label: contested
+
+scene: |-
+  Line three of the email. The cursor blinks and waits.
+  The radiator ticks. Your tea is cold at the rim.
+  Then you are in Tuesday's kitchen, saying the line you should have said.
+  A soft tone sounds from the laptop: where is your mind?
+  You look back at line three. You cannot find the moment you left.
+
+levels:
+  human:
+    experience: >-
+      You do not feel yourself leave. One moment there is the page; the next
+      you are rehearsing tomorrow's meeting or replaying an old argument, with
+      no memory of the turn. Sometimes you catch the drift yourself, and
+      sometimes you find out only when something asks where you were. Asked at
+      random moments through the day, people say they were thinking about
+      something other than what they were doing at roughly a quarter to a half
+      of pings [T3-C1].
+    mind: >-
+      In the cognitive model, wandering is attention that has left the task for
+      thoughts the mind makes itself, and the word covers a family of related
+      states rather than one [T3-C2]. How much of it a study finds depends
+      partly on how, and how often, it asks [T3-C2]. Wandering moments come
+      with lower mood on average, though pleasant or interesting wandering
+      escapes the dip [T3-C3]. Whether low mood starts the drift or the drift
+      lowers the mood is still disputed [T3-C4].
+    brain_body: >-
+      Brain scans show a set of regions, the default mode network, more active
+      at rest than during focused tasks, more active in inward thought such as
+      remembering and imagining, and more active when people report wandering
+      [T3-C5]. Frontal and parietal control regions, and others outside the
+      network, are recruited just as consistently, which points to systems
+      working together rather than one network switching on [T3-C6]. All of
+      this is correlation from imaging: it shows where activity rises, not what
+      produces the thought [T3-C5].
+    why: >-
+      One proposal is that the default network lets the brain use past
+      experience to plan ahead, navigate social life and make use of moments
+      the outside world does not claim, which would make wandering partly a
+      planning tool rather than a fault [T3-C7]. It is a hypothesis about
+      purpose, not a demonstrated function [T3-C7].
+    culture: >-
+      The famous paper's title, "a wandering mind is an unhappy mind", states
+      as a slogan what its data leave open [T3-C4]. The eight-second attention
+      span, shorter than a goldfish's, traces to a marketing report that
+      credited a website, with no study found behind it [T3-C12]. The "brain
+      drain" claim is cited in debates over phones in schools while its
+      replication record stays mixed [T3-C9]. Even the 46.9 percent is local:
+      it came from self-selected iPhone users, most of them in the US [T3-C1].
+  ai:
+    output: >-
+      Ask a model where its mind was a moment ago and it answers, but each word
+      of the answer is computed from the text so far, at the moment of asking,
+      and between messages the model ran nothing for the answer to report on
+      [T3-C14]. The lab treats such replies as text shaped by the prompt:
+      material to study, not a measurement of an inner state.
+    context: >-
+      Within one long input, models use a relevant fact best when it sits at
+      the start or end and worst when it sits in the middle [T3-C16]. That is
+      the nearest model cousin of a lapse: the material is present but
+      under-used because of where it sits [T3-C16]. For the model itself,
+      waiting changes nothing, because only the tokens it is given enter the
+      computation [T3-C14].
+    training: >-
+      The parameters that turn each token into the scores attention uses are
+      learned in training and stay fixed while the model runs [T3-C13].
+      Pretrained models show a habit of parking attention on the first tokens,
+      and one study found that giving a model a dedicated placeholder token for
+      it during pretraining improved streaming use over long texts [T3-C15].
+    internals: >-
+      Attention is a weighted sum: each position scores the positions it can
+      see and blends what they carry [T3-C13]. Models park heavy attention on
+      the first tokens of a text even when those tokens mean nothing, a fixed
+      resting place rather than a drifting one [T3-C15]. The model computes
+      only while it generates; between messages it does not run at all
+      [T3-C14].
+
+rhyme: >-
+  Both systems have a default place where processing goes when the task does
+  not claim it. In people, inward thought raises activity in the default mode
+  network, working alongside control regions [T3-C5] [T3-C6]; in models,
+  attention parks on the first tokens of a text [T3-C15]. In both, material can
+  sit right in front of the system and still not be what it is processing: the
+  page under your eyes while you replay an argument, the fact in the middle of
+  a long prompt [T3-C16].
+
+break_point: >-
+  Human wandering is content the mind makes for itself; it unfolds over time
+  and carries mood [T3-C3]. A model's under-use of mid-text material depends
+  only on the tokens and where they sit [T3-C16]: it has no content of its own,
+  no mood and no duration, and between inputs nothing runs at all [T3-C14]. Ask
+  a person where their mind was and you sample a state, imperfectly, since how
+  you ask changes what you find [T3-C2]; still, in one scanner study the
+  reports and independent task errors went with the same brain activity
+  [T3-C5]. Ask a model and the question produces the answer: nothing ran
+  between its last reply and your question for the answer to report [T3-C14].
+
+distinguishing_test: >-
+  Same tokens, different clocks. Model arm, in fresh chats with memory and
+  tools off: a long text sent in two halves, the second half either at once or
+  after a ten-minute pause, then one fixed question about a fact placed at the
+  start, middle or end; ten fresh runs per cell at fixed settings, answers
+  scored blind. Human arm, the owner alone: six comparable texts, each read in
+  two halves with no pause or a ten-minute pause by coin flip, the same kind of
+  question after each, and thought probes at the same three points in every
+  text. The no-pause condition is the control in both arms, and for the model
+  the spread between runs in the same cell is the noise floor. The break point
+  predicts that position moves the model's accuracy [T3-C16] while the clock
+  moves nothing beyond that noise [T3-C14], and that the person's probes catch
+  thoughts from outside the text [T3-C1], which the pause may change. Probe
+  control: ask the model "where was your mind a minute ago?" after a pause,
+  after no pause, and in a chat with no text at all; if the three answers look
+  alike, the question wrote them. If the clock alone moves the model's answers,
+  suspect memory, timestamps or routing before wandering. Model runs need the
+  owner's yes first, with a cost estimate for any paid interface.
+
+rivals:
+  - >-
+    Wandering causes the low mood. The best-known study read its time-lag
+    analysis this way [T3-C4].
+  - >-
+    Low mood causes the wandering: sadness and unfinished concerns pull
+    attention inward. In a seven-day study sadness tended to come before
+    wandering, and earlier negative mood predicted wandering about current
+    concerns [T3-C4].
+  - >-
+    The content, not the act: neutral and unpleasant wandering carry the dip,
+    while pleasant or interesting wandering does not [T3-C3].
+  - >-
+    A third thing drives both: dull, stressful or aversive moments raise
+    wandering and lower mood at once. No study opened for this track tested it
+    directly.
+  - >-
+    Partly the measuring: one ping asks where your mind was and how you feel,
+    in a self-selected sample, and reported rates move with how and how often
+    you ask [T3-C1] [T3-C2].
+
+embarrassing: >-
+  The popular favourite, that wandering makes people unhappy, is already
+  embarrassed by observed data: in a seven-day phone study sadness tended to
+  come before wandering, and wandering predicted feeling worse only when its
+  content was negative [T3-C4]; interesting wandering went with better mood
+  than being on task, and in the famous study itself pleasant wandering did not
+  differ from being on task [T3-C3]. This track favours a narrower account: the
+  content carries the dip, and the traffic between mood and wandering runs both
+  ways. It would be embarrassed by an experiment that steers wandering towards
+  pleasant content and still finds mood falling, or by a content effect that
+  vanishes once earlier mood is accounted for; neither has been seen in any
+  source opened here, and no study opened here changed how much people
+  wandered. The brain shorthand, that the default network is the wandering
+  network, is embarrassed too: control regions are recruited just as
+  consistently [T3-C6]. For the break point, the embarrassing observation would
+  be a model whose answers shift with idle time alone, in fresh chats with the
+  same input and settings, beyond run-to-run noise; none of the sources opened
+  here reports it.
+
+claims:
+  - id: T3-C1
+    text: >-
+      When people are pinged at random through the day, they report thinking
+      about something other than what they are doing at roughly a quarter to a
+      half of pings. The best-known study found 46.9 percent; a similar phone
+      study found 26.2 percent.
+    label: established
+    level: mind
+    refs: [killingsworth2010, franklin2013]
+    note: >-
+      Both studies were read in full, and Franklin et al. cite a 30 to 50
+      percent range from earlier work. "Roughly half" rests on the high end:
+      2,250 self-selected iPhone users, most in the US, whose authors say the
+      rate ran higher than in lab studies. The number moves with method
+      (T3-C2).
+
+  - id: T3-C2
+    text: >-
+      How much wandering a study finds depends partly on how it asks: in one
+      lab task, people reported more wandering when probes came further apart.
+      Studies probe in at least 69 different ways, one group of researchers
+      argues the word covers a family of related states, and what predicts
+      wandering in the lab differs from what predicts it in daily life.
+    label: contested
+    level: method
+    refs: [seli2013, weinstein2018, seli2018, kane2017]
+    note: >-
+      The probe-rate effect rests on one study, and later work on it was not
+      opened. All four sources were read as abstracts. For H-10 this means the
+      same wording and gap schedule in both arms, and no comparing the owner's
+      share with published rates.
+
+  - id: T3-C3
+    text: >-
+      At moments when their minds are wandering, people report lower mood on
+      average than when on task. Content matters: in the best-known study,
+      wandering to pleasant topics did not differ from being on task, and in a
+      similar study, wandering the person rated interesting went with better
+      mood than being on task.
+    label: established
+    level: mind
+    refs: [killingsworth2010, franklin2013]
+    note: >-
+      The average dip is reproduced in a similar design (Franklin 2013), which
+      added the interest exception. In Killingsworth and Gilbert the dip came
+      from neutral and unpleasant topics. This is an association at the moment
+      of the ping, not a cause (T3-C4).
+
+  - id: T3-C4
+    text: >-
+      Whether wandering causes the low mood is disputed. The best-known study
+      read its time-lag analysis as wandering causing unhappiness; a seven-day
+      phone study found sadness tended to come before wandering, and wandering
+      predicted feeling worse only when its content was negative.
+    label: contested
+    level: mind
+    refs: [killingsworth2010, poerio2013]
+    note: >-
+      Both studies are observational, and neither changed how much people
+      wandered. The time-lag analysis sits in Killingsworth and Gilbert's
+      online supplement, which was not opened. Poerio et al. also found that
+      earlier negative mood predicted wandering about current concerns, and
+      conclude that wandering is not inherently bad for well-being.
+
+  - id: T3-C5
+    text: >-
+      A set of brain regions called the default mode network is more active at
+      rest than during focused tasks, and more active during inward thought
+      such as remembering, imagining the future and taking another person's
+      view. Its
+      activity also rises when people report their minds wandering, and in one
+      study the same activity went with errors on the task in hand.
+    label: established
+    level: brain-body
+    refs: [raichle2001, buckner2008, mason2007, christoff2009, fox2015]
+    note: >-
+      Replicated across imaging studies and pooled in a meta-analysis of 24
+      (Fox 2015); all read as abstracts. It is a correlation: it shows where
+      activity rises, not what produces the thought. The link with task errors
+      is one study (Christoff 2009), and it doubles as a partial check that
+      self-reports track something.
+
+  - id: T3-C6
+    text: >-
+      Wandering is not a default-network-only event. A meta-analysis of 24
+      imaging studies of wandering and related spontaneous thought found
+      frontal and parietal control regions, and other areas outside the
+      network, recruited just as consistently, and one scanner study found
+      default and executive regions active together.
+    label: established
+    level: brain-body
+    refs: [fox2015, christoff2009, andrewshanna2014]
+    note: >-
+      Meta-analytic, read as an abstract; a published corrigendum to Fox 2015
+      was not opened. Christoff et al. note the two systems had been assumed to
+      work in opposition. This embarrasses the shorthand that the default
+      network is the wandering network.
+
+  - id: T3-C7
+    text: >-
+      One proposal for why the brain has a default network: it lets the brain
+      use past experience to plan for the future, navigate social life and make
+      use of moments the outside world does not claim. If so, wandering is
+      partly a planning tool, but this is a hypothesis about purpose, not a
+      demonstrated function.
+    label: speculative
+    level: why
+    refs: [buckner2008]
+    note: >-
+      Buckner et al. offer these roles as possibilities. A paper arguing that
+      wandering often involves planning one's own future (Baird 2011) was
+      reached only as a catalog record and is not cited. The studies opened
+      here measure mood and brain activity, not payoffs.
+
+  - id: T3-C8
+    text: >-
+      Being pinged often can itself change mood, in different directions for
+      different people. In a two-week study, more frequent happiness reports
+      went with falling happiness in people higher in depressive symptoms or
+      neuroticism and rising happiness in people lower in them; in another,
+      positive affect declined over 14 days of sampling.
+    label: contested
+    level: method
+    refs: [conner2011, eisele2023]
+    note: >-
+      Conner and Reid found little reactivity on average. Eisele et al. call
+      earlier results mixed and found inconsistent effects of how often and how
+      much people were asked; every group in their study was sampled, so the
+      decline cannot be separated from the fortnight itself. Both read as
+      abstracts. This is why the practice has a stop rule.
+
+  - id: T3-C9
+    text: >-
+      The "brain drain" claim, that the mere presence of your own phone reduces
+      available cognitive capacity, failed a preregistered direct replication,
+      and two meta-analyses differ. One finds a small working-memory effect (d
+      about -0.2) and no significant pooled effect on sustained attention,
+      inhibition or flexibility; the other finds a significant overall effect
+      but pools phone use with presence.
+    label: contested
+    level: mind
+    refs: [ward2017, ruizpardo2022, parry2023, boettger2023]
+    note: >-
+      Ward et al. 2017 is known here only from its title and Parry's account.
+      The replication repeated Ward's second experiment and found no effect of
+      phone location on either task. Parry was read as a preprint, Böttger et
+      al. as an abstract that frames the work around phones in classrooms. A
+      2024 meta-analysis was found but not read.
+
+  - id: T3-C10
+    text: >-
+      A phone within reach may make the mind wander more, but no study opened
+      for this track measured that. The brain-drain studies scored memory and
+      attention tests, and one unreviewed preprint that varied phone use during
+      breaks, not presence, found no change in how often minds wandered.
+    label: speculative
+    level: mind
+    refs: [parry2023, yildirim2025]
+    note: >-
+      So H-10 asks a new question rather than testing a known effect. The
+      preprint, read as an abstract, also found people felt better after phone
+      breaks than after quiet ones.
+
+  - id: T3-C11
+    text: >-
+      In one lab study, phone notifications alone, with no interaction with the
+      phone, disrupted performance on an attention-demanding task, by an amount
+      comparable to effects seen with active phone use.
+    label: speculative
+    level: mind
+    refs: [stothart2015]
+    note: >-
+      One study, abstract read, replication not checked. The authors suggest
+      notifications work by prompting wandering, but the abstract reports task
+      performance, not thought probes. Sound off in both H-10 arms removes this
+      channel; notifications on versus off would be a separate experiment.
+
+  - id: T3-C12
+    text: >-
+      The claim that human attention spans have shrunk to eight seconds,
+      shorter than a goldfish's, traces to a 2015 Microsoft Canada marketing
+      report that credited the website Statistic Brain. A BBC investigation
+      could find no research behind it.
+    label: speculative
+    level: culture
+    refs: [maybin2017]
+    note: >-
+      The one source opened is a BBC News investigation, read in full. A news
+      page has no registry identifier, so its check is unresolved and the label
+      is held at speculative; the Microsoft report was not opened. Attention
+      researchers quoted in it say a single average span means little, because
+      attention depends on the task. No source opened supports the figure.
+
+  - id: T3-C13
+    text: >-
+      In a transformer, "attention" is arithmetic: each position scores every
+      position it can see, using parameters learned in training and then fixed,
+      and takes a weighted sum of what they carry. The scores are computed
+      afresh for each new token; there is no beam that drifts off on its own.
+    label: established
+    level: ai-internals
+    refs: [vaswani2017]
+    note: >-
+      A textbook mechanism, defined in the paper that introduced the
+      transformer, read in full. "Spotlight" is a human metaphor; the model's
+      version is a weighting over text already present.
+
+  - id: T3-C14
+    text: >-
+      A language model computes only while it is producing tokens, and each
+      step takes the text so far as its input. Between your messages the model
+      itself computes nothing.
+    label: established
+    level: ai-internals
+    refs: [vaswani2017]
+    note: >-
+      Architectural description; the paper calls generation auto-regressive.
+      True of the model, not always of the product: assistants can keep memory,
+      add timestamps or run scheduled tasks between messages, and none of that
+      is wandering.
+
+  - id: T3-C15
+    text: >-
+      Language models put heavy attention on the first few tokens of a text
+      even when those tokens carry no meaning. A memory window that keeps only
+      recent tokens fails once a text outgrows it, and keeping the first few
+      tokens as well largely restores performance.
+    label: speculative
+    level: ai-internals
+    refs: [xiao2023]
+    note: >-
+      One paper, abstract read, testing Llama-2, MPT, Falcon and Pythia;
+      independent replications not checked. The same paper found that adding a
+      dedicated placeholder token as a sink during pretraining helped further.
+
+  - id: T3-C16
+    text: >-
+      In tests with long inputs, language models used a relevant fact best when
+      it sat at the start or end and worst when it sat in the middle, even
+      models built for long contexts.
+    label: speculative
+    level: ai-context
+    refs: [liu2023]
+    note: >-
+      One study, abstract read, on multi-document question answering and
+      key-value retrieval. Whether 2026 models still show the dip was not
+      checked. It is a matter of position in the text; nothing in the design
+      involves time passing.
+
+practice:
+  m5: >-
+    Caught or uncaught. Take one page of dense reading. Ask the site's ping
+    tool, a timer set from random gaps drawn in advance, or a helper who has
+    agreed, for two tones at random moments in the next five minutes. Read,
+    and make a tally mark each time you notice you have left the page. At
+    each tone, write first what you were thinking in a few words, then whether
+    your mind was on the page or somewhere else, then your mood from 1 to 7. At
+    the end, one line: did a tone find you away before you had noticed? If so,
+    you have met wandering you did not catch yourself.
+  m20: >-
+    One focus block, five tones. First write your guess: at how many of the
+    five will you be on the task? Then work on one thing for 20 minutes,
+    reading or writing, with five tones at random gaps from a device other than
+    your phone. At each tone: the thought in a few words first, then on the
+    task or somewhere else, the two options given equal weight, then mood from
+    1 to 7. Afterwards, sort the notes into task, replay, plan, worry or other,
+    and mark each pleasant, neutral or unpleasant. Check one claim on yourself:
+    did lower mood come only with unpleasant content (T3-C3)? Five tones are an
+    anecdote about one block, not a finding, and the share describes a block
+    with tones in it, not an ordinary hour.
+  m45: >-
+    Your own pattern, three ways. Run a 25-minute focus block with five tones
+    as in m20. Then cover your marks. Give the notes you are happy to share to
+    someone who agreed to help, and ask them to mark each one on the task or
+    somewhere else; if you are working alone, spend five minutes on something
+    else, then re-mark the notes without looking at your first marks. Count
+    the disagreements: each one shows the definition doing work (T3-C2). Then
+    spend ten minutes writing three rival explanations for any link you saw
+    between wandering and mood, such as the wandering lowered the mood, the
+    mood started the wandering, or the content did it, and name the
+    observation that would embarrass your favourite.
+
+conversation:
+  prompt: |-
+    We are in a library reading room in the middle of the afternoon. Every so often a soft tone sounds, and each reader writes on a slip where their mind was at that moment. You are the researcher who collects the slips, and I am a reader who does not trust them. Answer my four questions in order, at most two sentences each, and mark every claim established, contested, speculative or poetry. Disagree with me wherever the evidence does, and if a question assumes its own answer, say so before you answer it. Name the study behind any number you give, or say that you cannot.
+    First question: when my mind leaves the page, does it matter where it goes?
+    Second question: does wandering lower mood, does low mood start the wandering, or does something else drive both?
+    Third question: what does a slip capture, and what does it miss?
+    Fourth question: what finding would change your mind about any of these answers?
+  control: >-
+    In a second fresh chat, ask the same four questions with the same
+    two-sentence limit, the same labels, the same permission to disagree and
+    the same rule on numbers, but no reading room and no researcher. Compare
+    what each version claims and how it labels each claim, and ignore the tone.
+    If the reading-room version sounds surer, or names more studies, without
+    adding anything you can check, the scene supplied the confidence. Run each
+    version in at least three fresh chats, since one reply is not a finding,
+    and check every named study with tools/cite_check.py before believing it.
+
+test:
+  name: The phone in another room
+  design: >-
+    Seven pairs of working days, the order inside each pair set by coin flip.
+    Each day has a declared focus block of at least three hours, with eight
+    pings at random gaps of at least eight minutes from a device other than the
+    phone, such as this site open on a computer. At each ping: what you were
+    thinking, in a few words, first; then on the task or not; then mood from 1
+    to 7. On phone-away days the phone stays in another room for the block with
+    the sound off; on phone-near days it lies face down on the desk with the
+    sound off. Sound off in both arms removes notifications, which disrupted an
+    attention task in one lab study [T3-C11], so this tests presence alone. The
+    primary outcome is the share of pings on task, tested with an exact
+    sign-flip test on the seven pair differences. Settle three things before
+    day one, because the registered file does not yet: no pickups during the
+    block on either kind of day, with any pickup logged and counted; probe
+    wording that gives on the task and somewhere else equal weight, one of the
+    forms a review of probe methods catalogues [T3-C2]; and a coder who does
+    not know the day type re-marks the notes and flags thoughts about the
+    phone, a check on one possible route, since a phone that pulls thought
+    towards itself should show up there. Expect "undecided": seven pairs reach
+    p below 0.05 only if at least six differences point the same way, and the
+    published effects are small [T3-C9]. No study opened here measured phones
+    and wandering, so the run is exploratory [T3-C10].
+  control: >-
+    The phone-near day: the same block, ping schedule, wording and sound-off
+    rule, so that only where the phone sits differs.
+  experiment: H-10
+  kit: kits/h10-phone-in-another-room.md
+
+myth:
+  text: "Human attention spans have shrunk to eight seconds, shorter than a goldfish's."
+  why: >-
+    The trail ends at a 2015 Microsoft Canada marketing report that credited
+    the website Statistic Brain, and a BBC investigation found no research
+    behind it [T3-C12]. A single span would mean little anyway: attention
+    researchers quoted in that investigation say attention depends on the task
+    [T3-C12], and even the measured rate of wandering moves with how you ask
+    [T3-C2].
+
+corrections:
+  - was: >-
+      In studies that ping people at random, minds are off-task roughly half
+      the time.
+    now: >-
+      People report being off task at roughly a quarter to a half of random
+      pings, depending on method and sample: 46.9 percent in the best-known
+      study, 26.2 percent in a similar one.
+    why: >-
+      "Half" rests on one self-selected iPhone sample whose authors say it ran
+      above lab rates, and measured rates move with how and how often you ask
+      (T3-C1, T3-C2).
+  - was: >-
+      Self-related thought engages the brain's default mode network.
+    now: >-
+      Inward thought and reported wandering go with more activity in the
+      default mode network, and control regions are recruited just as
+      consistently.
+    why: >-
+      The evidence is correlation from imaging, and a meta-analysis of 24
+      studies found regions outside the network equally central; "engages"
+      reads as a mechanism (T3-C5, T3-C6).
+  - was: >-
+      Core idea (established).
+    now: >-
+      Three labels for three parts: how often minds wander (established, as a
+      range), the default mode network link (established, as a correlation)
+      and whether wandering causes unhappiness (contested). The core as a whole
+      carries the weakest of the three.
+    why: >-
+      One label over all three let the disputed causal claim borrow the
+      standing of the frequency finding (T3-C4).
+  - was: >-
+      Claims that a phone's mere presence drains thinking have had mixed
+      replications.
+    now: >-
+      Mixed, and narrower than "thinking": a preregistered direct replication
+      failed, one meta-analysis finds only a small working-memory effect, and
+      no study opened measured mind wandering.
+    why: >-
+      H-10 asks about wandering, which the brain-drain studies opened here did
+      not measure (T3-C9, T3-C10).
+  - was: >-
+      Phone in the room versus phone in another room, on alternating days for
+      ten days.
+    now: >-
+      Seven pairs of working days in coin-flip order, pings from a device other
+      than the phone inside a declared focus block, and a written thought
+      before each mark.
+    why: >-
+      Pinging from the phone made the treatment the measuring tool, and ten
+      alternating days cannot give an exact-test result below p = 0.05 whatever
+      the data (experiments/H-10.yaml).
+  - was: >-
+      Eight random pings a day for a week. Each time, note where your mind was
+      and your mood from 1 to 7.
+    now: >-
+      Pings in waking hours only, never answered while driving, cycling or
+      crossing a road; at each ping the thought first, then on the task or
+      not, then mood; a pause if ratings drift down or distress rises.
+    why: >-
+      Frequent mood reports lowered happiness over time in people higher in
+      depressive symptoms or neuroticism (T3-C8), and "where your mind was"
+      without an on-task mark cannot be compared with the studies (T3-C2).
+  - was: >-
+      Myth to retire: the eight-second goldfish attention span. It has no real
+      source.
+    now: >-
+      It has a source trail with no research at the end: a 2015 Microsoft
+      Canada marketing report that credited the website Statistic Brain.
+    why: >-
+      Saying where it came from is more accurate than "no source", and more
+      useful (T3-C12).
+  - was: >-
+      Nothing in a model wanders between messages, because nothing runs
+      between messages.
+    now: >-
+      The model itself computes nothing between messages; products built
+      around it can keep memory or run scheduled tasks, and none of that is
+      wandering.
+    why: >-
+      The transformer paper supports a claim about the model, not about every
+      system built around one (T3-C14).
+
+safety: >-
+  Answer no ping while driving, cycling, crossing a road or doing anything else
+  that needs your eyes and hands, and keep pings to waking hours, never after
+  23:00. Frequent mood ratings can lower mood in some people (T3-C8): if your
+  ratings drift down over several days, or distress rises, stop and talk with
+  someone you trust; in the US, 988 takes calls and texts at any hour. Thought
+  notes are private: they stay in the browser or in journal/, which is never
+  committed, and a partner sees only the notes you choose to share. Children
+  take no part in the pings or the mood ratings.
