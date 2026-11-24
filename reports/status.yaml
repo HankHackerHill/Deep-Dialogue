@@ -1,0 +1,136 @@
+# Status of every deliverable on the six rungs.
+# Failure this file prevents: reporting work higher than its evidence reaches.
+# tools/report_status.py writes reports/status.md from this file, and the site's Status page reads it.
+
+as_of: "2026-11-24"
+summary: >-
+  The repository holds everything the handoff's build plan names, plus a web app for the daily
+  practice. Every tool is tested against stand-ins and fixtures. Nothing has been run on a real model
+  or a real person yet: model runs need the owner's yes and a key, and experiments on people need the
+  owner and his volunteers. The branch could not be pushed: GitHub refused write access (HTTP 403).
+
+items:
+  - id: rules
+    name: CLAUDE.md, guardrails.yaml and the data contract in docs/
+    milestone: "1"
+    rung: tested
+    evidence: >-
+      A fresh agent reading only CLAUDE.md stated the command-review rule, the four claim labels, all
+      eight out-of-scope items, the five stop signs and the four actions that need the owner's yes
+      (reports/m1-fresh-reader-test.md). A test checks that CLAUDE.md states every out-of-scope item
+      in guardrails.yaml and stays under 100 lines.
+    next: Run the fresh-reader test on a second model to reach reproduced.
+  - id: prompts
+    name: Prompts P1 to P13, each with a working control
+    milestone: "1"
+    rung: tested
+    evidence: >-
+      13 files pass the schema check. Controls that did not control in the handoff (P2, P4, P12) were
+      redesigned and the reasons recorded.
+    next: The owner uses them; a control that misleads in practice goes into the defects list.
+  - id: experiments
+    name: Hypotheses H-01 to H-10
+    milestone: "1"
+    rung: authored
+    evidence: >-
+      Each file keeps the registered text, a design review (50 defects across the ten) and a proposed
+      protocol apart. All ten pass the schema check. Every protocol is pending the owner's approval. None
+      has been run.
+    next: The owner reads each review and protocol, sets approval to approved, and the protocol is locked with ai_probe.py register.
+  - id: harness
+    name: tools/ai_probe.py version 1.1
+    milestone: "2"
+    rung: tested
+    evidence: >-
+      55 tests against a stand-in server with planted effects, plus the v1.0 script test. Dry runs of
+      H-01, H-02, H-03, H-05 and H-07 print the plan and a cost estimate; H-04 is refused with a pointer
+      to its kit. Not run against any real model.
+    next: The pilot runs in reports/commands-waiting.md, card 2, once the owner says yes.
+  - id: model-runs
+    name: First model runs of H-02, H-01 and H-03
+    milestone: "3"
+    rung: authored
+    evidence: >-
+      Commands and cost estimates are written (reports/commands-waiting.md, reports/cost-estimates.md).
+      Nothing was run: runs need the owner's yes, a key and approved protocols.
+    next: The owner chooses a model, approves the pilot cost, and runs the pilot command.
+  - id: kits
+    name: Eleven kit sheets for experiments on people
+    milestone: "4"
+    rung: authored
+    evidence: >-
+      H-04, H-06, H-08, H-09, H-10, rubber hand, false-memory word list, heartbeat counting, taste test,
+      choice blindness and blind spot. Each has consent, a control, a debrief where people are involved,
+      a stop rule and the sources that were opened. Their interactive tools are tested in the site.
+    next: The owner runs one from the sheet alone, timing it against the 20-minute bar.
+  - id: tracks
+    name: The ten deep tracks
+    milestone: "5"
+    rung: tested
+    evidence: >-
+      160 labelled claims (75 established, 47 contested, 38 speculative). Every established or
+      contested claim cites a reference that passed the registry check, every writer spot-checked its
+      least certain claims against the abstracts. An independent review of a sample of claims against
+      their sources is running. 90 corrections to the handoff's track text are listed in
+      reports/handoff-defects.md.
+    next: An outside reader checks a sample of claims against the sources to reach externally validated.
+  - id: references
+    name: sources/references.json
+    milestone: "5"
+    rung: tested
+    evidence: >-
+      447 references. 434 resolve in Crossref, PubMed or arXiv with matching title, year and first
+      author; 13 have no machine-checkable identifier. 78 were opened in full text, 340 at the abstract,
+      25 at the catalogue record and 4 second-hand. Quotes not found in their abstracts were removed.
+    next: Rerun tools/cite_check.py verify before any public use; registries change.
+  - id: cards
+    name: Page cards, corrected and new
+    milestone: "6"
+    rung: authored
+    evidence: >-
+      The 14 live cards corrected and labelled, with every change recorded in page/corrections.md, and
+      12 new draft cards continuing the live ids. All pass the card checks.
+    next: The owner reviews them and merges the ones he approves into the live page from a claude.ai chat.
+  - id: daily-loop
+    name: Journal templates, tools/journal.py and tools/weekly_review.py
+    milestone: "7"
+    rung: tested
+    evidence: >-
+      83 tests. The weekly review matches a hand-computed fixture week exactly, and the site's review
+      gives the same numbers on the same week. No real week of entries exists yet.
+    next: One real week of entries produces a weekly summary, which is the milestone's done condition.
+  - id: site
+    name: Signal Lab web app (site/)
+    milestone: build plan, plus the owner's request for an app
+    rung: tested
+    evidence: >-
+      60 logic tests, and a headless-browser check of every route at 320, 390 and 1280 px in light and
+      dark that fails on console errors, policy violations, requests to other origins, sideways
+      scrolling and low contrast. It works opened from disk. Not installed: the owner has not opened it,
+      and the branch could not be pushed.
+    next: The owner opens it and uses it for a week.
+  - id: cite-check
+    name: tools/cite_check.py
+    milestone: "5"
+    rung: tested
+    evidence: >-
+      13 offline tests, and a live run in which it caught every planted error: a wrong year, a wrong
+      author, an invented quote, a fake DOI and a wrong title. It also raised two false alarms that were
+      checked by hand: a duplicate-publication notice read as a retraction, and a reissue date.
+    next: None needed for now.
+  - id: defects
+    name: Ranked defects in the handoff
+    milestone: send-back list
+    rung: authored
+    evidence: >-
+      reports/handoff-defects.md, generated from the experiment reviews, the track corrections, the card
+      corrections and the process defects.
+    next: The owner reads the high-severity items first.
+  - id: push
+    name: The branch on GitHub
+    milestone: habits
+    rung: authored
+    evidence: >-
+      All commits are on the local branch claude/amazing-pasteur-s0xth5. Every push was refused with
+      HTTP 403: the Claude GitHub App has no write access to the repository.
+    next: The owner grants access, then card 1 in reports/commands-waiting.md pushes the branch.
