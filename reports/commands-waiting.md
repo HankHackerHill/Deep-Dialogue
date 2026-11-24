@@ -58,7 +58,7 @@ python3 tools/ai_probe.py blind runs/H-02__<model>.jsonl --out runs/private/H-02
 | Effects | Locks the protocol's fingerprint in `experiments/REGISTRY.lock.json`, bills the run, writes the log and the sheets |
 | Expected output | The report with the registered decision rule and one outcome word |
 | Failure signs | "does not match its registered fingerprint": the file changed after registering |
-| Rollback | `git checkout experiments/REGISTRY.lock.json` before committing. A registration that was used for a run should never be rolled back: amend it with `register --amend "reason"` instead |
+| Rollback | Before committing: if this was the first registration, delete `experiments/REGISTRY.lock.json`; otherwise `git checkout experiments/REGISTRY.lock.json`. A registration that was used for a run should never be rolled back: amend it with `register --amend "reason"` instead |
 
 ## 4. Merge the draft cards into the live Signal Lab page (milestone 6)
 

@@ -241,19 +241,17 @@ claims:
     text: >-
       ELIZA, a 1966 program that matched keywords and reassembled the user's
       own words into replies, left some users hard to convince it was not
-      human, by its author's account. In a preregistered 2025 Turing test it was
-      still picked as the human in 23% of five-minute games, well below chance.
+      human, by its author's account.
     label: established
     level: mind
-    refs: [weizenbaum1966, jones2025]
+    refs: [weizenbaum1966]
     note: >-
-      The 1966 paper, read in full from a noisy scan, reports this informally;
-      it describes no experiment and no confessions. The story of Weizenbaum's
-      secretary asking him to leave the room comes from his 1976 book, known
-      here only through secondary accounts, and his daughter disputes his
-      reading of it as delusion. The 2025 figure comes from a preprint with two
-      populations; many judges who picked ELIZA did so because it seemed too
-      odd to be an AI, which is not the same as feeling understood.
+      What is established is the author's own report. The 1966 paper, read in
+      full from a noisy scan, reports this informally; it describes no
+      experiment and no confessions. The story of Weizenbaum's secretary asking
+      him to leave the room comes from his 1976 book, known here only through
+      secondary accounts, and his daughter disputes his reading of it as
+      delusion. A 2025 measurement is T9-C17.
 
   - id: T9-C3
     text: >-
@@ -365,12 +363,14 @@ claims:
       The prompt strongly shapes which character a user meets. Given a humanlike
       persona prompt, one model was judged to be the human in 73% of
       five-minute chats; without that prompt, in 36%.
-    label: established
+    label: speculative
     level: ai-context
     refs: [jones2025]
     note: >-
-      One preregistered preprint with two independent populations, read in
-      full; LLaMa-3.1 moved from 38% to 56% with the same prompt. Five-minute
+      One preregistered preprint from one team, with two samples, read in full;
+      not peer reviewed or independently replicated, so it is labelled
+      speculative, like T9-C14. LLaMa-3.1 moved from 38% to 56% with the same
+      prompt. Five-minute
       chats, not relationships. Products also differ in training, not only in
       prompts: given the same escalating simulated messages, chatbots diverged
       (T9-C13).
@@ -509,6 +509,18 @@ claims:
       a clear denominator. Students who leaned on GPT-4 did not perceive their
       own learning loss (T9-C15), a second reason not to trust the remembered
       version.
+
+  - id: T9-C17
+    text: >-
+      In a preregistered 2025 Turing-test study, ELIZA was still picked as the
+      human in 23% of five-minute games, well below chance.
+    label: speculative
+    level: mind
+    refs: [jones2025]
+    note: >-
+      One preprint from one team, with two samples; not yet replicated. Many
+      judges who picked ELIZA did so because it seemed too odd to be an AI,
+      which is not the same as feeling understood.
 
 practice:
   m5: >-

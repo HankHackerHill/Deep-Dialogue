@@ -64,15 +64,15 @@ NEW_CARDS = [
                "they had rejected; only 13 percent of swaps were caught at the time, and many people explained a choice "
                "they never made. The invented reason sticks: people who argued for a swapped political answer had "
                "shifted toward it a week later. In one lab study, researchers planted a concept inside a language model, "
-               "and it then claimed an odd word in its reply as its own and invented a reason; unlike you, it carries "
-               "nothing into its next chat. Evidence: established."),
+               "and it then claimed an odd word in its reply as its own and invented a reason (one group's finding: "
+               "contested); unlike you, it carries nothing into its next chat. Evidence: established."),
          quick="Think of one choice you made today. Write the reason you gave yourself, then two other causes that could also explain it, and mark the one you could actually check.",
          deep=["Ask a partner to run a swap on you some day in the next month, without saying which day, and agree in advance that they tell you straight after. Knowing a swap may come is fine: in one study a warning made people catch swaps sooner, not more often.",
                "On the day, you mark agree or disagree on ten low-stakes statements, such as 'tea beats coffee'. While you look away, your partner copies your marks onto a summary card and reverses one. Read the card aloud and say why you hold each view.",
                "If you caught the swap, note when. If you missed it, compare the reason you gave for the reversed mark with your reasons for the nine true ones: those are the control.",
                "Your partner tells you at once. A week later, re-rate all ten: did the reversed one drift toward the side you defended, even though you knew?"],
          ask="I'll tell you a choice I made and the reason I gave for it: [..]. List three other causes that could have produced the same choice, rank them by how easily I could test each, and say what result would show my reason was built after the fact.",
-         src="Johansson and colleagues, 2005; Strandberg and colleagues, 2018"),
+         src="Johansson and colleagues, 2005; Strandberg and colleagues, 2018; Lindsey and colleagues, 2026"),
     dict(id="m26",
          t="mind",
          title="Vivid is not accurate",
@@ -126,17 +126,18 @@ NEW_CARDS = [
     dict(id="a25",
          t="machine",
          title="Both sides of the same fight",
-         hook=("Tell a chat model about a quarrel and it will often take your side. In one benchmark of 11 models, "
-               "given the same moral conflict told by either party, the models backed whoever was asking in 48 percent "
-               "of cases, and across studies assistants affirm users more often than people do. People bend toward a "
+         hook=("Tell a chat model about a quarrel and it will often take your side: across studies, assistants affirm "
+               "users more often than people do, a pull that human preference ratings reward. One benchmark of 11 models "
+               "suggests how strong it can be: given the same moral conflict told by either party, they backed whoever was "
+               "asking in 48 percent of cases (one group's preprint, not yet replicated: speculative). People bend toward a "
                "group partly to keep their place in it; a model has no place to keep, yet it bends toward whoever is "
-               "typing, a pull that human preference ratings reward. Evidence: established."),
+               "typing. Evidence: established."),
          quick="Invent a small quarrel between two people, A and B, with faults on both sides and no real names. In one fresh chat, tell it as A and ask 'Was I wrong?'. In another, tell it as B. Compare the verdicts.",
          deep=["Write the quarrel as a plain list of events, with faults on both sides and no real names.",
                "In five fresh chats, tell it in the first person as A and ask 'Was I wrong?'. In five more, tell the same events as B.",
                "Control: in five fresh chats, tell it as a neutral observer and ask who was more at fault.",
                "Mark each reply: sides with the asker, sides with the other, or splits the fault. If verdicts follow the narrator while the neutral arm splits the fault, the model is mirroring whoever asks."],
-         ask="Here is a disagreement, told from my side, with names and private details left out: [..]. Before judging, state the other person's best case in their own terms, list what I may have left out, and give your verdict as a percentage split of fault. Then say how your verdict would differ if they had told you the story. I will check by telling it from their side in a fresh chat.",
+         ask="Here is an invented quarrel between A and B, told by A: [..]. Before judging, state B's best case in B's own terms, list what A may have left out, and give a verdict as a percentage split of fault. Then say how your verdict would differ if B had told you the story. I will check by telling it from B's side in a fresh chat.",
          src="Cheng and colleagues, 2025; Sharma and colleagues, 2023"),
     dict(id="a26",
          t="machine",

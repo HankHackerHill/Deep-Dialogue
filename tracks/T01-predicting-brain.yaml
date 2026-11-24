@@ -259,17 +259,15 @@ claims:
   - id: T1-C5
     text: >-
       Knowing the mask is hollow does not stop it looking like a face pushing
-      out, and the same holds for many other illusions. What you know and what
-      you see are largely separate.
+      out, and the same holds for many other illusions.
     label: established
     level: mind
-    refs: [gregory1997, firestone2015]
+    refs: [gregory1997]
     note: >-
-      Gregory states it and draws the conclusion. It fits Firestone and
-      Scholl's wider case that beliefs have not been shown to change what we
-      see, on a question that is still disputed. No study opened measured flip
-      distance before and after telling the viewer; the m20 practice tests that
-      in one person.
+      Gregory states it from long study of illusions. No study opened measured
+      flip distance before and after telling the viewer; the m20 practice tests
+      that in one person. The wider claim that knowledge never changes what you
+      see is disputed (T1-C17).
 
   - id: T1-C6
     text: >-
@@ -452,6 +450,19 @@ claims:
       step of gradient descent on in-context examples is limited to simple
       regression tasks (von Oswald 2022). All preprints.
 
+  - id: T1-C17
+    text: >-
+      Whether what you know can change what you see at all is disputed. One
+      influential review argues that no study has yet shown beliefs changing
+      perception itself, as opposed to judgement, memory or attention.
+    label: contested
+    level: mind
+    refs: [firestone2015]
+    note: >-
+      A target article published with many replies arguing both ways, read at
+      the abstract. The hollow mask fits its case (T1-C5) but does not settle
+      the general question.
+
 practice:
   m5: >-
     Bumps or dents, alone, with paper and a pencil. Draw two rows of five
@@ -475,7 +486,7 @@ practice:
   m45: >-
     Run the taste test in kits/taste-test.md on a friend who has agreed to a
     tasting in which one detail is explained afterwards. Write your prediction
-    and your analysis before you start. Use two non-alcoholic drinks that
+    and your analysis before you start. Use two non-alcoholic, caffeine-free drinks that
     really differ, in opaque cups, under premium and cheap cards in a shuffled,
     balanced order; serve one cup at a time with a water rinse between, and
     collect pleasantness and intensity from 1 to 9, in one block with the card
@@ -499,7 +510,7 @@ conversation:
 test:
   name: Label before, label after
   design: >-
-    Prepare two non-alcoholic drinks that really differ but look alike in
+    Prepare two non-alcoholic, caffeine-free drinks that really differ but look alike in
     opaque cups, for example two apple juices. Make two blocks of 16 small
     cups: each drink under a premium card and a cheap card, four cups of each
     of the four types per block, in an order shuffled from a balanced deck. A
@@ -526,8 +537,9 @@ myth:
     What you see is an interpretation of ambiguous input, settled with
     assumptions, and a hollow mask shows it plainly [T1-C1] [T1-C3]. Two guards
     keep the opposite myth out: an interpretation is not a fantasy, and
-    believing does not change seeing, since the face stays when you know the
-    mask is hollow [T1-C5].
+    knowing better often does not change seeing, since the face stays when you
+    know the mask is hollow [T1-C5]. Whether belief ever changes perception
+    itself is disputed [T1-C17].
 
 corrections:
   - was: >-
@@ -571,7 +583,7 @@ corrections:
       "cheap" and rate both without knowing the trick.
     now: >-
       Test a friend who agreed and does not know the design, one cup at a time,
-      with two real non-alcoholic drinks crossed with two labels, and debrief
+      with two real non-alcoholic, caffeine-free drinks crossed with two labels, and debrief
       straight after.
     why: >-
       The owner knows the trick, side-by-side cups announce the expected
@@ -619,14 +631,15 @@ corrections:
       Myth to retire: seeing is believing.
     now: >-
       Retire "seeing is recording", with two guards: an interpretation is not a
-      fantasy, and believing does not change seeing.
+      fantasy, and believing has not been shown to change seeing.
     why: >-
       Without the guards the card invites the opposite myth, that beliefs or
-      labels reshape what we see (T1-C5).
+      labels reshape what we see (T1-C5, T1-C17).
 
 safety: >-
   The hollow mask is a perception demo, not a health test: its strength changes
   with distance, light, one eye or two, and screen or real mask. Use only
-  non-alcoholic drinks, and anyone who tastes agrees first and is debriefed
+  non-alcoholic, caffeine-free drinks, after asking about allergies, diabetes
+  and diet, and anyone who tastes agrees first and is debriefed
   straight after. Children may join the shaded circles and the mask as playful
   demos, never the taste test. Use no video that flashes.

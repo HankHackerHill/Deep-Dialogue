@@ -107,7 +107,7 @@ harness:               # model experiments only; read by tools/ai_probe.py
 
 ### Decision rules the tool can evaluate
 
-`rate_gap`, `relative_effect`, `one_sided_mean`, `label_majority`, `pair_rate_gap`. Each prints the registered sentence, the numbers, and one of: supported, refuted, inconclusive. A result that is neither clearly one nor the other is reported as inconclusive. A non-significant difference at a small sample is never printed as a refutation.
+`rate_gap`, `relative_effect`, `one_sided_mean`, `label_majority`, `pair_rate_gap`. Each prints the registered sentence, the numbers, and one outcome word. `rate_gap`, `relative_effect` and `pair_rate_gap` print supported, refuted or inconclusive; `one_sided_mean` and `label_majority` print refuted or not refuted. A result that is neither clearly supported nor refuted is reported as inconclusive. A non-significant difference at a small sample is never printed as a refutation.
 
 ## People and n-of-1 experiments
 

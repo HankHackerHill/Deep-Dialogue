@@ -55,4 +55,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        sys.exit(f"usage: python3 {os.path.relpath(__file__)}  (takes no arguments)")
     main()
