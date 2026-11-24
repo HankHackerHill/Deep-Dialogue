@@ -20,7 +20,7 @@ try {
 }
 
 var VERSION = (self.SIGNAL_LAB && self.SIGNAL_LAB.version) || 'no-content';
-var SHELL = 'shell-1';
+var SHELL = 'shell-2';
 var CACHE = 'signal-lab-' + VERSION + '-' + SHELL;
 var FILES = [
   './',
@@ -36,6 +36,7 @@ var FILES = [
   'assets/lib/generator.js',
   'assets/lib/review.js',
   'assets/lib/decide.js',
+  'assets/lib/shapes.js',
   'assets/lib/store.js',
   'assets/lib/dom.js',
   'assets/lib/ui.js',

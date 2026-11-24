@@ -176,6 +176,15 @@
           h('p', null, 'The friend picked his reading in ' + fc.correct + ' of ' + fc.n + ' pairs. Chance alone gives that many or more ' +
             ui.fmtPct(Lab.stats.binomTail(fc.correct, fc.n, 0.5), 1) + ' of the time.'));
       }
+      // The mirror rule: every mirror session ends with this question.
+      var closing = ui.area({ label: 'What would someone who disagrees with this reading say?', id: 'fc-closing', rows: 3, value: st.closing ? st.closing.text : '', hint: 'Optional. Take the reading you rated as the best fit, yours or not, and answer for the other side.' });
+      var saved = h('p', { class: 'hint', role: 'status' }, st.closing ? 'Saved ' + ui.fmtStamp(st.closing.at) + '.' : '');
+      dom.append(box, heading(level + 1, 'Before you close: the other side'), closing.el,
+        h('div', { class: 'actions' }, ui.button('Save the answer', function () {
+          st.closing = { text: closing.input.value, at: new Date().toISOString() };
+          save();
+          saved.textContent = 'Saved ' + ui.fmtStamp(st.closing.at) + '.';
+        }, 'quiet')), saved);
       return box;
     }
 

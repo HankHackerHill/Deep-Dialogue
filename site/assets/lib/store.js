@@ -8,12 +8,12 @@
 (function (root, factory) {
   'use strict';
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./review.js'));
+    module.exports = factory(require('./review.js'), require('./shapes.js'));
   } else {
     root.Lab = root.Lab || {};
-    root.Lab.storeLib = factory(root.Lab.review);
+    root.Lab.storeLib = factory(root.Lab.review, root.Lab.shapes);
   }
-}(typeof self !== 'undefined' ? self : this, function (review) {
+}(typeof self !== 'undefined' ? self : this, function (review, shapes) {
   'use strict';
 
   var PREFIX = 'signal-lab:';
@@ -157,6 +157,7 @@
       }
       if (!isObj(value)) { errors.push(key + ' must hold an object'); return; }
       if (!depthOk(value, 0)) { errors.push(key + ' holds values of an unexpected type or depth'); return; }
+      if (!shapes.check(key, value)) { errors.push(key + ' is not in the shape its tool expects, so the file may be damaged or from another program'); return; }
       if (key === 'signal-lab:today' && value.date !== undefined && !isDate(value.date)) { errors.push('today: date is malformed'); return; }
       data[key] = value;
     });
@@ -272,18 +273,33 @@
       return plan;
     }
 
+    /**
+     * Replace stored data with an import, all or nothing. Everything is
+     * snapshotted first; if any write fails (a file can outgrow the storage
+     * quota once its entries are filled in), every partial write is undone and
+     * the snapshot is put back, so the old data survives. Returns true or false.
+     */
     function applyImport(parsed) {
       if (!parsed || !parsed.ok) return false;
-      if (parsed.kind === 'export') keys().forEach(function (k) { storage.removeItem(k); });
-      var ok = true;
-      Object.keys(parsed.data).forEach(function (k) {
-        var v = parsed.data[k];
-        if (k === 'signal-lab:journal') {
-          v = { schema: JOURNAL_SCHEMA, entries: v.entries.map(function (e) { return e.id ? e : Object.assign({ id: newId() }, e); }) };
-        }
-        ok = set(k, v) && ok;
-      });
-      return ok;
+      var before = {};
+      keys().forEach(function (k) { before[k] = storage.getItem(k); });
+      try {
+        if (parsed.kind === 'export') Object.keys(before).forEach(function (k) { storage.removeItem(k); });
+        Object.keys(parsed.data).forEach(function (k) {
+          var v = parsed.data[k];
+          if (k === 'signal-lab:journal') {
+            v = { schema: JOURNAL_SCHEMA, entries: v.entries.map(function (e) { return e.id ? e : Object.assign({ id: newId() }, e); }) };
+          }
+          storage.setItem(k, JSON.stringify(v));
+        });
+        return true;
+      } catch (err) {
+        keys().forEach(function (k) { storage.removeItem(k); });
+        Object.keys(before).forEach(function (k) {
+          try { storage.setItem(k, before[k]); } catch (e) { /* it fitted before the import began */ }
+        });
+        return false;
+      }
     }
 
     function deleteAll() { keys().forEach(function (k) { storage.removeItem(k); }); }

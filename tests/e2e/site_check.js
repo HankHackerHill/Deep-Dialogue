@@ -128,7 +128,7 @@ function pageAudit() {
 async function newContext(browser, layout, base, extra) {
   const ctx = await browser.newContext(Object.assign({
     viewport: { width: layout.width, height: layout.height }, deviceScaleFactor: 1, colorScheme: layout.scheme,
-    serviceWorkers: layout.sw ? 'allow' : 'block', acceptDownloads: true
+    serviceWorkers: layout.sw ? 'allow' : 'block', acceptDownloads: true, locale: 'en-US'
   }, extra || {}));
   const origin = new URL(base).origin;
   ctx.on('request', (req) => {
@@ -172,6 +172,14 @@ async function audit(page, where, shot) {
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.screenshot({ path: path.join(SHOTS, shot + '.png'), fullPage: tall < 16000 });
   }
+  return a;
+}
+
+/** After an action, focus must not have fallen to the page (UX-3). */
+async function focusKept(page, what) {
+  await page.waitForTimeout(60);
+  const a = await page.evaluate(() => { const e = document.activeElement; return !e || e === document.body ? 'BODY' : e.tagName + ' ' + (e.textContent || e.value || '').trim().slice(0, 40); });
+  if (a === 'BODY') throw new Error('focus fell to the page after: ' + what);
   return a;
 }
 
@@ -244,17 +252,22 @@ async function pairedDays(page, layout) {
     await go(page, '#/experiments/H-08/run');
     await page.getByRole('button', { name: 'Draw the schedule' }).click();
     await page.waitForFunction(() => /[0-9a-f]{64}/.test(document.querySelector('.schedule-note') ? document.querySelector('.schedule-note').textContent : ''));
+    await focusKept(page, 'Draw the schedule');
     for (let day = 1; day <= 2; day++) {
       for (let k = 1; k <= 3; k++) await page.getByLabel('Main point ' + k).fill('Point ' + k + ' of day ' + day);
       await scaleIn(page, 'How much it feels like yours', day === 1 ? 6 : 4);
       await page.getByLabel('Minutes taken').fill(day === 1 ? '35' : '20');
       await page.getByRole('button', { name: 'Save and seal' }).click();
+      await focusKept(page, 'Save and seal');
       await page.getByRole('button', { name: 'Recall now anyway' }).click();
       await page.getByRole('button', { name: 'Recall now, and mark it' }).click();
+      await focusKept(page, 'Recall now, and mark it');
       await page.getByLabel('Write the main points you remember, before opening the seal').fill('Something about point one.');
       await page.getByRole('button', { name: 'Open the seal' }).click();
+      await focusKept(page, 'Open the seal');
       await scaleIn(page, 'Main points recalled next morning', day === 1 ? 3 : 1);
       await page.getByRole('button', { name: 'Save the recall' }).click();
+      await focusKept(page, 'Save the recall');
     }
     const row = (await page.locator('.table--pairs tbody tr').first().textContent());
     if (!/Pair 1/.test(row) || /not yet/.test(row)) throw new Error('pair 1 is not complete: ' + row);
@@ -337,6 +350,19 @@ async function otherTools(page, layout, C) {
     await page.getByRole('button', { name: 'Next pair' }).click();
     if (!/pair 2 of 10/.test(await page.textContent('#fc-h'))) throw new Error('pair 2 did not follow');
     await audit(page, layout.name + ' forced choice', layout.name + '-flow-forced-choice');
+    for (let k = 2; k <= 10; k++) {
+      await scaleIn(page, 'How well does reading A fit you?', 4);
+      await scaleIn(page, 'How well does reading B fit you?', 4);
+      await page.getByRole('radio', { name: k % 2 ? 'Reading A' : 'Reading B' }).check();
+      await page.getByRole('button', { name: k < 10 ? 'Next pair' : 'Finish' }).click();
+    }
+    const results = await page.textContent('main');
+    if (!/He picked his own reading in \d+ of 10 pairs/.test(results)) throw new Error('no results after ten picks');
+    if (!results.includes('What would someone who disagrees with this reading say?')) throw new Error('the results do not ask the mirror question (SAFE-3)');
+    await page.fill('#fc-closing', 'They would say it fits anyone who is busy.');
+    await page.getByRole('button', { name: 'Save the answer' }).click();
+    if (!/Saved/.test(await page.textContent('.tool'))) throw new Error('the closing answer was not saved');
+    await audit(page, layout.name + ' forced choice results', layout.name + '-flow-forced-choice-results');
   });
   await step('voice or text: setup and one line', async () => {
     await go(page, '#/experiments/H-09/run');
@@ -386,6 +412,125 @@ async function otherTools(page, layout, C) {
     const kit = C.kits.find((k) => k.tool === 'pings');
     if (!kit) { info.push('pings: no kit uses the standalone pings tool yet; H-10 embeds it'); return; }
     await go(page, '#/kits/' + kit.id);
+  });
+}
+
+async function reviewFixes(page, layout) {
+  await step('import that outgrows storage changes nothing (SEC-2)', async () => {
+    await go(page, '#/settings');
+    const before = await page.evaluate(() => { const o = {}; const ks = []; for (let i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); ks.filter((k) => k.startsWith('signal-lab:')).sort().forEach((k) => { o[k] = localStorage.getItem(k); }); return o; });
+    const entries = [];
+    for (let i = 0; i < 20000; i++) entries.push({ date: '2026-11-22', minutes: 5, ai_used: false, stop_sign: false, note: 'n'.repeat(165) });
+    const body = JSON.stringify({ schema: 'signal-lab-export/1', storage: { 'signal-lab:journal': { schema: 'signal-lab-journal/1', entries } } });
+    if (body.length >= 5 * 1024 * 1024) throw new Error('the test file is over 5 MB: ' + body.length);
+    await page.setInputFiles('#import-file', { name: 'big.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+    await page.waitForSelector('#import-apply', { timeout: 20000 });
+    await page.click('#import-apply');
+    await page.waitForSelector('#import-failed', { timeout: 20000 });
+    const after = await page.evaluate(() => { const o = {}; const ks = []; for (let i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); ks.filter((k) => k.startsWith('signal-lab:')).sort().forEach((k) => { o[k] = localStorage.getItem(k); }); return o; });
+    if (JSON.stringify(after) !== JSON.stringify(before)) throw new Error('stored data changed after a failed import');
+    await focusKept(page, 'a failed import');
+  });
+  await step('a damaged tool record is set aside, not fatal (SEC-4)', async () => {
+    await page.evaluate(() => {
+      localStorage.setItem('signal-lab:tool:blind-lines:H-04', JSON.stringify({ v: 1, setup: 'x', raters: 'y' }));
+      localStorage.setItem('signal-lab:tool:voice-text:H-09', JSON.stringify({ v: 1, setup: 7, raters: {} }));
+    });
+    for (const id of ['H-04', 'H-09']) {
+      await go(page, '#/experiments/' + id + '/run');
+      const text = await page.textContent('main');
+      if (/Something went wrong/.test(text)) throw new Error(id + ' shows the error page');
+      if (!/set aside/.test(text)) throw new Error(id + ' does not say the record was set aside');
+    }
+    const kept = await page.evaluate(() => !!localStorage.getItem('signal-lab:tool:blind-lines:H-04:damaged'));
+    if (!kept) throw new Error('the damaged record was not kept');
+  });
+  await step('the review date can be typed from the keyboard (UX-1)', async () => {
+    await go(page, '#/review');
+    await page.focus('#review-end');
+    await page.keyboard.type('11222026');
+    await page.keyboard.press('ArrowUp');
+    const mid = await page.evaluate(() => [location.hash, document.activeElement && document.activeElement.id]);
+    if (mid[0] !== '#/review' || mid[1] !== 'review-end') throw new Error('typing a date navigated or moved focus: ' + mid.join(' '));
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash === '#/review?end=2027-11-22');
+  });
+  await step('focus stays put in the journal form and import (UX-3)', async () => {
+    await go(page, '#/journal/new');
+    await page.locator('button[data-word="calm"]').click();
+    await page.getByRole('button', { name: 'Remove calm' }).click();
+    const a = await focusKept(page, 'removing a feeling word');
+    if (!/calm/.test(a)) throw new Error('focus did not return to the word: ' + a);
+    await page.getByRole('button', { name: 'Add a prediction' }).click();
+    await page.getByRole('button', { name: 'Remove this prediction' }).click();
+    const b = await focusKept(page, 'removing a prediction');
+    if (!/Add a prediction/.test(b)) throw new Error('focus did not move to Add a prediction: ' + b);
+    await go(page, '#/settings');
+    await page.setInputFiles('#import-file', { name: 'j.json', mimeType: 'application/json', buffer: Buffer.from('{"schema": "signal-lab-journal/1", "entries": []}') });
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    const c = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    if (c !== 'import-file') throw new Error('focus did not return to the file input: ' + c);
+    for (const [route, button] of [['#/experiments/H-06/run', null], ['#/kits/heartbeat-counting', 'Start a session'], ['#/kits/rubber-hand', 'Draw the order and start']]) {
+      await go(page, route);
+      if (button && await page.getByRole('button', { name: button }).count()) {
+        await page.getByRole('button', { name: button }).click();
+        await focusKept(page, button);
+      }
+    }
+  });
+}
+
+async function moreLayouts(browser, base) {
+  await step('the desktop nav stays reachable at 1024x560 (UX-2)', async () => {
+    const ctx = await newContext(browser, { name: '1024x560', width: 1024, height: 560, scheme: 'light', sw: false }, base);
+    await ctx.addInitScript(() => { localStorage.setItem('signal-lab:prefs', JSON.stringify({ understood: '2026-11-22' })); });
+    const page = await ctx.newPage();
+    watch(page, '1024x560');
+    await page.goto(base + '/#/method');
+    await page.waitForSelector('main h1');
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await page.focus('#site-nav a[href="#/settings"]');
+    const r = await page.evaluate(() => { const b = document.activeElement.getBoundingClientRect(); return [b.top, b.bottom, window.innerHeight]; });
+    await ctx.close();
+    if (r[0] < 0 || r[1] > r[2]) throw new Error('the focused Settings link is off screen: ' + r.join(', '));
+  });
+  await step('the chosen option shows in forced colours (UX-4)', async () => {
+    const ctx = await newContext(browser, { name: 'forced-colors', width: 390, height: 844, scheme: 'light', sw: false }, base, { forcedColors: 'active' });
+    await ctx.addInitScript(() => { localStorage.setItem('signal-lab:prefs', JSON.stringify({ understood: '2026-11-22' })); });
+    const page = await ctx.newPage();
+    watch(page, 'forced-colors');
+    await page.goto(base + '/#/today');
+    await page.waitForSelector('main h1');
+    await page.locator('label', { hasText: '20 minutes' }).click();
+    const look = await page.evaluate(() => [...document.querySelectorAll('.segmented .choice label')].map((l) => getComputedStyle(l).backgroundColor + '|' + getComputedStyle(l).color));
+    await page.screenshot({ path: path.join(SHOTS, 'forced-colors-today.png') });
+    await ctx.close();
+    if (new Set(look).size < 2) throw new Error('the chosen length looks like the others: ' + look.join(' / '));
+  });
+  await step('the late-night note shows on every route, re-checked each minute (SAFE-1)', async () => {
+    const ctx = await newContext(browser, { name: 'late', width: 390, height: 844, scheme: 'light', sw: false }, base);
+    await ctx.addInitScript(() => { localStorage.setItem('signal-lab:prefs', JSON.stringify({ understood: '2026-11-22' })); });
+    const page = await ctx.newPage();
+    watch(page, 'late');
+    await page.clock.install({ time: new Date(2026, 10, 24, 23, 30) });
+    await page.goto(base + '/#/kits');
+    await page.waitForSelector('main h1');
+    const shown = await page.evaluate(() => { const n = document.getElementById('late-note'); return n && !n.hidden ? n.textContent : ''; });
+    if (!/It is late/.test(shown)) throw new Error('no late-night note on #/kits at 23:30');
+    await page.screenshot({ path: path.join(SHOTS, 'late-kits-2330.png') });
+    await page.clock.setSystemTime(new Date(2026, 10, 24, 22, 58));
+    await page.evaluate(() => { location.hash = '#/prompts'; });
+    await page.waitForFunction(() => document.body.getAttribute('data-route') === '#/prompts');
+    if (await page.evaluate(() => !document.getElementById('late-note').hidden)) throw new Error('the note shows at 22:58');
+    await page.clock.runFor(3 * 60 * 1000);
+    if (await page.evaluate(() => document.getElementById('late-note').hidden)) throw new Error('the note did not appear on an open page after 23:00');
+    await page.clock.setSystemTime(new Date(2026, 10, 25, 21, 30));
+    await page.evaluate(() => { location.hash = '#/experiments/H-10/run'; });
+    await page.waitForFunction(() => document.body.getAttribute('data-route') === '#/experiments/H-10/run');
+    await page.getByRole('button', { name: 'Draw the schedule' }).click();
+    const tool = await page.textContent('.tool');
+    if (!/would run into the late hours/.test(tool)) throw new Error('a focus block that would cross 23:00 gives no warning');
+    await ctx.close();
   });
 }
 
@@ -472,6 +617,8 @@ async function main() {
       if (layout === LAYOUTS[0]) {
         state.where = 'tools';
         await otherTools(page, layout, C);
+        state.where = 'review fixes';
+        await reviewFixes(page, layout);
         state.where = 'offline';
         await offline(page, ctx, base, layout);
       }
@@ -484,6 +631,7 @@ async function main() {
       await ctx.close();
     }
     await emptyContent(browser, base, C);
+    await moreLayouts(browser, base);
     await fileUrl(browser);
   } finally {
     if (browser) await browser.close();

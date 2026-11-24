@@ -89,8 +89,18 @@
     var count = int(cfg.count, 8), minutes = int(cfg.block_minutes, 180), gap = int(cfg.min_gap_minutes, 8);
     var fields = list(cfg.fields).length ? cfg.fields : DEFAULT_FIELDS;
     var level = opts.level || 3;
-    var st = opts.store.get(opts.key, null);
-    var timer = null, cards = {}, shownDue = -1;
+    var loaded = ui.loadChecked(opts.store, opts.key, null);
+    var st = loaded.value;
+    var timer = null, cards = {}, shownDue = -1, lateShown = null;
+    var lateBox = h('div', { class: 'late-in-tool' });
+    function lateLimits() { return (Lab.app && Lab.app.limits) ? Lab.app.limits() : {}; }
+    function updateLateBox() {
+      var note = ui.lateNote();
+      if (note === lateShown) return;
+      lateShown = note;
+      dom.clear(lateBox);
+      if (note) dom.append(lateBox, ui.notice('stop', h('p', null, note + ' The late hours have begun; end the block and log one line.')));
+    }
 
     function save() { opts.store.set(opts.key, st); }
     function now() { return Date.now(); }
@@ -180,7 +190,8 @@
 
     function tick() {
       if (!st) return;
-      if (finished()) { finish(false); return; }
+      if (finished()) { ui.keepFocus(el, function () { finish(false); }); return; }
+      updateLateBox();
       var n = dueCount();
       if (n !== shownDue) {
         var fresh = n > shownDue && shownDue >= 0;
@@ -202,8 +213,14 @@
       dom.clear(el);
       cards = {};
       shownDue = -1;
+      if (loaded.damaged) { dom.append(el, ui.damagedNotice()); loaded.damaged = false; }
       if (!st) {
         var askBtn = null;
+        var from = lateLimits().late_night_from || '23:00';
+        if (ui.crossesLate(Date.now(), Date.now() + minutes * 60000)) {
+          dom.append(el, ui.notice('stop', [h('p', null, 'A block started now would run into the late hours, which begin at ' + from + '. A focus block never runs past them.'),
+            ui.lateNote() ? h('p', null, ui.lateNote()) : null]));
+        }
         if ('Notification' in window && Notification.permission === 'default') {
           askBtn = ui.button('Allow a notification at each ping', function () {
             Notification.requestPermission().then(function () { render(); });
@@ -226,7 +243,9 @@
           summaryView(sm, fields, level));
         return;
       }
-      dom.append(el, statusLine, pingsBox,
+      lateShown = null;
+      updateLateBox();
+      dom.append(el, lateBox, statusLine, pingsBox,
         ui.confirmButton('End the block now', {
           question: 'End the block before its time? Pings not yet due will not happen, and the block is marked as ended early.',
           yes: 'End it now', no: 'Keep going', onYes: function () { finish(true); }
@@ -257,9 +276,11 @@
     mount: function (el, ctx) {
       var cfg = ctx.config || {}, fields = list(cfg.fields).length ? cfg.fields : DEFAULT_FIELDS;
       var histKey = ctx.key + ':history', curKey = ctx.key + ':current';
+      var hist0 = ui.loadChecked(ctx.store, histKey, { blocks: [] });
       function render() {
         dom.clear(el);
         var box = h('div');
+        if (hist0.damaged) { dom.append(el, ui.damagedNotice()); hist0.damaged = false; }
         dom.append(el, heading(ctx.level, 'A block of pings'), box);
         block(box, {
           key: curKey, store: ctx.store, config: cfg, level: ctx.level + 1, onCleanup: ctx.onCleanup,

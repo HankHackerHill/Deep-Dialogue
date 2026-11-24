@@ -12,6 +12,25 @@ const FIX = path.join(__dirname, '..', 'fixtures', 'journal', 'entries.json');
 
 function fresh() { return lib.createStore(lib.memoryStorage()); }
 
+const PAIRED = {
+  v: 1, experiment: 'H-08', created: '2026-11-22T07:00:00Z', method: 'crypto.getRandomValues', sha256: null, history: [],
+  schedule: [{ slot: 0, pair: 1, day: 1, condition: 'self-first' }, { slot: 1, pair: 1, day: 2, condition: 'ai-first' }],
+  days: { 0: { date: '2026-11-22', savedAt: '2026-11-22T08:00:00Z', values: { ownership: 6, minutes: 30, quality: null }, sealed: ['a', 'b', 'c'] } }
+};
+
+/** A storage that refuses writes past a size limit, as a browser does at its quota. */
+function quotaStorage(limit) {
+  const m = lib.memoryStorage();
+  const setItem = m.setItem;
+  m.setItem = function (k, v) {
+    let total = 0;
+    for (let i = 0; i < m.length; i++) { const key = m.key(i); if (key !== k) total += key.length + m.getItem(key).length; }
+    if (total + k.length + String(v).length > limit) { const e = new Error('The quota has been exceeded.'); e.name = 'QuotaExceededError'; throw e; }
+    setItem.call(m, k, v);
+  };
+  return m;
+}
+
 test('every key starts with signal-lab:', () => {
   const backing = lib.memoryStorage();
   const s = lib.createStore(backing);
@@ -55,7 +74,7 @@ test('a full export round-trips, and shows what it will replace and remove', () 
   const a = fresh();
   a.set('prefs', { theme: 'light', tones: true, understood: '2026-11-22' });
   a.saveEntry({ date: '2026-11-22', time: '07:40', minutes: 20, card: 'm19', take: 'x', ai_used: true, self_first: true, feelings: ['curious'], predictions: [], note: '', stop_sign: false });
-  a.set('tool:paired-days:H-08', { created: '2026-11-22T07:00:00Z', schedule: [{ pair: 1, day: 1, condition: 'self-first' }] });
+  a.set('tool:paired-days:H-08', PAIRED);
   const file = JSON.stringify(a.exportAll({ content_version: 'abc' }));
   const parsed = lib.parseImport(file, file.length);
   assert.equal(parsed.ok, true, parsed.errors.join('; '));
@@ -111,4 +130,40 @@ test('unknown entry fields are dropped and listed', () => {
   assert.equal(r.ok, true);
   assert.deepEqual(r.ignored, ['mood']);
   assert.equal(r.data['signal-lab:journal'].entries[0].mood, undefined);
+});
+
+test('an import that outgrows the storage quota changes nothing (SEC-2)', () => {
+  const backing = quotaStorage(60000);
+  const s = lib.createStore(backing);
+  s.set('prefs', { theme: 'dark', understood: '2026-11-22' });
+  s.set('tool:paired-days:H-08', PAIRED);
+  for (let i = 0; i < 3; i++) s.saveEntry({ date: '2026-11-2' + i, time: null, minutes: 5, card: null, take: 'mine ' + i, ai_used: false, self_first: null, feelings: [], predictions: [], note: '', stop_sign: false });
+  const before = {};
+  s.keys().forEach((k) => { before[k] = backing.getItem(k); });
+  const big = { schema: 'signal-lab-export/1', storage: { 'signal-lab:journal': { schema: 'signal-lab-journal/1', entries: [] } } };
+  for (let i = 0; i < 400; i++) big.storage['signal-lab:journal'].entries.push({ date: '2026-11-22', minutes: 5, ai_used: false, stop_sign: false, note: 'n'.repeat(165) });
+  const text = JSON.stringify(big);
+  const parsed = lib.parseImport(text, text.length);
+  assert.equal(parsed.ok, true, parsed.errors.join('; '));
+  assert.equal(s.applyImport(parsed), false, 'the import must report failure');
+  const after = {};
+  s.keys().forEach((k) => { after[k] = backing.getItem(k); });
+  assert.deepEqual(after, before, 'every key and value is as it was before the import');
+  assert.equal(s.entries().length, 3);
+  // The same file fits once the quota allows it.
+  const roomy = lib.createStore(quotaStorage(10e6));
+  assert.equal(roomy.applyImport(parsed), true);
+  assert.equal(roomy.entries().length, 400);
+});
+
+test('a tool record in the wrong shape is refused at import (SEC-4)', () => {
+  const bad = JSON.stringify({ schema: 'signal-lab-export/1', storage: {
+    'signal-lab:tool:blind-lines:H-04': { v: 1, setup: 'x', raters: 'y' },
+    'signal-lab:tool:voice-text:H-09': { v: 1, setup: 7, raters: {} } } });
+  const r = lib.parseImport(bad, bad.length);
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(' '), /blind-lines:H-04 is not in the shape/);
+  assert.match(r.errors.join(' '), /voice-text:H-09 is not in the shape/);
+  const good = JSON.stringify({ schema: 'signal-lab-export/1', storage: { 'signal-lab:tool:paired-days:H-08': PAIRED, 'signal-lab:tool:paired-days:H-08:damaged': { anything: 1 } } });
+  assert.equal(lib.parseImport(good, good.length).ok, true);
 });

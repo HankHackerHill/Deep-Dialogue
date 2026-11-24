@@ -28,7 +28,8 @@ Opening `site/index.html` straight from disk also worked in Chromium in the site
 | `assets/lib/decide.js` | The registered decision rules the site evaluates: `paired_signflip`, `paired_signflip_zones`, `binomial_zones`, `accuracy_threshold` |
 | `assets/lib/random.js` | `crypto.getRandomValues` for every real schedule; a seeded generator for tests and the H-04 lines |
 | `assets/lib/generator.js` | Lines built from random abstract words for H-04, 8 to 28 words, the same for the same seed |
-| `assets/lib/store.js` | Storage under `signal-lab:` keys, export, and the import validator |
+| `assets/lib/store.js` | Storage under `signal-lab:` keys, export, and the import validator. An import is all or nothing: if any write fails, the old data is put back |
+| `assets/lib/shapes.js` | The shape each tool's saved record must have. Import refuses a record that fails it; a tool that finds one sets it aside under `<key>:damaged` and starts fresh |
 | `assets/lib/dom.js` | Builds every element from text nodes, and renders the parsed kit blocks |
 | `assets/lib/ui.js` | Shared controls, copy buttons, soft tones, labels, stop signs, decision blocks |
 | `assets/tools/*.js` | One file per interactive tool (below) |
@@ -58,6 +59,7 @@ Every tool draws its randomness before the first data point, keeps all data in t
 - The journal-only export has exactly the fields in `docs/content-schema.md`; `python3 tools/weekly_review.py --from <file>` and `python3 tools/journal.py import <file>` read it, and the review gives the same numbers as the site.
 - Reference links go only to doi.org, PubMed and arXiv, in a new tab, with no referrer.
 - Sound plays only when tones are turned on in Settings, and the synthetic voice only when a rater presses play.
+- From 23:00 to 04:59 the guardrail's late-night note shows above every page, checked again each minute. The ping and paired-days tools also warn before a block that would run into those hours.
 
 ## Offline and updates
 
@@ -70,7 +72,7 @@ node --test tests/js/              # the libraries, the import validator, and st
 node tests/e2e/site_check.js       # every route at 390x844 and 1280x800, light and dark, in headless Chromium
 ```
 
-The site check serves this folder with `python3 -m http.server` on a free port. It fails on any console error, CSP violation, request to another origin, sideways scrolling, missing or skipped heading, or text below WCAG AA contrast. It also walks the daily loop, a paired-days pair, export and import, each tool's first steps, an offline reload, and every view with empty content. Screenshots go to `$SIGNAL_LAB_SHOTS`, or a folder in the system's temp directory, never into the repository.
+The site check serves this folder with `python3 -m http.server` on a free port. It fails on any console error, CSP violation, request to another origin, sideways scrolling, missing or skipped heading, or text below WCAG AA contrast. It also walks the daily loop, a paired-days pair, export and import (including one that outgrows the storage quota and must change nothing), each tool's first steps, a damaged tool record, keyboard date entry, focus after each step, an offline reload, every view with empty content, the side navigation at 1024x560, forced-colours mode, and the late-night note at 23:30 with a fake clock. Screenshots go to `$SIGNAL_LAB_SHOTS`, or a folder in the system's temp directory, never into the repository.
 
 ## Known limits
 

@@ -366,6 +366,55 @@
       o.after || null);
   }
 
+  // ---- saved tool records and focus -------------------------------------------
+
+  /**
+   * Read a tool's saved record. A record that does not fit its shape (see
+   * shapes.js), for example from a damaged import, is moved to key + ':damaged'
+   * and the fallback is returned instead. Returns {value, damaged}.
+   */
+  function loadChecked(store, key, fallback) {
+    var v = store.get(key, null);
+    if (v === null || v === undefined) return { value: fallback, damaged: false };
+    if (!Lab.shapes || Lab.shapes.check(key, v)) return { value: v, damaged: false };
+    store.set(key + ':damaged', v);
+    store.remove(key);
+    return { value: fallback, damaged: true };
+  }
+
+  function damagedNotice() {
+    return notice('warn', h('p', null, 'The saved record for this tool was not in the shape it expects, perhaps from an imported file. It was set aside, unchanged, and the tool starts fresh. An export from Settings still includes the set-aside record.'));
+  }
+
+  /** Move focus to the heading of the step now on screen inside el (or the first heading). */
+  function focusStep(el) {
+    if (!el) return false;
+    var target = el.querySelector('.trial h2, .trial h3, .trial h4, .trial h5, .trial h6') || el.querySelector('h1, h2, h3, h4, h5, h6');
+    if (!target) return false;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus();
+    return true;
+  }
+
+  /** Run fn (usually a re-render). If focus was inside el, or nowhere, put it on the new step's heading. */
+  function keepFocus(el, fn) {
+    var a = document.activeElement;
+    var mine = !a || a === document.body || (el && el.contains(a));
+    fn();
+    if (!mine) return;
+    var now = document.activeElement;
+    if (!now || now === document.body || !document.contains(now)) focusStep(el);
+  }
+
+  /** The guardrail's late-night note, or null outside the late hours. */
+  function lateNote(d) { return isLateNow(d) ? ((guardrails.session_limits || {}).late_night_note || 'It is late.') : null; }
+
+  /** True when any minute from start to end (ms) falls in the late hours. */
+  function crossesLate(start, end) {
+    for (var t = start; t <= end; t += 5 * 60000) if (isLateNow(new Date(t))) return true;
+    return isLateNow(new Date(end));
+  }
+
   // ---- the tool registry -------------------------------------------------
 
   var registry = {};
@@ -415,6 +464,12 @@
     badge: badge,
     labelMeaning: labelMeaning,
     stopSigns: stopSigns,
-    decision: decision
+    decision: decision,
+    loadChecked: loadChecked,
+    damagedNotice: damagedNotice,
+    focusStep: focusStep,
+    keepFocus: keepFocus,
+    lateNote: lateNote,
+    crossesLate: crossesLate
   };
 }(typeof self !== 'undefined' ? self : this));

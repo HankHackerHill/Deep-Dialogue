@@ -62,7 +62,7 @@
       ui.sha256(ui.canonical({ experiment: st.experiment, created: st.created, method: st.method, schedule: st.schedule })).then(function (hex) {
         st.sha256 = hex;
         save();
-        render();
+        ui.keepFocus(el, render);
       });
       ui.announce('Schedule drawn and stored.');
       render();
@@ -168,6 +168,7 @@
       var c = cond(s.condition), box = h('section', { class: 'trial', 'aria-labelledby': 'day-h' });
       var dateField = ui.field({ label: 'Date of this day', type: 'date', value: ui.todayISO() });
       dom.append(box, heading(level + 1, 'Next: ' + slotTitle(s), { id: 'day-h' }),
+        ui.lateNote() ? ui.notice('stop', h('p', null, ui.lateNote() + ' A day recorded now would fall in the late hours, which the sheet rules out.')) : null,
         ui.notice('info', [h('p', null, h('strong', null, c.name + '. '), c.instruction || ''),
           s.topic ? h('p', null, h('strong', null, 'Topic: '), s.topic) : null]));
       if (pingsCfg) {
@@ -186,7 +187,7 @@
             };
             save();
             ui.announce('Day saved from the focus block.');
-            render();
+            ui.keepFocus(el, render);
           }
         });
         return box;

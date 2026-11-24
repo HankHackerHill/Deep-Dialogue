@@ -89,10 +89,11 @@
     if (t.n === 0 || t.n < planned || input.partial) {
       return result('paired_signflip_zones', 'partial', numbers, refutedIf, { reason: input.partial || (t.n + ' of ' + planned + ' complete') });
     }
-    var m = t.direction === 'lower' ? -t.mean : t.mean;
+    // A gap computed as 0.24999999999999994 is exactly a quarter in the ratings: compare with a tolerance.
+    var m = t.direction === 'lower' ? -t.mean : t.mean, tol = 1e-9;
     var outcome;
-    if (m < spec.refute_below) outcome = 'refuted';
-    else if (m >= spec.support_at && t.p_two < alpha) outcome = 'supported';
+    if (m < spec.refute_below - tol) outcome = 'refuted';
+    else if (m >= spec.support_at - tol && t.p_two < alpha) outcome = 'supported';
     else outcome = 'undecided';
     return result('paired_signflip_zones', outcome, numbers, refutedIf);
   }

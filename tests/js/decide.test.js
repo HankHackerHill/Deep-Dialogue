@@ -113,3 +113,22 @@ test('every people and n-of-1 experiment has a rule the site can evaluate', () =
   }
   assert.throws(() => decide.evaluate(exp('H-02'), {}), /ai_probe/);
 });
+
+test('paired_signflip_zones: an exact quarter-point gap computed a hair low is not refuted (STAT-2)', () => {
+  // Six raters: three heard and three read ratings per line. The heard-minus-read totals sum to exactly 15,
+  // so the mean gap is exactly 15 / 3 / 20 = 0.25, which floating point computes as 0.24999999999999994.
+  const lines = [[[2,2,3],[1,4,3]],[[5,7,6],[1,1,3]],[[2,7,7],[5,6,3]],[[5,3,6],[1,1,4]],[[7,6,5],[5,2,7]],[[7,3,6],[7,5,3]],
+    [[3,5,3],[4,7,6]],[[4,1,6],[5,1,3]],[[6,5,5],[3,7,7]],[[5,4,6],[5,6,5]],[[1,5,2],[3,2,3]],[[2,7,3],[5,7,4]],[[1,1,1],[7,3,2]],
+    [[7,3,6],[4,7,3]],[[3,7,5],[6,2,7]],[[2,1,5],[1,5,5]],[[4,4,3],[4,5,3]],[[6,4,4],[3,2,6]],[[5,5,7],[1,5,1]],[[7,4,1],[3,7,6]]];
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const gaps = lines.map(([heard, read]) => mean(heard) - mean(read));
+  const r = decide.evaluate(exp('H-09'), { diffs: gaps, planned: 20 });
+  assert.ok(r.numbers.mean_gap < 0.25, 'the float mean is a hair under 0.25: ' + r.numbers.mean_gap);
+  assert.notEqual(r.outcome, 'refuted');
+  assert.equal(r.outcome, 'undecided');
+  // A gap clearly under a quarter is still refuted, and an exact half still counts at the support bar.
+  assert.equal(decide.evaluate(exp('H-09'), { diffs: gaps.map((g) => g - 0.01), planned: 20 }).outcome, 'refuted');
+  const half = decide.paired_signflip_zones({ direction: 'higher', support_at: 0.5, refute_below: 0.25, alpha: 0.05 },
+    { diffs: Array.from({ length: 20 }, (_, i) => (i === 0 ? 0.5 - 2e-16 : 0.5)), planned: 20 });
+  assert.equal(half.outcome, 'supported');
+});

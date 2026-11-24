@@ -270,8 +270,8 @@
     } catch (err) {
       dom.clear(main);
       add(main, h1('Something went wrong'),
-        para('This page could not be built from the content file. The error was: ' + (err && err.message ? err.message : String(err))),
-        h('p', null, h('a', { href: '#/today' }, 'Back to Today')));
+        para('This page could not be built. The cause may be the content file, or data saved in this browser, such as a file you imported. The error was: ' + (err && err.message ? err.message : String(err)) + '.'),
+        h('p', null, h('a', { href: '#/today' }, 'Back to Today'), ' or ', h('a', { href: '#/settings' }, 'Settings'), ', where you can export your data, import another copy or delete it.'));
       if (window.console) console.warn(err);
     }
     var title = document.getElementById('page-title');
@@ -279,6 +279,7 @@
     document.body.setAttribute('data-route', r.raw);
     markNav(r.name);
     closeMenu();
+    updateLate();
     var target = r.focus ? document.getElementById(r.focus) : null;
     if (target) {
       target.scrollIntoView();
@@ -394,7 +395,6 @@
     var limits = obj(G.session_limits), longest = Number(limits.longest_session_minutes) || 45;
 
     add(el, h('h1', { tabindex: '-1', id: 'page-title' }, h('span', { class: 'visually-hidden' }, 'Today, '), ui.fmtDateLong(t.date)));
-    if (ui.isLateNow()) add(el, ui.notice('late', h('p', null, str(limits.late_night_note) || 'It is late. Sleep is part of the method.')));
 
     if (card) {
       add(el, cardBody(card, { today: true, openDeep: Number(t.minutes) >= 20 }));
@@ -674,16 +674,20 @@
     var chosen = h('ul', { class: 'chips', 'aria-label': 'Chosen feeling words' });
     var palette = h('div', { class: 'palette' });
     function has(w) { return draft.feelings.some(function (x) { return x.toLowerCase() === w.toLowerCase(); }); }
-    function toggle(w) {
+    function toggle(w, fromChip) {
       if (has(w)) draft.feelings = draft.feelings.filter(function (x) { return x.toLowerCase() !== w.toLowerCase(); });
       else draft.feelings.push(w);
       renderFeelings();
+      if (fromChip) {
+        var match = Array.prototype.filter.call(palette.querySelectorAll('button[data-word]'), function (b) { return b.getAttribute('data-word').toLowerCase() === w.toLowerCase(); })[0];
+        (match || own.input).focus();
+      }
     }
     function renderFeelings() {
       dom.clear(chosen);
       if (!draft.feelings.length) chosen.appendChild(h('li', { class: 'hint' }, 'No words chosen yet.'));
       draft.feelings.forEach(function (w) {
-        chosen.appendChild(h('li', null, ui.button(w, function () { toggle(w); }, 'chip', { 'aria-label': 'Remove ' + w })));
+        chosen.appendChild(h('li', null, ui.button(w, function () { toggle(w, true); }, 'chip', { 'aria-label': 'Remove ' + w })));
       });
       Array.prototype.forEach.call(palette.querySelectorAll('button[data-word]'), function (b) {
         b.setAttribute('aria-pressed', has(b.getAttribute('data-word')) ? 'true' : 'false');
@@ -708,6 +712,12 @@
 
     // Predictions.
     var predBox = h('div', { class: 'preds' });
+    var addPred = ui.button('Add a prediction', function () {
+      draft.predictions.push({ text: '', p: null, due: null, outcome: null });
+      renderPreds();
+      var inputs = predBox.querySelectorAll('input');
+      if (inputs.length) inputs[inputs.length - 3].focus();
+    }, 'quiet');
     function renderPreds() {
       dom.clear(predBox);
       draft.predictions.forEach(function (p, i) {
@@ -723,18 +733,18 @@
         });
         predBox.appendChild(h('fieldset', { class: 'pred' }, h('legend', null, 'Prediction ' + (i + 1)),
           text.el, h('div', { class: 'row' }, prob.el, due.el, outcome.el),
-          ui.button('Remove this prediction', function () { draft.predictions.splice(i, 1); renderPreds(); }, 'quiet')));
+          ui.button('Remove this prediction', function () {
+            draft.predictions.splice(i, 1);
+            renderPreds();
+            var next = predBox.querySelectorAll('fieldset.pred')[i];
+            var target = next ? next.querySelector('input') : addPred;
+            if (target) target.focus();
+          }, 'quiet')));
       });
     }
     add(form, h('fieldset', { class: 'group' }, h('legend', null, 'Predictions'),
       para('A prediction you can check later, with how likely you think it is and when it is due.', 'hint'),
-      predBox,
-      ui.button('Add a prediction', function () {
-        draft.predictions.push({ text: '', p: null, due: null, outcome: null });
-        renderPreds();
-        var inputs = predBox.querySelectorAll('input');
-        if (inputs.length) inputs[inputs.length - 3].focus();
-      }, 'quiet')));
+      predBox, addPred));
     renderPreds();
 
     var note = ui.field({ label: 'Note', value: draft.note, hint: 'One line.', wide: true, maxlength: 500 });
@@ -827,11 +837,18 @@
           return (s.date ? ui.fmtDateShort(s.date) : 'an undated entry') + ' (' + s.where + ')';
         }).join(', ') + '.')]));
     }
-    var endField = ui.field({
-      label: 'Week ending', type: 'date', value: end,
-      onChange: function (ev) { if (Lab.review.isDate(ev.target.value)) go('#/review?end=' + ev.target.value); }
-    });
-    add(el, h('form', { class: 'row', novalidate: 'novalidate', on: { submit: function (ev) { ev.preventDefault(); } } }, endField.el));
+    var endField = ui.field({ label: 'Week ending', type: 'date', value: end, id: 'review-end' });
+    var endMsg = h('p', { class: 'hint', role: 'status' });
+    add(el, h('form', {
+      class: 'row', novalidate: 'novalidate', 'aria-label': 'Choose the week',
+      on: {
+        submit: function (ev) {
+          ev.preventDefault();
+          if (Lab.review.isDate(endField.input.value)) go('#/review?end=' + endField.input.value);
+          else endMsg.textContent = 'Enter a full date first.';
+        }
+      }
+    }, endField.el, h('div', { class: 'field' }, h('button', { type: 'submit', class: 'button button--quiet', id: 'review-show' }, 'Show this week'))), endMsg);
     function week(w) { return ui.fmtDateShort(w.start) + ' to ' + ui.fmtDateShort(w.end); }
     function sf(x) {
       if (x.self_first_rate === null) return 'no AI sessions';
@@ -1140,19 +1157,33 @@
       add(container, ui.notice('warn', h('p', null, 'The ' + (TOOL_NAMES[o.tool] || o.tool) + ' tool is not available in this build.')));
       return;
     }
-    def.mount(container, {
-      tool: o.tool,
-      key: 'tool:' + o.tool + ':' + o.scope,
-      scope: o.scope,
-      store: store,
-      content: C,
-      experiment: o.experiment || null,
-      kit: o.kit || null,
-      config: o.config || {},
-      level: o.level || 2,
-      onCleanup: onCleanup,
-      rerender: render
-    });
+    var key = 'tool:' + o.tool + ':' + o.scope;
+    var checked = ui.loadChecked(store, key, null);
+    if (checked.damaged) add(container, ui.damagedNotice());
+    var inner = h('div', { class: 'tool-body' });
+    add(container, inner);
+    try {
+      def.mount(inner, {
+        tool: o.tool, key: key, scope: o.scope, store: store, content: C,
+        experiment: o.experiment || null, kit: o.kit || null, config: o.config || {},
+        level: o.level || 2, onCleanup: onCleanup, rerender: render
+      });
+    } catch (err) {
+      dom.clear(inner);
+      add(inner, ui.notice('warn', [
+        h('p', null, 'This tool could not start with the data saved in this browser. The data may come from an imported file or an older copy of the site. The error was: ' + (err && err.message ? err.message : String(err)) + '.'),
+        ui.confirmButton('Set this tool\u2019s data aside and start fresh', {
+          question: 'Move this tool\u2019s saved record aside, unchanged, and start the tool fresh? An export from Settings still includes it.',
+          yes: 'Set it aside', no: 'Leave it', yesKind: 'primary',
+          onYes: function () {
+            var v = store.get(key, null);
+            if (v !== null) store.set(key + ':damaged', v);
+            store.remove(key);
+            render();
+          }
+        })]));
+      if (window.console) console.warn(err);
+    }
   }
 
   function consentNotes(k) {
@@ -1531,12 +1562,19 @@
           parsed.ignored.length ? para('Fields this site does not use will be dropped: ' + parsed.ignored.join(', ') + '.', 'hint') : null,
           h('div', { class: 'actions' },
             ui.button('Replace my data with this file', function () {
-              var ok = store.applyImport(parsed);
+              if (!store.applyImport(parsed)) {
+                dom.clear(importOut);
+                add(importOut, ui.notice('warn', h('p', { id: 'import-failed' }, 'This file did not fit in the browser\u2019s storage once its entries were filled in, so nothing was changed. Your data is exactly as it was.')));
+                ui.announce('Nothing was changed: the file did not fit in the browser\u2019s storage.');
+                file.value = '';
+                file.focus();
+                return;
+              }
               applyTheme(prefs().theme);
-              ui.announce(ok ? 'Imported.' : 'Some items could not be stored.');
+              ui.announce('Imported.');
               render();
             }, 'primary', { id: 'import-apply' }),
-            ui.button('Cancel', function () { file.value = ''; dom.clear(importOut); }, 'quiet')));
+            ui.button('Cancel', function () { file.value = ''; dom.clear(importOut); file.focus(); }, 'quiet')));
       }, function () {
         add(importOut, ui.notice('warn', h('p', null, 'The file could not be read.')));
       });
@@ -1557,6 +1595,40 @@
     add(el, h('section', { 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h' }, 'About this copy'),
       para('Content version ' + str(C.version) + ', built from the files in the repository by tools/build_site.py.'),
       h('div', { class: 'actions' }, ui.button('Show the first-visit screen again', function () { setPref('understood', null); go('#/today'); }, 'quiet'))));
+  }
+
+  // ---- the late-night note, on every route -------------------------------------
+
+  /** Shows guardrails.session_limits.late_night_note above every page from 23:00 to 04:59. */
+  function updateLate() {
+    var box = document.getElementById('late-note');
+    if (!box) return;
+    var note = ui.lateNote();
+    if (!note) {
+      if (!box.hidden) { dom.clear(box); box.hidden = true; }
+      return;
+    }
+    if (box.hidden || box.textContent !== note) {
+      dom.clear(box);
+      add(box, note);
+      box.hidden = false;
+    }
+  }
+
+  // ---- focus that would otherwise fall to the page ------------------------------
+
+  var lastBox = null;
+  function noteAction(ev) {
+    var t = ev.target;
+    lastBox = t && t.closest ? (t.closest('.tool-body') || t.closest('.tool') || t.closest('main')) : null;
+    setTimeout(restoreFocus, 0);
+  }
+  /** After a click or a submit, if the pressed control vanished and focus fell to the page, focus the new step's heading. */
+  function restoreFocus() {
+    var a = document.activeElement;
+    if (a && a !== document.body && document.contains(a)) return;
+    var box = lastBox && document.contains(lastBox) ? lastBox : main;
+    if (!ui.focusStep(box) && box !== main) ui.focusStep(main);
   }
 
   // ---- start ------------------------------------------------------------------------
@@ -1602,10 +1674,13 @@
       if (!location.hash || location.hash.indexOf('#/') === 0) render();
     });
     document.addEventListener('click', function () { ui.primeAudio(); }, { capture: true });
+    document.addEventListener('click', noteAction, true);
+    document.addEventListener('submit', noteAction, true);
+    setInterval(updateLate, 60000);
     render();
     registerWorker();
   }
 
-  Lab.app = { render: render, go: go, store: store, prefs: prefs, setPref: setPref, cardForDate: cardForDate, onCleanup: onCleanup };
+  Lab.app = { render: render, go: go, store: store, prefs: prefs, setPref: setPref, cardForDate: cardForDate, onCleanup: onCleanup, limits: function () { return obj(G.session_limits); } };
   init();
 }());

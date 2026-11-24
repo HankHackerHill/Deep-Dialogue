@@ -72,13 +72,13 @@
         save();
         ui.tone('start');
         running.phase = 'count';
-        render();
+        ui.keepFocus(el, render);
         later(function () {
           w.stop = new Date().toISOString();
           save();
           ui.tone('end');
           running = null;
-          render();
+          ui.keepFocus(el, render);
           var first = el.querySelector('input');
           if (first) first.focus();
         }, w.seconds * 1000);

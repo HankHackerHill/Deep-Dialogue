@@ -85,7 +85,7 @@
     function startRecall() {
       run.phase = 'recall';
       run.ends = Date.now() + recallFor * 1000;
-      render();
+      ui.keepFocus(el, render);
       var left = document.getElementById('wl-left');
       function tick() {
         if (!run || run.phase !== 'recall') return;
@@ -105,7 +105,7 @@
       ui.tone('end');
       run.phase = 'stopped';
       save();
-      render();
+      ui.keepFocus(el, render);
     }
 
     function nextList() {
@@ -163,12 +163,13 @@
         h('details', null, h('summary', null, 'Show the lists, so everyone can see the missing words were never there'),
           sess.order.map(function (id) {
             var l = listById(id);
+            if (!l) return h('p', null, h('strong', null, id + ': '), 'this list is no longer in the sheet.');
             return h('p', null, h('strong', null, id + ': '), l.words.join(', ') + '. Never shown: ', h('strong', null, l.lure || 'none'), '.');
           })));
       if (sess.mode === 'single') {
         dom.append(box, heading(level + 1, 'Your recall'), dom.table(['List', 'Studied words recalled', 'Its missing word', 'The other list’s missing word', 'Other words'],
-          sess.order.map(function (id, i) {
-            var s = score(sess.recalls[id], listById(id), otherOf(id));
+          sess.order.filter(function (id) { return listById(id); }).map(function (id, i) {
+            var s = score((sess.recalls || {})[id], listById(id), otherOf(id));
             return [(i + 1) + ': ' + id, s.recalled + ' of ' + s.of, s.lure ? 'written' : 'not written', s.other_lure ? (i === 0 ? 'written (the baseline)' : 'written (carry-over)') : 'not written', s.intrusions.length ? s.intrusions.join(', ') : 'none'];
           }), { rowHeads: true }));
       }
