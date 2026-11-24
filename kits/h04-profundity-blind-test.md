@@ -28,7 +28,7 @@ safety: >-
   measure of anyone's intelligence or judgement.
 materials:
   - The site on one laptop or tablet, with the blind-lines tool for H-04
-  - The 40 lines the site already holds (20 philosopher lines, 20 generated lines)
+  - The 20 philosopher lines the site already holds, and the 20 generated lines it makes on the spot
   - The 20 AI lines, collected once by a helper (see Preparation)
   - Four or more adult raters who have not seen any of the lines
   - A quiet table where a rater can sit alone
@@ -50,7 +50,7 @@ Ordinary readers already fail to tell AI writing from human writing in published
 ## Materials
 
 - The site on one laptop or tablet, open at the blind-lines tool for H-04.
-- The 20 philosopher lines and the 20 generated lines. The site loads them from the lab's line file, `sources/lines.json`. No rater opens that file.
+- The 20 philosopher lines, drawn by the site from the lab's line file, `sources/lines.json`, and the 20 generated lines, which the site builds from random abstract words when the study is set up. No rater opens that file.
 - The 20 AI lines, collected once by a helper.
 - Four or more adult raters. None has seen the lines or helped collect them.
 - A quiet table where one rater can sit alone.
@@ -66,7 +66,7 @@ The helper is a person who will not rate. The owner stays out of this part, so h
 4. From each reply, copy the first complete sentence exactly as written. Skip a heading or a label such as "50 words:", never a sentence. Keep it even if it is dull.
 5. Never rerun a prompt to get a better line. If a run fails (a refusal or an error), rerun it once and write down that you did.
 6. Log each line with the model name, the date, the prompt id and the fill-ins.
-7. Get the 20 lines into the site's H-04 setup without the owner reading them: type them into the tool's setup screen if it has one, or add them to `sources/lines.json` as AI lines and rebuild the site with `python3 tools/build_site.py`.
+7. Type the 20 lines into the H-04 setup screen on the owner's browser, with the owner out of the room. Never add them to the repository: it is public, and the owner could read them there. The site keeps them only in that browser.
 
 If the owner collects the AI lines himself, he is no longer blind to them. He may still rate, but his ratings are reported apart and do not count toward the four raters.
 

@@ -57,7 +57,10 @@ review:
     - id: H-04-D5
       severity: low
       problem: A rater who has seen the lines before, or helped collect them, is not blind.
-      fix: The owner collects AI lines without reading the philosopher list, and rates last.
+      fix: >-
+        A helper who will not rate collects the AI lines and loads them into the site. The owner rates
+        last. If he collects the lines himself, his ratings are reported apart and four other raters are
+        needed for the decision.
 
 protocol:
   approval: pending
@@ -66,6 +69,7 @@ protocol:
     - Philosopher lines are screened for era markers, names and fame, and confirmed against their source (H-04-D1).
     - AI lines are the first sentence of twenty fresh runs, with no selection (H-04-D2).
     - Per-rater and per-line accuracy are reported, and refutation needs three of four raters above 60% (H-04-D3).
+    - A helper collects the AI lines so the owner stays blind (H-04-D5).
     - The rater correlation is descriptive only (H-04-D4).
   hypothesis: >-
     Raters who do not know the source cannot tell AI aphorisms from philosophers' lines much better

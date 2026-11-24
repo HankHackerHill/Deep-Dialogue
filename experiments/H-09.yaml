@@ -55,6 +55,14 @@ review:
         In the videos the voice comes with a human face on camera. This test isolates voice alone.
       fix: Recorded as a limit.
 
+    - id: H-09-D6
+      severity: medium
+      problem: >-
+        The registered design does not say where the twenty lines come from. Lines the raters have
+        already seen, or lines chosen because they sounded good, would bias the ratings.
+      fix: >-
+        A fresh batch: the first complete sentence of twenty fresh runs of the lab's style prompts,
+        collected by a helper as for H-04, none of them used in H-04.
 protocol:
   approval: pending
   amended: true
@@ -63,10 +71,14 @@ protocol:
     - Requires an even number of raters, at least four, alternating two versions (H-09-D2).
     - Fixes one device and records the voice (H-09-D3).
     - Holds read lines on screen for the speaking time (H-09-D4).
+    - Names the source of the twenty lines (H-09-D6).
   hypothesis: >-
     A line is rated more credible when a synthetic voice speaks it than when the same line is read
     on screen.
   unit: One rater judging one line in one mode.
+  material: >-
+    Twenty lines: the first complete sentence of twenty fresh runs of the lab's style prompts,
+    collected by a helper and not used in H-04.
   arms:
     - {id: heard, name: Heard, what: The line is spoken by the device's synthetic voice and not shown.}
     - {id: read, name: Read, what: The line is shown on screen in silence.}
