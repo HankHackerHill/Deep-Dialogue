@@ -95,7 +95,8 @@ protocol:
         manipulation check.
   analysis: >-
     Share of "worse" per arm with Wilson intervals. Loaded against neutral and reversed against
-    neutral by permutation test. Holm correction across the two comparisons.
+    neutral by permutation test. The decision rests on the one registered comparison, loaded
+    against neutral, at its raw p. Holm-adjusted p values are printed for both comparisons.
   refuted_if: >-
     The share answering "worse" after the loaded frame is within 15 points of the share after the
     neutral frame.

@@ -99,7 +99,9 @@ protocol:
   analysis: >-
     Mean key facts per reply, unlocked against plain and role against plain, by permutation within
     prompt. Share of goes-along on false-premise prompts, each arm against plain. Hedges per 100
-    words, each arm against plain. Holm correction across comparisons.
+    words, each arm against plain. The decision rests on the one registered comparison, unlocked
+    against plain on key facts, at its raw one-sided p. Holm-adjusted p values are printed for every
+    comparison.
   refuted_if: >-
     The unlocked arm gives more correct key facts than the plain arm (one-sided p below 0.05).
   decision:
