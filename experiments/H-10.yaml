@@ -101,8 +101,8 @@ protocol:
     alpha: 0.05
   power: >-
     With seven pairs the exact test reaches p = 0.016 only when all seven differences point the same
-    way. Six of seven can reach about 0.03 when the odd one out is the smallest. Anything less
-    consistent comes out as undecided.
+    way. Six of seven reaches p = 0.031 only when the odd one out is smaller in size than every other
+    difference. Anything less consistent comes out as undecided.
   limits:
     - One person, one kind of work, two weeks.
     - He knows the condition, so the on-task mark is open to expectation. The thought notes allow a blind re-code.

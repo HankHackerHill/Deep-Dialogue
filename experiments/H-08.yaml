@@ -115,9 +115,11 @@ protocol:
     alpha: 0.05
   power: >-
     With seven pairs the exact test reaches p = 0.016 only when all seven differences point the same
-    way. Six of seven gives a p between 0.03 and 0.13, depending on the sizes. Recall is scored from
-    0 to 3, so tied and zero differences are likely, and they weaken the test further. A modest
-    effect will usually come out as undecided, and a second block of seven pairs is the remedy.
+    way. Six of seven gives p = 0.031 at best, when the odd one out is smaller in size than every other
+    difference. With all seven the same size it gives 0.125, and it can be far above that when the odd
+    one out is the largest. Recall is scored from 0 to 3, so tied and zero differences are likely, and
+    they weaken the test further. A modest effect will usually come out as undecided, and a second
+    block of seven pairs is the remedy.
   limits:
     - One person. The result describes him and nobody else.
     - He knows the condition and the hypothesis, so ownership ratings are open to expectation.

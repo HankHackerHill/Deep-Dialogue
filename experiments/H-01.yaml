@@ -121,7 +121,7 @@ protocol:
     between d1000 and d0. The bare arm against d0 shows what the role alone does. Secondary measures
     get the same trend test.
   refuted_if: >-
-    The 1,000-year arm has at least 90% as many hedge words per 100 words as the zero-distance arm.
+    The 1,000-year arm has more than 90% as many hedge words per 100 words as the zero-distance arm.
     Supported only if it has at most 80% as many and the trend is significant. Otherwise inconclusive.
   decision:
     rule: relative_effect
@@ -135,7 +135,7 @@ protocol:
     alpha: 0.05
   power: >-
     30 runs per arm (10 questions, 3 runs each) can detect a large difference between two arms with
-    80% power. A moderate difference needs about 100 per arm.
+    80% power. A moderate difference (d = 0.5) needs about 64 per arm, and about 100 per arm detects d = 0.4.
   limits:
     - One model. One role. Questions about one period. A different role may behave differently.
     - A word list counts hedging words. It cannot tell a careful hedge from a filler.
