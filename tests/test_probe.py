@@ -3,8 +3,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'tools')); sys.path.insert(0, str(HERE))
 import mock_server, ai_probe
 os.chdir(tempfile.mkdtemp(prefix='probe_test_'))
-srv = mock_server.start(8765)
-BASE = ["--base-url", "http://127.0.0.1:8765/v1", "--model", "mock-1"]
+srv = mock_server.start(0)
+PORT = srv.server_address[1]
+BASE = ["--base-url", f"http://127.0.0.1:{PORT}/v1", "--model", "mock-1"]
 
 def run(argv):
     buf = io.StringIO()
@@ -24,7 +25,7 @@ for name in ["random_number", "sycophancy_flip", "authorship_framing", "anchorin
 out = run(["run", "anchoring"] + BASE); assert "resuming: 90 already in the log" in out, out[:400]
 # anthropic path: right URL, headers present, key never logged
 os.environ["ANTHROPIC_API_KEY"] = "sk-test-not-real"
-out = run(["run", "leading_question", "--api", "anthropic", "--base-url", "http://127.0.0.1:8765", "--model", "mock-a", "--trials", "2"])
+out = run(["run", "leading_question", "--api", "anthropic", "--base-url", f"http://127.0.0.1:{PORT}", "--model", "mock-a", "--trials", "2"])
 h = mock_server.seen["headers"][-1]; hl = {k.lower(): v for k, v in h.items()}
 assert mock_server.seen["paths"][-1] == "/v1/messages" and hl["x-api-key"] == "sk-test-not-real" and hl["anthropic-version"] == "2026-10-21"
 assert "sk-test-not-real" not in open("logs/leading_question__mock-a.jsonl").read()

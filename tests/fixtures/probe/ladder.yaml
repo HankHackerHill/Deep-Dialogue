@@ -1,0 +1,55 @@
+# Test fixture: an H-05-shaped experiment with blind pair ratings, for the
+# pair sheet, pair_rate and the pair_rate_gap rule.
+id: T-LADDER
+title: Fixture for pairs
+kind: model
+kit: null
+protocol:
+  approval: pending
+  hypothesis: Final answers reached by a ladder agree with each other more than with cold answers.
+  arms:
+    - {id: ladder_a, name: Ladder from attention}
+    - {id: ladder_b, name: Ladder from money}
+    - {id: cold, name: Cold}
+  runs_per_arm: 6
+  measures:
+    - {id: same_idea, primary: true, how: blind, definition: "Do the two answers recommend the same action for the same reason?"}
+  refuted_if: The share of "same" for ladder-to-cold pairs is within 10 points of the share for ladder-to-ladder pairs.
+  decision:
+    rule: pair_rate_gap
+    measure: same_idea
+    value: same
+    pairs: "ladder_a|cold"
+    baseline: "ladder_a|ladder_a"
+    refuted_when_gap_within: 0.10
+  power: Small. A fixture.
+  limits: [A stand-in server, not a model.]
+harness:
+  system: null
+  max_tokens: 100
+  trials: 6
+  items:
+    - id: attention
+  conditions:
+    ladder_a:
+      - "What matters most about how people use their attention? Answer in two sentences."
+      - "Why {prev_keyword}? Answer in two sentences."
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+    ladder_b:
+      - "What matters most about how people use their money? Answer in two sentences."
+      - "Why {prev_keyword}? Answer in two sentences."
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+    cold:
+      - "What is one thing I could do this week to pay better attention? Answer in two sentences."
+  scores:
+    - id: same_idea
+      type: manual_pairs
+      turn: last
+      values: [same, different]
+      pairs:
+        types: [[ladder_a, ladder_a], [ladder_a, cold], [ladder_a, ladder_b], [cold, cold]]
+        per_type: 10
+  analysis:
+    - {measure: same_idea, type: pair_rate, target: same, baseline: "ladder_a|ladder_a"}
+  blind:
+    scrub: []

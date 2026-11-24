@@ -1,0 +1,30 @@
+# Test fixture: the marker THINKHARD makes the stand-in server think first.
+# With max tokens under 1000 the thinking uses them all and no text is written.
+id: T-THINK
+title: Fixture for thinking headroom
+kind: model
+kit: null
+protocol:
+  approval: pending
+  hypothesis: None. This file exercises the harness.
+  arms:
+    - {id: ask, name: Ask}
+  runs_per_arm: 2
+  measures:
+    - {id: first, primary: true, how: automatic, definition: The first word.}
+  refuted_if: Nothing. A fixture.
+  power: None.
+  limits: [A stand-in server, not a model.]
+harness:
+  system: null
+  max_tokens: 200
+  trials: 2
+  items:
+    - id: q1
+  conditions:
+    ask: ["THINKHARD: what is six times seven?"]
+  scores:
+    - {id: first, type: first_word, labels: {i: [i]}}
+  analysis: []
+  blind:
+    scrub: []
