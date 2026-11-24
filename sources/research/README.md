@@ -14,6 +14,6 @@ Each `T<n>.json`, `METHOD.json`, `CARDS.json` and `LINES.json` is the working re
 
 A pass means the identifier resolves to a record whose title, year and first author match, and that any abstract quote is really in the abstract. It does not mean the source supports the claim drawn from it. That judgement was made by the research agent, spot-checked by the track writer, and remains open to any reader.
 
-## Not yet done
+## What happened to the second pass
 
-The second, adversarial pass, in which an independent agent tries to refute every verdict, was planned and not run: the session's usage limit stopped it. Claims in `tracks/` carry the labels from the first pass plus the writer's spot-checks.
+A per-note adversarial pass, in which an independent agent tries to refute every verdict, was planned and not run: the session's usage limit stopped it. Instead, after the tracks were written, an independent review opened about 115 references and checked about 75 claims across all ten tracks, with a second agent verifying each finding. It found no unsourced claim and six overstated labels or misread numbers, all fixed (`reports/review-2026-11-24.md`).

@@ -42,7 +42,9 @@ items:
     milestone: "2"
     rung: tested
     evidence: >-
-      55 tests against a stand-in server with planted effects, plus the v1.0 script test. Dry runs of
+      59 tests against a stand-in server with planted effects, plus the v1.0 script test, including
+      regression tests for four review findings: a key leaking through an error message, redirects
+      carrying the key, an overwrite in merge, and floating-point threshold comparisons. Dry runs of
       H-01, H-02, H-03, H-05 and H-07 print the plan and a cost estimate; H-04 is refused with a pointer
       to its kit. Not run against any real model.
     next: The pilot runs in reports/commands-waiting.md, card 2, once the owner says yes.
@@ -68,10 +70,12 @@ items:
     milestone: "5"
     rung: tested
     evidence: >-
-      160 labelled claims (75 established, 47 contested, 38 speculative). Every established or
-      contested claim cites a reference that passed the registry check, every writer spot-checked its
-      least certain claims against the abstracts. An independent review of a sample of claims against
-      their sources is running. 90 corrections to the handoff's track text are listed in
+      162 labelled claims (74 established, 48 contested, 40 speculative). Every established or
+      contested claim cites a reference that passed the registry check, and every writer spot-checked its
+      least certain claims against the abstracts. An independent review then opened about 115 references
+      and checked about 75 claims across all ten tracks. It found no unsourced claim, which is the
+      milestone's done condition, and six overstated labels or misread numbers, all fixed
+      (reports/review-2026-11-24.md). 90 corrections to the handoff's track text are listed in
       reports/handoff-defects.md.
     next: An outside reader checks a sample of claims against the sources to reach externally validated.
   - id: references
@@ -104,9 +108,10 @@ items:
     milestone: build plan, plus the owner's request for an app
     rung: tested
     evidence: >-
-      60 logic tests, and a headless-browser check of every route at 320, 390 and 1280 px in light and
-      dark that fails on console errors, policy violations, requests to other origins, sideways
-      scrolling and low contrast. It works opened from disk. Not installed: the owner has not opened it,
+      69 logic tests, and 297 headless-browser checks of every route at 320, 390 and 1280 px in light
+      and dark that fail on console errors, policy violations, requests to other origins, sideways
+      scrolling and low contrast. Nine review findings were fixed, among them an import that could wipe
+      the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. It works opened from disk. Not installed: the owner has not opened it,
       and the branch could not be pushed.
     next: The owner opens it and uses it for a week.
   - id: cite-check
@@ -126,6 +131,16 @@ items:
       reports/handoff-defects.md, generated from the experiment reviews, the track corrections, the card
       corrections and the process defects.
     next: The owner reads the high-severity items first.
+  - id: review
+    name: Independent review in six lenses
+    milestone: send-back list
+    rung: executed
+    evidence: >-
+      Security, statistics, accessibility, claims, guardrails and handoff conformance, each with a
+      reviewer who had to show evidence and a second agent who tried to refute every finding. 33
+      findings reported, 29 confirmed and fixed, 4 refuted (reports/review-2026-11-24.md). After the
+      fixes: 169 Python tests, 69 logic tests and 297 browser checks pass.
+    next: A second review by people outside this build.
   - id: push
     name: The branch on GitHub
     milestone: habits
