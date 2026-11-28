@@ -1,0 +1,80 @@
+id: P25
+title: "The Anti-Atrophy Symbiosis Blueprint"
+technique: "A routine with a baseline and a stop rule"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Engineering a Brain That Gets Stronger With AI".
+experiments: [H-08]
+claim:
+  text: >-
+    Turns the AI against its own default dependency loop (`Seggy_001`'s "dependency is the
+    business model" problem) and forces rigorous systems design for human cognitive sovereignty.
+  label: speculative
+  note: >-
+    Its premise, that most heavy users are getting weaker at unaided judgement, is contested
+    (T9-C15), and it is stated so that the answer cannot dispute it. A request does not turn a
+    model against anything: it asks for a plan and gets one. "The neurocognitive reason why"
+    invites invented brain science. The measuring half is sound, and this lab already has
+    instruments for it. The tag in the claim points at the owner's archive, which the coverage
+    ledger records as second-hand.
+use: >-
+  For setting up a month of deliberate practice around your own AI use. Take the three
+  measurements before day 1.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Design a 30-day routine for one person who uses AI and wants his unaided thinking to be at least as good at the end as at the start. You may recommend using AI less. Nothing involving sleep loss, fasting or substances, and nothing that costs food, rest or company.
+
+      1. [KEEP FOR MYSELF]: Up to three kinds of thinking to do before asking any AI. For each, say what the evidence is and label it established, contested or speculative. If you are reasoning from common sense, say so. No brain claims without a source I can open.
+      2. [BEFORE I ASK]: Three small habits that make me commit a guess before I see an answer. Each must take under two minutes.
+      3. [MEASURE]: Three offline tests I can score in ten minutes a week, each with a number. I take each test twice before day 1, two days apart. The gap between those two scores is the noise.
+      4. [STOP RULE]: The change, larger than the noise, that means the routine is not working, and what to alter. Not a punishment.
+
+      Then say what result after 30 days would show this routine did nothing.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      PREMISE: Most people using frontier AI in 2026 are quietly getting faster at producing output while getting weaker at original judgment, memory retrieval, and tolerating intellectual friction.
+
+      Design a concrete, brutal, zero-fluff 90-day Human–AI Operating Protocol for one serious builder/thinker whose goal is the OPPOSITE: after 90 days of heavy AI use, their *unaided* human cognition (with the internet unplugged) must be measurably sharper than on Day 1.
+
+      Mandatory components:
+      1. [THE DELEGATION WALL]: The exact 3 cognitive operations I must NEVER outsource to an AI, and the neurocognitive reason why.
+      2. [THE FORCING FUNCTIONS]: 3 daily interaction constraints that force my brain to generate tension, hypotheses, or adversarial pushback *before* seeing machine output.
+      3. [THE ATROPHY TELEMETRY]: 3 objective weekly stress tests I can run offline to detect early cognitive dependency before I feel it.
+      4. [THE KILL-SWITCH]: The exact threshold failure that triggers a mandatory 7-day AI blackout.
+
+      Be specific enough that I can execute Step 1 in the next 10 minutes. Zero vague advice like "stay curious" or "think critically."
+changes:
+  - >-
+    States the aim without the premise that people are "quietly getting weaker". That is the
+    open question, and as a premise it cannot be disputed.
+  - >-
+    Allows the answer "use it less". The supplied wording takes 90 days of heavy use as given.
+  - >-
+    Asks for evidence and a label on each rule in place of "the exact 3 cognitive operations I
+    must NEVER outsource" and "the neurocognitive reason why".
+  - >-
+    Adds a baseline taken twice. Without it "measurably sharper" cannot be measured, and a bad
+    night reads as atrophy.
+  - >-
+    Thirty days, and a stop rule that changes the routine. Ninety days and a "mandatory 7-day AI
+    blackout" are a vow, and a vow tends to be dropped whole.
+  - >-
+    Rules out anything on the lab's out-of-scope list, since "brutal" invites it.
+watch_for: >-
+  Confident neuroscience, and tests with no numbers.
+control: >-
+  The baseline is the first control: take one ten-minute offline test twice, two days apart,
+  changing nothing. The gap between the two scores is your noise, and a "threshold failure"
+  smaller than that gap means nothing. The second is the lab's own instruments: H-08 runs
+  self-first days against AI-first days in random order, and the weekly review counts how often
+  you thought first. If the model's routine cannot beat "write my take first" on those numbers, it
+  added ceremony. The third is a fresh chat with the same prompt: if the three things to keep for
+  yourself come back different, they were not exact.

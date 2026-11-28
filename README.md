@@ -18,8 +18,8 @@ Then open http://localhost:8000. Your journal and experiment data stay in that b
 | --- | --- |
 | **Today** | One card a day, in a 5, 20 or 45 minute version. You write your own take before the AI prompt appears |
 | **Ten deep tracks** | The predicting brain, the body that feels, the wandering mind, memory, the self as a story, habit and reward, the social mind, the AI mind from the inside, where the two minds meet, and perception. Each goes from what it feels like down to mechanism, and every claim carries a label and an opened source |
-| **Prompts P1 to P13** | Original prompts, each with the control that keeps it honest. P14 on are proposals made after the handoff, marked as such |
-| **Experiments H-01 to H-10** | Registered hypotheses, kept apart from the design review that found their flaws and from the protocol that will actually run. H-11 on are proposals the owner has not registered |
+| **Prompts P1 to P13** | Original prompts, each with the control that keeps it honest. Later prompts say where they came from: added by the owner, with his wording kept beside a lab version, or proposed by an agent and not yet adopted |
+| **Experiments H-01 to H-10** | Registered hypotheses, kept apart from the design review that found their flaws and from the protocol that will actually run. H-11 and H-12 are proposals the owner has not registered |
 | **Kits** | Step-by-step sheets for experiments at the kitchen table, with consent and debrief scripts, and interactive tools that randomise, time and score them |
 | **Journal and weekly review** | Measures growth instead of assuming it: how often you think before asking an AI, how precisely you name feelings, and how well calibrated your predictions are |
 

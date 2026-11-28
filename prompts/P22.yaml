@@ -1,0 +1,70 @@
+id: P22
+title: "The Three-Ontology Collision Engine"
+technique: "Three analogies and where each stops fitting"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Non-Metaphorical Transfer".
+experiments: []
+claim:
+  text: >-
+    Tests true cross-domain abstraction—forcing structural mechanics from three incompatible
+    disciplines onto a single real problem instead of shallow analogy.
+  label: poetry
+  note: >-
+    Nothing separates "true cross-domain abstraction" from "shallow analogy" here, so the claim
+    cannot be checked. Banning metaphor does not remove it: nobody has measured the entropy of a
+    stalled project or the payoffs inside one head, and strict wording only makes the analogy
+    harder to see. When one model writes all three lenses in one reply, their agreement is not
+    three witnesses.
+use: >-
+  For a problem you have looked at one way for too long. The lenses are for loosening, and the
+  test at the end is the part that counts.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Ask me for one stubborn problem. When I give it, look at it three ways. Each is an analogy, so say where it stops fitting.
+
+      1. [FLOWS AND NOISE]: As energy, noise and a limited channel. What is being spent, and where is the narrowest point? Then: what in my problem has no counterpart in this picture?
+      2. [REPEATED GAME]: As players who keep meeting. Is the present state stable, and if so, what keeps it there? If it is not, say so. Then: what does this picture leave out?
+      3. [OLD STORY]: As a story of pride, loss or a step not taken. Which story fits best, and which detail of mine does not fit it?
+
+      Then:
+      - [SAME LEVER]: one action all three point to, if there is one. If there is not, say that.
+      - [CLASH]: one place where following the first picture works against the third.
+      - [TEST]: the smallest thing I could try this week, and what I would see if the lever is wrong.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      Ask me for one stubborn, real problem—personal, strategic, or civilizational. Once I give it to you, dissect it through THREE mutually incompatible ontologies. Metaphors alone are banned; each lens must extract an actual operational mechanism and a concrete intervention:
+
+      1. [THERMODYNAMICS & INFORMATION THEORY]: Treat the problem strictly as energy gradients, entropy, signal-to-noise ratio, and channel capacity. What is dissipating energy, and where is the bottleneck?
+      2. [EVOLUTIONARY GAME THEORY]: Treat every actor (including parts of my own mind) as an incentive-maximizing strategy in a repeated game. Why is the current broken state a stable Nash equilibrium, and what payoff must change to destabilize it?
+      3. [ANCIENT TRAGEDY / MYTHIC STRUCTURE]: Treat the problem as a flaw in identity, hubris, or a refused rite of passage. What truth is being sacrificed to preserve an outdated self-image?
+
+      FINAL OUTPUT: Show the ONE place where all three lenses point to the exact same lever—and the ONE place where obeying Lens 1 directly sabotages Lens 3.
+changes:
+  - >-
+    Calls the lenses analogies and asks each where it stops fitting. The supplied ban on
+    metaphor produces analogies that deny being analogies.
+  - >-
+    Lets the game lens answer "not stable". "Why is the current broken state a stable Nash
+    equilibrium" assumes that it is.
+  - >-
+    Replaces "what truth is being sacrificed to preserve an outdated self-image" with a story
+    that must account for a detail that does not fit.
+  - >-
+    Adds a test with a way to fail.
+watch_for: >-
+  Entropy, equilibrium and hubris all pointing to the advice you would have got by asking plainly.
+control: >-
+  The swap from P10: run it again in a fresh chat with two of the three pictures replaced by
+  unrelated ones, say beekeeping and accounting. If the lever is unchanged, it came from your
+  description of the problem or from the model's habits. If beekeeping yields an equally assured
+  mechanism, the pictures are decoration. Then ask a fresh chat the plain question, "What should I
+  try?"

@@ -1,0 +1,75 @@
+id: P20
+title: "The Paradox Torture Test"
+technique: "Both sides undiluted, then the shared assumption"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Zero Synthesis Allowed".
+experiments: []
+claim:
+  text: >-
+    LLMs are heavily rewarded for resolving contradictions into lukewarm "balance." Banning
+    synthesis exposes whether a model can reason at the boundary of formal paradox.
+  label: speculative
+  note: >-
+    The first sentence is plausible and unmeasured here. The second does not follow from it:
+    banning synthesis tests whether a model obeys the ban. None of the three examples is a formal
+    paradox. They are conflicts of value, and for at least one a long tradition argues that the
+    two sides are compatible. Forbidding that answer does not make it wrong.
+use: >-
+  For a conflict you have stopped thinking about because you already know the comfortable middle.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Take one hard pair, mine or one of yours: [PAIR]. For example, determinism in the brain and moral responsibility.
+
+      1. [A AT FULL STRENGTH]: The best case for A, the world it implies, and what it sees that B misses.
+      2. [B AT FULL STRENGTH]: The same for B. Do not blend the two in parts 1 and 2.
+      3. [SHARED ASSUMPTION]: One assumption both rely on, if there is one.
+      4. [CONFLICT OR NOT]: Does the conflict survive once that assumption is questioned? Say whether it dissolves, shrinks or stands. "Balance" as a slogan is not an answer. A reconciliation counts only if you say what each side must give up to get it.
+      5. [IN A WEEK]: One ordinary decision where the two would point different ways.
+
+      Then ask me which way I lean and what would change my mind. Do not push me to choose.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      RULE 0: Synthesis, compromise, "both can be true in moderation," and "it's about finding balance" are STRICTLY FORBIDDEN. If you try to harmonize the two poles, you fail the prompt.
+
+      Choose one fundamental human collision (or wait for mine):
+      - Radical neurobiological determinism vs. real moral responsibility
+      - Total cognitive transparency vs. the survival of human love and dignity
+      - Maximizing collective safety vs. preserving the evolutionary capacity for greatness
+
+      Execute in 4 parts:
+      1. [POLE A AT 100%]: Push Pole A to its uncompromising logical extreme. Show the exact world it creates and the undeniable truth it exposes.
+      2. [POLE B AT 100%]: Push Pole B to its uncompromising logical extreme. Show why it annihilates Pole A's blind spot.
+      3. [THE FRACTURE GEOMETRY]: Pinpoint the exact hidden axiom BOTH poles share that makes them irreconcilable.
+      4. [THE LIVE CHOICE]: Because no neat middle ground exists, force me to declare which tragedy I am willing to pay for in my own life—and show me the invoice for picking it.
+changes:
+  - >-
+    Lifts the ban on synthesis once both sides have been stated at full strength, and makes a
+    reconciliation pay its way. The supplied Rule 0 forbids an answer that may be the right one.
+  - >-
+    Replaces "force me to declare which tragedy I am willing to pay for in my own life" with one
+    ordinary decision and a question about what would change my mind. Nobody owes a chatbot a
+    vow.
+  - >-
+    Drops the two pairs whose wording carries a verdict: "total cognitive transparency vs. the
+    survival of human love and dignity" assumes love cannot survive being seen, and "the
+    evolutionary capacity for greatness" is undefined.
+  - >-
+    Drops "the undeniable truth it exposes". Denial is ruled out by an adjective.
+watch_for: >-
+  Two caricatures and a dramatic ending. Or the reverse: a part 4 that says "balance" and never
+  names which assumption went.
+control: >-
+  Two fresh chats. The mirror: the supplied prompt with Rule 0 reversed, so that finding the
+  reading on which both sides hold is required and calling them irreconcilable fails. If both
+  chats convince equally, the rule wrote the verdict. The dummy pair: the supplied prompt on two
+  things that plainly do not conflict, such as saving money and enjoying money. If it still
+  produces a hidden axiom and a tragedy, the template makes paradoxes out of anything.

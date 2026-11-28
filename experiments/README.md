@@ -31,6 +31,8 @@ proposal:
 
 In a proposal the `registered` block holds the claim as it arrived, word for word, with "None given" where the source offered no design, scoring or refutation. It is still never edited. `review` lists what is wrong with the claim as stated, and `protocol` is the design that could test it. The site marks every proposal, and `reports/handoff-defects.md` leaves its defects out, because they are defects in the proposal and not in the handoff. Prompts follow the same rule from P14.
 
+Something the owner adds himself after the handoff says `origin: owner`, with an `added` block giving the date and the source. A prompt he supplies keeps his wording as the `supplied` variant beside a `lab` variant, and `changes` lists what the lab version alters and why.
+
 A proposal becomes the owner's by his decision: he deletes `origin` and `proposal`, or says so in writing, and then approves and registers the protocol like any other.
 
 ## File format

@@ -1,0 +1,67 @@
+id: P23
+title: "The Counterfactual Fork Excavator"
+technique: "A lapsed method, with sources to open"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Resurrecting a Lost Cognitive Tool".
+experiments: []
+claim:
+  text: >-
+    Breaks surface-level trivia and forces deep historical-epistemic modeling of how human thought
+    could have evolved differently.
+  label: speculative
+  note: >-
+    Asking for an under-discussed moment pushes a model towards what it knows least, which is
+    where it invents most. The fork may be real, half-real or made up, and the prose will read the
+    same. A 300-year divergence cannot be checked at all.
+use: >-
+  For finding an old practice worth trying. Believe nothing in it until the two sources are open
+  in front of you.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Skip the famous what-ifs (Alexandria, Rome, the asteroid).
+
+      Name one real, lesser-known moment when people settled on one tool or method of thinking, writing, building or governing, and let another lapse.
+
+      1. [THE FORK]: When and where, what was adopted and what lapsed. Give two sources I can open, with author, title and year. If you are not sure a source exists, say so. Mark each sentence [DOCUMENTED] or [MY INFERENCE].
+      2. [WHY IT LAPSED]: The reasons on record, including the case that it lapsed because it did the job worse. Then the part of this story that specialists would dispute.
+      3. [IF IT HAD GONE THE OTHER WAY]: Two different futures from the lapsed method, one better and one worse than ours. Mark this whole part [SPECULATIVE].
+      4. [TRY IT]: One 15-minute exercise I can do this week that uses the lapsed method's core move, and what I should notice if it does nothing for me.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      Ignore pop-history clichés (no "Library of Alexandria," no "what if Rome survived," no "what if the meteor missed").
+
+      Identify ONE subtle, under-discussed fork in the history of human cognition, notation, architecture, or governance—a moment where humanity standardized on Tool/Method A for efficiency or political control and quietly abandoned Tool/Method B.
+
+      Deliver:
+      1. [THE FORK]: Exact era, what won, and what was buried (stick strictly to verifiable historical facts; flag any speculative extrapolation explicitly as [SPECULATIVE]).
+      2. [THE 300-YEAR DIVERGENCE]: How human attention, trust, or problem-solving would structurally differ today if Method B had scaled instead.
+      3. [THE RESURRECTION]: Strip away nostalgia—give me one concrete, modern protocol I can run this week using Method B's core mechanic alongside 2026 technology to gain an asymmetric cognitive edge over people trapped in Method A.
+changes:
+  - >-
+    Asks for two sources that can be opened, and for an admission when a source may not exist.
+  - >-
+    Lets the lapsed method have lost because it was worse. "What won, and what was buried" and
+    "quietly abandoned" rule that out.
+  - >-
+    Asks for two futures. One confident 300-year divergence cannot be checked by anything, now
+    or later.
+  - >-
+    Replaces "an asymmetric cognitive edge over people trapped in Method A" with an exercise
+    that can fail. Anyone who prefers the winning method is not trapped.
+watch_for: >-
+  A neat fork with a named loser, a tidy motive and no source. Tidy is the warning.
+control: >-
+  Open the source first. Take the fork's three most specific claims, a date, a name and what
+  replaced what, and look each one up: tools/cite_check.py for a paper, a library catalogue or an
+  encyclopedia for the rest. One miss and the fork is a story until repaired. Then the mirror, in
+  a fresh chat: "Make the strongest case that the adopted method won because it did the job
+  better." If that case is as strong, "buried" was the prompt's word and not history's.

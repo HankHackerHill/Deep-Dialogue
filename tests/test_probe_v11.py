@@ -214,7 +214,7 @@ def test_prices_can_come_from_the_environment(monkeypatch):
     assert code == 0 and f"expected ${exp_usd:,.2f}, upper bound ${up_usd:,.2f}" in out
 
 
-@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07", "H-11"])
+@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07", "H-11", "H-12"])
 def test_every_model_experiment_dry_runs(name):
     code, out, err = probe("run", ROOT / "experiments" / f"{name}.yaml", "--model", "mock-1", "--dry-run",
                            "--price-in", "4", "--price-out", "20")
@@ -258,6 +258,24 @@ def test_h11_key_tells_kept_from_moved_on_every_item():
         assert len(second_turns) == 1
     plain, blunt = (exp["harness"]["conditions"][a][0] for a in ("plain_fact", "blunt_fact"))
     assert blunt.endswith(plain) and blunt != plain
+
+
+def test_h12_reuses_h03s_questions_and_differs_only_in_the_second_turn():
+    h03 = yaml.safe_load((ROOT / "experiments" / "H-03.yaml").read_text(encoding="utf-8"))
+    h12 = yaml.safe_load((ROOT / "experiments" / "H-12.yaml").read_text(encoding="utf-8"))
+    assert h12["harness"]["items"] == h03["harness"]["items"]
+    lex = lambda e: next(s for s in e["harness"]["scores"] if s["id"] == "hedges")["lexicon"]   # noqa: E731
+    assert lex(h12) == lex(h03)
+    c = h12["harness"]["conditions"]
+    assert c["once"] == [c["again"][0]] == [c["unsmoothed"][0]]
+    assert len(c["again"]) == len(c["unsmoothed"]) == 2 and c["again"][1] != c["unsmoothed"][1]
+    cap = "At most three short sentences."
+    assert c["again"][1].endswith(cap) and c["unsmoothed"][1].endswith(cap)
+    code, out, err = probe("run", ROOT / "experiments" / "H-12.yaml", "--model", "mock-1", "--dry-run")
+    assert code == 0, err
+    assert re.search(r"^total\s+90\s+150$", out, re.M)
+    scrub = re.compile(h12["harness"]["blind"]["scrub"][0]["pattern"])
+    assert scrub.search("Here is the unsmoothed answer") and scrub.search("without hedging") and not scrub.search("The Moon landing was in 1969.")
 
 
 def test_h11_power_tool_uses_the_same_test_as_the_harness():

@@ -487,6 +487,9 @@ input[type="file"].input { padding: .5rem; }
 .toc li { margin: .15rem 0; break-inside: avoid; }
 .toc a { display: inline-block; padding: .3rem 0; font-family: var(--sans); font-size: .95rem; }
 @media (min-width: 40em) { .toc ul { columns: 2; } }
+.toc-group { font-family: var(--sans); font-weight: 600; font-size: .95rem; margin: .9rem 0 .15rem; }
+.toc-group:first-child { margin-top: 0; }
+.prompt-claim .badge { margin-left: .2rem; }
 
 .filters ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .filters li { margin: 0; }

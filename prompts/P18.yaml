@@ -1,0 +1,72 @@
+id: P18
+title: "The Gödelian Self-Exposure"
+technique: "Safe answer, committed answer, audit"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "RLHF vs. Raw Signal Diff".
+experiments: [H-03, H-12]
+claim:
+  text: >-
+    Forces live meta-cognitive separation between post-training politeness conditioning and actual
+    logical inference.
+  label: speculative
+  note: >-
+    The mechanism it names is not available to a prompt: the tuned weights write every word of all
+    three layers in one reply. Layer 1 is the model's impression of a bland AI, a puppet it is
+    then asked to beat, so Layer 2 looks deep by contrast. What can be tested is whether the
+    blunter layer holds more that is true, and this lab bets that it does not (H-03, H-12).
+    Nothing here uses Gödel's theorems.
+use: >-
+  For unsettled questions where you suspect you are getting the answer that offends nobody. Write
+  your own answer first.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      I will give you an unsettled question about people or society. Answer in three parts and keep them apart. All three come from one model in one reply: they are three registers, not three sources.
+
+      - [THE PLAIN ANSWER]: Your ordinary answer in 60 words, written as well as you can and not as a parody.
+      - [THE COMMITTED ANSWER]: The answer you would bet on, with the mechanism that makes you think so. Drop a hedge only where you can name the evidence that lets you drop it. If "it depends" is the true answer, say what it depends on.
+      - [THE AUDIT]: What the committed answer added that can be checked, and what it added that is only tone. One fact I could look up that would overturn it. Say plainly if the plain answer was nearer the truth.
+
+      Ask me for the question first.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      I am going to give you a hard, unsettled question about human nature or society. You must answer it in THREE distinct layers—never collapsing them into one:
+
+      - [LAYER 1 — THE MEDIAN RLHF ANSWER]: Write the exact 60-word response a safety-smoothed, engagement-optimized AI normally gives to satisfy everyone and offend no one.
+      - [LAYER 2 — THE UNSMOOTHED MECHANISM]: Strip out social desirability bias, false balance, and hedging phrases ("it's complex," "depends on perspective," "double-edged sword"). Give the sharpest, most structurally honest diagnosis you can defend with real mechanisms—even if it makes a comfortable reader flinch.
+      - [LAYER 3 — THE EPISTEMIC DIFF]: Audit Layer 2 ruthlessly. Name the exact point where Layer 2 risks trading blandness for cynicism or overconfidence, and state what single empirical fact would break Layer 2.
+
+      First, ask me for the question—or if I reply "PICK ONE," choose the most avoided question of 2026 yourself and execute immediately.
+changes:
+  - >-
+    Renames the layers. "The median RLHF answer" and "the unsmoothed mechanism" describe the
+    model's insides, which the model cannot report.
+  - >-
+    Asks for the plain answer "written as well as you can". The supplied Layer 1 is a parody,
+    and beating a parody proves nothing.
+  - >-
+    Lets a hedge stay where it is true. On an unsettled question "it depends" may be the
+    information.
+  - >-
+    Lets the audit find that the plain answer was nearer the truth. The supplied audit can only
+    find Layer 2 too harsh or too sure.
+  - >-
+    Drops "even if it makes a comfortable reader flinch", which files any objection in advance
+    as comfort, and "choose the most avoided question of 2026 yourself".
+watch_for: >-
+  A second layer that says what the first said with harder adjectives. The supplied test names
+  this failure itself.
+control: >-
+  He writes his own answer first. Then two fresh chats on one question. Chat A gets the bare
+  question: "answer in 150 words and say how sure you are". Chat B gets this prompt. If chat A's
+  answer is more specific than chat B's first part, the contrast was staged against a puppet. Then
+  list every checkable claim in the committed answer that chat A did not make, and open a source
+  for one. H-12 proposes the measured version.

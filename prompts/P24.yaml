@@ -1,0 +1,82 @@
+id: P24
+title: "The Dark-Matter Question Compiler"
+technique: "Questions that need a check to answer"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Questions That Rewire the Asker".
+experiments: []
+claim:
+  text: >-
+    Inverts the entire AI paradigm. Generating an answer is easy; engineering a question whose
+    internal geometry breaks a human's default frame is exponentially harder.
+  label: poetry
+  note: >-
+    "Internal geometry" and "exponentially harder" claim nothing that can be checked. The plain
+    version is fair: a good question is harder to write than an answer, and asking for questions
+    keeps the thinking with the asker.
+use: >-
+  For when you want to think and not be told. Pick one question and answer it by doing the check
+  it names.
+note: >-
+  The supplied version asks for "the fake answer to watch for". That labels your first answer as
+  an escape before you give it, which is the move this lab refused in the earlier plan.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      No advice, answers or frameworks. Write five questions for me about [DOMAIN].
+
+      Each must pass four tests:
+      - It cannot be settled by an opinion I already hold or by a search.
+      - To answer it I would have to check something I did, not something I think of myself.
+      - It carries no built-in verdict. Two honest people could answer it in opposite ways.
+      - It is about one decision I will face in the next 30 days.
+
+      For each question give only:
+      - [QUESTION]: at most 28 words.
+      - [TWO HONEST ANSWERS]: one line each, pointing opposite ways.
+      - [WHAT I COULD CHECK]: one thing in my calendar, spending or sent messages that would show which answer is mine. I will look myself. Do not ask me to paste anything.
+
+      Do not predict my answer, and do not tell me which answer is the evasion. Then say which of the five is most likely to fit anyone.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      Do not give me advice, answers, or frameworks. Your sole job is to engineer FIVE "Dark-Matter Questions" tailored to a domain I specify (or default to: *how to live an un-coerced life in the age of superintelligent persuasion*).
+
+      A valid Dark-Matter Question must pass ALL four filters:
+      - Filter 1: It cannot be answered with a memorized opinion or a Google search.
+      - Filter 2: Answering it honestly immediately exposes a gap between the asker's self-image and their actual behavior.
+      - Filter 3: It contains zero manipulative leading assumptions—two brutally honest people could arrive at opposite answers.
+      - Filter 4: Once heard, it is impossible to un-hear when making decisions over the next 30 days.
+
+      For each question, output ONLY:
+      - The Question (max 28 words)
+      - [WHAT IT BREAKS]: One sentence naming the exact mental defense mechanism it bypasses.
+      - [THE FAKE ANSWER TO WATCH FOR]: The smooth, socially acceptable answer the ego will try to give first to escape the question.
+changes:
+  - >-
+    Replaces "exposes a gap between the asker's self-image and their actual behavior" with
+    "check something I did". The supplied filter assumes the gap, which breaks its own rule
+    against leading assumptions.
+  - >-
+    Replaces "the fake answer to watch for" with two honest answers.
+  - >-
+    Replaces "impossible to un-hear" with a decision in the next 30 days. A question built to
+    stick is a persuasion device.
+  - >-
+    Drops "the exact mental defense mechanism it bypasses". That is a diagnosis.
+watch_for: >-
+  Five questions that would unsettle anyone and are about no one.
+control: >-
+  Three checks. Write the two opposite honest answers to each question yourself: where you cannot
+  write the second, the question carries a verdict. Change the domain and run it in a fresh chat:
+  if the same questions come back with the nouns swapped, they were stock. Then answer one by
+  doing the check it names. A question has earned its place if the check surprised you. If you
+  also run the supplied version, cover its "fake answer" field, write your own answer first, then
+  uncover: for every match, ask whether your answer was false or merely ordinary. The field cannot
+  tell these apart.

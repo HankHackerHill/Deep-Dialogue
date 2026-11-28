@@ -31,7 +31,7 @@ def test_a_prompt_beyond_the_handoff_must_say_it_is_a_proposal():
     base = [_prompt(i) for i in range(1, content.HANDOFF_PROMPTS + 1)]
     proposal = {"date": "2026-11-28", "by": "an agent", "source": "where it came from"}
     assert content.check_prompts(base, set()) == []
-    assert any("must say origin: proposed" in p for p in content.check_prompts(base + [_prompt(14)], set()))
+    assert any("must say origin: proposed or origin: owner" in p for p in content.check_prompts(base + [_prompt(14)], set()))
     assert content.check_prompts(base + [_prompt(14, origin="proposed", proposal=proposal)], set()) == []
     half = _prompt(14, origin="proposed", proposal={"date": "2026-11-28", "by": "an agent"})
     assert any("missing 'source'" in p for p in content.check_prompts(base + [half], set()))
@@ -43,12 +43,42 @@ def test_a_prompt_beyond_the_handoff_must_say_it_is_a_proposal():
     assert any("origin must be one of" in p for p in content.check_prompts(base + [_prompt(14, origin="mine")], set()))
 
 
-def test_the_real_files_mark_every_proposal_and_only_proposals():
+def test_a_prompt_the_owner_added_says_so_and_keeps_his_wording_beside_a_lab_version():
+    base = [_prompt(i) for i in range(1, content.HANDOFF_PROMPTS + 1)]
+    added = {"date": "2026-11-28", "source": "supplied by the owner"}
+    claim = {"text": "what it is said to do", "label": "speculative", "note": "why that label"}
+    two = [{"id": "lab", "label": "Lab version", "text": "a"}, {"id": "supplied", "label": "As supplied", "text": "b"}]
+
+    def check(**extra):
+        return content.check_prompts(base + [_prompt(14, **extra)], set())
+
+    good = dict(origin="owner", added=added, family="limit", claim=claim, watch_for="w", variants=two, changes=["one change"])
+    assert check(**good) == []
+    assert any("missing 'source'" in p for p in check(**dict(good, added={"date": "2026-11-28"})))
+    assert any("does not say origin: owner" in p for p in check(origin="proposed", proposal={"date": "d", "by": "b", "source": "s"}, added=added))
+    assert any("family must be" in p for p in check(**dict(good, family="edgy")))
+    assert any("needs a claim" in p for p in check(**dict(good, claim=None)))
+    assert any("claim.label" in p for p in check(**dict(good, claim=dict(claim, label="proven"))))
+    assert any("needs watch_for" in p for p in check(**dict(good, watch_for=None)))
+    assert any("needs a lab version" in p for p in check(**dict(good, variants=two[1:])))
+    assert any("comes before" in p for p in check(**dict(good, variants=two[::-1])))
+    assert any("say what the lab version changes" in p for p in check(**dict(good, changes=None)))
+    assert any("changes must be a list" in p for p in check(**dict(good, changes="one string")))
+    assert any("cannot be marked owner" in p for p in content.check_prompts([dict(base[0], origin="owner", added=added)] + base[1:], set()))
+
+
+def test_the_real_files_say_where_everything_after_the_handoff_came_from():
     for e in content.load_experiments():
         beyond = int(e["id"][2:]) > content.HANDOFF_EXPERIMENTS
-        assert (e.get("origin") == "proposed") == beyond, e["id"]
+        assert (e.get("origin", "handoff") != "handoff") == beyond, e["id"]
     for p in content.load_prompts():
-        assert (p.get("origin") == "proposed") == (int(p["id"][1:]) > content.HANDOFF_PROMPTS), p["id"]
+        beyond = int(p["id"][1:]) > content.HANDOFF_PROMPTS
+        assert (p.get("origin", "handoff") != "handoff") == beyond, p["id"]
+        if p.get("origin") == "owner":
+            ids = [v["id"] for v in p["variants"]]
+            assert ids[:2] == ["lab", "supplied"], p["id"]
+            # the claim shown beside an owner-added prompt is his wording, and it carries a label
+            assert p["claim"]["label"] in content.LABELS and p["claim"]["note"], p["id"]
     built = build_site.build()
     assert '"origin": "proposed"' in built or '"origin":"proposed"' in built
 

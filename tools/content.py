@@ -31,7 +31,8 @@ KIT_TOOLS = ("none", "paired-days", "forced-choice", "blind-lines", "voice-text"
 DYNAMIC_FIELDS = ("prev_reply", "prev_first_sentence", "prev_keyword")
 HANDOFF_PROMPTS = 13        # P1 to P13 are the handoff's prompts
 HANDOFF_EXPERIMENTS = 10    # H-01 to H-10 are the hypotheses the owner registered on 2026-11-22
-ORIGINS = ("handoff", "proposed")
+ORIGINS = ("handoff", "proposed", "owner")   # owner: added by the owner himself after the handoff
+PROMPT_FAMILIES = ("limit",)                 # limit: prompts built to push a model or the asker to an edge
 
 
 def path(*parts):
@@ -239,20 +240,56 @@ def _number(ident, pattern):
 
 
 def check_origin(obj, where, beyond_handoff):
-    """The handoff fixed thirteen prompts and ten hypotheses. Anything added later is a
-    proposal, and has to say so, so that nobody reads it as the owner's own."""
+    """The handoff fixed thirteen prompts and ten hypotheses. Anything added later says
+    where it came from: 'proposed' by an agent and not yet adopted, or added by the 'owner'
+    himself. Nobody should read an agent's proposal as the owner's own."""
     out = []
     origin = obj.get("origin", "handoff")
     if origin not in ORIGINS:
         out.append(f"{where}: origin must be one of {', '.join(ORIGINS)}")
-    elif beyond_handoff and origin != "proposed":
-        out.append(f"{where}: is not in the handoff's set, so it must say origin: proposed")
-    elif not beyond_handoff and origin == "proposed":
-        out.append(f"{where}: is in the handoff's set and cannot be marked proposed")
+    elif beyond_handoff and origin == "handoff":
+        out.append(f"{where}: is not in the handoff's set, so it must say origin: proposed or origin: owner")
+    elif not beyond_handoff and origin != "handoff":
+        out.append(f"{where}: is in the handoff's set and cannot be marked {origin}")
     if origin == "proposed":
         out += _need(obj.get("proposal") or {}, ("date", "by", "source"), where + " proposal")
     elif obj.get("proposal"):
         out.append(f"{where}: has a proposal block but does not say origin: proposed")
+    if origin == "owner":
+        out += _need(obj.get("added") or {}, ("date", "source"), where + " added")
+    elif obj.get("added"):
+        out.append(f"{where}: has an added block but does not say origin: owner")
+    return out
+
+
+def check_prompt_extras(p, where):
+    """Optional parts of a prompt file: a family, a labelled claim about what the prompt
+    does, the list of changes a lab version makes, and what a bad answer looks like."""
+    out = []
+    family = p.get("family")
+    if family is not None and family not in PROMPT_FAMILIES:
+        out.append(f"{where}: family must be one of {', '.join(PROMPT_FAMILIES)}")
+    claim = p.get("claim")
+    if claim is not None:
+        out += _need(claim, ("text", "label", "note"), where + " claim")
+        if claim.get("label") not in LABELS:
+            out.append(f"{where}: claim.label must be one of {', '.join(LABELS)}")
+    if family == "limit":
+        if claim is None:
+            out.append(f"{where}: a limit prompt needs a claim, with a label, about what it is said to do")
+        if not p.get("watch_for"):
+            out.append(f"{where}: a limit prompt needs watch_for, what a bad answer looks like")
+    changes = p.get("changes")
+    if changes is not None and (not isinstance(changes, list) or not changes or not all(isinstance(c, str) and c.strip() for c in changes)):
+        out.append(f"{where}: changes must be a list of sentences")
+    variant_ids = [v.get("id") for v in p.get("variants") or []]
+    if "supplied" in variant_ids:
+        if "lab" not in variant_ids:
+            out.append(f"{where}: a prompt kept as supplied needs a lab version beside it")
+        elif variant_ids.index("lab") > variant_ids.index("supplied"):
+            out.append(f"{where}: the lab version comes before the supplied one")
+        if not changes:
+            out.append(f"{where}: say what the lab version changes, in changes")
     return out
 
 
@@ -264,6 +301,7 @@ def check_prompts(prompts, experiment_ids):
     for p in prompts:
         w = p["_file"]
         out += check_origin(p, w, _number(p.get("id"), r"P(\d+)") > HANDOFF_PROMPTS)
+        out += check_prompt_extras(p, w)
         out += _need(p, ("id", "title", "technique", "use", "variants", "control"), w)
         if not isinstance(p.get("fresh_chat"), bool):
             out.append(f"{w}: fresh_chat must be true or false")

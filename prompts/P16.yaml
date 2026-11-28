@@ -1,0 +1,80 @@
+id: P16
+title: "The Latent-Space Blind Spot"
+technique: "Rare-idea search"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Mapping the Unthinkable".
+experiments: []
+claim:
+  text: >-
+    Forces the model off high-probability text clusters into low-density conceptual territory
+    without hallucinating nonsense.
+  label: speculative
+  note: >-
+    A prompt can ask for rare ideas. It cannot show that what comes back is rare: a model has no
+    view of how common an idea is in its training text, and a new name is cheap to make. Whether
+    an idea is absent from discussion is a question for a library search.
+use: >-
+  For widening a question before you narrow it. Treat what comes back as leads to follow up, and
+  write your own three first.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Name up to three ideas about how people think, live together or hold power that you judge to be rarely discussed. If you can find fewer than three, give fewer.
+
+      Leave out the stock answers: simulation, "we are all one", "time is an illusion", social media, capitalism, tribalism.
+
+      For each idea give five fields:
+      1. [NAME]: a plain name. If the idea already has a name in some field, use that name and say whose it is.
+      2. [HOW IT WORKS]: the mechanism in concrete terms, at most 80 words.
+      3. [WHY IT IS RARE]: your best guess. It may be awkward for human minds to hold, it may be out of fashion, or it may be rare because it is wrong.
+      4. [WHERE TO LOOK]: one thing visible in an ordinary city today that it would explain, and one thing that would count against it.
+      5. [KIND OF CLAIM]: established, contested, speculative or poetry.
+
+      Then tell me which of them is most likely to be wordplay, and why. "None of these is new" is an acceptable answer.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      TASK: Identify three structurally coherent concepts about human consciousness, civilization, or power that are almost completely absent from modern discourse—not because they are taboo or illegal, but because human language, short lifespans, or evolutionary nervous systems make them cognitively awkward to hold.
+
+      RULES:
+      - Ban clichés: no "simulation theory," "we're all one," "time is an illusion," "social media is bad," or "capitalism/tribalism."
+      - For each concept, deliver exactly four fields:
+        1. [COINED TERM]: A precise, non-poetic name for the phenomenon.
+        2. [THE MECHANISM]: Explain how it operates in plain, concrete reality (max 80 words).
+        3. [WHY HUMANS MISS IT]: The exact biological, linguistic, or incentive blind spot hiding it.
+        4. [EMPIRICAL FINGERPRINT]: One observable thing happening in an ordinary city today that makes sudden sense once you see this concept.
+
+      End by asking me which of the three breaks something I thought I understood—and warn me in one sentence where your own reasoning on it might just be clever wordplay.
+changes:
+  - >-
+    Asks for up to three and accepts fewer. "Three structurally coherent concepts" orders three
+    whether or not three exist.
+  - >-
+    Adds "if the idea already has a name, use it". Most ideas that feel unthought have a
+    literature, and a coined term hides it and cannot be searched.
+  - >-
+    Lets an idea be rare because it is wrong. The supplied wording fixes the reason in advance:
+    "not because they are taboo or illegal, but because" human minds find them awkward.
+  - >-
+    Asks for an observation that would count against each idea as well as one that fits.
+    Something that "makes sudden sense once you see this concept" can only confirm, and sudden
+    sense is the feeling this lab's first stop sign names.
+  - >-
+    Drops "which of the three breaks something I thought I understood". That question assumes
+    one of them will.
+watch_for: >-
+  Three fresh coinages with nobody's name attached, each of which explains its example and forbids
+  nothing.
+control: >-
+  Two checks, about ten minutes. First, describe each mechanism in your own plain words and search
+  a library catalogue or a scholarly index for that description, not for the model's name for it.
+  If an established name turns up, the idea was not absent, and the prompt found you a reading
+  list, which is worth having. Second, run the same prompt in a fresh chat. If different ideas
+  come back with the same assurance, the supply is endless and the format is doing the work.

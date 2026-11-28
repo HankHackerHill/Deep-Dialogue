@@ -125,6 +125,15 @@
       h('strong', null, 'Proposal. '),
       'Written on ' + (pr.date ? ui.fmtDate(pr.date) : 'an unknown date') + (pr.by ? ' by ' + str(pr.by) : '') + '. ' + what + ' ' + str(pr.source)));
   }
+  // A prompt the owner added himself after the handoff keeps his wording beside a lab version.
+  function isOwnerAdded(x) { return !!x && x.origin === 'owner'; }
+  function ownerNotice(x) {
+    if (!isOwnerAdded(x)) return null;
+    var ad = obj(x.added);
+    return ui.notice('info', h('p', { class: 'owner-note' },
+      h('strong', null, 'Added by the owner. '),
+      (ad.date ? 'On ' + ui.fmtDate(ad.date) + '. ' : '') + str(ad.source)));
+  }
   function kitById(id) { return kits().filter(function (k) { return k.id === id; })[0] || null; }
   function kitByFile(file) { return kits().filter(function (k) { return k.file === file || 'kits/' + k.id + '.md' === file; })[0] || null; }
 
@@ -1009,23 +1018,38 @@
 
   function viewPrompts(el, r) {
     var ps = prompts();
-    var extraPrompts = ps.filter(isProposed).length, basePrompts = ps.length - extraPrompts;
+    var groups = [
+      { title: 'From the handoff', items: ps.filter(function (p) { return !isProposed(p) && !isOwnerAdded(p); }) },
+      { title: 'Added by the owner', items: ps.filter(isOwnerAdded) },
+      { title: 'Proposals, not adopted', items: ps.filter(isProposed) }
+    ];
+    var basePrompts = groups[0].items.length, ownPrompts = groups[1].items.length, extraPrompts = groups[2].items.length;
     add(el, h1('Prompts'),
       para((basePrompts === 13 ? 'Thirteen' : String(basePrompts)) + ' prompts from the handoff, each with its control beside it. They borrow moves from a creator’s style, written in original words. Square brackets mark the parts to fill in. Write your own take before you paste any of them.'));
+    if (ownPrompts) add(el, para(ownPrompts + (ownPrompts === 1 ? ' more was' : ' more were') + ' added by the owner after the handoff. Each keeps his wording beside a lab version, says what the lab version changes, and puts a label on what the prompt is said to do.', 'hint'));
     if (extraPrompts) add(el, para(extraPrompts + (extraPrompts === 1 ? ' more was' : ' more were') + ' proposed after the handoff. ' + (extraPrompts === 1 ? 'It is' : 'They are') + ' marked as proposals, and the owner has not adopted ' + (extraPrompts === 1 ? 'it.' : 'them.'), 'hint'));
     if (!ps.length) return add(el, emptyNote('No prompts yet.'));
-    add(el, h('nav', { class: 'toc', 'aria-label': 'Prompts on this page' }, h('ul', null, ps.map(function (p) {
-      return h('li', null, h('a', { href: '#/prompts/' + encodeURIComponent(p.id) }, p.id + ': ' + p.title));
-    }))));
+    var grouped = ownPrompts > 0 || extraPrompts > 0;
+    add(el, h('nav', { class: 'toc', 'aria-label': 'Prompts on this page' }, groups.filter(function (g) { return g.items.length; }).map(function (g) {
+      return [grouped ? h('p', { class: 'toc-group' }, g.title) : null, h('ul', null, g.items.map(function (p) {
+        return h('li', null, h('a', { href: '#/prompts/' + encodeURIComponent(p.id) }, p.id + ': ' + p.title));
+      }))];
+    })));
     if (r.parts[0]) r.focus = 'prompt-' + r.parts[0];
     ps.forEach(function (p) {
+      var claim = obj(p.claim);
       add(el, h('section', { class: 'prompt-section', id: 'prompt-' + p.id, tabindex: '-1', 'aria-labelledby': 'prompt-h-' + p.id },
         h('h2', { id: 'prompt-h-' + p.id }, p.id + '. ' + p.title),
         p.technique ? h('p', { class: 'meta' }, 'Technique: ' + p.technique) : null,
         proposalNotice(p, 'It is not one of the handoff’s prompts, and the owner has not adopted it.'),
+        ownerNotice(p),
+        claim.text ? h('p', { class: 'prompt-claim' }, h('strong', null, isProposed(p) ? 'The guess it tests: ' : 'What it is said to do: '), str(claim.text), ' ', ui.badge(claim.label)) : null,
+        claim.note ? para(claim.note, 'hint') : null,
         para(p.use),
         p.note ? ui.notice('info', h('p', null, p.note)) : null,
         list(p.variants).map(function (v) { return [h('h3', null, v.label || v.id), promptBlock(v.text, 'Copy: ' + (v.label || v.id))]; }),
+        list(p.changes).length ? [h('h3', null, 'What the lab version changes'), h('ul', { class: 'changes' }, list(p.changes).map(function (c) { return h('li', null, c); }))] : null,
+        p.watch_for ? [h('h3', null, 'A bad answer looks like'), para(p.watch_for)] : null,
         h('h3', null, 'The control'),
         para(p.control),
         h('p', { class: 'hint' }, p.fresh_chat === false

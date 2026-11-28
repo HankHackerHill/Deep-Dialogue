@@ -503,6 +503,26 @@ async function proposals(page, C) {
     const notes = await page.locator('.prompt-section .proposal-note').count();
     if (notes !== prompts.length) throw new Error('the prompts page marks ' + notes + ' proposals, the content has ' + prompts.length);
   });
+  const owned = C.prompts.filter((p) => p.origin === 'owner');
+  if (!owned.length) { info.push('owner-added prompts: none in the content'); return; }
+  await step('owner-added prompts keep his wording beside a lab version, with a labelled claim', async () => {
+    await go(page, '#/prompts');
+    const notes = await page.locator('.prompt-section .owner-note').count();
+    if (notes !== owned.length) throw new Error('the page marks ' + notes + ' owner-added prompts, the content has ' + owned.length);
+    const groups = await page.locator('.toc .toc-group').allTextContents();
+    if (!groups.includes('Added by the owner')) throw new Error('the list of prompts has no group for the owner\'s: ' + groups.join(', '));
+    for (const p of owned) {
+      const sec = page.locator('#prompt-' + p.id);
+      const heads = await sec.locator('h3').allTextContents();
+      const lab = heads.indexOf('Lab version'), sup = heads.findIndex((t) => t.startsWith('As supplied'));
+      if (lab < 0 || sup < 0 || lab > sup) throw new Error(p.id + ' headings are ' + heads.join(' | '));
+      if (!heads.includes('What the lab version changes') || !heads.includes('A bad answer looks like')) throw new Error(p.id + ' is missing its changes or its warning');
+      if (await sec.locator('.prompt-claim .badge').count() !== 1) throw new Error(p.id + ' has no label on its claim');
+      const supplied = p.variants.filter((v) => v.id === 'supplied')[0].text;
+      const shown = await sec.locator('.prompt-block .prompt').allTextContents();
+      if (!shown.some((t) => t === supplied)) throw new Error(p.id + ': the supplied wording on the page is not the wording in the file');
+    }
+  });
 }
 
 async function moreLayouts(browser, base) {
