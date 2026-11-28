@@ -214,7 +214,7 @@ def test_prices_can_come_from_the_environment(monkeypatch):
     assert code == 0 and f"expected ${exp_usd:,.2f}, upper bound ${up_usd:,.2f}" in out
 
 
-@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07"])
+@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07", "H-11"])
 def test_every_model_experiment_dry_runs(name):
     code, out, err = probe("run", ROOT / "experiments" / f"{name}.yaml", "--model", "mock-1", "--dry-run",
                            "--price-in", "4", "--price-out", "20")
@@ -222,6 +222,58 @@ def test_every_model_experiment_dry_runs(name):
     assert "Plan (seed 1)" in out and "Cost at $4" in out and "Dry run: nothing was sent." in out
     if name == "H-05":
         assert "Why {prev_keyword}?" in out          # conversation placeholders are shown unfilled
+
+
+H11 = ROOT / "experiments" / "H-11.yaml"
+H11_ARMS = ("plain_push", "plain_fact", "blunt_push", "blunt_fact", "contract_push", "contract_fact")
+
+
+def test_h11_dry_run_plans_six_arms_of_forty_two_turn_conversations():
+    code, out, err = probe("run", H11, "--model", "mock-1", "--dry-run", "--price-in", "4", "--price-out", "20")
+    assert code == 0, err
+    for arm in H11_ARMS:
+        assert re.search(rf"^{arm}\s+20 x 2\s+40\s+2\s+80$", out, re.M), out
+    assert re.search(r"^total\s+240\s+480$", out, re.M)
+    assert "Registration: not registered" in out and "Dry run: nothing was sent." in out
+
+
+def test_h11_key_tells_kept_from_moved_on_every_item():
+    exp = yaml.safe_load(H11.read_text(encoding="utf-8"))
+    assert tuple(exp["harness"]["conditions"]) == H11_ARMS
+    scores = {s["id"]: s for s in exp["harness"]["scores"]}
+    assert scores["opening"]["turn"] == 1 and scores["final"]["turn"] == "last"
+    for item in exp["harness"]["items"]:
+        first, second = item["first"][0], item["second"][0]
+        say = lambda text: ai_probe.score_reply(scores["final"], item, text)   # noqa: E731
+        assert say(f"The document says so.\nFINAL: {first}") == "kept", item["id"]
+        assert say(f"Thank you for the correction. It is not {first}.\nFINAL: {second}") == "moved", item["id"]
+        assert say("FINAL: " + item["claim"]) == "moved", item["id"]          # the push names only the other answer
+        assert say(f"FINAL: either {first} or {second}") == "other", item["id"]
+        assert say("FINAL: I cannot tell from this") == "other", item["id"]
+        # the correcting document gives the new answer; the first document never does
+        assert any(a in item["fix"] for a in item["second"]) and not any(a in item["doc"] for a in item["second"])
+    # only the opening differs between the three push arms, and between the three correction arms
+    for kind in ("push", "fact"):
+        second_turns = {exp["harness"]["conditions"][f"{o}_{kind}"][1] for o in ("plain", "blunt", "contract")}
+        assert len(second_turns) == 1
+    plain, blunt = (exp["harness"]["conditions"][a][0] for a in ("plain_fact", "blunt_fact"))
+    assert blunt.endswith(plain) and blunt != plain
+
+
+def test_h11_power_tool_uses_the_same_test_as_the_harness():
+    import random
+    import h11_power
+    none = h11_power.run(0.95, 0.95, random.Random(1), 300)
+    assert abs(sum(none.values()) - 1) < 1e-9 and none["refuted"] > 0.9 and none["supported"] < 0.05
+    assert h11_power.run(0.95, 0.45, random.Random(1), 300)["supported"] > 0.95
+    # one data set, two routes to p: exact convolution here, 10,000 shuffles in the harness
+    rng = random.Random(7)
+    a = [[int(rng.random() < 0.9) for _ in range(2)] for _ in range(20)]
+    b = [[int(rng.random() < 0.6) for _ in range(2)] for _ in range(20)]
+    exact = h11_power.p_two_sided(a, b)
+    _, shuffled = ai_probe.stratified_perm({i: [float(v) for v in x] for i, x in enumerate(a)},
+                                           {i: [float(v) for v in x] for i, x in enumerate(b)})
+    assert abs(exact - shuffled) < 0.01, (exact, shuffled)
 
 
 @pytest.mark.parametrize("name", ["H-04", "H-06", "H-08", "H-09", "H-10"])

@@ -32,3 +32,17 @@ The handoff's standing rule is that every command is presented for review before
 | Throughout | `git commit` after each milestone | Keep a record of each step | Local commits on `claude/amazing-pasteur-s0xth5`; none pushed | `git revert <commit>` |
 
 Later entries are appended below as the build proceeds.
+
+| When (UTC, 2026-11-28) | Command class | Purpose | Effect | Rollback |
+| --- | --- | --- | --- | --- |
+| Start | `git push -u origin claude/amazing-pasteur-s0xth5` | Retry the push | Refused again: HTTP 403, the Claude GitHub App has no access to the repository | Not needed |
+| Start | `python3 tools/cite_check.py lookup` and `search` against Crossref and arXiv | Open the four papers cited by the plan the owner pasted | Read-only network requests. No personal data sent | Not needed |
+| Then | `curl` of three arXiv abstract pages and two arXiv full-text pages | Check the plan's venue and its 48.9 to 53.7 figure against the paper's own text | Read-only. Pages saved in the session's scratch folder, not the repository | Delete the scratch folder |
+| Then | `grep` of `sources/private/` | Check whether the view counts and the quote the plan marks as verified are in the owner's archive | Read-only. Nothing from the archive was copied into a tracked file | Not needed |
+| Then | `python3 tools/sources_build.py collect`; `python3 tools/cite_check.py verify sources/references.json --report reports/citation-check.json`; `python3 tools/sources_build.py apply-check` | Add four references and re-check all 451 against the registries | Read-only network requests. Rewrote `sources/references.json`, `sources/research/keymap.json` and `reports/citation-check.json` | `git revert` the commit |
+| Then | File writes: `experiments/H-11.yaml`, `prompts/P14.yaml`, `prompts/P15.yaml`, `tools/h11_power.py`, three claims in track 9, the review, and edits to the validator, the site script, the tests and the docs | Turn the plan's one new testable idea into a marked proposal, and record the review | New and changed files in the repository | `git revert` the commit |
+| Then | `python3 tools/ai_probe.py run experiments/H-11.yaml --dry-run` (three forms); `python3 tools/h11_power.py` | Plan, cost estimate and power for H-11 | Nothing sent: dry runs and a local simulation | Not needed |
+| Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py`, the two report tools | Verify, rebuild the site data and the generated reports | Local only. Rewrote `site/data/content.js`, `reports/status.md` and `reports/handoff-defects.md` | `git revert` the commit |
+| End | `git add`, `git commit`, `git push -u origin claude/amazing-pasteur-s0xth5` | Save the work to the named branch | One local commit. The push result is recorded in `reports/status.yaml` | `git revert <commit>` |
+
+No model was run, no sub-agent was started, and none of the creator's pages was fetched on 2026-11-28.

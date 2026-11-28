@@ -480,6 +480,31 @@ async function reviewFixes(page, layout) {
   });
 }
 
+// Anything added after the handoff must look like a proposal, and nothing else may.
+async function proposals(page, C) {
+  const exps = C.experiments.filter((e) => e.origin === 'proposed');
+  const prompts = C.prompts.filter((p) => p.origin === 'proposed');
+  if (!exps.length && !prompts.length) { info.push('proposals: none in the content'); return; }
+  await step('proposals are marked, and only proposals', async () => {
+    for (const e of exps) {
+      await go(page, '#/experiments/' + e.id);
+      if (await page.locator('.proposal-note').count() !== 1) throw new Error(e.id + ' has no proposal notice');
+      const reg = (await page.locator('#reg-h').textContent()).trim();
+      if (!reg.startsWith('The claim as it arrived')) throw new Error(e.id + ' shows its claim as registered: ' + reg);
+    }
+    const own = C.experiments.filter((e) => e.origin !== 'proposed')[0];
+    await go(page, '#/experiments/' + own.id);
+    if (await page.locator('.proposal-note').count() !== 0) throw new Error(own.id + ' is shown as a proposal');
+    if (!(await page.locator('#reg-h').textContent()).trim().startsWith('Registered on')) throw new Error(own.id + ' lost its registered heading');
+    await go(page, '#/experiments');
+    const marked = await page.locator('.index-list .meta', { hasText: 'Proposal, not registered by the owner.' }).count();
+    if (marked !== exps.length) throw new Error('the list marks ' + marked + ' proposals, the content has ' + exps.length);
+    await go(page, '#/prompts');
+    const notes = await page.locator('.prompt-section .proposal-note').count();
+    if (notes !== prompts.length) throw new Error('the prompts page marks ' + notes + ' proposals, the content has ' + prompts.length);
+  });
+}
+
 async function moreLayouts(browser, base) {
   await step('the desktop nav stays reachable at 1024x560 (UX-2)', async () => {
     const ctx = await newContext(browser, { name: '1024x560', width: 1024, height: 560, scheme: 'light', sw: false }, base);
@@ -619,6 +644,8 @@ async function main() {
         await otherTools(page, layout, C);
         state.where = 'review fixes';
         await reviewFixes(page, layout);
+        state.where = 'proposals';
+        await proposals(page, C);
         state.where = 'offline';
         await offline(page, ctx, base, layout);
       }

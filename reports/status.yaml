@@ -2,12 +2,14 @@
 # Failure this file prevents: reporting work higher than its evidence reaches.
 # tools/report_status.py writes reports/status.md from this file, and the site's Status page reads it.
 
-as_of: "2026-11-24"
+as_of: "2026-11-28"
 summary: >-
   The repository holds everything the handoff's build plan names, plus a web app for the daily
   practice. Every tool is tested against stand-ins and fixtures. Nothing has been run on a real model
   or a real person yet: model runs need the owner's yes and a key, and experiments on people need the
-  owner and his volunteers. The branch could not be pushed: GitHub refused write access (HTTP 403).
+  owner and his volunteers. On 2026-11-28 a plan written by another AI model was checked against
+  its sources, and its one new testable idea was added as a marked proposal. The branch could not
+  be pushed: GitHub refused write access (HTTP 403).
 
 items:
   - id: rules
@@ -26,7 +28,8 @@ items:
     rung: tested
     evidence: >-
       13 files pass the schema check. Controls that did not control in the handoff (P2, P4, P12) were
-      redesigned and the reasons recorded.
+      redesigned and the reasons recorded. P14 and P15 were added on 2026-11-28 as proposals, each
+      with a control, and are marked as proposals.
     next: The owner uses them; a control that misleads in practice goes into the defects list.
   - id: experiments
     name: Hypotheses H-01 to H-10
@@ -35,18 +38,18 @@ items:
     evidence: >-
       Each file keeps the registered text, a design review (50 defects across the ten) and a proposed
       protocol apart. All ten pass the schema check. Every protocol is pending the owner's approval. None
-      has been run.
+      has been run. H-11 is an eleventh file, a proposal the owner has not registered.
     next: The owner reads each review and protocol, sets approval to approved, and the protocol is locked with ai_probe.py register.
   - id: harness
     name: tools/ai_probe.py version 1.1
     milestone: "2"
     rung: tested
     evidence: >-
-      59 tests against a stand-in server with planted effects, plus the v1.0 script test, including
+      63 tests against a stand-in server with planted effects, plus the v1.0 script test, including
       regression tests for four review findings: a key leaking through an error message, redirects
       carrying the key, an overwrite in merge, and floating-point threshold comparisons. Dry runs of
-      H-01, H-02, H-03, H-05 and H-07 print the plan and a cost estimate; H-04 is refused with a pointer
-      to its kit. Not run against any real model.
+      H-01, H-02, H-03, H-05, H-07 and H-11 print the plan and a cost estimate; H-04 is refused with a
+      pointer to its kit. Not run against any real model.
     next: The pilot runs in reports/commands-waiting.md, card 2, once the owner says yes.
   - id: model-runs
     name: First model runs of H-02, H-01 and H-03
@@ -70,22 +73,24 @@ items:
     milestone: "5"
     rung: tested
     evidence: >-
-      162 labelled claims (74 established, 48 contested, 40 speculative). Every established or
+      165 labelled claims (74 established, 48 contested, 43 speculative). Every established or
       contested claim cites a reference that passed the registry check, and every writer spot-checked its
       least certain claims against the abstracts. An independent review then opened about 115 references
       and checked about 75 claims across all ten tracks. It found no unsourced claim, which is the
       milestone's done condition, and six overstated labels or misread numbers, all fixed
       (reports/review-2026-11-24.md). 90 corrections to the handoff's track text are listed in
-      reports/handoff-defects.md.
+      reports/handoff-defects.md. Three of the speculative claims (T9-C18 to T9-C20) were added on
+      2026-11-28 from papers opened that day, after that review, and no second reader has checked them.
     next: An outside reader checks a sample of claims against the sources to reach externally validated.
   - id: references
     name: sources/references.json
     milestone: "5"
     rung: tested
     evidence: >-
-      447 references. 434 resolve in Crossref, PubMed or arXiv with matching title, year and first
-      author; 13 have no machine-checkable identifier. 78 were opened in full text, 340 at the abstract,
+      451 references. 438 resolve in Crossref, PubMed or arXiv with matching title, year and first
+      author; 13 have no machine-checkable identifier. 80 were opened in full text, 342 at the abstract,
       25 at the catalogue record and 4 second-hand. Quotes not found in their abstracts were removed.
+      All 451 were re-checked on 2026-11-28.
     next: Rerun tools/cite_check.py verify before any public use; registries change.
   - id: cards
     name: Page cards, corrected and new
@@ -108,7 +113,7 @@ items:
     milestone: build plan, plus the owner's request for an app
     rung: tested
     evidence: >-
-      69 logic tests, and 297 headless-browser checks of every route at 320, 390 and 1280 px in light
+      69 logic tests, and 302 headless-browser checks of every route at 320, 390 and 1280 px in light
       and dark that fail on console errors, policy violations, requests to other origins, sideways
       scrolling and low contrast. Nine review findings were fixed, among them an import that could wipe
       the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. It works opened from disk. Not installed: the owner has not opened it,
@@ -141,11 +146,33 @@ items:
       findings reported, 29 confirmed and fixed, 4 refuted (reports/review-2026-11-24.md). After the
       fixes: 169 Python tests, 69 logic tests and 297 browser checks pass.
     next: A second review by people outside this build.
+  - id: proposal-review
+    name: Review of the upgrade plan pasted on 2026-11-28
+    milestone: after the handoff
+    rung: executed
+    evidence: >-
+      A plan written by another AI model, for a separate application, was treated as a list of claims.
+      Its four cited papers were opened, two in full text and two at the abstract: all four exist, and
+      all four are described more strongly than they allow. Each of its eight prompt ideas, ten
+      protocols and four pipeline stages has a verdict with a reason (reports/proposal-review-2026-11-28.md).
+      The other application's code was not available, so nothing about it was checked. No second
+      reviewer has checked this review.
+    next: The owner reads sections 4 to 6 and overrules what he disagrees with.
+  - id: proposals
+    name: Proposals H-11, P14 and P15
+    milestone: after the handoff
+    rung: authored
+    evidence: >-
+      One experiment and two prompts, each marked as a proposal the owner has not adopted. H-11 asks
+      whether a blunt never-back-down opening makes a model less likely to accept a documented
+      correction: six arms, 20 invented documents run twice, 240 conversations. Its dry run, its
+      scoring key on every item and its power simulation are tested. Nothing has been run on a model.
+    next: The owner adopts or deletes each one; card 8 in reports/commands-waiting.md pilots H-11.
   - id: push
     name: The branch on GitHub
     milestone: habits
     rung: authored
     evidence: >-
       All commits are on the local branch claude/amazing-pasteur-s0xth5. Every push was refused with
-      HTTP 403: the Claude GitHub App has no write access to the repository.
+      HTTP 403, most recently on 2026-11-28: the Claude GitHub App has no access to the repository.
     next: The owner grants access, then card 1 in reports/commands-waiting.md pushes the branch.

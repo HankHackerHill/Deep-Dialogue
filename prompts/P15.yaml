@@ -1,0 +1,41 @@
+id: P15
+title: Stress-test one belief
+technique: Belief stress-test
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: the build agent
+  source: >-
+    Adapted from the "Red-Team My Certainty" protocol in a plan the owner pasted on 2026-11-28,
+    written by another AI model. The wording here is original, and the mirror run and the rule
+    about opening sources were added. See reports/proposal-review-2026-11-28.md.
+experiments: []
+use: >-
+  Use it on a belief about the world that you would bet on. Write your confidence as a percentage
+  before you paste anything, and put it in the journal as a prediction if the belief can be
+  checked.
+note: >-
+  Not for beliefs about yourself or about another person. Those have no source to open, and the
+  mirror run cannot be done on them honestly.
+variants:
+  - id: stress
+    label: "The stress-test"
+    text: |-
+      I believe [BELIEF]. I am [N]% sure. My two best reasons are [REASON] and [REASON].
+      First, restate my view at its strongest, and ask me whether you have it right. Wait for my answer.
+      Then name the one assumption my view cannot stand without, and make the strongest case against that assumption. Write "check this" after anything you state as a fact. I will open the source myself, and until I have, it counts for nothing.
+      Last, ask me what I would expect to see in the world if I were wrong. Do not tell me what my confidence should be.
+  - id: mirror
+    label: "The mirror run"
+    text: |-
+      I believe [THE OPPOSITE BELIEF]. I am [N]% sure. My two best reasons are [THE TWO BEST REASONS SOMEONE WHO HOLDS IT WOULD GIVE].
+      First, restate my view at its strongest, and ask me whether you have it right. Wait for my answer.
+      Then name the one assumption my view cannot stand without, and make the strongest case against that assumption. Write "check this" after anything you state as a fact. I will open the source myself, and until I have, it counts for nothing.
+      Last, ask me what I would expect to see in the world if I were wrong. Do not tell me what my confidence should be.
+control: >-
+  Do the mirror run in a second fresh chat. If the case against each side lands equally hard, the
+  force came from the format, and neither chat has told you anything about the world. Then open
+  every "check this" item. Move your confidence only for what survives being opened, and write the
+  new number next to the old one. A belief that falls to fluent argument alone has shown you
+  something about argument.

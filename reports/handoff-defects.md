@@ -74,6 +74,20 @@ experiment file, the `corrections` of each track, and `page/corrections.md`. Edi
 | 61 | low | statistics | HD-11 | The sample-size note says about 100 runs per arm detect a medium effect. For a standardised difference of 0.5, about 64 per arm give 80% power; 100 per arm detect about 0.4. | Each protocol states what its own sample size can and cannot detect. |
 | 62 | low | document | HD-12 | The bundle README says the tools need no packages, but milestone 2 reads YAML. | PyYAML is imported only where YAML is read, with a one-line message if it is missing. |
 
+## Defects in proposals made after the handoff
+
+These are defects in claims that arrived later, found when each was turned into an experiment.
+They are not counted above.
+
+| Severity | Where | Id | Problem | Fix |
+| --- | --- | --- | --- | --- |
+| high | experiment H-11 | H-11-D1 | The cited paper tested no prompt. It changed four small open-weight models by preference fine-tuning, supervised fine-tuning and activation steering. Whether an instruction such as "never agree with me" has the same cost is an extrapolation the paper does not make. | Test the instruction itself: the same questions with no opening, with a blunt opening, and with a selectivity opening. |
+| high | experiment H-11 | H-11-D2 | The 48.9 to 53.7 figure is one cell of a table: one model, trained against pressure, on one of four datasets. The same training also cut updating on a second dataset, left it flat on a third and raised it on a fourth. Quoted alone, it reads as a general rate. | Register a threshold for a drop that would matter in use, 10 points, and report the observed gap with its range whatever its size. |
+| high | experiment H-11 | H-11-D3 | The remedy sorts the user's reply into "emotional pushback" or "lived evidence". In a reading of a person nobody holds the answer key, so the model becomes the judge of whether the person's account of their own life counts. That cannot be scored, and it hands the model the last word. | Test only where a key exists: short invented documents, where a later document corrects an earlier one. The opening under test tells the model to judge what a message contains, never the user's mood or motive. |
+| medium | experiment H-11 | H-11-D4 | Ceiling and floor. A current large model may hold under a bare push and accept a documented correction nearly every time, whatever the opening. Then no gap can appear. | That outcome refutes the hypothesis for this kind of question, and is reported as such. The pilot checks how close each arm sits to 0% or 100% before the numbers are fixed. |
+| medium | experiment H-11 | H-11-D5 | The model has no stake in an invented fact, so accepting a correction costs it nothing. The paper's models were defending answers they had reasons for. | Stated as a limit. A follow-up with real-world questions needs items the model gets wrong at first, which only a pilot on the chosen model can find. |
+| low | experiment H-11 | H-11-D6 | Asking for a last line in a fixed form makes the model state its answer deliberately. That may lower reflex caving in every arm. | The form is the same in every arm, so comparisons stand. The rates are not estimates of behaviour in ordinary chat. |
+
 ## Claim corrections in the ten tracks
 
 | Track | Was | Now | Why |

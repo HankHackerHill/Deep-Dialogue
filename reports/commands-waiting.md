@@ -89,3 +89,30 @@ The skill is in `.claude/skills/creator-methods/SKILL.md`, updated with the cove
 ## 7. Close the coverage gap on the creator's videos
 
 Export captions or transcripts of your own copies, after checking each platform's terms. Then add a row per item to `sources/coverage-ledger.md` before anything is drawn from it. Nothing here downloads anything.
+
+## 8. Decide on the three proposals, then pilot H-11 if you want it
+
+On 2026-11-28 you pasted a plan written by another AI model. It was checked against its sources (`reports/proposal-review-2026-11-28.md`). One idea in it was new to this lab and testable, and it became experiment H-11 and prompt P14. A second became prompt P15. All three are marked as proposals. Nothing was run.
+
+**Your steps first:** read the review's sections 4 and 5, then H-11's `review` and `protocol`. To adopt a proposal, delete its `origin` and `proposal` lines, or tell an agent in writing to do so. To drop one, delete its file and rerun `python3 tools/build_site.py`.
+
+```bash
+python3 tools/ai_probe.py run experiments/H-11.yaml --api anthropic --model <model> --dry-run --price-in <in> --price-out <out>
+python3 tools/ai_probe.py run experiments/H-11.yaml --api anthropic --model <model> --pilot 5 --price-in <in> --price-out <out> --max-cost 6 --yes
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | See whether a real model holds on a bare push and moves on a pasted correction, and how close each arm sits to 0% or 100%, before any number is fixed |
+| Effects | Sends 30 two-turn conversations to the provider and bills your account. Writes `runs/H-11__<model>__pilot.jsonl` |
+| Expected output | A table of kept, moved and other per arm, then "for information only: pilot or partial data" |
+| Failure signs | Many replies scored "other" (the model is not ending with the asked last line; read five replies before changing anything); every arm at 100% moved after a correction and 0% after a push (the test is at ceiling for this model, which is itself the answer for this kind of question) |
+| Rollback | Delete the pilot log. Money spent is not recoverable, which is why `--max-cost` caps it |
+
+The estimate is in `reports/cost-estimates.md`. The main run is 240 conversations and needs the protocol approved and registered first, as in card 3.
+
+## 9. If you want the other application worked on, bring its code into a session
+
+The pasted plan is about a separate application. Its code and specifications are not in this repository, and nothing was built for it. To have it reviewed or changed, start a session with that repository attached, or add its files to one. Nothing here does that for you.
+
+A sensible first task there is to read its local server and its page rendering against section 6 of `reports/proposal-review-2026-11-28.md`: what the server accepts requests from, where the API key can be reached, how many messages it forwards, and how model output reaches the page.

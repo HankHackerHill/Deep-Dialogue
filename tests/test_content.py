@@ -19,7 +19,38 @@ def tracked_files():
 def test_every_content_file_passes_the_schema():
     problems, counts = content.check_all()
     assert not problems, "\n".join(problems)
-    assert counts["prompts"] == 13 and counts["experiments"] == 10
+    assert counts["prompts"] >= content.HANDOFF_PROMPTS and counts["experiments"] >= content.HANDOFF_EXPERIMENTS
+
+
+def _prompt(n, **extra):
+    return dict({"id": f"P{n}", "title": "t", "technique": "x", "use": "u", "fresh_chat": True, "control": "c",
+                 "variants": [{"id": "a", "label": "a", "text": "t"}], "_file": f"prompts/P{n:02d}.yaml"}, **extra)
+
+
+def test_a_prompt_beyond_the_handoff_must_say_it_is_a_proposal():
+    base = [_prompt(i) for i in range(1, content.HANDOFF_PROMPTS + 1)]
+    proposal = {"date": "2026-11-28", "by": "an agent", "source": "where it came from"}
+    assert content.check_prompts(base, set()) == []
+    assert any("must say origin: proposed" in p for p in content.check_prompts(base + [_prompt(14)], set()))
+    assert content.check_prompts(base + [_prompt(14, origin="proposed", proposal=proposal)], set()) == []
+    half = _prompt(14, origin="proposed", proposal={"date": "2026-11-28", "by": "an agent"})
+    assert any("missing 'source'" in p for p in content.check_prompts(base + [half], set()))
+    relabelled = [dict(base[0], origin="proposed", proposal=proposal)] + base[1:]
+    assert any("cannot be marked proposed" in p for p in content.check_prompts(relabelled, set()))
+    skipped = base + [_prompt(15, origin="proposed", proposal=proposal)]
+    assert any("none missing" in p for p in content.check_prompts(skipped, set()))
+    assert any("none missing" in p for p in content.check_prompts(base[:-1], set()))
+    assert any("origin must be one of" in p for p in content.check_prompts(base + [_prompt(14, origin="mine")], set()))
+
+
+def test_the_real_files_mark_every_proposal_and_only_proposals():
+    for e in content.load_experiments():
+        beyond = int(e["id"][2:]) > content.HANDOFF_EXPERIMENTS
+        assert (e.get("origin") == "proposed") == beyond, e["id"]
+    for p in content.load_prompts():
+        assert (p.get("origin") == "proposed") == (int(p["id"][1:]) > content.HANDOFF_PROMPTS), p["id"]
+    built = build_site.build()
+    assert '"origin": "proposed"' in built or '"origin":"proposed"' in built
 
 
 def test_site_data_matches_the_sources():

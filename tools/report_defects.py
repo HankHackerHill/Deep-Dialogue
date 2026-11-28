@@ -24,9 +24,12 @@ def main():
     extra = yaml.safe_load(content.read("reports/defects-extra.yaml")) or []
     for d in extra:
         rows.append((d["severity"], d["area"], d["id"], d["problem"], d["fix"]))
+    proposed = []
     for e in content.load_experiments():
         for d in (e.get("review") or {}).get("defects") or []:
-            rows.append((d["severity"], f"experiment {e['id']}", d["id"], d["problem"], d["fix"]))
+            row = (d["severity"], f"experiment {e['id']}", d["id"], d["problem"], d["fix"])
+            # a proposal made after the handoff has defects of its own; they are not the handoff's
+            (proposed if e.get("origin") == "proposed" else rows).append(row)
     area_rank = {"privacy": 0, "harness": 1, "method": 2, "statistics": 4, "document": 5}
     rows.sort(key=lambda r: (ORDER.get(r[0], 9), area_rank.get(r[1], 3), r[2]))
 
@@ -56,6 +59,14 @@ def main():
     ]
     for n, (sev, area, did, prob, fix) in enumerate(rows, 1):
         lines.append(f"| {n} | {sev} | {cell(area)} | {did} | {cell(prob)} | {cell(fix)} |")
+    if proposed:
+        proposed.sort(key=lambda r: (ORDER.get(r[0], 9), r[2]))
+        lines += ["", "## Defects in proposals made after the handoff", "",
+                  "These are defects in claims that arrived later, found when each was turned into an experiment.",
+                  "They are not counted above.", "",
+                  "| Severity | Where | Id | Problem | Fix |", "| --- | --- | --- | --- | --- |"]
+        for sev, area, did, prob, fix in proposed:
+            lines.append(f"| {sev} | {cell(area)} | {did} | {cell(prob)} | {cell(fix)} |")
     lines += ["", "## Claim corrections in the ten tracks", ""]
     if not corr:
         lines.append("No track files yet.")

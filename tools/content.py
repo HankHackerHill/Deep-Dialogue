@@ -29,6 +29,9 @@ SITE_DESIGNS = ("paired-days", "forced-choice", "blind-lines", "voice-text")
 KIT_TOOLS = ("none", "paired-days", "forced-choice", "blind-lines", "voice-text",
              "heartbeat", "word-list", "rounds", "pings")
 DYNAMIC_FIELDS = ("prev_reply", "prev_first_sentence", "prev_keyword")
+HANDOFF_PROMPTS = 13        # P1 to P13 are the handoff's prompts
+HANDOFF_EXPERIMENTS = 10    # H-01 to H-10 are the hypotheses the owner registered on 2026-11-22
+ORIGINS = ("handoff", "proposed")
 
 
 def path(*parts):
@@ -230,13 +233,37 @@ def _need(obj, fields, where):
     return [f"{where}: missing '{f}'" for f in fields if obj.get(f) in (None, "", [])]
 
 
+def _number(ident, pattern):
+    m = re.fullmatch(pattern, str(ident or ""))
+    return int(m.group(1)) if m else 0
+
+
+def check_origin(obj, where, beyond_handoff):
+    """The handoff fixed thirteen prompts and ten hypotheses. Anything added later is a
+    proposal, and has to say so, so that nobody reads it as the owner's own."""
+    out = []
+    origin = obj.get("origin", "handoff")
+    if origin not in ORIGINS:
+        out.append(f"{where}: origin must be one of {', '.join(ORIGINS)}")
+    elif beyond_handoff and origin != "proposed":
+        out.append(f"{where}: is not in the handoff's set, so it must say origin: proposed")
+    elif not beyond_handoff and origin == "proposed":
+        out.append(f"{where}: is in the handoff's set and cannot be marked proposed")
+    if origin == "proposed":
+        out += _need(obj.get("proposal") or {}, ("date", "by", "source"), where + " proposal")
+    elif obj.get("proposal"):
+        out.append(f"{where}: has a proposal block but does not say origin: proposed")
+    return out
+
+
 def check_prompts(prompts, experiment_ids):
     out, ids = [], [p.get("id") for p in prompts]
-    want = [f"P{i}" for i in range(1, 14)]
-    if sorted(ids, key=lambda s: int(str(s)[1:] or 0)) != want:
-        out.append(f"prompts: expected exactly {want[0]} to {want[-1]}, found {ids}")
+    want = [f"P{i}" for i in range(1, max(len(ids), HANDOFF_PROMPTS) + 1)]
+    if sorted(ids, key=lambda s: _number(s, r"P(\d+)")) != want:
+        out.append(f"prompts: expected {want[0]} to {want[-1]} with none missing, found {ids}")
     for p in prompts:
         w = p["_file"]
+        out += check_origin(p, w, _number(p.get("id"), r"P(\d+)") > HANDOFF_PROMPTS)
         out += _need(p, ("id", "title", "technique", "use", "variants", "control"), w)
         if not isinstance(p.get("fresh_chat"), bool):
             out.append(f"{w}: fresh_chat must be true or false")
@@ -258,11 +285,12 @@ def _turn_fields(template):
 
 def check_experiments(exps, prompt_ids, kit_files):
     out, ids = [], [e.get("id") for e in exps]
-    want = [f"H-{i:02d}" for i in range(1, 11)]
+    want = [f"H-{i:02d}" for i in range(1, max(len(ids), HANDOFF_EXPERIMENTS) + 1)]
     if ids != want:
-        out.append(f"experiments: expected {want[0]} to {want[-1]} in order, found {ids}")
+        out.append(f"experiments: expected {want[0]} to {want[-1]} in order with none missing, found {ids}")
     for e in exps:
         w = e["_file"]
+        out += check_origin(e, w, _number(e.get("id"), r"H-(\d+)") > HANDOFF_EXPERIMENTS)
         out += _need(e, ("id", "title", "kind", "status", "registered", "review", "protocol"), w)
         if e.get("kind") not in ("model", "people", "n-of-1"):
             out.append(f"{w}: kind must be model, people or n-of-1")

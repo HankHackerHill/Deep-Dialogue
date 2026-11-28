@@ -4,6 +4,8 @@ Failure this folder prevents: losing the trail from a claim on the site back to 
 
 Each `T<n>.json`, `METHOD.json`, `CARDS.json` and `LINES.json` is the working record of one research pass on 2026-11-22. A research agent opened the sources itself, through public registries (Crossref, PubMed and PubMed Central, arXiv) or stable public pages, and recorded for every source how far it was opened. These notes are drafts. `tracks/` holds what the site shows, and the claims there were rewritten from these notes and spot-checked again.
 
+`PROPOSAL-2026-11-28.json` is a later note of a different kind. It records the four papers cited by a plan the owner pasted on 2026-11-28, written by another AI model, with what the plan says each shows beside what the paper says. The review built on it is `reports/proposal-review-2026-11-28.md`.
+
 ## How they were checked
 
 1. Every source with a DOI, PMID or arXiv id was re-resolved by `tools/cite_check.py verify`, which compares title, year and first author with the registry and checks that each quote said to come from an abstract is in that abstract. The result is in `reports/citation-check.json`.

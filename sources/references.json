@@ -750,6 +750,18 @@
    "check": "pass"
   },
   {
+   "key": "celik2026",
+   "authors": "Celik A, Al-Hashimi BM",
+   "year": 2026,
+   "title": "The Socratic PAUSE: safeguarding scientific judgement at AI speed",
+   "venue": "arXiv preprint",
+   "arxiv": "2611.34222",
+   "access": "abstract",
+   "opened_via": "arXiv record with abstract, 2026-11-28; no HTML full text was available",
+   "quote": "we propose the Socratic Pause as a deliberate checkpoint at consequential decision gates",
+   "check": "pass"
+  },
+  {
    "key": "chalkia2020",
    "authors": "Chalkia A, Van Oudenhove L, Beckers T",
    "year": 2020,
@@ -800,6 +812,18 @@
    "access": "full-text",
    "opened_via": "cite_check lookup --pmid 36165441 --fulltext (PubMed Central body; abstract, task description and discussion of the prior were read)",
    "quote": "the probability of the emergence of the rubber hand illusion increased with visual noise and was well predicted by a causal inference model",
+   "check": "pass"
+  },
+  {
+   "key": "chandra2026",
+   "authors": "Chandra K, Kleiman-Weiner M, Ragan-Kelley J, Tenenbaum JB",
+   "year": 2026,
+   "title": "Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians",
+   "venue": "arXiv preprint",
+   "arxiv": "2602.19141",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, 2026-11-28",
+   "quote": "even an idealized Bayes-rational user is vulnerable to delusional spiraling, and that sycophancy plays a causal role",
    "check": "pass"
   },
   {
@@ -2263,6 +2287,18 @@
    "check": "pass"
   },
   {
+   "key": "ibrahim2026",
+   "authors": "Ibrahim L, Hafner FS, Rocher L",
+   "year": 2026,
+   "title": "Training language models to be warm can reduce accuracy and increase sycophancy",
+   "venue": "Nature 652(8112):1159-1165",
+   "doi": "10.1038/s41586-026-10410-0",
+   "access": "abstract",
+   "opened_via": "Crossref record with abstract, 2026-11-28",
+   "quote": "Warm models showed substantially higher error rates (+10 to +30 percentage points) than their original counterparts",
+   "check": "pass"
+  },
+  {
    "key": "izuma2013",
    "authors": "Izuma K, Adolphs R",
    "year": 2013,
@@ -3127,6 +3163,18 @@
    "access": "abstract",
    "opened_via": "cite_check lookup --pmid 41709058",
    "quote": "The rate of the McGurk effect was similar to that observed in humans",
+   "check": "pass"
+  },
+  {
+   "key": "ma2026b",
+   "authors": "Ma H, Zou HP, Li C, Ma E, Su Y, Yu PS",
+   "year": 2026,
+   "title": "Sycophancy Suppression Can Impair Rational Updating: Anti-Sycophancy Should Preserve the Ability to Update",
+   "venue": "arXiv preprint; accepted to Findings of EMNLP 2026",
+   "arxiv": "2608.26511",
+   "access": "full-text",
+   "opened_via": "arXiv abstract page and HTML full text, 2026-11-28",
+   "quote": "reducing Unsupported-Yielding can sacrifice Rational-Updating, and vice versa, even when the two objectives are optimized jointly",
    "check": "pass"
   },
   {
@@ -5789,5 +5837,5 @@
    "check": "pass"
   }
  ],
- "checked": "2026-11-22"
+ "checked": "2026-11-28"
 }

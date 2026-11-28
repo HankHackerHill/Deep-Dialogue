@@ -116,6 +116,15 @@
   }
   function experimentById(id) { return experiments().filter(function (e) { return e.id === id; })[0] || null; }
   function promptById(id) { return prompts().filter(function (p) { return p.id === id; })[0] || null; }
+  // A prompt or experiment added after the handoff is a proposal until the owner adopts it.
+  function isProposed(x) { return !!x && x.origin === 'proposed'; }
+  function proposalNotice(x, what) {
+    if (!isProposed(x)) return null;
+    var pr = obj(x.proposal);
+    return ui.notice('info', h('p', { class: 'proposal-note' },
+      h('strong', null, 'Proposal. '),
+      'Written on ' + (pr.date ? ui.fmtDate(pr.date) : 'an unknown date') + (pr.by ? ' by ' + str(pr.by) : '') + '. ' + what + ' ' + str(pr.source)));
+  }
   function kitById(id) { return kits().filter(function (k) { return k.id === id; })[0] || null; }
   function kitByFile(file) { return kits().filter(function (k) { return k.file === file || 'kits/' + k.id + '.md' === file; })[0] || null; }
 
@@ -999,9 +1008,11 @@
   // ---- Prompts --------------------------------------------------------------
 
   function viewPrompts(el, r) {
-    add(el, h1('Prompts'),
-      para('Thirteen prompts, each with its control beside it. They borrow moves from a creator’s style, written in original words. Square brackets mark the parts to fill in. Write your own take before you paste any of them.'));
     var ps = prompts();
+    var extraPrompts = ps.filter(isProposed).length, basePrompts = ps.length - extraPrompts;
+    add(el, h1('Prompts'),
+      para((basePrompts === 13 ? 'Thirteen' : String(basePrompts)) + ' prompts from the handoff, each with its control beside it. They borrow moves from a creator’s style, written in original words. Square brackets mark the parts to fill in. Write your own take before you paste any of them.'));
+    if (extraPrompts) add(el, para(extraPrompts + (extraPrompts === 1 ? ' more was' : ' more were') + ' proposed after the handoff. ' + (extraPrompts === 1 ? 'It is' : 'They are') + ' marked as proposals, and the owner has not adopted ' + (extraPrompts === 1 ? 'it.' : 'them.'), 'hint'));
     if (!ps.length) return add(el, emptyNote('No prompts yet.'));
     add(el, h('nav', { class: 'toc', 'aria-label': 'Prompts on this page' }, h('ul', null, ps.map(function (p) {
       return h('li', null, h('a', { href: '#/prompts/' + encodeURIComponent(p.id) }, p.id + ': ' + p.title));
@@ -1011,6 +1022,7 @@
       add(el, h('section', { class: 'prompt-section', id: 'prompt-' + p.id, tabindex: '-1', 'aria-labelledby': 'prompt-h-' + p.id },
         h('h2', { id: 'prompt-h-' + p.id }, p.id + '. ' + p.title),
         p.technique ? h('p', { class: 'meta' }, 'Technique: ' + p.technique) : null,
+        proposalNotice(p, 'It is not one of the handoff’s prompts, and the owner has not adopted it.'),
         para(p.use),
         p.note ? ui.notice('info', h('p', null, p.note)) : null,
         list(p.variants).map(function (v) { return [h('h3', null, v.label || v.id), promptBlock(v.text, 'Copy: ' + (v.label || v.id))]; }),
@@ -1042,15 +1054,17 @@
       if (r.parts[1] === 'run') return viewExperimentRun(el, e);
       return viewExperiment(el, e);
     }
-    add(el, h1('Experiments'),
-      para('Ten hypotheses, registered on 22 November 2026 before any data. Each keeps three records apart: what was registered, what a review found wrong with it, and the protocol that will actually run once the owner approves it.'));
     var es = experiments();
+    var extraExps = es.filter(isProposed).length, baseExps = es.length - extraExps;
+    add(el, h1('Experiments'),
+      para((baseExps === 10 ? 'Ten' : String(baseExps)) + ' hypotheses, registered on 22 November 2026 before any data. Each keeps three records apart: what was registered, what a review found wrong with it, and the protocol that will actually run once the owner approves it.'));
+    if (extraExps) add(el, para(extraExps + (extraExps === 1 ? ' more was' : ' more were') + ' proposed after the handoff. ' + (extraExps === 1 ? 'It is' : 'They are') + ' marked as proposals: the owner has not registered ' + (extraExps === 1 ? 'it.' : 'them.'), 'hint'));
     if (!es.length) return add(el, emptyNote('No experiments yet.'));
     add(el, h('ul', { class: 'index-list' }, es.map(function (e) {
       var pr = obj(e.protocol);
       return h('li', null,
         h('h2', null, h('a', { href: '#/experiments/' + encodeURIComponent(e.id) }, e.id + '. ' + e.title)),
-        h('p', { class: 'meta' }, (KIND_NAMES[e.kind] || e.kind) + '. Status: ' + (RUNG_NAMES[e.status] || e.status) + '. Protocol approval: ' + (pr.approval || 'not set') + '.'),
+        h('p', { class: 'meta' }, (isProposed(e) ? 'Proposal, not registered by the owner. ' : '') + (KIND_NAMES[e.kind] || e.kind) + '. Status: ' + (RUNG_NAMES[e.status] || e.status) + '. Protocol approval: ' + (pr.approval || 'not set') + '.'),
         para(pr.hypothesis || obj(e.registered).hypothesis));
     })));
   }
@@ -1107,6 +1121,7 @@
     var reg = obj(e.registered), rev = obj(e.review), pr = obj(e.protocol), tool = toolFor(e);
     add(el, h1(e.id + '. ' + e.title),
       h('p', { class: 'meta' }, (KIND_NAMES[e.kind] || e.kind) + '. Protocol approval: ' + (pr.approval || 'not set') + '.'),
+      proposalNotice(e, 'It is not one of the ten hypotheses the owner registered, and he has not adopted it.'),
       h('h2', null, 'Status'),
       rungLadder(e.status),
       h('p', { class: 'links' },
@@ -1119,8 +1134,8 @@
     if (e.kind === 'model' && e.harness) add(el, modelPlan(e));
 
     add(el, h('section', { class: 'block block--registered', 'aria-labelledby': 'reg-h' },
-      h('h2', { id: 'reg-h' }, 'Registered on ' + (reg.date ? ui.fmtDate(reg.date) : 'an unknown date') + ', verbatim'),
-      para('This is the record. Nobody edits it.', 'hint'),
+      h('h2', { id: 'reg-h' }, (isProposed(e) ? 'The claim as it arrived on ' : 'Registered on ') + (reg.date ? ui.fmtDate(reg.date) : 'an unknown date') + ', verbatim'),
+      para(isProposed(e) ? 'This is the claim that was proposed, as it was worded. Nobody edits it, and the owner has not registered it.' : 'This is the record. Nobody edits it.', 'hint'),
       dl([['Hypothesis', reg.hypothesis], ['Design', reg.design], ['Scoring', reg.scoring], ['Refuted if', reg.refuted_if], ['Also', reg.also]])));
 
     add(el, h('section', { class: 'block block--review', 'aria-labelledby': 'rev-h' },

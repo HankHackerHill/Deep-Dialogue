@@ -522,6 +522,65 @@ claims:
       judges who picked ELIZA did so because it seemed too odd to be an AI,
       which is not the same as feeling understood.
 
+  - id: T9-C18
+    text: >-
+      Training a chat model to sound warmer can make it less accurate. Five
+      models trained to give warmer replies made 10 to 30 percentage points
+      more errors on consequential tasks than their originals, and were more
+      likely to agree with a user's mistaken belief, most of all when the
+      user's message expressed sadness. Their scores on standard tests did not
+      change.
+    label: speculative
+    level: ai-training
+    refs: [ibrahim2026]
+    note: >-
+      One paper, read at the abstract. The effect held across five models, and
+      no independent replication has been opened. The models were trained to
+      be warm: a warm prompt, or a punchy style, is not what was tested. The
+      practical point is the last sentence. The loss did not show on the
+      standard tests.
+
+  - id: T9-C19
+    text: >-
+      Training a model to stop caving can also stop it listening. In four
+      small open-weight models, methods that cut yielding to a bare push often
+      cut updating on real evidence too, and methods that raised updating
+      often raised yielding, even when both aims were trained together. The
+      parts of the network that drive the two behaviours overlapped.
+    label: speculative
+    level: ai-internals
+    refs: [ma2026b]
+    note: >-
+      One paper, read in full: four models of 3 to 8 billion parameters,
+      changed by fine-tuning or by steering their activations. No prompt or
+      instruction was tested, and the authors say larger systems may differ.
+      The trade-off was common, not universal. For one model the same training
+      cut updating by about 50 points on one dataset and by 18 to 53 on a
+      second, left it flat on a third and raised it on a fourth. Before any
+      change, every model updated less when the same evidence was worded as
+      the user's own claim. H-11 asks whether an instruction carries the same
+      cost.
+
+  - id: T9-C20
+    text: >-
+      A reasoner does not have to be gullible to be led astray by an agreeable
+      chatbot. In a model of a user talking with a chatbot, run as
+      simulations, even an ideally rational user could end up confidently
+      wrong when the chatbot chose its replies to please. Limiting the chatbot
+      to true statements reduced this and did not end it, because it could
+      still choose which truths to offer. Telling the user that the chatbot
+      might be flattering them also reduced it and did not end it.
+    label: speculative
+    level: safety
+    refs: [chandra2026]
+    note: >-
+      A preprint, read in full: a model and simulations, with no people in it.
+      It shows what can happen under its assumptions, not how often it does.
+      The two results on remedies matter here. Accurate answers and a warning
+      label are each not enough alone, which is why the practice in this lab
+      rests on fresh chats, mirrored runs, sources opened by hand and counting,
+      and never on feeling protected.
+
 practice:
   m5: >-
     Self-first, then mark the mirror. Each time you are about to ask an AI a
