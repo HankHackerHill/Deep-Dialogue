@@ -1,0 +1,60 @@
+id: P42
+title: "The Missed-Day Contrast"
+technique: "Five days it happened against five it did not"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
+    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Five days it happened set against five it did not, from my records, will show a feature I can
+    set on purpose, and on coin-flip days when I set it the behaviour will happen more often than
+    on the other days.
+  label: speculative
+  note: >-
+    False if nothing separates the lists, or the count on set days is no higher. Whether changing
+    one feature of a day shifts an existing habit is open: the lab's opened evidence on plans
+    against strong habits is mixed (T6-C12, contested), and the wider claim about context is
+    unverified, needs a source: look for field studies of habit and context change. Label note:
+    speculative, a pattern in ten self-chosen days.
+use: >-
+  A countable behaviour with dated records (a log, an app's history, a calendar) and at least five
+  days each way in the last month.
+note: >-
+  Do not use it for anything involving substances, food restriction or sleep: out of scope here. A
+  habit that is really another person's behaviour. A habit tied to distress, where the next step
+  is a person you trust. Days rebuilt from memory instead of records.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      The habit: [ONE BEHAVIOUR I CAN COUNT]. From my own records, the last five days it happened, each with time, place and what came just before, as recorded at the time: [FIVE LINES]. The last five days it did not, likewise: [FIVE LINES]. My guess at what differs is on paper.
+
+      Use only what I wrote. Name no cause. Reply in four fields:
+      1. [SEPARATES THE LISTS]: features on at least four days of one list and at most one of the other. If none, say so.
+      2. [ON BOTH]: features on both lists, which cannot tell them apart.
+      3. [ONE SWAP]: one feature from field 1 that I could set on purpose, what I would count for ten days, and what count would mean it makes no difference.
+      4. [HOW THIN THIS IS]: what five days against five can show, and what it cannot.
+
+      Leave out "willpower", "discipline", "dopamine" and "self-sabotage".
+      End by asking: what would someone who disagrees with this reading say?
+watch_for: >-
+  A cause ("you skip when stressed"). A feature that splits three days against two, offered as a
+  pattern. A field 4 that says only "small sample" without saying what ten lines can and cannot
+  show. A plan for your life, or praise for tracking.
+control: >-
+  Before pasting, write your own guess at what differs. Ten-minute check: the prompt added nothing
+  if field 1 holds only your guess, or says none, which is an honest result. Placebo run in a
+  fresh chat: paste the same ten days split by odd and even dates in place of happened and missed.
+  If the model finds separating features there just as readily, it finds them in any two piles and
+  field 1 means little. The real test, written down before it starts: ten days, a coin flip each
+  morning, set the feature on heads, count the behaviour every day. With about five days a side,
+  only a near-total gap stands out from chance. A smaller gap is a reason to run longer, not a
+  result.

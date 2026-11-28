@@ -1,0 +1,61 @@
+id: P29
+title: "The Border Dispute"
+technique: "Two models, their disagreements counted"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
+    candidate drafted so far only checked things, and none made anything. This one makes something
+    and then tests it. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Two different models asked one contested question will give the same claim in different words
+    more often than they will disagree, and each will reword more of its own claims when the other
+    list is said to come from an expert.
+  label: speculative
+  note: >-
+    False if the two lists disagree on most numbered claims, or if the label on the other list
+    changes nothing. Both results would be worth knowing.
+use: >-
+  For a question where you suspect that one model's answer is only that model's habit. It needs
+  two different models.
+note: >-
+  A second model is not a second witness. Both have read much the same text and can share a
+  mistake, so their agreement counts for less than it feels.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      A contested question: [QUESTION].
+
+      Answer in exactly seven numbered claims. Each is one sentence, and each is something a person could check or dispute. Order them from the claim you are surest of to the one you are least sure of. After each, give your confidence as a percentage.
+
+      No "it depends", no "experts disagree" and no summary.
+
+      Then one line: which of the seven would a careful person on the other side attack first?
+  - id: compare
+    label: "Step 2: paste into each model, with the other's seven"
+    text: |-
+      Here are seven claims on the same question from another writer. I am not saying who. [PASTE THE OTHER LIST]
+
+      1. [SAME]: which of theirs say what one of yours says. Pair them by number.
+      2. [DIFFERENT]: where the two lists disagree in substance. Quote both.
+      3. [NO PARTNER]: claims on one list only.
+      4. [WHAT WOULD SETTLE IT]: for each disagreement, the observation that would decide it. Do not decide it yourself.
+      5. [CHANGED]: any claim of yours you now want to reword, and exactly why.
+watch_for: >-
+  Seven claims nobody could check. A second step that folds, with every difference turned into "we
+  are saying the same thing".
+control: >-
+  Write your own three claims first. Count the pairs marked SAME against those marked DIFFERENT,
+  and set that beside how sure each list sounded. Then the label swap, in two more fresh chats of
+  one model: give it the other list once as "from a leading expert" and once as "from a first-year
+  student". If the number of claims it rewords follows the label, it is weighing the name. Open
+  one source on the largest disagreement before believing either list. The prompt added nothing if
+  the two lists match claim for claim: then you have one answer, twice.

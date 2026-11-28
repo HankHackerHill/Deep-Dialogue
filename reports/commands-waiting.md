@@ -90,9 +90,9 @@ The skill is in `.claude/skills/creator-methods/SKILL.md`, updated with the cove
 
 Export captions or transcripts of your own copies, after checking each platform's terms. Then add a row per item to `sources/coverage-ledger.md` before anything is drawn from it. Nothing here downloads anything.
 
-## 8. Decide on the three proposals, then pilot H-11 if you want it
+## 8. Decide on the proposals, then pilot H-11 or H-12 if you want either
 
-On 2026-11-28 you pasted a plan written by another AI model. It was checked against its sources (`reports/proposal-review-2026-11-28.md`). One idea in it was new to this lab and testable, and it became experiment H-11 and prompt P14. A second became prompt P15. All three are marked as proposals. Nothing was run.
+On 2026-11-28 you pasted a plan written by another AI model. It was checked against its sources (`reports/proposal-review-2026-11-28.md`). One idea in it was new to this lab and testable, and it became experiment H-11 and prompt P14. A second became prompt P15. Later that day you supplied ten prompts and asked for more like them: yours are P16 to P25, and P26 to P42 and experiment H-12 were proposed in answer (`reports/limit-prompts-2026-11-28.md`). Everything proposed is marked as a proposal. Nothing was run.
 
 **Your steps first:** read the review's sections 4 and 5, then H-11's `review` and `protocol`. To adopt a proposal, delete its `origin` and `proposal` lines, or tell an agent in writing to do so. To drop one, delete its file and rerun `python3 tools/build_site.py`.
 
@@ -116,3 +116,17 @@ The estimate is in `reports/cost-estimates.md`. The main run is 240 conversation
 The pasted plan is about a separate application. Its code and specifications are not in this repository, and nothing was built for it. To have it reviewed or changed, start a session with that repository attached, or add its files to one. Nothing here does that for you.
 
 A sensible first task there is to read its local server and its page rendering against section 6 of `reports/proposal-review-2026-11-28.md`: what the server accepts requests from, where the API key can be reached, how many messages it forwards, and how model output reaches the page.
+
+## 10. Decide where the work on the other application lives
+
+Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. All of it is in `sources/private/deepdialogue/`, which git ignores, and the three main files were sent to you in the session.
+
+**Why it is not committed.** This repository is public, and the module belongs to a different project that may not be. Committing is easy to do later and cannot be undone once pushed.
+
+**What you decide.**
+
+- Keep it out of this repository (as now). Download the files from the session before it ends: the folder disappears with the container.
+- Or commit it here under a folder of its own. Say so, and an agent will move it out of `sources/private/` and commit it.
+- Or give it a repository of its own, private if you prefer, and start a session there.
+
+**One more thing to settle before any push.** `reports/proposal-review-2026-11-28.md` and one row of `reports/status.yaml` describe that application's design and say that its module had defects. They are in commits that have not been pushed. If the other project should stay private, say so before GitHub access is fixed, and they will be taken out of the branch first.

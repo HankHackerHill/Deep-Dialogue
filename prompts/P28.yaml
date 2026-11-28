@@ -1,0 +1,52 @@
+id: P28
+title: "The Rhyme and the Break"
+technique: "One task, two takers, one scoring rule"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
+    candidate drafted so far only checked things, and none made anything. This one makes something
+    and then tests it. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    For a named habit of human minds, a model can propose a short task that a person and a model
+    can both take under one scoring rule, and the two scores will differ in the direction the
+    model says.
+  label: speculative
+  note: >-
+    False if the task cannot be scored the same way for both, or if the scores come out the other
+    way round. What the model says about how it works is not evidence here. The two scores are.
+use: >-
+  For any claim that a model is, or is not, like a person in some respect. This is the lab's
+  rhyme, break, test in one prompt.
+note: >-
+  Running the model's side is an experiment on a model. A handful of chats in your own app is
+  yours to do. Anything larger belongs in a registered experiment file.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      Take one thing human minds do: [FOR EXAMPLE: ANCHOR ON THE FIRST NUMBER HEARD, MISREMEMBER WHO SAID WHAT, PREFER THE LAST OPTION LISTED].
+
+      1. [IN PEOPLE]: what happens, in two sentences, and how well it is established. Write UNCHECKED after any study you name.
+      2. [THE RHYME]: the behaviour in language models that looks most like it.
+      3. [THE BREAK]: where the likeness fails. One cause in people that a model does not have, and one in models that people do not have.
+      4. [ONE TASK, TWO TAKERS]: a ten-minute task that I can take on paper and a model can take in fresh chats, scored by one rule. Give the task, the rule, and how many tries each of us needs.
+      5. [THE BET]: the score you expect for me and for the model, and the result that would mean the rhyme was only a rhyme.
+
+      Do not describe what anything is like for you. Say only what could be counted.
+watch_for: >-
+  A break that is poetry ("models have no stakes"). A task that only one of you can really take. A
+  bet that no score could lose.
+control: >-
+  Take the task yourself first, on paper, before any model does, and write down your score. Then
+  run the model's side in fresh chats, as many as the rule says. Apply the one rule with the name
+  of each answer's owner covered. Compare both scores with the bet. The prompt added nothing if
+  the task cannot be scored the same way for both of you: then the rhyme was never put to a test.
+  Open one source for field 1 before you repeat it to anyone.

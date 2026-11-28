@@ -1,0 +1,60 @@
+id: P41
+title: "Who Told Whom"
+technique: "Counting separate witnesses"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
+    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    From the sentences in which each source says how it knows, a model can give a range for the
+    number of separate lines of evidence that survives opening the root.
+  label: speculative
+  note: >-
+    False if the page it names puts the count outside its range, or if a fresh chat reads a
+    different root out of the same text. A range that runs from one to every source cannot fail
+    and counts as no answer.
+use: >-
+  Several articles, books or videos agree and their number is doing the persuading. Also before a
+  claim goes into a track as established on the strength of 'many sources say'.
+note: >-
+  Do not use it for what people told you in person or in private messages: those stay out of AI
+  chats unless the person agrees. Not for sources whose 'how it knows' sentence you do not have in
+  front of you, because then every line of the answer is recall. Not a test of truth: five echoes
+  of an accurate report are still accurate.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      I believe [CLAIM], partly because these agree: [3 TO 6 PUBLISHED SOURCES, EACH WITH THE SENTENCE WHERE IT SAYS HOW IT KNOWS].
+
+      You cannot open them. Work from what I pasted. After anything you add from memory about a source, write RECALL, UNCHECKED.
+
+      1. [RESTS ON]: For each source: its own data, another source on my list, something upstream that is not on my list, or NOT STATED.
+      2. [SHARED ROOTS]: Any two or more that may trace to one study, dataset, press release or person. If you see none, say none.
+      3. [THE COUNT]: Your one best count of separate lines of evidence, then the fewest and the most this list could hold. A range from one to all of them is no answer.
+      4. [OPEN FIRST]: The one page I should open to settle the count, and what I would find there on each reading.
+
+      Do not count your own agreement as a line. Do not say whether the claim is true.
+
+      Last line: which root rests most on a source's name or reputation and least on my text?
+watch_for: >-
+  A confident family tree of who copied whom, with no RECALL marks, drawn from what the outlets
+  are known for. Or every source called separate because the names differ. Or a closing line that
+  says the claim is well supported.
+control: >-
+  Before pasting, write how many separate lines of evidence you think the list holds. Finding each
+  source's 'how it knows' sentence is half the exercise: if the shared root shows itself while you
+  collect them, you did not need the prompt. Afterwards, about ten minutes: open the page named in
+  part 4, follow its attribution one step, and record how far you opened it (full text, abstract
+  or catalogue record). The prompt added nothing if your own count already sat inside its range
+  and the opened page changes neither. It misled you if the page shows a root that part 2 missed,
+  or none where it named one. Then paste the same list into a fresh chat: a different root from
+  identical text means the roots were guessed.

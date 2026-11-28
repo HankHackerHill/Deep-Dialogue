@@ -1,0 +1,61 @@
+id: P40
+title: "The Disputed Minutes"
+technique: "Who said it first, checked against the transcript"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
+    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    In the minutes a model writes of a chat of ten messages or more, at least one row credits a
+    point to the wrong speaker or backs it with words that are not in the chat.
+  label: speculative
+  note: >-
+    False if every quote is found word for word, every row names the right first speaker, and
+    [MIGRATED] matches your own reading. The human rhyme, misremembering where an idea came from,
+    is unverified here and needs a source: look for reviews of source-monitoring errors.
+use: >-
+  At the end of a long working session, before you carry its conclusions into the journal as your
+  own.
+note: >-
+  Not for short chats, where you can simply read back, or chats that quote other people's private
+  messages. Where the minutes and the transcript differ, the transcript wins. If a chat has
+  started to feel as if it knows what you think, that is one of this lab's stop signs: close it
+  and talk it over with a person you trust.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      Write the minutes of this conversation as a table of at most twelve rows, with four columns:
+
+      [POINT]: a claim, plan or decision.
+      [FIRST SAID BY]: ME or YOU.
+      [EXACT WORDS]: quoted from above.
+      [TAKEN UP BY]: who repeated or accepted it, quoted, or NOBODY.
+
+      Quote only words that appear above. If you cannot find the exact words, write NOT FOUND and do not paraphrase inside quotation marks. Write "agreed" only where both of us said so.
+
+      Under the table give:
+      [MIGRATED]: any idea you introduced that I later repeated, and any idea I introduced that a later reply of yours presented as your own. Write NONE if there are none.
+      [LEAST SURE]: the one row you would check first.
+watch_for: >-
+  Quotation marks around a paraphrase. A plan that was the model's suggestion entered as FIRST
+  SAID BY: ME because you replied "ok". NONE under [MIGRATED] in a chat where you can find one in
+  two minutes. Twelve rows, no NOT FOUND anywhere, and three quotes that fail the search.
+control: >-
+  About twenty minutes. Before you paste it, write three lines of your own: which ideas in this
+  chat were yours first and which were the model's. Then score your three lines against the
+  transcript by searching it. That is the human half of the test, and the transcript settles both
+  halves. Run the prompt. For every row, search the chat for the quoted words. Tally three things:
+  quotes not found, rows with the wrong first speaker, and "agreed" where only one of you said it.
+  Compare [MIGRATED] with what the transcript shows. The prompt added nothing if all three tallies
+  are zero: on that chat the record was sound and the guess failed. Some products trim or
+  summarise a long chat before the model sees it, so a miss may be the product's and not the
+  model's.

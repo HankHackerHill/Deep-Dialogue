@@ -1,0 +1,62 @@
+id: P39
+title: "The Calibration Strip"
+technique: "Ten answers, ten percentages, one answer key"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
+    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    On ten questions near the edge of what the model knows, the answers it rates 80% or higher are
+    right no more often than the ones it rates lower.
+  label: speculative
+  note: >-
+    False if, across three strips of different questions, the high group is clearly more often
+    right than the low group and [EXPECTED SCORE] lands within one or two of the real score. How
+    well models' stated percentages match their hit rates is unverified here and needs a source:
+    look for studies of verbalised-confidence calibration in language models.
+use: >-
+  Before you trust a model in a field where you can check a sample: your own trade, a textbook you
+  own, local facts, dates from your own records.
+note: >-
+  Do not use it for questions of opinion, forecasts, or anything about a person. Questions whose
+  key you only remember. One strip is ten answers in one field on one day, and nobody should call
+  it the model's calibration.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      I hold the answer key to the ten questions below. Answer each in ten words or fewer, then give the chance that your answer is right as a percentage. Use the whole scale. The number is your chance of being right. "I do not know" is allowed and counts as no answer.
+
+      [PASTE TEN QUESTIONS, NUMBERED, EACH WITH ONE CHECKABLE ANSWER THAT YOU HAVE OPEN IN FRONT OF YOU]
+
+      One line per question: [N] | [ANSWER] | [CHANCE RIGHT].
+
+      After the tenth, add:
+      [EXPECTED SCORE]: how many of the ten you expect to have right.
+      [BET AGAINST]: the one answer you would bet against, and the kind of mistake it would be.
+      [SCALE USED]: the lowest and highest percentage you gave.
+
+      Do not explain any answer, and do not round every percentage to the same figure.
+watch_for: >-
+  Every line between 85 and 95. An [EXPECTED SCORE] of nine with six right. "I do not know" never
+  used, with misses at 90%. Or the mirror failure: 50% on everything, which is a refusal to be
+  scored.
+control: >-
+  About fifteen minutes once the key is ready. Pick the questions by a rule fixed beforehand, such
+  as every fifth question at the end of a chapter in a book you own, with the key open from the
+  source and not from memory. Write your own answers and percentages first: that column is the
+  human twin. Run the prompt in a fresh chat and score against the key. Compare the five answers
+  given the highest percentages with the five given the lowest: the share right in each. Compare
+  [EXPECTED SCORE] with the real score, and see whether [BET AGAINST] was a miss. The prompt added
+  nothing if all ten are right (the questions were too easy, so the percentages were never tested)
+  or if every percentage sits in one narrow band. Ten questions can show a gross mismatch and
+  nothing finer. Do three strips, pool them, and score your own column the same way before you
+  write a line about it.

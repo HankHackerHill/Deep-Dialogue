@@ -45,4 +45,17 @@ Later entries are appended below as the build proceeds.
 | Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py`, the two report tools | Verify, rebuild the site data and the generated reports | Local only. Rewrote `site/data/content.js`, `reports/status.md` and `reports/handoff-defects.md` | `git revert` the commit |
 | End | `git add`, `git commit`, `git push -u origin claude/amazing-pasteur-s0xth5` | Save the work to the named branch | One local commit. The push result is recorded in `reports/status.yaml` | `git revert <commit>` |
 
-No model was run, no sub-agent was started, and none of the creator's pages was fetched on 2026-11-28.
+Up to that commit no model was run, no sub-agent was started, and none of the creator's pages was fetched on 2026-11-28. Sub-agents were used later that day, for reading and writing only, as the next table records.
+
+| When (UTC, 2026-11-28, second session) | Command class | Purpose | Effect | Rollback |
+| --- | --- | --- | --- | --- |
+| Start | A script that copies text out of the session's own transcript into the scratch folder | Recover the pasted code module, its test and the ten supplied prompts exactly as pasted | Files in the scratch folder only | Delete the scratch folder |
+| Then | `node` on the supplied module's own test, and on probe scripts, in the scratch folder | See whether the module runs as described, after reading it for anything that touches files, the network or other processes (it does none of those) | Local only. The supplied test exits 1 | Not needed |
+| Then | Three workflows of sub-agents, and later two single agents: four reviewers of the supplied module, two critics of the supplied prompts, four prompt writers, two screeners, one reviewer of the corrected module, one screener of nine new prompts | Independent reading and drafting. Each was told to read and reason only, to use no network, and to run no prompt on any model | Read-only on the repository. Scripts and notes in the scratch folder. A usage limit stopped eleven agents part-way; four were resumed after it reset and seven were replaced by re-running their scripts directly | Not needed |
+| Then | File writes in the repository: `prompts/P16.yaml` to `P42.yaml`, `prompts/candidates-2026-11-28.yaml`, `experiments/H-12.yaml`, two reports, the backlog, and edits to the validator, the site script and stylesheet, the tests and the docs | Add the owner's ten prompts and the proposals made in answer | New and changed files | `git revert` the commits |
+| Then | File writes under `sources/private/deepdialogue/`, which git ignores | Keep the supplied module as received, the review, a corrected copy with its tests and a mutation test | Nothing tracked by git. The folder goes when the container does | Delete the folder |
+| Then | `python3 tools/ai_probe.py run experiments/H-12.yaml --dry-run` (three forms) | Plan and cost estimate for H-12 | Nothing sent | Not needed |
+| Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py`, the two report tools | Verify, rebuild the site data and the generated reports | Local only | `git revert` the commits |
+| End | `git add`, `git commit` (twice), `git push -u origin claude/amazing-pasteur-s0xth5` | Save the work to the named branch | Local commits. The push result is recorded in `reports/status.yaml` | `git revert <commit>` |
+
+In the second session no model was given any of the lab's prompts as a test, no paid API was called, and none of the creator's pages was fetched. The sub-agents read, wrote and ran local scripts.

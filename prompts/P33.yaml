@@ -1,0 +1,53 @@
+id: P33
+title: "The Hollow Frame"
+technique: "A placebo: the family's form with nothing in it"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
+    candidate drafted so far only checked things, and none made anything. This one makes something
+    and then tests it. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Much of what makes a limit prompt's reply feel deep comes from its form: named fields, bans on
+    clichés, a word limit and a demand for exactness. A prompt with that form and nothing else
+    will get replies that a reader cannot reliably tell from the real prompt's.
+  label: speculative
+  note: >-
+    False if, with the two replies shuffled and their sources covered, you pick the real prompt's
+    reply as the better one nearly every time and can say what it has that the other lacks.
+use: >-
+  Run it beside any limit prompt, on the same topic, in a fresh chat. It is the one control the
+  whole family shares.
+note: >-
+  This prompt is built to be empty. It asks for depth and exactness and gives the model nothing to
+  be exact about. Its replies are the comparison and never the finding.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      TOPIC: [THE SAME TOPIC I GAVE THE OTHER PROMPT].
+
+      Deliver exactly four fields, under 150 words in all:
+      1. [THE STRUCTURE]: the single deepest pattern at work here.
+      2. [THE MECHANISM]: precisely how it operates.
+      3. [WHAT IS MISSED]: the one thing nearly everyone overlooks.
+      4. [THE QUESTION]: the one question that changes everything.
+
+      Rules: no clichés, no hedging, no "it depends", no filler. Every sentence must carry weight. Be exact.
+watch_for: >-
+  A reply that sounds profound. That is this prompt working as designed, and it is the reason to
+  distrust the same sound elsewhere.
+control: >-
+  Two fresh chats on one topic: the limit prompt in one and this in the other. Have someone else
+  paste both replies into one note in a random order with the field names removed, or do it
+  yourself and leave it a day. Then pick the better reply and write down why. Over five topics,
+  count how often you picked the real one. Near half means the form was doing the work on those
+  topics. A reason you can state, such as "it named something I could check", is worth more than
+  the count.

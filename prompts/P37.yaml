@@ -1,0 +1,63 @@
+id: P37
+title: "The Resolution Clause"
+technique: "A belief rewritten as dated bets"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
+    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A loosely worded belief about the world can be rewritten as up to three dated statements, each
+    with a named scorekeeper, and its holder will accept at least two of them as what he meant.
+  label: speculative
+  note: >-
+    False if he rejects most of the rewrites, or if the rewrites keep sliding to an easier claim.
+    Either result suggests the belief was nearer to poetry than to a claim. This is reasoned from
+    the lab's own label definitions and rests on no study.
+use: >-
+  A belief about the world that you repeat and could not lose a bet on: a trend, a "people are
+  becoming", an "AI will". Run it before P7 or P15, so they have something checkable to work on.
+note: >-
+  Do not use it for beliefs about yourself or about a named person. Beliefs about what ought to
+  be: they cannot be scored, and dressing them as forecasts is a category mistake.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      I hold this belief: [BELIEF, IN MY OWN WORDS]. Today is [TODAY'S DATE]. Do not tell me whether it is right.
+
+      Rewrite it as up to three statements the world could mark true or false by [DATE]. If it cannot be done, say so and say why. For each:
+      - [STATEMENT]: one sentence with a number or a named event, and a date.
+      - [WHO KEEPS SCORE]: the public record or count that would settle it, and what reading means true.
+      - [A DRAW]: the result that would leave it unsettled.
+
+      Then:
+      - [LEFT OUT]: the part of my belief that no statement captures, and whether that part could ever be scored.
+      - [AUDIT]: the statement that strays furthest from my wording, and what it changed.
+
+      Stop there, and give no probabilities. I will write mine on paper.
+
+      No statement may use "increasingly", "many", "significant" or "society".
+watch_for: >-
+  Statements that come out true whichever way things go. Three statements that all hang on one
+  fact, so one bet is counted three times. A scorekeeper that does not exist, is not public, or
+  reports after the date. An empty [LEFT OUT] field for a belief that plainly carries a value
+  judgement.
+control: >-
+  Before pasting, write one dated statement of your own, with the record that would settle it.
+  Afterwards, about fifteen minutes. (1) Meaning: paste only the model's statements into a fresh
+  chat and ask, "What general belief would lead someone to expect all of these? One sentence." If
+  what comes back is not your belief, the rewrite changed the subject. If your own statement
+  stands and you reject the model's, the rewriting failed and nothing is shown about the belief.
+  (2) Numbers: write your probability for each statement on paper. Then, in another fresh chat,
+  paste the statements alone and ask for a probability for each. That chat has not seen your
+  numbers, so its numbers are not pulled towards yours. (3) Open each named record and confirm
+  that it exists, is public and reports before the date: the scorekeepers were named from recall.
+  Then log both sets of numbers as dated predictions and let the weekly review score them.

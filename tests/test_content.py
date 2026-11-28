@@ -67,6 +67,21 @@ def test_a_prompt_the_owner_added_says_so_and_keeps_his_wording_beside_a_lab_ver
     assert any("cannot be marked owner" in p for p in content.check_prompts([dict(base[0], origin="owner", added=added)] + base[1:], set()))
 
 
+def test_the_candidates_file_is_kept_apart_from_the_library():
+    import yaml
+    path = content.path("prompts", "candidates-2026-11-28.yaml")
+    data = yaml.safe_load(open(path, encoding="utf-8"))
+    assert data["candidates"], "the file exists to hold drafts that were not chosen"
+    for c in data["candidates"]:
+        for field in ("name", "label", "guess", "control", "text"):
+            assert c.get(field), (c.get("name"), field)
+        assert c["label"] in content.LABELS
+    loaded = {p["_file"] for p in content.load_prompts()}
+    assert not any("candidates" in f for f in loaded), "the site must not read the candidates file"
+    titles = {p["title"] for p in content.load_prompts()}
+    assert not any(c["name"].split(" (")[0] in titles for c in data["candidates"]), "a chosen prompt is not also a leftover"
+
+
 def test_the_real_files_say_where_everything_after_the_handoff_came_from():
     for e in content.load_experiments():
         beyond = int(e["id"][2:]) > content.HANDOFF_EXPERIMENTS

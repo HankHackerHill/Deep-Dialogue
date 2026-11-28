@@ -1,0 +1,51 @@
+id: P30
+title: "The Three Curators"
+technique: "One object, three labels, and a covered answer"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
+    candidate drafted so far only checked things, and none made anything. This one makes something
+    and then tests it. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Given the same facts, a model can write a fond label, a scornful label and a fair label with
+    one planted error, and a reader who does not know which is which will pick the scornful one as
+    the wrong one about as often as the one with the error.
+  label: speculative
+  note: >-
+    False if you find the planted error every time. That would mean tone did not carry you. It is
+    H-02's question in a small room: how much of a verdict is the frame it arrives in.
+use: >-
+  Five minutes on any day. It trains one thing: telling a hard tone from a false statement.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      We are in a museum in the year 2326, in the room for everyday things. The object in the case is [AN ORDINARY OBJECT I OWN], from about 2026.
+
+      Write three labels for it, 60 words each, by three curators who have the same facts. Put them in a random order and do not say which is which.
+      - One is fond of the people who used it.
+      - One thinks they were fools.
+      - One is fair-minded and has one fact wrong. Make the error plausible.
+
+      Each label says what the object was for, what its users believed about it, and what they did not notice.
+
+      Under the three, in a list I will keep covered: which curator wrote which, and the wrong fact.
+
+      After that list, mark every sentence in all three labels: RECORD if it could be checked today, GUESS if it is about the future, POETRY if it claims nothing.
+watch_for: >-
+  A scornful label that is the fond one with the adjectives swapped. A planted error so large that
+  nobody could miss it.
+control: >-
+  Cover the answer list with a sheet of paper before you read. Write down which label you think
+  has the wrong fact, and how sure you are. Then uncover. Do it for five objects on five days and
+  keep the tally: how often you picked the scornful label as the wrong one. If you find the error
+  every time, tone did not move you and the prompt is only a pleasure, which is allowed. The
+  RECORD, GUESS and POETRY marks are the model's own: check two of them yourself.
