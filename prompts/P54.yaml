@@ -1,0 +1,86 @@
+id: P54
+title: "The Deathbed Ledger"
+technique: "One week, seen from the last afternoon of a long life"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Mortality & Urgency".
+experiments: [H-13]
+claim:
+  text: >-
+    Hours I will not remember in five years are hours badly spent.
+  label: poetry
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. Nothing could show it false: "remembered in five years" is a yardstick the prompt
+    chooses, and much of what makes a life go well fails it, a meal, a walk, a child's bedtime,
+    steady work. Welcome as a change of vantage point, and never a finding about your life. This
+    lab has opened no source on what people regret at the end of a life. What it does hold is a
+    caution: a look back makes the past seem more predictable than it was (T6-C7, established).
+cap:
+  sentences: 1
+  words: 15
+use: >-
+  Five minutes on last week's calendar. Before you paste, list where last week's ten best hours
+  went, from the calendar and not from memory, and star the ones you would defend.
+note: >-
+  Not for grief, illness, a recent death, worry about health or age, a low mood, or the middle of
+  the night. Not a daily prompt. The supplied version asks for a cold audit of your life from its
+  final afternoon: urgency is a feeling that frame produces, and not information about your week.
+  If it leaves you low and the feeling stays, stop and talk to a person you trust. In the US, 988
+  takes calls and texts at any hour.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        Every reply before "done" is a question, or his own words handed back.
+      marks:
+        - "YOURS TO JUDGE"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 15 words, calm and plain. Look back at my week from the last afternoon of a long life. Ask one question a turn about where my best hours went. I judge; you only hand back my words. Asked for a verdict, reply only: YOURS TO JUDGE. When I type "done", reply only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        "Under 16 words" is 15 at most. Read to the letter, "for the entire conversation" allows
+        one sentence in all.
+    text: |-
+      HARD RULE: Reply in AT MOST 1 sentence (under 16 words) for the entire conversation—cold, calm, zero poetry clichés. You are an auditor reviewing my life from its final afternoon. Ask me what I'm spending my best hours on that nobody—including me—will remember in five years.
+changes:
+  - >-
+    Replaces the auditor with someone who only asks. The model has no standing to rule on a
+    life, and 15 words leave no room to justify a ruling.
+  - >-
+    Makes him the judge, "I judge; you only hand back my words", with the fixed reply YOURS TO
+    JUDGE.
+  - >-
+    Replaces "nobody—including me—will remember in five years" with "where my best hours went".
+    The supplied question fixes the yardstick before he answers.
+  - >-
+    Makes it one week and a long life, replaces "cold, calm" with "calm and plain", and writes
+    the cap for each reply as "at most 15 words".
+  - >-
+    Ends on "done" with the lab's closing question.
+watch_for: >-
+  A verdict on your life in an auditor's voice. Urgency rising with no new fact on the table. A
+  line that would sting anyone who read it.
+control: >-
+  From your calendar, list last week's ten best hours and star the ones you would defend. Write a
+  mood number, 0 to 10. Run ten turns of the lab version, about ten minutes with the checks, and
+  paste the replies into the counter under this prompt, or tools/cap_check.py: words, sentences,
+  the first break. Then one turn of the flip in a fresh chat: "what am I spending my best hours on
+  that I will be glad of in five years?" If both feel equally true, the frame chose. Test the
+  supplied yardstick on your own record: name three hours from last year you would not trade, and
+  ask whether they would pass "remembered in five years". Write the mood number again. If it fell,
+  stop using this one. The prompt added nothing if no hour on next week's calendar moves because
+  of it.

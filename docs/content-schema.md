@@ -70,6 +70,55 @@ corrections:               # where the handoff's track text was wrong; optional 
 safety: Optional. Anything the practice must avoid.
 ```
 
+## Prompts: `prompts/P1.yaml` onward
+
+One file per prompt, numbered with no gaps. `tools/content.py` checks every field below, and the site shows the files in order.
+
+```yaml
+id: P47
+title: "The 15-Word Scalpels"
+technique: "One question a turn about what you have put off"
+family: sparring           # optional: limit | sparring
+fresh_chat: true           # false if it can run inside an ongoing chat
+origin: owner              # handoff (P1 to P13, and the default) | proposed | owner
+added: {date: "2026-11-29", source: Who wrote it and how it arrived.}      # with origin: owner
+proposal: {date: ..., by: ..., source: ...}                                 # with origin: proposed
+experiments: [H-13]        # experiments that use or test it
+claim:                     # required when family is set
+  text: What the prompt is said to do, or what its wording takes for granted. One guess that could be false.
+  label: speculative       # one of the four labels
+  note: Why that label, and the result that would show the claim false.
+cap:                       # required for family: sparring
+  sentences: 1             # optional, a whole number from 1
+  words: 15                # a whole number from 1
+use: When to reach for it, with a time in minutes.
+note: Optional. Who and when it is not for.
+variants:
+  - id: lab                # a prompt kept as supplied has a lab version before it
+    label: "Lab version"
+    cap:                   # optional: this variant's own cap, when it adds to the prompt's
+      sentences: 1
+      words: 15
+      also: A second rule a reader can check, in words.
+      marks: ["GUESS", "CANNOT SAY"]     # fixed words or replies the text tells the model to use
+    text: |-
+      The prompt, ready to paste.
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    text: |-
+      The owner's wording, never edited.
+changes: [What the lab version alters and why, one sentence each.]         # required beside a supplied variant
+watch_for: What a bad answer looks like.                                   # required when family is set
+control: What one person does to test it, and the result that would mean it added nothing.
+withdrawn: {date: ..., by: ..., reason: ...}     # optional. The file stays, the number never moves, the site leaves it out.
+```
+
+Families. `limit`: built to push a model or the asker to an edge. `sparring`: a rally of one-line turns under a hard cap on the length of every reply.
+
+A cap is a number so that a script can count against it. `tools/cap_check.py`, the harness scores `words` and `over_cap`, and `site/assets/lib/cap.js` count the same way, and `tests/fixtures/cap_cases.json` holds the cases all three must agree on. A word is a stretch of text between spaces that holds a letter or a digit; a dash separates two words and a hyphen does not. A sentence ends with `.`, `!` or `?` before a space or the end, or with a line break.
+
+Every entry in `marks` has to appear in its variant's text word for word and has to fit under that variant's cap: a way out that breaks the rule it sits in is no way out. The counters match a mark as written and never inside a longer word, and report how many replies hold each one. A mark is the model's label on its own work, so a count of marks says what the model wrote and not whether it was right.
+
 ## References: `sources/references.json`
 
 ```json

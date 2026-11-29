@@ -24,6 +24,8 @@ Prices are the list prices in US dollars per million input and output tokens, as
 | H-11 (proposal) | main run | 240 | 480 | 92,736 / 111,936 | 1,017,600 / 2,016,000 |
 | H-12 (proposal) | pilot, 5 per arm | 15 | 25 | 2,901 / 3,901 | 53,750 / 106,250 |
 | H-12 (proposal) | main run | 90 | 150 | 17,611 / 23,611 | 322,500 / 637,500 |
+| H-13 (proposal) | pilot, 5 per arm | 15 | 90 | 86,354 / 140,354 | 212,400 / 414,000 |
+| H-13 (proposal) | main run | 90 | 540 | 518,853 / 842,853 | 1,274,400 / 2,484,000 |
 
 ## Dollars per run (expected / upper)
 
@@ -45,6 +47,8 @@ Prices are the list prices in US dollars per million input and output tokens, as
 | H-11 (proposal) | main run | $0.52 / $1.02 | $10.36 / $20.38 | $20.72 / $40.77 | $41.45 / $81.54 |
 | H-12 (proposal) | pilot, 5 per arm | $0.03 / $0.05 | $0.54 / $1.07 | $1.09 / $2.14 | $2.17 / $4.28 |
 | H-12 (proposal) | main run | $0.16 / $0.32 | $3.26 / $6.42 | $6.52 / $12.84 | $13.04 / $25.69 |
+| H-13 (proposal) | pilot, 5 per arm | $0.11 / $0.22 | $2.30 / $4.42 | $4.59 / $8.84 | $9.19 / $17.68 |
+| H-13 (proposal) | main run | $0.69 / $1.33 | $13.78 / $26.53 | $27.56 / $53.05 | $55.13 / $106.10 |
 
 ## Reading this
 
@@ -52,5 +56,6 @@ Prices are the list prices in US dollars per million input and output tokens, as
 - The protocols' power statements say 30 runs per arm detects only large effects. If the pilots suggest smaller effects, the main runs grow, and so does the cost: roughly in proportion to the number of conversations.
 - Blind rating is free in money and costs time: H-02, H-05 and H-07 need human ratings before their decisions can be read.
 - H-11 and H-12 are proposals made on 2026-11-28, not the handoff's hypotheses, so they are left out of the "All five" totals. H-12 also needs a blind rating of its thirty false-premise replies before its secondary result can be read.
+- H-13 is a proposal made on 2026-11-29 and is also left out of the totals. It is the dearest file here because every conversation has six turns, each call resends the conversation so far, and the estimate allows thinking headroom on all 540 calls. It needs a blind rating of thirty false-premise first replies before that secondary result can be read.
 - Most of H-11's estimate is thinking headroom: its visible replies are capped at 200 tokens, and a model that does not think before answering would cost a small fraction of this.
 - Nothing here has been run. Every run needs the owner's yes first (`reports/commands-waiting.md`, cards 2 and 8).

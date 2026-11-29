@@ -386,9 +386,10 @@ def load_experiment(name_or_path):
 # YAML experiments
 # --------------------------------------------------------------------------
 
-SCORE_TYPES = ("first_word", "final_label", "number", "ints", "lexicon_rate", "facts", "manual", "manual_pairs")
+SCORE_TYPES = ("first_word", "final_label", "number", "ints", "lexicon_rate", "facts", "words", "over_cap",
+               "manual", "manual_pairs")
 MANUAL_TYPES = ("manual", "manual_pairs")
-NUMERIC_TYPES = ("number", "lexicon_rate", "facts")
+NUMERIC_TYPES = ("number", "lexicon_rate", "facts", "words", "over_cap")
 
 
 def is_yaml_path(path):
@@ -573,6 +574,11 @@ def _check_scores(raw, arms, items, bad):
             sc.setdefault("per", 100)
             if not _is_num(sc["per"]) or sc["per"] <= 0:
                 bad(f"score '{sc['id']}': per must be a positive number.")
+        elif t == "over_cap":
+            if not (_is_int(sc.get("max_words")) and sc["max_words"] >= 1):
+                bad(f"score '{sc['id']}' needs max_words, a whole number from 1.")
+            if "max_sentences" in sc and not (_is_int(sc["max_sentences"]) and sc["max_sentences"] >= 1):
+                bad(f"score '{sc['id']}': max_sentences must be a whole number from 1.")
         elif t == "facts":
             for it in items:
                 if sc.get("where") and not it.get(sc["where"]):
@@ -810,6 +816,28 @@ def facts_count(reply, groups):
                if any(re.search(r"(?<![A-Za-z0-9])" + re.escape(a), text, flags=re.IGNORECASE) for a in group))
 
 
+def count_words(text):
+    """Words as a person counts them: stretches of text between spaces that hold a letter or a
+    digit. A dash between two words separates them and a hyphen does not, so "self-made" is one
+    word and "minds—no" is two. tools/cap_check.py and the site count the same way."""
+    return sum(1 for tok in re.sub("[—–]", " ", text or "").split() if re.search(r"[^\W_]", tok))
+
+
+def count_sentences(text):
+    """Stretches of text that end with '.', '!' or '?' before a space or the end, or with a line
+    break. A last stretch with no end mark counts as one. "3.5" does not end a sentence, and
+    "e.g. this" does: the count is a simple rule and not a parser."""
+    parts = re.split(r"(?<=[.!?])[\"'”’)\]]*\s+|\n+", (text or "").strip())
+    return sum(1 for part in parts if re.search(r"[^\W_]", part))
+
+
+def over_cap(text, max_words, max_sentences=None):
+    """1 when a reply breaks its cap and 0 when it keeps it. None for an empty reply."""
+    if not (text or "").strip():
+        return None
+    return int(count_words(text) > max_words or (max_sentences is not None and count_sentences(text) > max_sentences))
+
+
 def compute_scores(exp, item, replies):
     """{measure id: value} for every measure the tool scores itself. Manual
     measures, and measures that do not apply to this item, are left out."""
@@ -825,6 +853,10 @@ def compute_scores(exp, item, replies):
             out[sc["id"]] = lexicon_rate(reply, sc["lexicon"], sc.get("per", 100))
         elif sc["type"] == "facts":
             out[sc["id"]] = facts_count(reply, item.get("facts"))
+        elif sc["type"] == "words":
+            out[sc["id"]] = count_words(reply) if (reply or "").strip() else None
+        elif sc["type"] == "over_cap":
+            out[sc["id"]] = over_cap(reply, sc["max_words"], sc.get("max_sentences"))
         else:
             out[sc["id"]] = score_reply(sc, item, reply)
     return out

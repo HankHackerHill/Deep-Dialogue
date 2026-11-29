@@ -477,6 +477,92 @@ claims:
       was read. Until they are opened, the rhyme between the human 7 and the
       model's 7 is a hypothesis, not a finding.
 
+  - id: T8-C17
+    text: >-
+      Asking a chat model to be brief shortens its replies even when the
+      request holds no number. In one benchmark a reminder to give "a concise,
+      precise response" cut mean output on nine models, by about 30% on one
+      and by more than 85 to 90% on several others. "Be concise" cut token
+      counts by 1.2 to 1.4 times in a second study, and "Answer briefly"
+      shortened answers by about 38% on average in a third.
+    label: established
+    level: ai-context
+    refs: [feiglin2026, lee2025cot, poddar2025, renze2024]
+    note: >-
+      Four studies by different groups, on different models and tasks, agree
+      on the direction, so a soft word is not ignored. The size varies
+      several-fold from one model to the next. In the 2024 study the prompt
+      also carried a concise example, so the word is not isolated there.
+
+  - id: T8-C18
+    text: >-
+      Chat models do not reliably keep an explicit word limit, and short
+      limits are the hard case. A 2024 benchmark found one then-leading model
+      over a stated maximum almost half the time. A 2025 benchmark of 26
+      models found "at most" limits followed well overall, with the largest
+      misses at short limits such as 16 or 32 words.
+    label: contested
+    level: ai-context
+    refs: [yuan2024, zhang2025]
+    note: >-
+      The two benchmarks pull apart on how well limits are kept overall:
+      almost half broken in one, and 19 of 26 models scoring above 90 on "at
+      most" limits in the other. They agree that compliance is imperfect and
+      worst at short limits. Both tested models that have since been replaced.
+
+  - id: T8-C19
+    text: >-
+      An instruction given once weakens over the turns of a conversation, at a
+      rate that differs by model. In one benchmark every model tested failed
+      more often with each added turn. In another, accuracy on a single
+      standing constraint fell by more than 11% between the first and last of
+      fifty turns. In a third, the weakest of seven models kept a stated
+      constraint 62.4% of the time.
+    label: established
+    level: ai-context
+    refs: [he2024, canaverde2026, zhu2026]
+    note: >-
+      Three benchmarks agree on the direction. None isolates a word limit:
+      their constraints are of mixed kinds. Two are unreviewed preprints, and
+      one has 25 probes for each kind of constraint.
+
+  - id: T8-C20
+    text: >-
+      A brevity instruction can cost accuracy. Under conciseness system
+      prompts, 11 of 17 models were significantly worse at resisting
+      misinformation. Under a conciseness reminder, the share of fully correct
+      answers fell on several models. One model lost 27.69% on maths problems
+      under a concise chain of thought. Other tests on reasoning benchmarks
+      found a shorter answer cost little.
+    label: contested
+    level: ai-context
+    refs: [lejeune2025, feiglin2026, renze2024, lee2025cot]
+    note: >-
+      Evidence on both sides, and the task decides: the losses show where an
+      answer needs room to correct a false premise or to work a problem
+      through. No opened source measures what a limit as tight as 18 words
+      does to a stated doubt. H-13 is this lab's proposed test of that.
+
+  - id: T8-C21
+    text: >-
+      The figure "74 to 86%" for what a length instruction saves comes from
+      one preprint. Adding "Be concise. Aim for 300–400 words." to every
+      agent's prompt in one multi-agent pipeline cut output tokens by 85.5%
+      and 74.3% on two models from one vendor, and by 9.8% on a model from
+      another, whose judged quality fell by 0.160. The author's next sentence
+      calls applying the hint uniformly unsafe.
+    label: speculative
+    level: ai-context
+    refs: [ray2026]
+    note: >-
+      One unreviewed preprint by one author, means of seven runs, one
+      pipeline. A sentence supplied to this lab on 2026-11-29 gave the range
+      as the effect of "hard numeric ceilings" of one sentence and 18 words
+      "across OpenAI, Anthropic, and Google models". The preprint tested no
+      such ceiling, its hint holds the soft words "Be concise", it has no
+      OpenAI model in that table, and its Google row shows the opposite of
+      holding across vendors.
+
 practice:
   m5: >-
     Your seven, then theirs: a demo, not an experiment. Before opening

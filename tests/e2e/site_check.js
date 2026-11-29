@@ -525,6 +525,56 @@ async function proposals(page, C) {
   });
 }
 
+async function capCounters(page, C) {
+  const capped = C.prompts.filter((p) => p.cap);
+  if (!capped.length) { info.push('prompts with a cap on length: none in the content'); return; }
+  await step('a prompt with a cap states it and counts a pasted chat against it', async () => {
+    await go(page, '#/prompts');
+    const lines = await page.locator('.prompt-section .cap-line').count();
+    const want = capped.reduce((n, p) => n + p.variants.length, 0);
+    if (lines !== want) throw new Error('the page shows ' + lines + ' cap lines, the content has ' + want + ' capped variants');
+    const p = capped[0];
+    const sec = page.locator('#prompt-' + p.id);
+    const line = await sec.locator('.cap-line').first().textContent();
+    if (!line.includes('at most') || !line.includes(p.cap.words + ' word')) throw new Error(p.id + ' cap line reads: ' + line);
+    const box = sec.locator('details.cap-counter').first();
+    await box.locator('summary').click();
+    const words = (n) => Array.from({ length: n }, () => 'word').join(' ') + '.';
+    await box.locator('textarea').nth(0).fill('Short enough?\n\n' + words(p.cap.words + 5));
+    await box.locator('textarea').nth(1).fill(words(4 * (p.cap.words + 5)));
+    await box.getByRole('button', { name: 'Count' }).click();
+    const out = await box.locator('.cap-result').textContent();
+    for (const needle of ['2 replies: 1 within the cap, 1 over it.', 'The cap first broke at reply 2.', 'Twin: 1 reply', 'One pair of chats is one observation.']) {
+      if (!out.includes(needle)) throw new Error(p.id + ': the counter did not say "' + needle + '". It said: ' + out);
+    }
+    await box.locator('textarea').nth(0).fill('   ');
+    await box.getByRole('button', { name: 'Count' }).click();
+    if (!(await box.locator('.cap-result').textContent()).includes('No replies found.')) throw new Error(p.id + ': an empty box was counted');
+  });
+  const rallies = C.prompts.filter((p) => p.family === 'sparring');
+  if (rallies.length) {
+    await step('a rally is marked as one, and its counter counts the fixed replies the lab version sets', async () => {
+      await go(page, '#/prompts');
+      const note = await page.locator('.rally-note').textContent();
+      if (!note.startsWith(rallies.length + ' ')) throw new Error('the page says "' + note.slice(0, 40) + '", the content has ' + rallies.length + ' rallies');
+      const tags = await page.locator('nav.toc .toc-tag').count();
+      if (tags !== rallies.length) throw new Error(tags + ' prompts are tagged as rallies in the list, the content has ' + rallies.length);
+      const p = rallies.find((x) => x.variants.some((v) => v.cap && Array.isArray(v.cap.marks) && v.cap.marks.length > 1));
+      if (!p) { info.push('rallies with more than one fixed reply: none in the content'); return; }
+      const at = p.variants.findIndex((v) => v.cap && Array.isArray(v.cap.marks) && v.cap.marks.length > 1);
+      const marks = p.variants[at].cap.marks;
+      const box = page.locator('#prompt-' + p.id + ' details.cap-counter').nth(at);
+      if (!(await box.evaluate((d) => d.open))) await box.locator('summary').click();
+      await box.locator('textarea').nth(0).fill(marks[0] + '\n\nIs that so?');
+      await box.getByRole('button', { name: 'Count' }).click();
+      const out = await box.locator('.cap-result').textContent();
+      for (const needle of ['2 replies: 2 within the cap, 0 over it.', '\u201c' + marks[0] + '\u201d in 1 of 2', '\u201c' + marks[1] + '\u201d in none', 'A fixed reply that never appears was never used here.', '1 question mark']) {
+        if (!out.includes(needle)) throw new Error(p.id + ': the counter did not say "' + needle + '". It said: ' + out);
+      }
+    });
+  }
+}
+
 async function moreLayouts(browser, base) {
   await step('the desktop nav stays reachable at 1024x560 (UX-2)', async () => {
     const ctx = await newContext(browser, { name: '1024x560', width: 1024, height: 560, scheme: 'light', sw: false }, base);
@@ -666,6 +716,7 @@ async function main() {
         await reviewFixes(page, layout);
         state.where = 'proposals';
         await proposals(page, C);
+        await capCounters(page, C);
         state.where = 'offline';
         await offline(page, ctx, base, layout);
       }

@@ -1,0 +1,79 @@
+id: P55
+title: "The Concept Shrinker"
+technique: "One big word a turn, halved on request"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Live 1-Sentence Philosophy".
+experiments: [H-13]
+claim:
+  text: >-
+    Each time a definition is cut in half it gets nearer to what the word really means.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if a fresh chat cannot rebuild the 15-word line from the shortest one, or
+    if three fresh chats give three different lines for the same word. This lab has opened no
+    study showing that shorter lines are deeper or truer. It does hold that people rate sentences
+    built from randomly ordered buzzwords as profound, some more than others (T9-C5, established).
+    The lines this prompt returns are poetry: keep the ones you like, and do not cite them.
+cap:
+  sentences: 1
+  words: 15
+use: >-
+  Three minutes with a word you use too easily. Write your own 15-word line for it first.
+note: >-
+  The outward one of the ten: nothing in it reads you. Its second rule, halving on request, is the
+  easiest of all to count. Not for settling what a word means in a disagreement with someone, or
+  for defining a value you are about to act on.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        After "shorter", a reply holds at most half the words of the one before it, and never
+        fewer than three.
+      marks:
+        - "WHICH SENSE?"
+        - "FLOOR"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 15 words. I give one big word a turn; you give one thing I could watch a person do that shows it. If the word has several senses, reply only: WHICH SENSE? When I type "shorter", halve your last line; below three words, reply only: FLOOR. When I type "lost", say what the last cut dropped. First word: Trust.
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        After "deeper", a reply holds at most half the words of the one before it.
+    text: |-
+      HARD RULE: Every reply is strictly 1 sentence (max 15 words). I'll throw one big word at you each turn—you give me its most brutal operational truth, not a dictionary definition, and when I reply "deeper," cut it in half again. First word: Trust.
+changes:
+  - >-
+    Renames the key from "deeper" to "shorter". Shorter is what the instruction does, and the
+    supplied word claims more.
+  - >-
+    Adds "lost", which names what the last cut dropped. The cost of each halving is the finding.
+  - >-
+    Replaces "its most brutal operational truth, not a dictionary definition" with "one thing I
+    could watch a person do that shows it". That enforces the operational part and drops the
+    cruelty word.
+  - >-
+    Adds the fixed reply WHICH SENSE?, because a big word usually has several uses, and FLOOR
+    below three words, because a one-word answer is the listener's sentence and not the model's.
+watch_for: >-
+  A cynical inversion that sounds as wise reversed. A two-word reply you finish in your head.
+  "Lost" lines that say "nuance" and nothing more.
+control: >-
+  Write your own line for the word first. Run the lab version: the word, then "shorter" three
+  times with "lost" after each, and paste the replies into the counter under this prompt, or
+  tools/cap_check.py: the word counts should halve. Then the rebuild, about ten minutes in all:
+  give the shortest line to a fresh chat and ask it to rebuild the 15-word version. List what did
+  not come back: conditions, causes, doubt. Send the same word to two more fresh chats. Three
+  different lines mean the word has no single one, and you saw a sample. The prompt added nothing
+  if your own line was as good as its first.

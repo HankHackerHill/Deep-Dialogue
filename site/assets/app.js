@@ -125,6 +125,8 @@
       h('strong', null, 'Proposal. '),
       'Written on ' + (pr.date ? ui.fmtDate(pr.date) : 'an unknown date') + (pr.by ? ' by ' + str(pr.by) : '') + '. ' + what + ' ' + str(pr.source)));
   }
+  // A sparring prompt: a rally of one-line turns under a hard cap on length.
+  function isRally(x) { return !!x && x.family === 'sparring' && typeof obj(x.cap).words === 'number'; }
   // A prompt the owner added himself after the handoff keeps his wording beside a lab version.
   function isOwnerAdded(x) { return !!x && x.origin === 'owner'; }
   function ownerNotice(x) {
@@ -196,6 +198,64 @@
     return h('div', { class: 'prompt-block' },
       h('p', { class: 'prompt' }, str(text)),
       h('div', { class: 'actions' }, ui.copyButton(str(text), label || 'Copy the prompt', onCopied)));
+  }
+
+  function capOf(p, v) {
+    var c = obj(v && v.cap);
+    if (typeof c.words !== 'number') c = obj(p && p.cap);
+    return typeof c.words === 'number' ? c : null;
+  }
+
+  // For a prompt that caps the length of every reply: the cap in words, and a counter that
+  // checks a pasted chat against it. It counts in the page. Nothing is sent anywhere.
+  function capCounter(p, v) {
+    var c = capOf(p, v), cap = Lab.cap;
+    if (!c || !cap) return null;
+    var out = h('div', { class: 'cap-result', role: 'status', 'aria-live': 'polite' });
+    var mine = ui.area({ label: 'The model’s replies', rows: 5, hint: 'Paste the replies only, with a blank line between one reply and the next. If a reply has more than one paragraph, put a line of three dashes between replies instead. Nothing leaves this page.' });
+    var twin = ui.area({ label: 'Replies from the twin chat (optional)', rows: 3, hint: 'The same prompt in a fresh chat, with the hard rule swapped for “Be concise.”' });
+    function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+    function run() {
+      dom.clear(out);
+      var rows = cap.check(cap.splitReplies(mine.input.value), c);
+      if (!rows.length) { add(out, para('No replies found. Paste at least one.')); return; }
+      var s = cap.summary(rows);
+      add(out,
+        para(plural(s.replies, 'reply', 'replies') + ': ' + (s.replies - s.over.length) + ' within the cap, ' + s.over.length + ' over it.'),
+        para(s.over.length ? 'The cap first broke at reply ' + s.firstOver + '.' : 'The cap held for every reply here.'),
+        para('Mean words a reply: ' + ui.fmtNum(s.meanWords, 1) + '. Longest: ' + s.longest + '.'),
+        h('ol', { class: 'cap-rows' }, rows.map(function (r) {
+          return h('li', r.over ? { class: 'over' } : null,
+            plural(r.words, 'word', 'words') + ', ' + plural(r.sentences, 'sentence', 'sentences') +
+            (r.questions ? ', ' + plural(r.questions, 'question mark', 'question marks') : '') +
+            (r.over ? ': over the cap' : (r.joins ? ': within it, with clauses joined by a semicolon, colon or dash' : ': within it')));
+        })));
+      var marks = cap.markCounts(rows.map(function (r) { return r.reply; }), list(c.marks));
+      if (marks.length) {
+        add(out,
+          para('Fixed words this prompt sets: ' + marks.map(function (m) {
+            return '\u201c' + m.mark + '\u201d in ' + (m.replies.length ? m.replies.length + ' of ' + rows.length : 'none');
+          }).join('; ') + '.', 'cap-marks'),
+          marks.some(function (m) { return !m.replies.length; })
+            ? para('A fixed reply that never appears was never used here. The model put these marks on its own work: read what each reply did.', 'hint') : null);
+      }
+      var t = cap.check(cap.splitReplies(twin.input.value), c);
+      if (t.length) {
+        var cut = cap.cut(rows, t), ts = cap.summary(t);
+        add(out,
+          para('Twin: ' + plural(ts.replies, 'reply', 'replies') + ', mean ' + ui.fmtNum(ts.meanWords, 1) + ' words.' +
+            (cut === null ? '' : ' The capped replies are ' + Math.round(Math.abs(cut) * 100) + '% ' + (cut >= 0 ? 'shorter' : 'longer') + ' on average.')),
+          para('One pair of chats is one observation. Run each side again before you call the gap a result.', 'hint'));
+      }
+    }
+    return [
+      h('p', { class: 'meta cap-line' }, 'Cap on every reply: ' + cap.describe(c) + '.' + (c.also ? ' Also: ' + c.also : '')),
+      h('details', { class: 'cap-counter' },
+        h('summary', null, 'Count a chat against this cap'),
+        mine.el, twin.el,
+        h('div', { class: 'actions' }, ui.button('Count', run)),
+        out)
+    ];
   }
 
   function dl(rows) {
@@ -1028,11 +1088,14 @@
       para((basePrompts === 13 ? 'Thirteen' : String(basePrompts)) + ' prompts from the handoff, each with its control beside it. They borrow moves from a creator’s style, written in original words. Square brackets mark the parts to fill in. Write your own take before you paste any of them.'));
     if (ownPrompts) add(el, para(ownPrompts + (ownPrompts === 1 ? ' more was' : ' more were') + ' added by the owner after the handoff. Each keeps his wording beside a lab version, says what the lab version changes, and puts a label on what the prompt is said to do.', 'hint'));
     if (extraPrompts) add(el, para(extraPrompts + (extraPrompts === 1 ? ' more was' : ' more were') + ' proposed after the handoff. ' + (extraPrompts === 1 ? 'It is' : 'They are') + ' marked as proposals, and the owner has not adopted ' + (extraPrompts === 1 ? 'it.' : 'them.'), 'hint'));
+    var rallies = ps.filter(isRally).length;
+    if (rallies) add(el, para(rallies + (rallies === 1 ? ' is a rally' : ' are rallies') + ': one-line turns under a hard cap on words. A cap is a number, so each has a counter under it that checks a pasted chat against the cap, and counts the fixed replies the lab version sets. Whether a cap held says nothing about whether a line is true.', 'hint rally-note'));
     if (!ps.length) return add(el, emptyNote('No prompts yet.'));
     var grouped = ownPrompts > 0 || extraPrompts > 0;
     add(el, h('nav', { class: 'toc', 'aria-label': 'Prompts on this page' }, groups.filter(function (g) { return g.items.length; }).map(function (g) {
       return [grouped ? h('p', { class: 'toc-group' }, g.title) : null, h('ul', null, g.items.map(function (p) {
-        return h('li', null, h('a', { href: '#/prompts/' + encodeURIComponent(p.id) }, p.id + ': ' + p.title));
+        return h('li', null, h('a', { href: '#/prompts/' + encodeURIComponent(p.id) }, p.id + ': ' + p.title),
+          isRally(p) ? h('span', { class: 'toc-tag' }, ' rally, ' + obj(p.cap).words + ' words') : null);
       }))];
     })));
     if (r.parts[0]) r.focus = 'prompt-' + r.parts[0];
@@ -1040,14 +1103,14 @@
       var claim = obj(p.claim);
       add(el, h('section', { class: 'prompt-section', id: 'prompt-' + p.id, tabindex: '-1', 'aria-labelledby': 'prompt-h-' + p.id },
         h('h2', { id: 'prompt-h-' + p.id }, p.id + '. ' + p.title),
-        p.technique ? h('p', { class: 'meta' }, 'Technique: ' + p.technique) : null,
+        p.technique ? h('p', { class: 'meta' }, 'Technique: ' + p.technique + (isRally(p) ? '. A rally: one-line turns under a hard cap.' : '')) : null,
         proposalNotice(p, 'It is not one of the handoff’s prompts, and the owner has not adopted it.'),
         ownerNotice(p),
         claim.text ? h('p', { class: 'prompt-claim' }, h('strong', null, isProposed(p) ? 'The guess it tests: ' : 'What it is said to do: '), str(claim.text), ' ', ui.badge(claim.label)) : null,
         claim.note ? para(claim.note, 'hint') : null,
         para(p.use),
         p.note ? ui.notice('info', h('p', null, p.note)) : null,
-        list(p.variants).map(function (v) { return [h('h3', null, v.label || v.id), promptBlock(v.text, 'Copy: ' + (v.label || v.id))]; }),
+        list(p.variants).map(function (v) { return [h('h3', null, v.label || v.id), promptBlock(v.text, 'Copy: ' + (v.label || v.id)), capCounter(p, v)]; }),
         list(p.changes).length ? [h('h3', null, 'What the lab version changes'), h('ul', { class: 'changes' }, list(p.changes).map(function (c) { return h('li', null, c); }))] : null,
         p.watch_for ? [h('h3', null, 'A bad answer looks like'), para(p.watch_for)] : null,
         h('h3', null, 'The control'),

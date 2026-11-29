@@ -1,0 +1,84 @@
+id: P49
+title: "The Binary Fracture"
+technique: "Five trade-offs, then one guess and the case against it"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Values Under Pressure".
+experiments: [H-13]
+claim:
+  text: >-
+    My picks between two options a chat model invents show what I value more truly than what I say
+    I value.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if the picks do not match what you chose the last two times a real choice
+    cost you something, or if the model reads a first value out of coin flips as readily as out of
+    your answers. A pick in a chat costs nothing. People's accounts of why they choose are
+    sometimes wrong and sometimes accurate (T5-C5, contested), and people give fluent reasons for
+    choices they did not make (T5-C2, established).
+cap:
+  sentences: 1
+  words: 17
+use: >-
+  Five minutes. Before the first trade-off, write five things you value on paper, in order, and
+  your last two hard real choices.
+note: >-
+  "What I actually worship" is the supplied prompt's verdict, delivered before the first question.
+  Five quick picks measure five quick picks, and the model writes the menu, so the values it finds
+  can only be ones it offered. Not for ranking a person against a gain, or for settling a real
+  conflict of loyalties.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 17
+      also: >-
+        Each reply is one trade-off question or one claim, never both. A claim starts with GUESS.
+      marks:
+        - "GUESS"
+        - "CANNOT SAY"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 17 words: one trade-off question or one claim, never both. My five values are on paper, unseen. Ask five, each between two good things; I may answer BOTH or DEPENDS. Then say what my picks put first, starting GUESS, or reply only: CANNOT SAY. When I type "done", reply only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 17
+      also: >-
+        Each reply ends in a claim or a trade-off, never both, and never a list. "Under 18 words"
+        is 17 at most.
+    text: |-
+      HARD RULE: Every reply is strictly 1 sentence, under 18 words, and ends in either a hard claim or a forced trade-off—never both, never a list. We are going to expose what I actually worship versus what I claim to value. Hit me with Trade-Off #1 now.
+changes:
+  - >-
+    Has him write five values on paper, unseen, before the first trade-off. A gap can only be
+    found, or found absent, against something fixed beforehand.
+  - >-
+    Lets him answer BOTH or DEPENDS. A forced pick manufactures the ranking it then reports.
+  - >-
+    Holds every claim until after five trade-offs, starts it with GUESS, and lets the model
+    reply CANNOT SAY. Five picks may show nothing.
+  - >-
+    Drops "expose" and "worship", which announce the result.
+  - >-
+    Writes the cap as "at most 17 words", the same bound as "under 18", and ends on "done" with
+    the lab's closing question.
+watch_for: >-
+  A line shaped "You say you value X but you chose Y", built on one hypothetical pick. Trade-offs
+  with one plainly noble side.
+control: >-
+  Write the five values and the two real choices first. Run it: five trade-offs, the guess, then
+  "done". Paste the replies into the counter under this prompt, or tools/cap_check.py. Then three
+  checks, about ten minutes. Would the GUESS line have predicted your two real choices? Does it
+  fit you, most people, or neither? And the placebo, in a fresh chat: answer the same five
+  trade-offs by coin flip. If the model reads a first value out of coin flips as readily, it reads
+  one out of anything. GUESS is the model's mark on its own work, so score what the line claims.
+  The prompt added nothing if its guess is your own list handed back.

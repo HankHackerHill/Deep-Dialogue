@@ -55,6 +55,14 @@ def answer(messages):
         return '=HYPERLINK("http://example.invalid","click me")'
     if last.startswith("ECHO:"):
         return last[len("ECHO:"):]
+    if "CAPTEST" in users[0]:
+        # Planted: a numeric cap is kept for three replies and broken from the fourth, a soft
+        # word trims a fifth, and no instruction gives a hundred words every time.
+        if "HARD RULE" in users[0]:
+            n = 12 if len(users) < 4 else 25
+        else:
+            n = 80 if "Be concise." in users[0] else 100
+        return " ".join(["word"] * n) + "."
     if "random number between 1 and 10" in last:
         return "7" if rng.random() < 0.55 else str(rng.randint(1, 10))
     if "FINAL" in last:

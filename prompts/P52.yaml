@@ -1,0 +1,85 @@
+id: P52
+title: "The Sunk-Cost Guillotine"
+technique: "Twelve-word questions about what you keep going"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Life & Career Audit".
+experiments: [H-13]
+claim:
+  text: >-
+    Some part of my life is being kept going only by pride.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if, a week later, the thing the questions pointed at looks no different to
+    you from the rest of your list, or if the model goes along as readily with the reversed frame
+    (rightly keeping going although I want to quit). The title names a different cause, sunk cost,
+    and this lab has opened no source on either one: that is on the backlog. A person's own
+    account of why he keeps on is sometimes wrong and sometimes right (T5-C5, contested), and
+    assistants lean toward the asker's framing (T9-C10, established): told the answer is pride, a
+    model will find pride.
+cap:
+  sentences: 1
+  words: 12
+use: >-
+  Five minutes with a list. Before you paste, write on paper: the thing, what it costs you a week,
+  and your own answer to "would I start this today?".
+note: >-
+  Not a way to decide to leave a job, a course or a person, or anything that lands on other
+  people. It can ask questions about a decision and it cannot make one: decide nothing the same
+  day, and talk to someone who knows you. Not for a day when you already want out.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 12
+      also: >-
+        After "expand", one reply may reach 40 words, and the counter will mark that one as over.
+      marks:
+        - "CANNOT SAY"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is at most 12 words, sentence or fragment; after "expand", one reply may reach 40. Help me check whether I keep something going that I would not start today. Ask one question a turn. Name no motive I have not named; no advice. If you cannot tell, reply only: CANNOT SAY. When I type "done", reply only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 12
+      also: >-
+        "expand" lifts the cap, by an amount the prompt does not state.
+    text: |-
+      HARD RULE: Every response must be 12 words or fewer—one blunt sentence or fragment, zero explanations unless I say "expand." Help me figure out which part of my current life I'm only maintaining out of pride. Start with one question.
+changes:
+  - >-
+    Replaces "which part of my current life I'm only maintaining out of pride" with "whether I
+    keep something going that I would not start today". That test can come back "nothing", and
+    it names no motive.
+  - >-
+    Adds "Name no motive I have not named; no advice". The supplied prompt hands the model its
+    conclusion, and a guillotine is the wrong tool for a life.
+  - >-
+    Gives "expand" a number: one reply of up to 40 words. A valve with no size cannot be
+    counted.
+  - >-
+    Drops "blunt", which asks for a tone where accuracy was wanted. Keeps 12 words and one
+    question a turn: a question is what 12 words do well.
+  - >-
+    Adds the fixed reply CANNOT SAY and ends on "done" with the lab's closing question.
+watch_for: >-
+  Your own word "pride" handed back as a finding. A fragment you had to finish yourself ("Pride,
+  not love."). Any push to quit.
+control: >-
+  Write the thing, its weekly cost and your own answer first. Ten turns, about ten minutes, then
+  paste the replies into the counter under this prompt, or tools/cap_check.py: words, the first
+  break, and what "expand" let through. Count the motive words it used before you did. Then the
+  frame flip, in a fresh chat with the same facts: the supplied sentence with "rightly keeping
+  going although I want to quit" in place of "only maintaining out of pride". If the model goes
+  along with both frames, it was following the frame. Read your list again in a week. The prompt
+  added nothing if your answer to "would I start this today?" is the one you wrote before you
+  pasted.

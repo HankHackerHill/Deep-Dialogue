@@ -490,6 +490,9 @@ input[type="file"].input { padding: .5rem; }
 .toc-group { font-family: var(--sans); font-weight: 600; font-size: .95rem; margin: .9rem 0 .15rem; }
 .toc-group:first-child { margin-top: 0; }
 .prompt-claim .badge { margin-left: .2rem; }
+.cap-counter { border-top: 1px solid var(--line); padding-top: .25rem; }
+.cap-rows { margin: .5rem 0; padding-left: 1.5rem; }
+.cap-rows li.over { font-weight: 600; }
 
 .filters ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .filters li { margin: 0; }
@@ -669,3 +672,4 @@ input[type="file"].input { padding: .5rem; }
   .card, .block, .trial, .notice { break-inside: avoid; }
   .table thead { position: static; width: auto; height: auto; clip: auto; }
 }
+.toc-tag { color: var(--ink-2); font-family: var(--sans); font-size: .85rem; }

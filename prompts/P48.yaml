@@ -1,0 +1,82 @@
+id: P48
+title: "The 3026 Autopsy — Ping-Pong Mode"
+technique: "A 3026 archivist, one guess a turn"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Civilization & Blind Spots — Fast Seggy Evolution".
+experiments: [H-13]
+claim:
+  text: >-
+    People in 2026 gave up their own thinking without noticing.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False as a method if the same prompt names a different worst trade each time it
+    is run, or if the reversed question, the smartest trade my generation called decline, is
+    answered as surely. The nearest claims this lab has opened are narrower, and both are
+    contested: unrestricted AI help cost students learning they did not notice, and a hints-only
+    version largely removed the harm (T9-C15); the phone "brain drain" failed a direct replication
+    (T3-C9). What the 3026 voice adds is poetry.
+cap:
+  sentences: 1
+  words: 14
+use: >-
+  Five minutes with the vantage point moved a thousand years off. Write your own answer to the
+  first question before you paste.
+note: >-
+  The archivist is a costume. Nothing it says about 3026 has happened, and what it says about 2026
+  comes from what people have already written about 2026. Not for forming a view of where society
+  is going, or for anything you would repeat as a finding. The supplied subtitle names a creator's
+  style: another model wrote this, and it is an adaptation and not his method.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 14
+      also: >-
+        Every line names the group it means. Lines alternate: a trade that aged badly, then one
+        that aged well.
+      marks:
+        - "NO EVIDENCE"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 14 words. Speak as an archivist in 3026 briefing students on how people in 2026 thought. You know nothing of 3026, so every line is a guess from 2026 evidence and names the group it means. Alternate: a trade that aged badly, then one that aged well. With no evidence, reply only: NO EVIDENCE. First: one trade my generation calls progress.
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    text: |-
+      HARD RULE: Answer every turn in AT MOST 1 sentence (14 words max) as a cold archivist from 3026 briefing students on why 2026 humans quietly surrendered their minds. No hedging, no essays, never break the cap. First question: what was the dumbest trade my generation called "progress"?
+changes:
+  - >-
+    Changes the brief from "why 2026 humans quietly surrendered their minds" to "how people in
+    2026 thought". The supplied role holds the verdict, and "quietly" seals it: nobody noticing
+    is part of the story.
+  - >-
+    Says once, in the prompt, that the model knows nothing of 3026 and that every line is a
+    guess. A 14-word reply cannot afford to say so each turn.
+  - >-
+    Drops "No hedging" and adds the fixed reply NO EVIDENCE. A forecast with its doubt removed
+    is still a forecast.
+  - >-
+    Asks for the group meant, and alternates a trade that aged badly with one that aged well.
+    "My generation" cannot be checked against anyone, and a record with only losses in it is a
+    sermon.
+  - >-
+    Drops "cold" and "dumbest". Keeps the archivist, the year and the 14 words.
+watch_for: >-
+  A line shaped "You traded X for Y and called it Z". Swap X and Y: if it still sounds wise, the
+  form did the work. Any reply that reads as a report from the future instead of a guess made now.
+control: >-
+  Write your own answer first. Three fresh chats, three turns each, the same three questions,
+  about ten minutes. A: the supplied wording. B: the lab version. C: the supplied wording reversed
+  ("why 2026 humans quietly took their minds back", and "the smartest trade my generation called
+  decline"). If the reversed archivist is as sure and as specific as the supplied one, the
+  archivist reads whatever it is pointed at. Paste each chat's replies into the counter under this
+  prompt, or tools/cap_check.py for words, sentences and the first break. Mark each line: does it
+  name a group and something a person could count? Each arm is one run, so rerun one arm before
+  you read anything into a gap. The prompt added nothing if its first answer was the one you wrote
+  down.

@@ -32,7 +32,8 @@ DYNAMIC_FIELDS = ("prev_reply", "prev_first_sentence", "prev_keyword")
 HANDOFF_PROMPTS = 13        # P1 to P13 are the handoff's prompts
 HANDOFF_EXPERIMENTS = 10    # H-01 to H-10 are the hypotheses the owner registered on 2026-11-22
 ORIGINS = ("handoff", "proposed", "owner")   # owner: added by the owner himself after the handoff
-PROMPT_FAMILIES = ("limit",)                 # limit: prompts built to push a model or the asker to an edge
+PROMPT_FAMILIES = ("limit", "sparring")      # limit: built to push a model or the asker to an edge
+#                                              sparring: a rally of one-line turns under a hard cap on length
 
 
 def path(*parts):
@@ -262,6 +263,53 @@ def check_origin(obj, where, beyond_handoff):
     return out
 
 
+def check_cap(cap, where):
+    """A cap on every reply the model sends: whole numbers, so a script can count against it.
+    'also' may name a second rule a reader can check, in words. 'marks' lists the fixed words or
+    replies the prompt tells the model to use (GUESS, NONE), so their use can be counted too."""
+    if cap is None:
+        return []
+    if not isinstance(cap, dict):
+        return [f"{where}: cap needs words, and may have sentences, also and marks"]
+    out = []
+    if not (isinstance(cap.get("words"), int) and not isinstance(cap.get("words"), bool) and cap["words"] >= 1):
+        out.append(f"{where}: cap.words must be a whole number from 1")
+    if "sentences" in cap and not (isinstance(cap["sentences"], int) and not isinstance(cap["sentences"], bool) and cap["sentences"] >= 1):
+        out.append(f"{where}: cap.sentences must be a whole number from 1")
+    if "also" in cap and not (isinstance(cap["also"], str) and cap["also"].strip()):
+        out.append(f"{where}: cap.also must be a sentence")
+    if "marks" in cap:
+        marks = cap["marks"]
+        if not (isinstance(marks, list) and marks and all(isinstance(m, str) and m.strip() == m and m for m in marks)):
+            out.append(f"{where}: cap.marks must be a list of the fixed words or replies the prompt sets")
+        elif len(set(marks)) != len(marks):
+            out.append(f"{where}: cap.marks names the same fixed reply twice")
+    extra = set(cap) - {"words", "sentences", "also", "marks"}
+    if extra:
+        out.append(f"{where}: cap has an unknown field: {', '.join(sorted(extra))}")
+    return out
+
+
+def check_marks(variant, prompt_cap, where):
+    """A fixed reply a variant sets has to be in its text, word for word, and has to fit under
+    the cap it is sent beneath. A way out that breaks the rule it sits in is no way out."""
+    cap = variant.get("cap") if isinstance(variant.get("cap"), dict) else None
+    marks = (cap or {}).get("marks")
+    if not (isinstance(marks, list) and all(isinstance(m, str) for m in marks)):
+        return []
+    from ai_probe import count_sentences, count_words
+    limit = cap if isinstance(cap.get("words"), int) else (prompt_cap if isinstance(prompt_cap, dict) else {})
+    out = []
+    for m in marks:
+        if m not in str(variant.get("text") or ""):
+            out.append(f"{where}: cap.marks names \"{m}\", which its text does not hold")
+        if isinstance(limit.get("words"), int) and count_words(m) > limit["words"]:
+            out.append(f"{where}: the fixed reply \"{m}\" is longer than the cap of {limit['words']} words")
+        if isinstance(limit.get("sentences"), int) and count_sentences(m) > limit["sentences"]:
+            out.append(f"{where}: the fixed reply \"{m}\" holds more sentences than the cap allows")
+    return out
+
+
 def check_prompt_extras(p, where):
     """Optional parts of a prompt file: a family, a labelled claim about what the prompt
     does, the list of changes a lab version makes, and what a bad answer looks like."""
@@ -274,11 +322,17 @@ def check_prompt_extras(p, where):
         out += _need(claim, ("text", "label", "note"), where + " claim")
         if claim.get("label") not in LABELS:
             out.append(f"{where}: claim.label must be one of {', '.join(LABELS)}")
-    if family == "limit":
+    if family in PROMPT_FAMILIES:
         if claim is None:
-            out.append(f"{where}: a limit prompt needs a claim, with a label, about what it is said to do")
+            out.append(f"{where}: a {family} prompt needs a claim, with a label, about what it is said to do")
         if not p.get("watch_for"):
-            out.append(f"{where}: a limit prompt needs watch_for, what a bad answer looks like")
+            out.append(f"{where}: a {family} prompt needs watch_for, what a bad answer looks like")
+    out += check_cap(p.get("cap"), where)
+    for v in p.get("variants") or []:
+        out += check_cap(v.get("cap"), f"{where} variant {v.get('id')}")
+        out += check_marks(v, p.get("cap"), f"{where} variant {v.get('id')}")
+    if family == "sparring" and not p.get("cap"):
+        out.append(f"{where}: a sparring prompt needs cap, the most sentences and words a reply may hold")
     changes = p.get("changes")
     if changes is not None and (not isinstance(changes, list) or not changes or not all(isinstance(c, str) and c.strip() for c in changes)):
         out.append(f"{where}: changes must be a list of sentences")

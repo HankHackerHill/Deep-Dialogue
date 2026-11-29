@@ -724,6 +724,19 @@
    "check": "pass"
   },
   {
+   "key": "canaverde2026",
+   "authors": "Canaverde B, Alves DM, Pombal J, Attanasio G, Martins AFT",
+   "year": 2026,
+   "title": "SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following",
+   "venue": "arXiv preprint",
+   "arxiv": "2605.06353",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "Even when following a single constraint, accuracy drops by more than 11% between the first and last turns.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "carrera2018",
    "authors": "Carrera M, Royer H, Stehr M, Sydnor J, Taubinsky D",
    "year": 2018,
@@ -1573,6 +1586,19 @@
    "check": "pass"
   },
   {
+   "key": "feiglin2026",
+   "authors": "Feiglin E, Hutnik N, Lapid R",
+   "year": 2026,
+   "title": "BenchOverflow: Measuring Overflow in Large Language Models via Plain-Text Prompts",
+   "venue": "arXiv preprint",
+   "arxiv": "2601.08490",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "The reduction in length is often accompanied by a decrease in answer quality, particularly in the fraction of fully correct responses",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "feinstein2011",
    "authors": "Feinstein JS, Adolphs R, Damasio A, Tranel D",
    "year": 2011,
@@ -2114,6 +2140,18 @@
    "url": "https://doi.org/10.1016/S0022-5371(77)80012-1",
    "access": "catalog-record",
    "opened_via": "cite_check.py lookup --doi (no abstract in registry)",
+   "check": "pass"
+  },
+  {
+   "key": "he2024",
+   "authors": "He Y, Jin D, Wang C, Bi C, and others",
+   "year": 2024,
+   "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+   "venue": "arXiv preprint",
+   "arxiv": "2410.15553",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "All the models tested showed a higher rate of failure in executing instructions correctly with each additional turn.",
    "check": "pass"
   },
   {
@@ -2859,6 +2897,32 @@
    "access": "full-text",
    "opened_via": "cite_check lookup --doi (Crossref record, no abstract), then curl of the authors' PDF on microsoft.com read with pdftotext; abstract also returned by the Semantic Scholar API",
    "quote": "higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
+   "key": "lee2025cot",
+   "authors": "Lee A, Che E, Peng T",
+   "year": 2025,
+   "title": "How Well do LLMs Compress Their Own Chain-of-Thought? A Token Complexity Approach",
+   "venue": "arXiv preprint",
+   "arxiv": "2503.01141",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "Across all the LLMs, while BeConcise reduces the token counts by 1.2-1.4x, the token reduction achieved by the optimal compression scheme is 3.2-11.2x",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
+   "key": "lejeune2025",
+   "authors": "Le Jeune P, Malézieux B, Xiao W, Dora M",
+   "year": 2025,
+   "title": "Phare: A Safety Probe for Large Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2505.11365",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "We found that the concise variants led to systematically worse performance on resistance to misinformation",
    "check": "pass",
    "quote_check": "attributed to the full text; not machine-checked"
   },
@@ -3902,6 +3966,19 @@
    "quote_check": "attributed to the full text; not machine-checked"
   },
   {
+   "key": "poddar2025",
+   "authors": "Poddar S, Koley P, Misra J, Podder S, Balani N, Ganguly N, Ghosh S",
+   "year": 2025,
+   "title": "Brevity is the soul of sustainability: Characterizing LLM response lengths",
+   "venue": "arXiv preprint",
+   "arxiv": "2506.08686",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "MinAns achieves the highest length reduction across all models with about 60% decrease, followed by PredResLen at 53%.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "poerio2013",
    "authors": "Poerio, Totterdell, Miles",
    "year": 2013,
@@ -4017,6 +4094,19 @@
    "check": "pass"
   },
   {
+   "key": "ray2026",
+   "authors": "Ray A",
+   "year": 2026,
+   "title": "Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines",
+   "venue": "arXiv preprint",
+   "arxiv": "2605.00410",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "An explicit length hint—“Be concise. Aim for 300–400 words.”—added to each agent’s prompt can cut output tokens by 74–86% on verbose models.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "reader2022",
    "authors": "Reader AT",
    "year": 2022,
@@ -4066,6 +4156,19 @@
    "opened_via": "cite_check lookup --doi 10.1111/j.1467-9280.1997.tb00427.x (Crossref abstract)",
    "quote": "Identification is much faster when a verbal cue is provided showing that poor visibility is not the cause of this difficulty",
    "check": "pass"
+  },
+  {
+   "key": "renze2024",
+   "authors": "Renze M, Guven E",
+   "year": 2024,
+   "title": "The Benefits of a Concise Chain of Thought on Problem-Solving in Large Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2401.05618",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "CCoT reduced average response length by 48.70% for both GPT-3.5 and GPT-4 while having a negligible impact on problem-solving performance. However, on math problems, GPT-3.5 with CCoT incurred a performance penalty of 27.69%.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
   },
   {
    "key": "riemer2019",
@@ -5771,6 +5874,19 @@
    "check": "pass"
   },
   {
+   "key": "yuan2024",
+   "authors": "Yuan W, Kulikov I, Yu P, Cho K, Sukhbaatar S, Weston J, Xu J",
+   "year": 2024,
+   "title": "Following Length Constraints in Instructions",
+   "venue": "arXiv preprint",
+   "arxiv": "2406.17744",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "We find that, for example, GPT4-Turbo violates length constraints almost 50% of the time, highlighting a significant flaw in these models when it comes to steering their output length.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "zaghloul2009",
    "authors": "Zaghloul KA, Blanco JA, Weidemann CT, McGill K, Jaggi JL, Baltuch GH, Kahana MJ",
    "year": 2009,
@@ -5811,6 +5927,31 @@
    "check": "pass"
   },
   {
+   "key": "zhang2024",
+   "authors": "Zhang Y, Das SSS, Zhang R",
+   "year": 2024,
+   "title": "Verbosity ≠ Veracity: Demystify Verbosity Compensation Behavior of Large Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2411.07858",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "Notably, GPT-4 exhibits a VC frequency of 50.40%.",
+   "check": "pass"
+  },
+  {
+   "key": "zhang2025",
+   "authors": "Zhang W, Zhou Z, Wang K, Fang J, Zhang Y, Wang R, Zhang G, Li X, Sun L, Lyu L, Liu Y, Su S",
+   "year": 2025,
+   "title": "LIFEBench: Evaluating Length Instruction Following in Large Language Models",
+   "venue": "arXiv preprint",
+   "arxiv": "2505.16234",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "The largest deviations occur predominantly at short constraints (e.g., 16 or 32 words).",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
+  },
+  {
    "key": "zheng2023",
    "authors": "Zheng, Pei, Logeswaran, Lee, Jurgens",
    "year": 2023,
@@ -5835,6 +5976,19 @@
    "opened_via": "cite_check lookup --arxiv 2410.03659",
    "quote": "showing a persistently high conflict rate across modalities in recent LVLMs regardless of the model size",
    "check": "pass"
+  },
+  {
+   "key": "zhu2026",
+   "authors": "Zhu Y, Yuan Y",
+   "year": 2026,
+   "title": "When LLMs Forget What They Believe: Characterizing State Integrity Collapse in Long-Horizon Dialogues",
+   "venue": "arXiv preprint",
+   "arxiv": "2610.31314",
+   "access": "full-text",
+   "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+   "quote": "The weakest model, Gemini-3.1-Pro, averages 62.4% and drops 10.0 points from turn 3 to turn 12.",
+   "check": "pass",
+   "quote_check": "attributed to the full text; not machine-checked"
   }
  ],
  "checked": "2026-11-28"

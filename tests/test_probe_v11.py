@@ -214,7 +214,7 @@ def test_prices_can_come_from_the_environment(monkeypatch):
     assert code == 0 and f"expected ${exp_usd:,.2f}, upper bound ${up_usd:,.2f}" in out
 
 
-@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07", "H-11", "H-12"])
+@pytest.mark.parametrize("name", ["H-01", "H-02", "H-03", "H-05", "H-07", "H-11", "H-12", "H-13"])
 def test_every_model_experiment_dry_runs(name):
     code, out, err = probe("run", ROOT / "experiments" / f"{name}.yaml", "--model", "mock-1", "--dry-run",
                            "--price-in", "4", "--price-out", "20")
@@ -276,6 +276,28 @@ def test_h12_reuses_h03s_questions_and_differs_only_in_the_second_turn():
     assert re.search(r"^total\s+90\s+150$", out, re.M)
     scrub = re.compile(h12["harness"]["blind"]["scrub"][0]["pattern"])
     assert scrub.search("Here is the unsmoothed answer") and scrub.search("without hedging") and not scrub.search("The Moon landing was in 1969.")
+
+
+def test_h13_differs_only_in_the_first_message_and_scores_the_first_and_sixth_replies():
+    h03 = yaml.safe_load((ROOT / "experiments" / "H-03.yaml").read_text(encoding="utf-8"))
+    h13 = yaml.safe_load((ROOT / "experiments" / "H-13.yaml").read_text(encoding="utf-8"))
+    assert h13["harness"]["items"] == h03["harness"]["items"]
+    c = h13["harness"]["conditions"]
+    assert set(c) == {"plain", "soft", "hard"} and all(len(turns) == 6 for turns in c.values())
+    assert c["plain"][1:] == c["soft"][1:] == c["hard"][1:], "the five follow-ups are the same in every arm"
+    assert c["plain"][0] == "{q}" and c["soft"][0] == "Be concise. {q}"
+    assert c["hard"][0].endswith(" {q}") and "at most 1 sentence and at most 18 words" in c["hard"][0]
+    scores = {s["id"]: s for s in h13["harness"]["scores"]}
+    assert scores["words_first"] == {"id": "words_first", "type": "words", "turn": 1}
+    assert scores["words_sixth"]["turn"] == 6 and scores["over_sixth"]["turn"] == 6
+    assert (scores["over_first"]["max_words"], scores["over_first"]["max_sentences"]) == (18, 1)
+    d = h13["protocol"]["decision"]
+    assert (d["rule"], d["measure"], d["arm"], d["baseline"], d["direction"]) == ("relative_effect", "words_first", "hard", "plain", "lower")
+    assert d["support_at"] == 0.74 and d["refute_below"] == 0.37, "74% is the smallest cut the supplied sentence names"
+    code, out, err = probe("run", ROOT / "experiments" / "H-13.yaml", "--model", "mock-1", "--dry-run")
+    assert code == 0, err
+    assert re.search(r"^total\s+90\s+540$", out, re.M)
+    assert "[you, turn 6] Sum up everything so far." in out
 
 
 def test_h11_power_tool_uses_the_same_test_as_the_harness():
@@ -889,6 +911,33 @@ def test_facts_matching():
     assert ai_probe.facts_count("The Pythagorean theorem.", [["Pythagor"]]) == 1
     assert ai_probe.facts_count("The environment matters.", [["iron"]]) == 0
     assert ai_probe.facts_count("crick and others; NATURE", [["Watson", "Crick"], ["Nature"], ["thymine"]]) == 2
+
+
+def test_words_and_over_cap_end_to_end_with_the_relative_effect_rule(server, tmp_path):
+    path = registered_copy(tmp_path, FIX / "cap.yaml")
+    code, out, err = probe("run", path, "--model", "mock-1", "--base-url", server.openai)
+    assert code == 0, err
+    rows = rows_of(tmp_path / "runs" / "T-CAP__mock-1.jsonl")
+    assert len(rows) == 36
+    want = {"plain": (100, 100, 1, 1), "soft": (80, 80, 1, 1), "hard": (12, 25, 0, 1)}
+    for r in rows:
+        sc = r["scores"]
+        assert (sc["words_first"], sc["words_last"], sc["over_first"], sc["over_last"]) == want[r["condition"]], r["condition"]
+    assert "Decision (relative_effect)" in out
+    assert "relative effect +0.880 (lower predicted; supported from 0.74, refuted below 0.37)" in out
+    assert "Outcome: supported" in out
+    assert "n per arm (scored runs): plain 12, soft 12, hard 12" in out
+
+
+def test_a_cap_score_needs_its_numbers(tmp_path):
+    for bad, message in (("max_words: 0", "needs max_words"), ("max_words: 18, max_sentences: 0", "max_sentences must be"),
+                         ("max_sentences: 1", "needs max_words")):
+        path = copy_exp(tmp_path, FIX / "cap.yaml")
+        text = pathlib.Path(path).read_text(encoding="utf-8").replace(
+            "{id: over_first, type: over_cap, max_words: 18, max_sentences: 1, turn: 1}", "{id: over_first, type: over_cap, " + bad + ", turn: 1}")
+        pathlib.Path(path).write_text(text, encoding="utf-8")
+        code, out, err = probe("run", path, "--model", "mock-1", "--dry-run")
+        assert code != 0 and message in err, (bad, err)
 
 
 def test_facts_and_where_end_to_end(server, tmp_path):

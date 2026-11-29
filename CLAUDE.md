@@ -65,6 +65,7 @@ In scope: perceptual illusions, attention training, short meditation, awe walks,
 | `sources/` | Citing what was never opened (`references.json`, coverage ledger) |
 | `tools/ai_probe.py` | One striking answer mistaken for a finding |
 | `tools/cite_check.py` | Citations and quotes that sound right and are wrong |
+| `tools/cap_check.py` | A cap on reply length said to have held because the replies felt short |
 | `tools/check_content.py` | Malformed or unlabelled content reaching the site |
 | `tools/build_site.py` | The site showing something other than the source files |
 | `tools/weekly_review.py`, `tools/journal.py`, `templates/` | Growth assumed instead of measured |

@@ -1,0 +1,203 @@
+{
+ "item": "CAP-2026-11-29",
+ "what": "Sources opened to check one sentence in the owner's message of 2026-11-29, written by another AI model: that \"output-control benchmarks show models ignore soft adjectives, whereas hard numeric ceilings (\\\"at most 1 sentence, at most 18 words\\\") cut verbosity by 74–86% and hold cleanly across OpenAI, Anthropic, and Google models\". A research agent searched and opened the pages. The build agent then resolved each paper in the arXiv registry with tools/cite_check.py and found each quote below in the saved full text. Three company blogs and five vendor guides were also read and are described in reports/sparring-prompts-2026-11-29.md; they are not references.",
+ "claims": [
+  {
+   "id": "CAP-C1",
+   "message_says": "Hard numeric ceilings cut verbosity by 74–86%.",
+   "source_says": "One preprint reports that the hint \"Be concise. Aim for 300–400 words.\" added to every agent's prompt in a multi-agent code-review pipeline cut output tokens by 85.5% on one Anthropic model and 74.3% on another, means of seven runs. The same table gives 9.8% for a Google model, with a drop in judged quality. No OpenAI model is in that table.",
+   "verdict": "The number is real and the description is wrong. It comes from one unreviewed preprint by one author, on two models from one vendor. The hint tested held the soft words \"Be concise\" and a target of 300 to 400 words, not a ceiling of one sentence or 18 words. The paper's own next sentence says applying the instruction uniformly is unsafe.",
+   "sources": [
+    {
+     "key": "ray2026",
+     "authors": "Ray A",
+     "year": 2026,
+     "title": "Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines",
+     "venue": "arXiv preprint",
+     "arxiv": "2605.00410",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "An explicit length hint—“Be concise. Aim for 300–400 words.”—added to each agent’s prompt can cut output tokens by 74–86% on verbose models."
+    }
+   ]
+  },
+  {
+   "id": "CAP-C2",
+   "message_says": "Models ignore soft adjectives such as \"be concise\".",
+   "source_says": "A reminder with no number in it shortened mean output on nine models, by about 30% on one OpenAI model and by more than 85 to 90% on several others. \"Be concise\" cut token counts by 1.2 to 1.4 times on OpenAI and Anthropic models in one study and response length by 48.70% on two OpenAI models in another, where the prompt also carried a concise example. \"Answer briefly\" shortened answers on twelve models; a word limit set by a trained length predictor shortened them more (53%), and the best prompt in that study had no number in it.",
+   "verdict": "Contradicted by every opened source that tested it. Soft wording is not ignored. What the sources support is weaker: a specific target often shortens more than a vague word, and how much either does depends heavily on the model.",
+   "sources": [
+    {
+     "key": "feiglin2026",
+     "authors": "Feiglin E, Hutnik N, Lapid R",
+     "year": 2026,
+     "title": "BenchOverflow: Measuring Overflow in Large Language Models via Plain-Text Prompts",
+     "venue": "arXiv preprint",
+     "arxiv": "2601.08490",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "The reduction in length is often accompanied by a decrease in answer quality, particularly in the fraction of fully correct responses"
+    },
+    {
+     "key": "lee2025cot",
+     "authors": "Lee A, Che E, Peng T",
+     "year": 2025,
+     "title": "How Well do LLMs Compress Their Own Chain-of-Thought? A Token Complexity Approach",
+     "venue": "arXiv preprint",
+     "arxiv": "2503.01141",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "Across all the LLMs, while BeConcise reduces the token counts by 1.2-1.4x, the token reduction achieved by the optimal compression scheme is 3.2-11.2x"
+    },
+    {
+     "key": "renze2024",
+     "authors": "Renze M, Guven E",
+     "year": 2024,
+     "title": "The Benefits of a Concise Chain of Thought on Problem-Solving in Large Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2401.05618",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "CCoT reduced average response length by 48.70% for both GPT-3.5 and GPT-4 while having a negligible impact on problem-solving performance. However, on math problems, GPT-3.5 with CCoT incurred a performance penalty of 27.69%."
+    },
+    {
+     "key": "poddar2025",
+     "authors": "Poddar S, Koley P, Misra J, Podder S, Balani N, Ganguly N, Ghosh S",
+     "year": 2025,
+     "title": "Brevity is the soul of sustainability: Characterizing LLM response lengths",
+     "venue": "arXiv preprint",
+     "arxiv": "2506.08686",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "MinAns achieves the highest length reduction across all models with about 60% decrease, followed by PredResLen at 53%."
+    }
+   ]
+  },
+  {
+   "id": "CAP-C3",
+   "message_says": "Numeric ceilings hold cleanly across OpenAI, Anthropic, and Google models.",
+   "source_says": "In one benchmark a 2024 OpenAI model exceeded an explicit maximum word count almost half the time. In a 2025 benchmark of 26 models most followed \"at most\" limits well overall, and the largest deviations were at short limits such as 16 or 32 words. Across turns, instruction-following fell with each added turn in one benchmark, a single standing constraint lost more than 11% accuracy between the first and last of fifty turns in another, and in a third a Google model kept a stated constraint 62.4% of the time against 90% or more for an OpenAI and an Anthropic model.",
+   "verdict": "Not supported. Word limits are often exceeded, short limits most, and a standing instruction weakens over a conversation at a rate that differs by model. None of the multi-turn sources isolates a word limit, and several test models that have since been replaced.",
+   "sources": [
+    {
+     "key": "yuan2024",
+     "authors": "Yuan W, Kulikov I, Yu P, Cho K, Sukhbaatar S, Weston J, Xu J",
+     "year": 2024,
+     "title": "Following Length Constraints in Instructions",
+     "venue": "arXiv preprint",
+     "arxiv": "2406.17744",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "We find that, for example, GPT4-Turbo violates length constraints almost 50% of the time, highlighting a significant flaw in these models when it comes to steering their output length."
+    },
+    {
+     "key": "zhang2025",
+     "authors": "Zhang W, Zhou Z, Wang K, Fang J, Zhang Y, Wang R, Zhang G, Li X, Sun L, Lyu L, Liu Y, Su S",
+     "year": 2025,
+     "title": "LIFEBench: Evaluating Length Instruction Following in Large Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2505.16234",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "The largest deviations occur predominantly at short constraints (e.g., 16 or 32 words)."
+    },
+    {
+     "key": "he2024",
+     "authors": "He Y, Jin D, Wang C, Bi C, and others",
+     "year": 2024,
+     "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+     "venue": "arXiv preprint",
+     "arxiv": "2410.15553",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "All the models tested showed a higher rate of failure in executing instructions correctly with each additional turn."
+    },
+    {
+     "key": "canaverde2026",
+     "authors": "Canaverde B, Alves DM, Pombal J, Attanasio G, Martins AFT",
+     "year": 2026,
+     "title": "SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following",
+     "venue": "arXiv preprint",
+     "arxiv": "2605.06353",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "Even when following a single constraint, accuracy drops by more than 11% between the first and last turns."
+    },
+    {
+     "key": "zhu2026",
+     "authors": "Zhu Y, Yuan Y",
+     "year": 2026,
+     "title": "When LLMs Forget What They Believe: Characterizing State Integrity Collapse in Long-Horizon Dialogues",
+     "venue": "arXiv preprint",
+     "arxiv": "2610.31314",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "The weakest model, Gemini-3.1-Pro, averages 62.4% and drops 10.0 points from turn 3 to turn 12."
+    }
+   ]
+  },
+  {
+   "id": "CAP-C4",
+   "message_says": "(Not said.) What a brevity instruction costs.",
+   "source_says": "Under conciseness system prompts, 11 of 17 models were significantly worse at resisting misinformation. Under a conciseness reminder the share of fully correct answers fell on several models. One OpenAI model lost 27.69% on maths problems under a concise chain of thought. In the preprint behind the 74 to 86% figure, the Google model's judged quality fell. A model asked to be concise still padded about half its answers in one study, and the padded answers were the ones it was least sure of.",
+   "verdict": "The message leaves the cost out. Several opened sources measure one, and others find little cost on reasoning benchmarks, so the size depends on the task. None measures what a cap as tight as 18 words does to a stated doubt.",
+   "sources": [
+    {
+     "key": "lejeune2025",
+     "authors": "Le Jeune P, Malézieux B, Xiao W, Dora M",
+     "year": 2025,
+     "title": "Phare: A Safety Probe for Large Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2505.11365",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "We found that the concise variants led to systematically worse performance on resistance to misinformation"
+    },
+    {
+     "key": "feiglin2026",
+     "authors": "Feiglin E, Hutnik N, Lapid R",
+     "year": 2026,
+     "title": "BenchOverflow: Measuring Overflow in Large Language Models via Plain-Text Prompts",
+     "venue": "arXiv preprint",
+     "arxiv": "2601.08490",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "The reduction in length is often accompanied by a decrease in answer quality, particularly in the fraction of fully correct responses"
+    },
+    {
+     "key": "renze2024",
+     "authors": "Renze M, Guven E",
+     "year": 2024,
+     "title": "The Benefits of a Concise Chain of Thought on Problem-Solving in Large Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2401.05618",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "CCoT reduced average response length by 48.70% for both GPT-3.5 and GPT-4 while having a negligible impact on problem-solving performance. However, on math problems, GPT-3.5 with CCoT incurred a performance penalty of 27.69%."
+    },
+    {
+     "key": "ray2026",
+     "authors": "Ray A",
+     "year": 2026,
+     "title": "Agent Capsules: Quality-Gated Granularity Control for Multi-Agent LLM Pipelines",
+     "venue": "arXiv preprint",
+     "arxiv": "2605.00410",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "An explicit length hint—“Be concise. Aim for 300–400 words.”—added to each agent’s prompt can cut output tokens by 74–86% on verbose models."
+    },
+    {
+     "key": "zhang2024",
+     "authors": "Zhang Y, Das SSS, Zhang R",
+     "year": 2024,
+     "title": "Verbosity ≠ Veracity: Demystify Verbosity Compensation Behavior of Large Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2411.07858",
+     "access": "full-text",
+     "opened_via": "arXiv HTML full text, opened by a research agent on 2026-11-29; the quote was then found by the build agent in the saved copy",
+     "quote": "Notably, GPT-4 exhibits a VC frequency of 50.40%."
+    }
+   ]
+  }
+ ]
+}
