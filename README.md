@@ -48,7 +48,7 @@ From the extracted project folder, start the included Python 3.10+ standard-libr
 python3 server.py
 ```
 
-Open **http://127.0.0.1:8765/#frontiers** for the casebook, or the root URL for master prompts. Use **Journey studio** for guided sessions. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory. Use HTTPS for the optional encrypted vault on a remote host.
+Open the complete URL printed by the server for the master prompts, then navigate to **Frontier casebook** or **Journey studio** as needed. The URL contains a per-launch local access capability; do not share it. It is removed from the address bar and retained only for that browser tab. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory. Use HTTPS for the optional encrypted vault on a remote host.
 
 ### Conversation prompts
 
@@ -81,7 +81,7 @@ The video summaries use English auto-captions and link to approximate start time
 
 ### Local model
 
-Provide a local OpenAI-compatible inference endpoint exposing `GET /v1/models` and `POST /v1/chat/completions`. Set `DDL_MODEL` to the exact advertised model ID and restart the app server. `DDL_LLM_BASE_URL` defaults to `http://127.0.0.1:11434/v1` and accepts only a literal loopback IP using HTTP and a /v1 path. `DDL_LLM_API_KEY` is an optional server-side credential. `DDL_PORT` changes the app port. The browser offers the model on HTTP localhost or 127.0.0.1 after opt-in per session.
+Provide a local OpenAI-compatible inference endpoint exposing `GET /v1/models` and `POST /v1/chat/completions`. Set `DDL_MODEL` to the exact advertised model ID and restart the app server. `DDL_LLM_BASE_URL` defaults to `http://127.0.0.1:11434/v1` and accepts only a literal loopback IP using HTTP and a /v1 path. `DDL_LLM_API_KEY` is an optional server-side credential. `DDL_PORT` changes the app port. Open the per-launch URL printed in the terminal; its unguessable capability authorizes that browser tab to use the local model while other loopback clients remain unauthorized. The browser offers the model on HTTP localhost or 127.0.0.1 after opt-in per session.
 
 The facilitator, safety review and relevance review use the same configured model. Correlated errors remain possible. A blocked or failed review suppresses the candidate reply. No real model quality or clinical outcome is certified.
 

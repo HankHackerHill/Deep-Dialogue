@@ -6,6 +6,7 @@ import json
 import mimetypes
 import os
 import re
+import secrets
 import threading
 import time
 from collections import deque
@@ -296,8 +297,11 @@ class LocalModel:
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, port, model):
+    def __init__(self, port, model, capability=None):
         self.model = model
+        self.capability = capability or secrets.token_urlsafe(32)
+        if not re.fullmatch(r"[A-Za-z0-9_-]{43}", self.capability):
+            raise ValueError("The local access capability is invalid.")
         self.recent = deque()
         self.rate_lock = threading.Lock()
         self.slots = threading.BoundedSemaphore(12)
@@ -378,6 +382,12 @@ class Handler(BaseHTTPRequestHandler):
             if origins != ["http://" + hosts[0].lower()]:
                 raise ServiceError(403, "A matching local origin is required.")
 
+    def check_capability(self):
+        values = self.headers.get_all("Authorization") or []
+        match = re.fullmatch(r"Bearer ([A-Za-z0-9_-]{43})", values[0]) if len(values) == 1 else None
+        if not match or not secrets.compare_digest(match.group(1), self.server.capability):
+            raise ServiceError(403, "A valid local browser session is required.")
+
     def do_HEAD(self):
         self.do_GET()
 
@@ -385,6 +395,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.check_target()
             if self.path == "/api/status":
+                self.check_capability()
                 available = self.server.model.available()
                 self.json_response(200, {
                     "configured": bool(self.server.model.name),
@@ -408,6 +419,7 @@ class Handler(BaseHTTPRequestHandler):
             self.check_target(is_post=True)
             if self.path not in ("/api/dialogue", "/api/conversation"):
                 raise ServiceError(404, "Resource not found.")
+            self.check_capability()
             if self.headers.get_content_type() != "application/json" or "Transfer-Encoding" in self.headers:
                 raise ServiceError(415, "An application/json body with a known length is required.")
             lengths = self.headers.get_all("Content-Length") or []
@@ -444,7 +456,7 @@ def main():
         server = Server(port, model)
     except (ValueError, OSError) as exc:
         raise SystemExit(f"Unable to start DeepDialogue Lab: {exc}") from None
-    print(f"DeepDialogue Lab: http://127.0.0.1:{port}/", flush=True)
+    print(f"DeepDialogue Lab: http://127.0.0.1:{port}/?ddl_access={server.capability}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -124,7 +124,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),5500);
     try {
-      const response = await fetch(new URL('/api/status',location.origin),{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
+      const response = await D.localFetch(new URL('/api/status',location.origin),{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw Error('No provider');
       session.available = (await response.json()).available === true;
     } catch (_) {session.available = false;}
@@ -263,7 +263,7 @@
     try {
       const turns = session.turns.filter(t => t.role === 'user' || t.tag !== 'break').slice(-12).map(t => ({role:t.role,text:t.text.slice(0,1600)}));
       const nextQuestion = session.useModelGuide && input !== session.askBack ? session.followups[session.guideIndex] : undefined;
-      const res = await fetch(new URL('/api/dialogue',location.origin),{
+      const res = await D.localFetch(new URL('/api/dialogue',location.origin),{
         method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},redirect:'error',credentials:'omit',cache:'no-store',
         signal:controller.signal,body:JSON.stringify({consent:true,turns,lens:session.lens,condition:session.condition,question:session.question,title:session.title,nextQuestion})
       });
