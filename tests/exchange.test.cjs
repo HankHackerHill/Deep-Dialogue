@@ -208,12 +208,13 @@ test('a live room changes editions without sending, then forwards the chosen tex
     return elements.get(key);
   }
   const root={querySelector:element,querySelectorAll:()=>[]};
-  const DDL={masters,escape:String,data:{mask:String},notify(){}};
-  const env={window:{DDL,isSecureContext:true},document:{getElementById:()=>root},location,
-    AbortController,AbortSignal,setTimeout:()=>1,clearTimeout(){},fetch:async(url,options)=>{
+  const request=async(url,options)=>{
       calls.push({url,options,body:JSON.parse(options.body)});
       return {ok:true,json:async()=>({reply:'Which signal would change your forecast?',model:'test-model'})};
-    }};
+    };
+  const DDL={masters,escape:String,data:{mask:String},notify(){},localFetch:(url,options={})=>request(url,{...options,headers:{...options.headers,Authorization:'Bearer test-browser-capability'}})};
+  const env={window:{DDL,isSecureContext:true},document:{getElementById:()=>root},location,
+    AbortController,AbortSignal,setTimeout:()=>1,clearTimeout(){},fetch:request};
   for(const script of ['exchange','rooms'])vm.runInNewContext(readFileSync(file('app/'+script+'.js'),'utf8'),env);
   DDL.rooms.room(root,'hindsight-2100-short');
   const provider=element('[data-provider]');
@@ -228,7 +229,7 @@ test('a live room changes editions without sending, then forwards the chosen tex
   assert.equal(calls.length,1);
   await send('Question my forecast.');
   assert.equal(calls[1].url,'/api/conversation');
-  assert.equal(calls[1].options.headers.Authorization,undefined);
+  assert.equal(calls[1].options.headers.Authorization,'Bearer test-browser-capability');
   assert.equal(calls[1].body.prompt,masters.render(masters.find('hindsight-2100')));
   assert.deepEqual(calls[1].body.turns.map(t=>t.content),['I would examine the records.','Which signal would change your forecast?','Question my forecast.']);
 });

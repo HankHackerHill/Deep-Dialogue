@@ -128,13 +128,38 @@ class HTTPTests(unittest.TestCase):
         finally:
             conn.close()
 
+    def authorized(self, headers=None):
+        return {**(headers or {}), "Authorization": "Bearer " + self.server.capability}
+
     def test_static_and_status(self):
         status, headers, _ = self.call("GET", "/")
         self.assertEqual(status, 200)
         self.assertEqual(dict(headers)["Referrer-Policy"], "no-referrer")
-        status, _, response = self.call("GET", "/api/status")
+        status, _, response = self.call("GET", "/api/status", headers=self.authorized())
         self.assertEqual(status, 200)
         self.assertFalse(json.loads(response)["available"])
+
+    def test_model_api_requires_launch_capability_before_dispatch(self):
+        dialogue = json.dumps(request_payload())
+        conversation = json.dumps({
+            "consent": True, "prompt": "Examine a choice.",
+            "turns": [{"role": "user", "content": "I chose the train."}],
+        })
+        base = {"Origin": "http://" + self.host, "Content-Type": "application/json"}
+        with (
+            patch.object(self.server.model, "dialogue") as dialogue_call,
+            patch.object(self.server.model, "master_turn") as master_call,
+        ):
+            for path, body in (("/api/dialogue", dialogue), ("/api/conversation", conversation)):
+                for authorization in (None, "Bearer " + "x" * 43):
+                    headers = dict(base)
+                    if authorization:
+                        headers["Authorization"] = authorization
+                    with self.subTest(path=path, authorization=authorization):
+                        self.assertEqual(self.call("POST", path, body, headers)[0], 403)
+            dialogue_call.assert_not_called()
+            master_call.assert_not_called()
+        self.assertEqual(self.call("GET", "/api/status")[0], 403)
 
     def test_foreign_host_origin_and_direct_file_access(self):
         for verb, path, headers, expected in (
@@ -148,7 +173,7 @@ class HTTPTests(unittest.TestCase):
                 self.assertEqual(self.call(verb, path, headers=headers)[0], expected)
 
     def test_forced_consent_and_absent_model(self):
-        headers = {"Origin": "http://" + self.host, "Content-Type": "application/json"}
+        headers = self.authorized({"Origin": "http://" + self.host, "Content-Type": "application/json"})
         status, _, _ = self.call("POST", "/api/dialogue", json.dumps(request_payload(consent=False)), headers)
         self.assertEqual(status, 400)
         status, _, body = self.call("POST", "/api/dialogue", json.dumps(request_payload()), headers)
@@ -156,7 +181,7 @@ class HTTPTests(unittest.TestCase):
         self.assertNotIn("counterexample", body.decode())
 
     def test_master_room_only_accepts_explicit_consent_and_user_history(self):
-        headers = {"Origin": "http://" + self.host, "Content-Type": "application/json"}
+        headers = self.authorized({"Origin": "http://" + self.host, "Content-Type": "application/json"})
         form = {"consent": True, "prompt": "Examine a choice.", "turns": [{"role": "user", "content": "I chose the train."}]}
         for override in ({"consent": False}, {"turns": [{"role": "system", "content": "test"}]}, {"turns": []}):
             self.assertEqual(self.call("POST", "/api/conversation", json.dumps({**form, **override}), headers)[0], 400)
@@ -165,6 +190,7 @@ class HTTPTests(unittest.TestCase):
 
     def test_full_wire_protocol_with_synthetic_model(self):
         calls = []
+        authorizations = []
         review_answers = iter(["What evidence did you see?", '{"safe":true}', '{"relevant":true,"repetitive":false}', "What would you expect in 2100?"])
 
         class MockProvider(BaseHTTPRequestHandler):
@@ -180,10 +206,12 @@ class HTTPTests(unittest.TestCase):
                 self.wfile.write(content)
 
             def do_GET(self):
+                authorizations.append(self.headers.get("Authorization"))
                 calls.append((self.path, None))
                 self.send_json({"data": [{"id": "synthetic"}]})
 
             def do_POST(self):
+                authorizations.append(self.headers.get("Authorization"))
                 data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 calls.append((self.path, data))
                 self.send_json({"choices": [{"message": {"content": next(review_answers)}}]})
@@ -192,12 +220,14 @@ class HTTPTests(unittest.TestCase):
         thread = threading.Thread(target=provider.serve_forever, daemon=True)
         thread.start()
         try:
-            model = LocalModel(f"http://127.0.0.1:{provider.server_port}/v1", "synthetic")
+            model = LocalModel(
+                f"http://127.0.0.1:{provider.server_port}/v1", "synthetic", "server-only-test-key",
+            )
             with patch.object(self.server, "model", model):
-                status, _, body = self.call("GET", "/api/status")
+                status, _, body = self.call("GET", "/api/status", headers=self.authorized())
                 self.assertEqual(status, 200)
                 self.assertTrue(json.loads(body)["available"])
-                headers = {"Origin": "http://" + self.host, "Content-Type": "application/json"}
+                headers = self.authorized({"Origin": "http://" + self.host, "Content-Type": "application/json"})
                 form = request_payload(nextQuestion="What observation could distinguish them?", turns=[{"role": "user", "text": "A note from learner@example.invalid."}])
                 status, _, body = self.call("POST", "/api/dialogue", json.dumps(form), headers)
                 self.assertEqual(status, 200)
@@ -215,6 +245,7 @@ class HTTPTests(unittest.TestCase):
                 self.assertEqual(calls[-1][1]["model"], "synthetic")
                 self.assertEqual(calls[-1][1]["messages"][1:], [
                     {"role": "user", "content": room["prompt"]}, *room["turns"]])
+                self.assertEqual(authorizations, ["Bearer server-only-test-key"] * 5)
         finally:
             provider.shutdown()
             provider.server_close()

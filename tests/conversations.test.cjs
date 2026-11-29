@@ -16,7 +16,8 @@ function runtime(fetch) {
   }
   const context = {location:fetch?new URL('http://127.0.0.1:8765'):new URL('https://example.invalid'),
     clearInterval(){},setInterval(){},setTimeout,clearTimeout,AbortController,URL,fetch,
-    DDL:{escape:String, data:{mask:String,sources:()=>[]},navigate(){},notify(){}}};
+    DDL:{escape:String, data:{mask:String,sources:()=>[]},navigate(){},notify(){},
+      localFetch:fetch&&((url,options={})=>fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer test-browser-capability'}}))}};
   context.window=context;
   vm.createContext(context);
   for(const name of ['conversations','casebook','dialogue'])vm.runInContext(file('app/'+name+'.js'),context);
@@ -58,6 +59,7 @@ test('a local-model reversal leaves the next guided question available, includin
   const calls=[];
   async function fetch(url,options){
     const ok=data=>({ok:true,headers:{get:()=>'application/json'},json:async()=>data});
+    assert.equal(options.headers.Authorization,'Bearer test-browser-capability');
     if(url.pathname==='/api/status')return ok({available:true});
     calls.push(JSON.parse(options.body));
     if(calls.length===3)throw Error('Synthetic service interruption');

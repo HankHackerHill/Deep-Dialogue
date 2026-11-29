@@ -119,7 +119,8 @@
         const payload=local?{consent:true,prompt,turns:recent.map(t=>({...t,content:t.content.slice(0,3000)}))}:{model:s.model,messages,max_tokens:600,stream:false};
         const headers={'Content-Type':'application/json'};
         if(!local)headers.Authorization='Bearer '+key;
-        const res=await fetch(local?'/api/conversation':endpoint+'/api/v1/chat/completions',{method:'POST',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',signal:controller.signal,headers,body:JSON.stringify(payload)});
+        const request=local?D.localFetch:fetch;
+        const res=await request(local?'/api/conversation':endpoint+'/api/v1/chat/completions',{method:'POST',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',signal:controller.signal,headers,body:JSON.stringify(payload)});
         if(!res.ok)throw Error(local?'The local model could not complete this turn. Check DDL_MODEL and your model server.':res.status===429?'Provider rate limit reached. Try again later.':res.status===402?'The provider requires credit for this request.':res.status===401?'Authorization expired. Disconnect and reconnect.':'The provider could not complete this turn.');
         const data=await res.json(),answer=local?data.reply:data.choices?.[0]?.message?.content;
         if(typeof answer!=='string'||!answer.trim())throw Error('The provider returned an empty reply.');

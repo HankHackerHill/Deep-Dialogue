@@ -2,6 +2,30 @@
   "use strict";
 
   const DDL = window.DDL = window.DDL || {};
+  const capabilityKey = 'deepdialogue.local-capability.v1';
+  const launchURL = new URL(location.href);
+  const suppliedCapabilities = launchURL.searchParams.getAll('ddl_access');
+  let localCapability = suppliedCapabilities.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(suppliedCapabilities[0]) ? suppliedCapabilities[0] : '';
+  try {
+    if (localCapability) sessionStorage.setItem(capabilityKey,localCapability);
+    else {
+      const saved = sessionStorage.getItem(capabilityKey) || '';
+      if (/^[A-Za-z0-9_-]{43}$/.test(saved)) localCapability = saved;
+      else sessionStorage.removeItem(capabilityKey);
+    }
+  } catch (_) {}
+  if (suppliedCapabilities.length) {
+    launchURL.searchParams.delete('ddl_access');
+    history.replaceState(null,'',launchURL.pathname+launchURL.search+launchURL.hash);
+  }
+  DDL.localFetch = (path,options={}) => {
+    if (!localCapability) return Promise.reject(Error('Local browser session unavailable.'));
+    const target = new URL(path,location.origin);
+    if (target.origin !== location.origin || !target.pathname.startsWith('/api/')) return Promise.reject(Error('Invalid local API target.'));
+    const headers = new Headers(options.headers || {});
+    headers.set('Authorization','Bearer '+localCapability);
+    return fetch(target,{...options,headers});
+  };
   const byId = id => document.getElementById(id);
   const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
