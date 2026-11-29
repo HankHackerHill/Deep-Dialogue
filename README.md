@@ -48,7 +48,7 @@ From the extracted project folder, start the included Python 3.10+ standard-libr
 python3 server.py
 ```
 
-Open the complete URL printed by the server for the master prompts, then navigate to **Frontier casebook** or **Journey studio** as needed. The URL contains a per-launch local access capability; do not share it. It is removed from the address bar and retained only for that browser tab. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory. Use HTTPS for the optional encrypted vault on a remote host.
+Open the complete URL printed by the server for the master prompts, then navigate to **Frontier casebook** or **Journey studio** as needed. The URL contains a per-launch local access capability; do not share it. It is removed from the address bar and retained only for that browser tab. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory only when every HTML response includes `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`; a meta policy cannot enforce frame ancestry. Verify those response headers before publishing. The app also disables model credentials and inference inside a frame. Use HTTPS for the optional encrypted vault on a remote host.
 
 ### Conversation prompts
 

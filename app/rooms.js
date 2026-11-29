@@ -1,11 +1,13 @@
 (() => {
   'use strict';
   const D=window.DDL, X=D.exchange, esc=D.escape, endpoint='https://openrouter.ai';
+  const frameNote='Open DeepDialogue in a top-level tab before connecting or sending to an AI provider.';
   const sessions=new Map();
   let key='', authorization=null, selected='openrouter/free', authNote='';
   const encode=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   const random=()=>encode(crypto.getRandomValues(new Uint8Array(32)));
   const isLocal=()=>location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname);
+  const isTopLevel=()=>window.top===window.self;
   function refresh(){
     const host=document.getElementById('workspace');
     if(!host)return;
@@ -26,6 +28,7 @@
   }
   async function authorize(){
     stopAuthorization();
+    if(!isTopLevel()){authNote=frameNote;refresh();return;}
     if(!window.isSecureContext||typeof BroadcastChannel!=='function'){authNote='Authorization requires HTTPS or localhost and a browser with cross-tab messaging.';refresh();return;}
     const state=random(), verifier=random(), challenge=encode(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
     const url=new URL('/auth',endpoint);
@@ -36,6 +39,7 @@
     channel.onmessage=async event=>{
       const data=event.data;
       if(authorization!==pending||data?.state!==state||typeof data.code!=='string'||!data.code||data.code.length>2048||pending.used)return;
+      if(!isTopLevel()){stopAuthorization();authNote=frameNote;refresh();return;}
       pending.used=true;authNote='Finishing authorization…';refresh();
       try{
         const res=await fetch(endpoint+'/api/v1/auth/keys',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({code:data.code,code_verifier:verifier,code_challenge_method:'S256'})});
@@ -55,6 +59,7 @@
     authNote='Disconnected in this tab. You can revoke the issued key in your OpenRouter account.';refresh();
   }
   function connectionMarkup(){
+    if(!isTopLevel())return '<p>'+frameNote+'</p>';
     if(key)return '<p>An OpenRouter key is available in this tab. It clears on reload.</p>'+X.btn('Disconnect','disconnect','filter');
     if(authorization)return '<p>Open authorization in a new tab, review the key settings, then return here.</p><div class="mx-actions">'+(authorization.used?'':'<a class="solid" target="_blank" rel="noopener noreferrer" href="'+esc(authorization.url)+'">Authorize on OpenRouter</a>')+X.btn('Cancel connection','cancel','filter')+'</div>';
     return X.btn('Connect OpenRouter','connect')+(window.isSecureContext?
@@ -63,7 +68,9 @@
   function bindConnection(root){
     root.querySelector('[data-act=connect]')?.addEventListener('click',async e=>{e.currentTarget.disabled=true;try{await authorize();}catch{authNote='This browser could not start authorization.';refresh();}});
     root.querySelector('[data-act=use-key]')?.addEventListener('click',()=>{
-      const field=root.querySelector('[data-api-key]'), value=field.value.trim();
+      const field=root.querySelector('[data-api-key]');
+      if(!isTopLevel()){if(field)field.value='';authNote=frameNote;D.notify(frameNote);refresh();return;}
+      const value=field.value.trim();
       if(!window.isSecureContext||!/^sk-or-[A-Za-z0-9_-]{12,505}$/.test(value)){D.notify('Enter an OpenRouter key beginning with sk-or-.');return;}
       field.value='';stopAuthorization();key=value;authNote='Key ready. OpenRouter checks it when you send a turn.';refresh();
     });
@@ -81,7 +88,7 @@
     if(!X.get(id)){root.innerHTML=X.intro('Conversation','Choose a master prompt','Open a prompt and choose Talk here to start.')+X.link('Browse prompts','#exchange');return;}
     if(!sessions.has(id))sessions.set(id,{promptId:id,turns:[],draft:'',error:'',controller:null,model:selected,provider:'OpenRouter'});
     const s=sessions.get(id),p=X.get(s.promptId),family=D.masters.related(p),pending=!!s.controller;
-    const local=s.provider==='Local model'&&isLocal(),ready=local||Boolean(key);
+    const local=s.provider==='Local model'&&isLocal(),ready=isTopLevel()&&(local||Boolean(key));
     const sizeSelect=family.length>1?'<label>Prompt length in this room<select data-room-size '+(pending?'disabled':'')+'>'+family.map(item=>'<option value="'+esc(item.id)+'" '+(item.id===p.id?'selected':'')+'>'+esc(item.size)+'</option>').join('')+'</select></label><p>Changing length keeps this conversation and takes effect on your next send.</p>':'';
     root.innerHTML=X.link('‹ Back to master prompt',X.route(p),'fb-back')+X.intro('Live AI conversation',p.title,'Your chosen model writes each reply. Select individual turns to share an excerpt.')+
       '<section class="fb-panel mx-room"><h2>Connection</h2>'+
@@ -106,6 +113,7 @@
       D.community.compose({prompt:p,text:D.data.mask(excerpt),model:models.join(', ').slice(0,140)});
     });
     async function send(message){
+      if(!isTopLevel()){s.error=frameNote;refresh();return;}
       if(!ready||s.controller||!message.trim())return;
       if(!local&&!/^[a-z\d._-]+\/[a-z\d._:-]+$/i.test(s.model)){s.error='Enter a provider/model ID such as openrouter/free.';refresh();return;}
       const controller=new AbortController();s.controller=controller;s.error='';selected=s.model;
