@@ -1,0 +1,58 @@
+id: P46
+title: "Two Accounts of One Evening"
+technique: "One shared event, two written accounts, compared before anyone talks"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
+    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
+    about itself taken as material, and a conversation with a person who has agreed. This is one
+    of four written for that list. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Two people who answer the same plain questions about a shared event, alone and on paper, will
+    give different answers to at least a quarter of them.
+  label: speculative
+  note: >-
+    False if you differ on fewer than a quarter. Unverified, needs a source: none was opened for
+    this. How sure each of you was, set beside what a record shows, can be read only where a
+    record exists.
+use: >-
+  A conversation, and not a contest over who remembers better. For an evening with someone who has
+  said yes. About twenty minutes.
+note: >-
+  Both of you agree before any question is read, and either can stop at any point. Adults only.
+  Nothing either of you writes goes into a chat, and no name does. Not for an event that is a
+  grievance between you: pick one that neither of you minds being wrong about. Talk it over
+  straight afterwards.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      Two adults are going to compare their memories of one shared event: [THE KIND OF EVENT ONLY, SUCH AS "A DINNER LAST MONTH". NO NAMES AND NO DETAILS]. Both have agreed.
+
+      Write up to eight questions that each will answer alone, on paper, before they talk.
+      - Each asks for something that was seen, heard or done: who sat where, what was said first, when it ended. Nothing about motives or feelings.
+      - Each can be answered in one line.
+      - Mark with (RECORD) any question that a photo, a message or a receipt might settle.
+      - Order them from the easiest to agree on to the hardest.
+
+      Then two questions to answer aloud afterwards: one about what surprised each of them in the other's answers, and one about what they would not want a record to settle.
+
+      You will not see the answers. Say nothing about what a difference would mean.
+watch_for: >-
+  Questions about why anyone did anything. A question only one of you could answer. Any hint about
+  which answer is the normal one.
+control: >-
+  The control is your own questions. Before pasting, the two of you write four questions together,
+  and answer those alone as well. Each writes an answer and how sure, from 1 to 5, without
+  talking. Then compare line by line, and open a record wherever one exists. Count the questions
+  you differed on, for the model's set and for your own. The prompt added nothing if your own four
+  found as much difference for each question asked. Straight afterwards, each says what that was
+  like, and either can ask for the papers to be torn up.

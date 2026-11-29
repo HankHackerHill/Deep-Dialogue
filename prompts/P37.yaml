@@ -9,8 +9,9 @@ proposal:
   by: "the build agent"
   source: >-
     Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
-    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
-    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+    supplied (P16 to P25). Drafted by a writing agent and scored by two review agents: one of the
+    eight candidates with the highest combined scores, 15 to 17 out of 20. Their fixes are
+    applied. The owner has not read or adopted it.
 experiments: []
 claim:
   text: >-
@@ -60,4 +61,5 @@ control: >-
   paste the statements alone and ask for a probability for each. That chat has not seen your
   numbers, so its numbers are not pulled towards yours. (3) Open each named record and confirm
   that it exists, is public and reports before the date: the scorekeepers were named from recall.
-  Then log both sets of numbers as dated predictions and let the weekly review score them.
+  Then keep both columns on their own page and score them when the dates pass. The journal's
+  predictions field holds one probability a line, so the weekly review would pool the two.

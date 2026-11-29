@@ -70,7 +70,7 @@ def build():
         "schema": 1,
         "guardrails": clean(content.load_guardrails()),
         "method": clean(content.load_method()),
-        "prompts": [clean(p) for p in content.load_prompts()],
+        "prompts": [clean(p) for p in content.active_prompts(content.load_prompts())],
         "experiments": [experiment_view(e) for e in content.load_experiments()],
         "tracks": [clean(t) for t in content.load_tracks()],
         "kits": [dict(clean(k), file=k["_file"]) for k in content.load_kits()],

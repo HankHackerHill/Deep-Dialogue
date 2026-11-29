@@ -1,6 +1,6 @@
 id: P31
 title: "The Tomorrow Ledger"
-technique: "Forecasts about your own day, scored by your own records"
+technique: "Forecasts about your own day, against a stranger's base rate"
 family: limit
 fresh_chat: true
 origin: proposed
@@ -9,23 +9,26 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
-    candidate drafted so far only checked things, and none made anything. This one makes something
-    and then tests it. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
 experiments: []
 claim:
   text: >-
     A person's forecasts about his own next day, each written with a probability, will score no
-    better than the numbers a model gives for a person it knows nothing about.
+    better than the numbers a fresh chat gives for the same statements about an adult it knows
+    nothing about.
   label: speculative
   note: >-
-    False if after two weeks your score is clearly better than the model's. The model knows
-    nothing about your day, so its numbers are a base rate in costume, and that is their use: a
-    line to beat.
+    False if your column beats the fresh chat's on eleven or more of fourteen days. You decide
+    most of these outcomes yourself, so part of any win is keeping your word and not foresight.
 use: >-
-  Evening, five minutes. The scoring is the weekly review's own.
+  Evening, about fifteen minutes, and five the next night. Keep both columns on their own page and
+  not in the journal's predictions field: the weekly review scores one probability a line and
+  would pool the two.
 note: >-
-  Forecasts about yourself only. Nothing about what another person will do or feel.
+  Forecasts about yourself only. Nothing about what another person will do or feel. Not for a day
+  you already dread: a list of what you expect to fail at is no help on such a day.
 variants:
   - id: prompt
     label: "The prompt"
@@ -36,18 +39,23 @@ variants:
 
       Turn each into one yes-or-no statement that a record of mine could settle by tomorrow night: a calendar entry, a sent message, a step count, a timestamp, a line in my journal. Name the record. If no record could settle it, say so and help me reword it.
 
-      Give me no probability yet. I will write mine on paper and tell you when I have.
-
-      Then give, for each statement, the probability you would give for a person you know nothing about, and say what you based it on.
+      Stop there. Give no probabilities at any point.
 
       No advice, no encouragement, and nothing about what my forecasts show about me.
+  - id: baseline
+    label: "The line to beat: a fresh chat, the six statements only, shuffled"
+    text: |-
+      Here are six statements about one adult's tomorrow. You know nothing else about this person. For each, give the probability that it will be true by tomorrow night, and one line on why. Write GUESS after any figure you did not look up.
+
+      [PASTE THE SIX, SHUFFLED]
 watch_for: >-
-  Statements no record can settle ("I will feel calmer"). Probabilities that trail yours by a few
-  points.
+  Statements no record can settle ("I will feel calmer"). A first chat that offers numbers anyway.
+  Reasons in the second chat that cite statistics with no GUESS beside them.
 control: >-
-  Write your six probabilities before you see the model's, as the prompt says. Tomorrow night,
-  mark each statement yes or no from the record, and score both columns: for each line take the
-  probability as a fraction, subtract 1 for yes or 0 for no, square it, and average the six. Lower
-  is better, and always saying 50% scores 0.25. Keep it up for two weeks in the journal. The
-  prompt added nothing if a plain list in the journal, with no model, gives you the same six
-  lines. A model's column that beats yours is not insight into you. It is the base rate.
+  Write your six probabilities on paper before you open the second chat. That chat has not met
+  you, so its numbers are a base rate and nothing more. Tomorrow night, mark each statement yes or
+  no from the record and score both columns: take the probability as a fraction, subtract 1 for
+  yes or 0 for no, square it, and average the six. Lower is better, and always saying 50% scores
+  0.25. Keep it up for fourteen days and count the days your column won. Eleven or more is a
+  result and fewer is noise. The prompt added nothing if a plain list in the journal, with no
+  model, gives you the same six lines.

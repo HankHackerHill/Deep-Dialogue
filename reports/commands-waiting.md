@@ -92,9 +92,20 @@ Export captions or transcripts of your own copies, after checking each platform'
 
 ## 8. Decide on the proposals, then pilot H-11 or H-12 if you want either
 
-On 2026-11-28 you pasted a plan written by another AI model. It was checked against its sources (`reports/proposal-review-2026-11-28.md`). One idea in it was new to this lab and testable, and it became experiment H-11 and prompt P14. A second became prompt P15. Later that day you supplied ten prompts and asked for more like them: yours are P16 to P25, and P26 to P42 and experiment H-12 were proposed in answer (`reports/limit-prompts-2026-11-28.md`). Everything proposed is marked as a proposal. Nothing was run.
+On 2026-11-28 you pasted a plan written by another AI model. It was checked against its sources (`reports/proposal-review-2026-11-28.md`). One idea in it was new to this lab and testable, and it became experiment H-11 and prompt P14. A second became prompt P15. Later that day you supplied ten prompts and asked for more like them: yours are P16 to P25, and P26 to P46 and experiment H-12 were proposed in answer (`reports/limit-prompts-2026-11-28.md`). Everything proposed is marked as a proposal. Nothing was run.
 
-**Your steps first:** read the review's sections 4 and 5, then H-11's `review` and `protocol`. To adopt a proposal, delete its `origin` and `proposal` lines, or tell an agent in writing to do so. To drop one, delete its file and rerun `python3 tools/build_site.py`.
+**Your steps first:** read the review's sections 4 and 5, then H-11's `review` and `protocol`. To adopt a proposal, delete its `origin` and `proposal` lines, or tell an agent in writing to do so.
+
+**To drop a prompt,** do not delete its file: the checker wants P1 to Pn with none missing. Add three lines to it and rerun `python3 tools/build_site.py`. The file stays as the record, no number moves, and the site leaves the prompt out.
+
+```yaml
+withdrawn:
+  date: "<today>"
+  by: "the owner"
+  reason: "<why>"
+```
+
+H-12 names P18, so change H-12's `prompts` line before withdrawing P18. **To drop H-11 or H-12,** tell an agent: each has tests and a cost row that go with it.
 
 ```bash
 python3 tools/ai_probe.py run experiments/H-11.yaml --api anthropic --model <model> --dry-run --price-in <in> --price-out <out>
@@ -119,7 +130,7 @@ A sensible first task there is to read its local server and its page rendering a
 
 ## 10. Decide where the work on the other application lives
 
-Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. All of it is in `sources/private/deepdialogue/`, which git ignores, and the three main files were sent to you in the session.
+Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. The corrected copy was then attacked by a review agent that had not written it, and corrected again. All of it is in `sources/private/deepdialogue/`, which git ignores, and four files were sent to you in the session: the review, the corrected module, its tests and the test of those tests.
 
 **Why it is not committed.** This repository is public, and the module belongs to a different project that may not be. Committing is easy to do later and cannot be undone once pushed.
 

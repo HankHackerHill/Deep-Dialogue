@@ -293,6 +293,31 @@ def check_prompt_extras(p, where):
     return out
 
 
+def check_withdrawn(p, where):
+    """A prompt that was dropped keeps its file, so no number ever moves and the record stays.
+    The file says when, by whom and why, and the site leaves the prompt out."""
+    gone = p.get("withdrawn")
+    if gone is None:
+        return []
+    if not isinstance(gone, dict):
+        return [f"{where}: withdrawn needs a date, by and a reason"]
+    out = _need(gone, ("date", "by", "reason"), where + " withdrawn")
+    if _number(p.get("id"), r"P(\d+)") <= HANDOFF_PROMPTS:
+        out.append(f"{where}: a prompt from the handoff cannot be withdrawn here; change the handoff first")
+    return out
+
+
+def active_prompts(prompts):
+    """The prompts the site shows: every one that has not been withdrawn."""
+    return [p for p in prompts if not p.get("withdrawn")]
+
+
+def check_withdrawn_links(prompts, exps):
+    gone = {p.get("id") for p in prompts if p.get("withdrawn")}
+    return [f"{e['_file']}: names prompt {pid}, which is withdrawn"
+            for e in exps for pid in e.get("prompts") or [] if pid in gone]
+
+
 def check_prompts(prompts, experiment_ids):
     out, ids = [], [p.get("id") for p in prompts]
     want = [f"P{i}" for i in range(1, max(len(ids), HANDOFF_PROMPTS) + 1)]
@@ -302,6 +327,7 @@ def check_prompts(prompts, experiment_ids):
         w = p["_file"]
         out += check_origin(p, w, _number(p.get("id"), r"P(\d+)") > HANDOFF_PROMPTS)
         out += check_prompt_extras(p, w)
+        out += check_withdrawn(p, w)
         out += _need(p, ("id", "title", "technique", "use", "variants", "control"), w)
         if not isinstance(p.get("fresh_chat"), bool):
             out.append(f"{w}: fresh_chat must be true or false")
@@ -611,6 +637,7 @@ def check_all():
     problems = []
     problems += check_prompts(prompts, exp_ids)
     problems += check_experiments(exps, prompt_ids, kit_files)
+    problems += check_withdrawn_links(prompts, exps)
     problems += check_references(refs)
     problems += check_tracks(tracks, ref_keys, exp_ids, kit_files)
     problems += check_cards(cards)

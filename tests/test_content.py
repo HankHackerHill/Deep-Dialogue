@@ -67,6 +67,29 @@ def test_a_prompt_the_owner_added_says_so_and_keeps_his_wording_beside_a_lab_ver
     assert any("cannot be marked owner" in p for p in content.check_prompts([dict(base[0], origin="owner", added=added)] + base[1:], set()))
 
 
+def test_a_dropped_prompt_keeps_its_file_and_its_number_and_leaves_the_site(monkeypatch):
+    base = [_prompt(i) for i in range(1, content.HANDOFF_PROMPTS + 1)]
+    proposal = {"date": "2026-11-28", "by": "an agent", "source": "where it came from"}
+    gone = {"date": "2026-11-29", "by": "the owner", "reason": "not wanted"}
+    dropped = _prompt(14, origin="proposed", proposal=proposal, withdrawn=gone)
+    later = _prompt(15, origin="proposed", proposal=proposal)
+    assert content.check_prompts(base + [dropped, later], set()) == [], "no number moves when one is dropped"
+    assert any("missing 'reason'" in p for p in content.check_prompts(base + [dict(dropped, withdrawn={"date": "d", "by": "b"})], set()))
+    assert any("needs a date" in p for p in content.check_prompts(base + [dict(dropped, withdrawn=True)], set()))
+    assert any("cannot be withdrawn here" in p for p in content.check_prompts([dict(base[0], withdrawn=gone)] + base[1:], set()))
+    assert [p["id"] for p in content.active_prompts(base + [dropped, later])] == [f"P{i}" for i in range(1, 14)] + ["P15"]
+    using = [{"_file": "experiments/H-99.yaml", "prompts": ["P14", "P15"]}]
+    assert content.check_withdrawn_links(base + [dropped, later], using) == ["experiments/H-99.yaml: names prompt P14, which is withdrawn"]
+
+    real = content.load_prompts()
+    assert content.active_prompts(real) == real, "nothing in the library is withdrawn unless the owner says so"
+    marked = real[:-1] + [dict(real[-1], withdrawn=gone)]
+    monkeypatch.setattr(content, "load_prompts", lambda: marked)
+    built = build_site.build()
+    assert f'"id": "{real[-1]["id"]}"' not in built
+    assert f'"id": "{real[-2]["id"]}"' in built
+
+
 def test_the_candidates_file_is_kept_apart_from_the_library():
     import yaml
     path = content.path("prompts", "candidates-2026-11-28.yaml")

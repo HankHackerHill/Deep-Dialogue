@@ -1,0 +1,61 @@
+id: P43
+title: "The Two Ledgers"
+technique: "A large question, split into what can be checked and what cannot"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
+    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
+    about itself taken as material, and a conversation with a person who has agreed. This is one
+    of four written for that list. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Mixed and unmarked, the lines a model wrote as poetry about a large question will feel truer
+    to the reader than the lines it wrote as claims that could be wrong.
+  label: speculative
+  note: >-
+    False if, over three questions, your average rating for the claims is as high as for the
+    poetry. Unverified, needs a source: none was opened for this.
+use: >-
+  For a question too large to answer and too good to drop. The poetry is welcome and is never the
+  finding. About twenty minutes.
+note: >-
+  Not for a decision you have to make this week: a large question will not settle it. If a line
+  starts to feel like a message meant for you in particular, that is one of this lab's stop signs.
+  Close the chat and talk to a person you trust.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      A large question: [FOR EXAMPLE: WHAT IS ATTENTION FOR? WHY DO PEOPLE WANT TO BE SEEN? WHAT DOES POWER DO TO THE ONE WHO HOLDS IT?]
+
+      Answer it twice, and keep the two answers apart.
+
+      [POETRY]: up to five lines that ring true about it and claim nothing anyone could check. Make them good.
+
+      [CLAIMS]: up to five sentences that could each be wrong. After each:
+      - what a person could observe that would show it false;
+      - the kind of source that would hold the evidence. Name no study unless you write UNCHECKED after it;
+      - one of: WELL SUPPORTED, DISPUTED, A GUESS.
+
+      Then:
+      - [THE SMUGGLER]: the line of poetry most likely to be repeated as if it were a finding.
+      - [THE DULL ONE]: the claim that matters most and sounds least impressive.
+
+      If nothing about the question can be checked, say so and give the poetry only.
+watch_for: >-
+  Claims that are poetry in a lab coat ("attention is the currency of love"). A way to show a
+  claim false that nobody could observe. Every claim marked WELL SUPPORTED.
+control: >-
+  Before pasting, write one line of each kind yourself. Have someone copy every line onto one
+  sheet, mixed and unmarked, or do it yourself and leave it a day. Rate each line from 1 to 5 for
+  how true it feels. Then uncover and average the two kinds. Was the smuggler your highest-rated
+  line? Take the dull one and one other claim and open a source for each: was its WELL SUPPORTED
+  or DISPUTED right? Three questions on three days before you say anything about yourself. The
+  prompt added nothing if no claim sent you to a source that you then opened.

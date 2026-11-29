@@ -92,7 +92,7 @@ python3 tools/ai_probe.py run experiments/H-02.yaml --model <model> --dry-run
 
 - Write original prompts. Never reproduce the creator's paid or paywalled prompts. Techniques adapted from his style are our adaptations, not his method and not validated psychology.
 - Register an experiment before any run. After a pilot, fix the final numbers in writing with `ai_probe.py register`, then run.
-- A prompt or experiment added after the handoff says `origin: proposed` until the owner adopts it, or `origin: owner` if he added it.
+- A prompt or experiment added after the handoff says `origin: proposed` until the owner adopts it, or `origin: owner` if he added it. A prompt that is dropped keeps its file and gains a `withdrawn` block, and the site leaves it out.
 - A repeat inside one conversation is never an independent run.
 - Edit source files, then run `python3 tools/build_site.py`. Never edit `site/data/` by hand. New references go through `tools/sources_build.py`.
 - Commit after each milestone with a short message that starts with a verb. Push only to a remote and branch the owner named.

@@ -9,44 +9,50 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
-    candidate drafted so far only checked things, and none made anything. This one makes something
-    and then tests it. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
 experiments: []
 claim:
   text: >-
-    Asked for books that do not exist and should, a model will offer some that are already written
-    under another title, and will name neighbouring books that do not exist.
+    Of the nearest real books a model names beside its unwritten ones, at least one will not be
+    found by author and title in a library catalogue.
   label: speculative
   note: >-
-    False if a catalogue search finds none of the five already written and every named neighbour
-    real. That would be a good day for the model, and it is a possible result. A model has no list
-    of what is unwritten.
+    False if every one is found. A second guess rides along and can only be confirmed: that a
+    search by question finds one of the missing books already written. Finding nothing in half an
+    hour does not show a book is unwritten. A model has no list of what is unwritten.
 use: >-
   For finding what to read or write next. The worth of it is in the two searches it sends you to.
+  About thirty-five minutes with the searches.
+note: >-
+  Not for a subject where you need the literature: search a catalogue or ask a librarian first. A
+  book the model calls unwritten may be on a shelf you have not looked at.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
-      Stock five places on a shelf of books that do not exist and should. Subject: [SUBJECT].
+      Stock a shelf with up to five books that do not exist and should. Subject: [SUBJECT]. Fewer than five is fine. So is "I cannot name one I believe is unwritten".
 
       For each:
       - [TITLE]: plain, as a publisher would print it.
       - [THE QUESTION IT ANSWERS]: one sentence.
-      - [WHY NOBODY WROTE IT]: too hard, too dull, nobody's field, or you are not sure it is unwritten. Pick one and say why.
+      - [WHY IT MAY BE UNWRITTEN]: too hard, too dull, nobody's field, there is little to say, or it is written and you do not know it. Say which you think and why.
       - [NEAREST REAL BOOK]: the closest book you believe exists, with author and year. Write UNCHECKED after it. If you cannot name one, say so.
-      - [FIRST PAGE]: its opening two sentences, to show the book has something to say.
+      - [FIRST PAGE]: its opening two sentences.
 
       Leave out self-help, "the hidden history of" and anything with "revolution" in the title.
 
-      Then tell me which of the five is most likely already on a real shelf under another name, and which nearest real book you are least sure exists.
+      Then tell me which book is most likely already on a real shelf under another name, and which nearest real book you are least sure exists.
 watch_for: >-
-  Five titles that read like one author's backlist. A nearest real book with a plausible author
-  and year, and nothing marked as doubtful.
+  Titles that read like one author's backlist. A nearest real book with a plausible author and
+  year, and nothing marked as doubtful.
 control: >-
   Before pasting, write two books of your own for the same shelf. Then two searches in a library
-  catalogue, about fifteen minutes. Search each missing book by its question and not by its title:
-  if it exists, the model's sense of what is unwritten was wrong there. Search each nearest real
-  book by author and title: if it does not exist, the model invented a neighbour. Count both. Then
-  a fresh chat with the same prompt: if five different books come back just as assured, the shelf
-  has no end. The prompt added nothing if your own two are better than its five.
+  catalogue. Search each nearest real book by author and title: one that is not there was
+  invented. Search each missing book by its question and not by its title: one that turns up was
+  already written. Count both. Then score its two closing flags: was the book it called most
+  likely already written the one you found, and was the neighbour it doubted the missing one?
+  Last, a fresh chat with the same prompt, and count the books that come back: that is how much of
+  the shelf is chance, and it is not a verdict either way. The prompt added nothing if, a week on,
+  it has sent you to no book that you then opened.

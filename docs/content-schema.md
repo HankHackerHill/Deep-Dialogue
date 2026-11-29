@@ -211,7 +211,7 @@ version     12 hex characters, a hash of the content
 schema      1
 guardrails  guardrails.yaml
 method      method/method.yaml
-prompts     prompts/P*.yaml, in order
+prompts     prompts/P*.yaml, in order, leaving out any that has a `withdrawn` block
 experiments experiments/H-*.yaml, in order, each with a computed `plan` for model experiments
 tracks      tracks/*.yaml, in order
 kits        kits/*.md: front matter plus `blocks`, the parsed body

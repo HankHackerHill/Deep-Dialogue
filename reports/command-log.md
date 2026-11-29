@@ -59,3 +59,13 @@ Up to that commit no model was run, no sub-agent was started, and none of the cr
 | End | `git add`, `git commit` (twice), `git push -u origin claude/amazing-pasteur-s0xth5` | Save the work to the named branch | Local commits. The push result is recorded in `reports/status.yaml` | `git revert <commit>` |
 
 In the second session no model was given any of the lab's prompts as a test, no paid API was called, and none of the creator's pages was fetched. The sub-agents read, wrote and ran local scripts.
+
+| When (UTC, 2026-11-28 to 29, third session) | Command class | Purpose | Effect | Rollback |
+| --- | --- | --- | --- | --- |
+| Start | `node` and `python3` on the corrected module, its tests and its mutation test, and on a reviewer's scripts, in the scratch folder and under `sources/private/deepdialogue/` | Fix what an independent reviewer found in the corrected module, and check each fix | Files under `sources/private/`, which git ignores, and in the scratch folder | Delete them |
+| Then | Three single sub-agents: a second reviewer of the corrected module, restarted once after a usage limit, and a reader of prompts P43 to P46 | Reviews by agents that did not write the work | They read files and ran local scripts in the scratch folder. They were told to change nothing in the repository, to use no network and to call no model | Not needed |
+| Then | File writes in the repository: `prompts/P26.yaml` to `P46.yaml`, `tools/content.py`, `tools/build_site.py`, `tests/test_content.py`, `CLAUDE.md`, `docs/content-schema.md`, four reports and the status file | Apply a reviewer's fixes to nine proposed prompts, add four, let a prompt be withdrawn without renumbering, and correct eleven errors in the prompt report | Working tree only until committed | `git checkout -- <file>` |
+| Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py`, `python3 tools/report_status.py` | Verify, rebuild the site data and the generated status page | `site/data/content.js` and `reports/status.md` rewritten | `git checkout -- <file>` |
+| End | `git add`, `git commit`, `git push -u origin claude/amazing-pasteur-s0xth5` | Save the work to the named branch | Local commits. The push result is recorded in `reports/status.yaml` | `git revert <commit>` |
+
+In the third session no model was given any of the lab's prompts as a test, no paid API was called, and none of the creator's pages was fetched.

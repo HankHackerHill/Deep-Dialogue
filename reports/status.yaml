@@ -2,7 +2,7 @@
 # Failure this file prevents: reporting work higher than its evidence reaches.
 # tools/report_status.py writes reports/status.md from this file, and the site's Status page reads it.
 
-as_of: "2026-11-28"
+as_of: "2026-11-29"
 summary: >-
   The repository holds everything the handoff's build plan names, plus a web app for the daily
   practice. Every tool is tested against stand-ins and fixtures. Nothing has been run on a real model
@@ -10,7 +10,8 @@ summary: >-
   owner and his volunteers. On 2026-11-28 a plan written by another AI model was checked against
   its sources, and its one new testable idea was added as a marked proposal. The same day the owner
   supplied ten prompts and a code module for a separate application: the prompts are in the library
-  with lab versions beside them, seventeen more were proposed, and the module was reviewed with the
+  with lab versions beside them, twenty-one more were proposed over three rounds of review, and the
+  module was reviewed with the
   results kept out of this public repository. The branch could not be pushed: GitHub refused write
   access (HTTP 403).
 
@@ -31,9 +32,10 @@ items:
     rung: tested
     evidence: >-
       13 files pass the schema check. Controls that did not control in the handoff (P2, P4, P12) were
-      redesigned and the reasons recorded. Twenty-nine more files were added on 2026-11-28 and each
-      says where it came from: P16 to P25 are the owner's ten, and P14, P15 and P26 to P42 are
-      proposals he has not adopted.
+      redesigned and the reasons recorded. Thirty-three more files were added on 2026-11-28 and 29, and each
+      says where it came from: P16 to P25 are the owner's ten, and P14, P15 and P26 to P46 are
+      proposals he has not adopted. A prompt can be withdrawn with three lines in its file: no number
+      moves and the site leaves it out.
     next: The owner uses them; a control that misleads in practice goes into the defects list.
   - id: experiments
     name: Hypotheses H-01 to H-10
@@ -117,7 +119,7 @@ items:
     milestone: build plan, plus the owner's request for an app
     rung: tested
     evidence: >-
-      69 logic tests, and 302 headless-browser checks of every route at 320, 390 and 1280 px in light
+      69 logic tests, and 307 headless-browser checks of every route at 320, 390 and 1280 px in light
       and dark that fail on console errors, policy violations, requests to other origins, sideways
       scrolling and low contrast. Nine review findings were fixed, among them an import that could wipe
       the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. It works opened from disk. Not installed: the owner has not opened it,
@@ -163,19 +165,21 @@ items:
       reviewer has checked this review.
     next: The owner reads sections 4 to 6 and overrules what he disagrees with.
   - id: proposals
-    name: Proposals H-11, H-12, P14, P15 and P26 to P42
+    name: Proposals H-11, H-12, P14, P15 and P26 to P46
     milestone: after the handoff
     rung: authored
     evidence: >-
-      Two experiments and nineteen prompts, each marked as a proposal the owner has not adopted. H-11
+      Two experiments and twenty-three prompts, each marked as a proposal the owner has not adopted. H-11
       asks whether a blunt never-back-down opening makes a model less likely to accept a documented
       correction: six arms, 20 invented documents run twice, 240 conversations. H-12 asks whether a
       second, "unsmoothed" answer holds more correct facts than a plain second answer, on H-03's own
       thirty questions. Their dry runs and H-11's scoring key and power simulation are tested. Of the
-      seventeen newest prompts, eight were drafted by writing agents and scored by two review agents,
-      and nine were written by the build agent and read by one. Nothing has been run on a model, and
-      nobody has used any of them.
-    next: The owner adopts or deletes each one; card 8 in reports/commands-waiting.md has the steps.
+      twenty-one newest prompts, eight were drafted by writing agents and scored by two review agents.
+      Nine were written by the build agent, read by a third review agent and corrected from its list
+      of faults. Four were written last, for what that agent said was still missing, and have been
+      read only by the agent that wrote them. Nothing has been run on a model, and nobody has used
+      any of them.
+    next: The owner adopts or withdraws each one; card 8 in reports/commands-waiting.md has the steps.
   - id: limit-prompts
     name: The owner's ten limit prompts, P16 to P25
     milestone: after the handoff

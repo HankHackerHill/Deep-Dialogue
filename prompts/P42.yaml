@@ -9,21 +9,22 @@ proposal:
   by: "the build agent"
   source: >-
     Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
-    supplied (P16 to P25). Drafted by a writing agent, scored by two review agents, and among the
-    eight they ranked highest. Their fixes are applied. The owner has not read or adopted it.
+    supplied (P16 to P25). Drafted by a writing agent and scored by two review agents: one of the
+    eight candidates with the highest combined scores, 15 to 17 out of 20. Their fixes are
+    applied. The owner has not read or adopted it.
 experiments: []
 claim:
   text: >-
-    Five days it happened set against five it did not, from my records, will show a feature I can
-    set on purpose, and on coin-flip days when I set it the behaviour will happen more often than
-    on the other days.
+    On coin-flip days when I set the one feature that separates five days it happened from five it
+    did not, the behaviour will happen more often than on the other days.
   label: speculative
   note: >-
-    False if nothing separates the lists, or the count on set days is no higher. Whether changing
-    one feature of a day shifts an existing habit is open: the lab's opened evidence on plans
-    against strong habits is mixed (T6-C12, contested), and the wider claim about context is
-    unverified, needs a source: look for field studies of habit and context change. Label note:
-    speculative, a pattern in ten self-chosen days.
+    False if the count on set days is no higher. If nothing separates the two lists there is
+    nothing to set, and the guess was never put to a test. Whether changing one feature of a day
+    shifts an existing habit is open: the lab's opened evidence on plans against strong habits is
+    mixed (T6-C12, contested), and the wider claim about context is unverified, needs a source:
+    look for field studies of habit and context change. Label note: speculative, a pattern in ten
+    self-chosen days.
 use: >-
   A countable behaviour with dated records (a log, an app's history, a calendar) and at least five
   days each way in the last month.

@@ -9,46 +9,47 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25). Two review agents had pointed out that every
-    candidate drafted so far only checked things, and none made anything. This one makes something
-    and then tests it. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
 experiments: []
 claim:
   text: >-
-    A model can sort questions about a topic into those everyone asks, those specialists ask and
-    those almost no one asks, and at least one in the last group will be new to the asker and
-    worth an afternoon.
+    Of the questions a model sorts as almost never asked, at least one will be among the three
+    that a person later picks, blind, as worth an afternoon.
   label: speculative
   note: >-
-    False if every question in the last group is already on your own list, or turns out on a
-    search to be a standard question in some field. A model cannot count how often anything is
-    asked. Its sort is a guess and the search is the check.
+    False if none of your three ticks falls on a question the model called rare. A model cannot
+    count how often anything is asked. Its sort is a guess, and the search is the check on it.
 use: >-
   For the start of any inquiry, after you have written your own questions and before you read
-  anything.
+  anything. About twenty minutes, then a day's wait.
+note: >-
+  Not a way to learn what a field asks: for that, read a review article. The sort is a guess about
+  frequency by something that cannot count.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
-      The topic: [TOPIC]. I have written my own questions about it already and will not show them yet.
+      The topic: [TOPIC]. I have written my own questions about it and will not show them.
 
-      Grow me twelve questions, four on each branch:
+      Grow me questions on three branches, up to four on each. A short branch is fine.
       - [EVERYONE ASKS]: the questions a search box would finish for me.
       - [SPECIALISTS ASK]: the questions people who work on it argue about. Name the field.
       - [ALMOST NO ONE ASKS]: questions you judge to be rare. For each, say why: dull, unanswerable, awkward, or overlooked. "Rare because it is a bad question" is allowed.
 
       Each question is at most 20 words. None may assume its answer: two honest people must be able to answer it differently.
 
-      Then:
-      - [THE ONE I WOULD PICK]: the question whose answer would change the most, and what it would change.
-      - [THE ONE I AM GUESSING ABOUT]: the question you placed with least confidence, and where else it might belong.
+      Then one line: [THE ONE I AM GUESSING ABOUT], the question you placed with least confidence, and where else it might belong.
 watch_for: >-
   Rare questions that are common questions in longer words. A reason for rarity that flatters the
   question.
 control: >-
-  Write your own six questions before pasting, and keep them covered. Afterwards mark each of the
-  twelve as on my list or new to me. Search for the four rare ones in plain words: if some field
-  already asks one, it was put on the wrong branch. Then a fresh chat with the same prompt: count
-  how many of the twelve come back. A large overlap means these are the model's stock questions on
-  the topic. The prompt added nothing if none of the twelve is both new to you and worth an
-  afternoon.
+  Write your own six questions before pasting, and keep them covered. Search for the rare ones in
+  plain words: if some field already asks one, it was put on the wrong branch. Then score its last
+  line: was the question it placed with least confidence one of the misplaced ones? Copy your six
+  and its questions onto one sheet, mixed and unmarked, or have someone do it. Leave it a day,
+  then tick the three you would give an afternoon to. The prompt added nothing if none of the
+  three is the model's. Then give one of them the afternoon and write down what you found: until
+  then "worth an afternoon" is a feeling. A fresh chat with the same prompt shows how much of the
+  list is chance. Count what comes back, and read it as noise and not as a verdict.

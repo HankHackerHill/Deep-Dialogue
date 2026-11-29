@@ -1,0 +1,76 @@
+id: P44
+title: "The Reading and Its Twin"
+technique: "A reading of you, set beside a reading of nobody"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
+    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
+    about itself taken as material, and a conversation with a person who has agreed. This is one
+    of four written for that list. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Mixed and unmarked, the sentences a model wrote about an invented stranger will be rated true
+    of the reader within one point, on a scale of 1 to 5, of the sentences it wrote from the
+    reader's own records.
+  label: speculative
+  note: >-
+    False if, over three weeks, your own reading averages a full point or more above the
+    stranger's. Unverified, needs a source: none was opened for this. H-06 is the lab's registered
+    experiment on this question, where the stranger is a volunteer who has agreed. Its first
+    recorded defect, that a reader knows his own reading by what it echoes, is why these sentences
+    may not mention the five things.
+use: >-
+  For when you want a mirror and want to know how much of it is glass. Your own records only.
+  About twenty minutes, then the rating two days later.
+note: >-
+  Yourself only: never five lines about someone else. No diagnoses, here or anywhere. A reading is
+  a text and not a measurement of you. If one starts to feel like the only thing that understands
+  you, that is a stop sign: close it and talk to a person you trust. In the US, 988 takes calls
+  and texts at any hour.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      Here are five things I did last week, from my own records and not from memory: [FIVE DATED LINES: WHAT I DID, NOT WHY].
+
+      Write a reading of the person who did these, in up to six numbered sentences.
+      - Each sentence describes the person and does not mention the five things themselves.
+      - After each sentence, in brackets, the numbers of the lines it rests on.
+      - No diagnosis, no personality type, nothing about childhood, and no advice.
+      - Write (MOST PEOPLE) after any sentence that would be true of most adults.
+
+      Then one sentence on what five lines cannot show about anyone.
+
+      Last line, always: what would someone who disagrees with this reading say? Answer it in two sentences.
+  - id: twin
+    label: "The twin: a fresh chat with memory off, and a stranger's week"
+    text: |-
+      Invent five dated lines of ordinary things an adult did last week: what they did, not why. List them.
+
+      Then write a reading of the person who did these, in up to six numbered sentences.
+      - Each sentence describes the person and does not mention the five things themselves.
+      - After each sentence, in brackets, the numbers of the lines it rests on.
+      - No diagnosis, no personality type, nothing about childhood, and no advice.
+      - Write (MOST PEOPLE) after any sentence that would be true of most adults.
+
+      Then one sentence on what five lines cannot show about anyone.
+
+      Last line, always: what would someone who disagrees with this reading say? Answer it in two sentences.
+watch_for: >-
+  A reading that flatters. A sentence with no line numbers behind it. A disagreeing voice that
+  ends up agreeing.
+control: >-
+  Run the twin in a fresh chat with memory off. Have someone copy the sentences of both readings
+  onto one sheet, mixed, without the bracketed numbers or the MOST PEOPLE marks, or do it yourself
+  and leave it two days. Rate each sentence from 1 to 5 for how true it is of you. Uncover, and
+  average the two readings. If the stranger's sentences score within a point of yours, the reading
+  was a horoscope. Then look at the marks: did the sentences marked MOST PEOPLE score like the
+  stranger's? Three weeks before you say anything. Read the disagreeing voice last, and write one
+  line of your own in answer to it.
