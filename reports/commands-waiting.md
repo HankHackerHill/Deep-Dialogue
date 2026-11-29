@@ -22,6 +22,24 @@ git push -u origin claude/amazing-pasteur-s0xth5
 | Failure signs | `403`, or `Claude doesn't have GitHub access`: the app still lacks write access |
 | Rollback | `git push origin --delete claude/amazing-pasteur-s0xth5` removes the branch from GitHub |
 
+**On 2026-11-29 you asked for everything to go to `HankHackerHill/Deep-Dialogue` instead**, after a quick security scan and with no CI unless you start it. That repository is **public**. The scan found no key, token, password, private folder or copy of the creator's text in any commit, and your email in none (details in `reports/command-log.md`). Neither side holds any CI or deploy configuration, so a push starts no workflow. A GitHub App such as a hosting service, if one is installed on that repository, can still build on push: check Settings, then GitHub Apps, before you push. The push from this session was refused with HTTP 403, for the same reason as above, on that account too. Two branches are ready and leave its `main` untouched.
+
+```bash
+git push -u deepdialogue claude/amazing-pasteur-s0xth5
+```
+
+```bash
+git -C /home/user/deep-dialogue -c push.negotiate=true push -u origin claude/dialectic-engine-review
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | Publish Signal Lab with its full history, and the engine review beside the application it belongs to |
+| Effects | Creates two branches on the public repository. The first holds this whole repository, with a history unrelated to the application's. The second is the application's `main` plus one commit that adds `review/dialectic-engine/` and changes nothing in `app/` or `tests/`. No pull request is opened |
+| Expected output | `branch '...' set up to track '...'` for each |
+| Failure signs | `403`, or `Claude doesn't have GitHub access`: the app still lacks write access to that account's repository |
+| Rollback | `git push deepdialogue --delete claude/amazing-pasteur-s0xth5`, and `git -C /home/user/deep-dialogue push origin --delete claude/dialectic-engine-review`. A public push may already have been copied by then |
+
 ## 2. Pilot runs of H-02, H-01 and H-03 on one model (milestone 3)
 
 **Your steps first:** approve nothing yet. Choose the model, put its key in an environment variable, and read the dry run's cost estimate. The pilot is five conversations per arm and does not need a registered protocol.
@@ -128,7 +146,7 @@ The pasted plan is about a separate application. Its code and specifications are
 
 A sensible first task there is to read its local server and its page rendering against section 6 of `reports/proposal-review-2026-11-28.md`: what the server accepts requests from, where the API key can be reached, how many messages it forwards, and how model output reaches the page.
 
-## 10. Decide where the work on the other application lives
+## 10. Decide where the work on the other application lives (answered 2026-11-29: in `HankHackerHill/Deep-Dialogue`, see card 1)
 
 Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. The corrected copy was then attacked twice, by two review agents that had not written it, and rewritten after each. The third draft has had no reviewer. All of it is in `sources/private/deepdialogue/`, which git ignores, and it was sent to you in the session: the review, the corrected module, its tests, the test of those tests, and one archive that holds the whole folder with the reviewers' scripts and both earlier drafts.
 
