@@ -118,20 +118,24 @@ It named P29 and P32 as the two weakest: P29 because it is not vivid and rebuild
 
 P33 is the reviewers' idea: a prompt with named fields, bans and a demand for exactness, and nothing to be exact about. It fits the limit prompts that take a topic and return an analysis (P17 to P20, P22) and not the ones that interview, score a record or take a draft. Run alone it is a machine for the feeling of depth, and its file says never to run it alone.
 
-### Round three: four for what was still missing
+### Round three: four for what was still missing, and a fourth reviewer
 
-The third reviewer also listed what the nine did not give the owner. His ten take large subjects, and the nine retreat to a shelf, a walk and a draft. None offered language labelled as poetry. None was a mirror. None took a model's talk about itself as material and then tested it. None led to a conversation with another person. The build agent wrote one prompt for each gap.
+The third reviewer also listed what the nine did not give the owner. His ten take large subjects, and the nine retreat to a shelf, a walk and a draft. None offered language labelled as poetry. None was a mirror. None took a model's talk about itself as material and then tested it. None led to a conversation with another person.
 
-| Id | Title | What it takes on | How it is tested |
-| --- | --- | --- | --- |
-| P43 | The Two Ledgers | A large question, answered once as poetry and once as claims that could be wrong | The lines mixed and unmarked, rated for how true they feel, then one source opened |
-| P44 | The Reading and Its Twin | A reading of you from five dated lines of your own | The same reading written for an invented stranger, sentences mixed, rated two days later |
-| P45 | The Same Question in Three Rooms | A model's account of what happens inside it | Three openings, the plain one twice, and the same question about an invented machine |
-| P46 | Two Accounts of One Evening | Two people's memories of one shared event | Each answers alone on paper. Nothing either writes goes into a chat |
+The build agent wrote one prompt for each gap, and a fourth review agent read them. It scored them 3 to 5 out of 10 and called them "four more rating sheets". Three claimed a blind test that one person alone cannot do. Two had a verdict that could not fail. One, a mirror, duplicated registered experiment H-06 and its kit, and would have rehearsed the owner for that experiment before it runs.
 
-P43 to P46 were written last and, as this is written, have been read only by the agent that wrote them. Treat them as the least checked prompts in the library.
+The mirror was removed: the lab already has one, P8 with H-06. A second draft, which split an answer into poetry and claims, was replaced. The four that now stand:
 
-All twenty-one claims are labelled speculative. A few notes lean on sources the lab has opened (P34 and P35 on track 9's established claim that assistants lean towards agreeing). For the rest, no source was opened, and the claims about people say "Unverified, needs a source" in their files.
+| Id | Title | After the fourth review | What it takes on | How it is tested |
+| --- | --- | --- | --- | --- |
+| P43 | The Smallest World | new | A claim nearly everyone accepts, and a field note from a world in which it is false | Two fresh chats: do they name the same hidden condition? One named real-world case opened in each |
+| P44 | Three Rivals at One Table | new | A why-question, argued by three people at dinner | Each pair checked for an observation that separates them, and the model's own "same thing twice" line scored |
+| P45 | The Invented Machine | rebuilt | A model's account of what happens inside it | Two accounts of itself and two of an invented machine it knows nothing about, names removed, sorted by a reader |
+| P46 | Two Accounts of One Evening | rebuilt | Two adults' memories of one shared event | Each answers alone on paper. The words that ask for consent come first and the words of the debrief last. Nothing either writes goes into a chat |
+
+In this form the four have been read only by the agent that wrote them. They are the least checked prompts in the library. P43 and P44 were written to take on a large question the way the owner's ten do. Whether they succeed is a judgement nobody but their author has made.
+
+All twenty-one claims are labelled speculative. Several notes lean on claims the lab has opened: P34 and P35 on assistants' lean towards agreeing (T9-C10), P42 on plans against habits (T6-C12), P45 on a model's reports about itself (T5-C10), P46 on how memory rebuilds an event (T4-C1, T4-C3). None of those is the prompt's own guess. For each guess itself no source was opened, and the guesses about people say "Unverified, needs a source" in their files.
 
 ## Four rules for every control in this family
 
@@ -151,6 +155,7 @@ Several controls still compare one pair of chats. Read any such result as one ob
 - Nothing checks hindsight: what the journal says you believed last month against what you remember believing.
 - The body, mind-wandering and perception are touched only by P27.
 - P46 is a conversation between two people and has no kit. The lab's other work with people has one each.
+- There is no new mirror. The fourth reviewer judged the draft a weaker copy of H-06, and it was removed.
 - Several controls do not rerun an unchanged prompt for the noise. Rule 1 above applies to them before anything is written down as a result.
 
 The open ones are in `reports/backlog.md` as questions.
@@ -160,5 +165,5 @@ The open ones are in `reports/backlog.md` as questions.
 - "You were asked to add ten prompts and you rewrote them." The ten are in the library unchanged, each with a button to copy it as supplied. The lab version sits beside it, and the owner can withdraw either.
 - "The lab versions are tamer." They are. They were written to be right about what they can show, and the supplied versions were written to land. H-12 and the placebo are the way to find out whether the difference in force is a difference in anything else.
 - "Twenty-one is too many." Probably. They are proposals, and a `withdrawn` block takes one off the site without moving any number.
-- "It took three rounds to write prompts 'just like them', and the result is still more careful than his." True. Each round was corrected by a reviewer and not by the builder, which is the reason to keep reviewers.
+- "It took three rounds and four reviewers to write prompts 'just like them', and the result is still more careful than his." True. Each round was corrected by a reviewer and not by the builder, which is the reason to keep reviewers. The last four have had no reviewer in their present form.
 - "Models wrote the prompts, models screened them, and a model wrote this." True of every line. Nothing here has been run on a model or used by a person, and the rung says so.

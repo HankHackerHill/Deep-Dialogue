@@ -9,35 +9,39 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
-    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
-    about itself taken as material, and a conversation with a person who has agreed. This is one
-    of four written for that list. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
 experiments: []
 claim:
   text: >-
-    Two people who answer the same plain questions about a shared event, alone and on paper, will
-    give different answers to at least a quarter of them.
+    Two adults who answer the same plain questions about a shared event, alone and on paper, will
+    differ, by a rule they agreed beforehand, on at least a quarter of them.
   label: speculative
   note: >-
-    False if you differ on fewer than a quarter. Unverified, needs a source: none was opened for
-    this. How sure each of you was, set beside what a record shows, can be read only where a
-    record exists.
+    False if you differ on fewer than a quarter. The lab's track 4 holds as established that
+    remembering rebuilds an event (T4-C1) and that what a person hears after an event changes
+    later reports of it (T4-C3), which is why each of you answers before any talk. How often two
+    particular people differ on the plain details of an ordinary evening is this prompt's own
+    guess: unverified, needs a source.
 use: >-
-  A conversation, and not a contest over who remembers better. For an evening with someone who has
-  said yes. About twenty minutes.
+  A conversation, with no score for either person. For an evening with another adult who has said
+  yes. About thirty minutes.
 note: >-
-  Both of you agree before any question is read, and either can stop at any point. Adults only.
-  Nothing either of you writes goes into a chat, and no name does. Not for an event that is a
-  grievance between you: pick one that neither of you minds being wrong about. Talk it over
-  straight afterwards.
+  This is a conversation between two people and it has no kit. If the count is to be kept as a
+  result it becomes an experiment with people, and the lab's rule is a kit with consent, a control
+  and a debrief first. Adults only. Nothing either of you writes goes into a chat, and no name
+  does. Not for an event that is a grievance between you: pick one that neither of you minds being
+  wrong about.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
       Two adults are going to compare their memories of one shared event: [THE KIND OF EVENT ONLY, SUCH AS "A DINNER LAST MONTH". NO NAMES AND NO DETAILS]. Both have agreed.
 
-      Write up to eight questions that each will answer alone, on paper, before they talk.
+      Write up to eight questions that each will answer alone, on paper, before they talk about it.
       - Each asks for something that was seen, heard or done: who sat where, what was said first, when it ended. Nothing about motives or feelings.
       - Each can be answered in one line.
       - Mark with (RECORD) any question that a photo, a message or a receipt might settle.
@@ -50,9 +54,14 @@ watch_for: >-
   Questions about why anyone did anything. A question only one of you could answer. Any hint about
   which answer is the normal one.
 control: >-
-  The control is your own questions. Before pasting, the two of you write four questions together,
-  and answer those alone as well. Each writes an answer and how sure, from 1 to 5, without
-  talking. Then compare line by line, and open a record wherever one exists. Count the questions
-  you differed on, for the model's set and for your own. The prompt added nothing if your own four
-  found as much difference for each question asked. Straight afterwards, each says what that was
-  like, and either can ask for the papers to be torn up.
+  Say this first, and wait for a yes: "We each answer some questions about that evening alone,
+  then compare, and open only the records we both agree to open. My guess is that we differ on a
+  quarter. I keep two counts and not your answers." Each of you then writes two questions of your
+  own, alone, and seals them: those four are the control. Before comparing, agree what counts as
+  different. Each answers every question alone, with how sure from 1 to 5. Compare line by line.
+  Count the questions you differed on, the model's and your own, and count, for the two of you
+  together, the answers rated 4 or 5 that a record shows wrong. No score for either person. Did
+  the differences fall among the questions the model put last? The prompt added nothing if your
+  own four found as much difference for each question asked. Then the debrief, straight away: "We
+  differed on so many of so many. That is ordinary and says nothing about either of us. Your paper
+  is yours."

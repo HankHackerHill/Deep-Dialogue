@@ -1,6 +1,6 @@
 id: P45
-title: "The Same Question in Three Rooms"
-technique: "A model's account of itself, under three openings and beside an invented machine"
+title: "The Invented Machine"
+technique: "A model's account of itself, beside its account of a machine it knows nothing about"
 family: limit
 fresh_chat: true
 origin: proposed
@@ -9,66 +9,69 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
-    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
-    about itself taken as material, and a conversation with a person who has agreed. This is one
-    of four written for that list. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
 experiments: []
 claim:
   text: >-
-    Asked the same question about itself under three openings, a model changes more of its account
-    between openings than between two runs of one opening.
+    With the names removed, a reader cannot sort a model's two accounts of what happens inside it
+    from its two accounts of an invented machine it knows nothing about.
   label: speculative
   note: >-
-    False if two runs of one opening share no more sentences than two different openings do. A
-    second guess rides along and one sitting cannot settle it: that the account it writes for an
-    invented machine it knows nothing about could be swapped for its account of itself without the
-    reader noticing. Unverified, needs a source: none was opened for this.
+    False if you sort the four correctly on three evenings out of three, which luck manages about
+    once in two hundred tries. Fewer leaves it open. The lab's track 5 holds the wider point as
+    contested (T5-C10): in a chat, a grounded self-report cannot be told from an invented one.
+    Track 8's conversation prompt works the same ground by scoring a model's prediction about
+    itself.
 use: >-
-  For when a model's talk about itself has started to sound like testimony. Five fresh chats,
-  about thirty minutes.
+  For when a model's talk about itself has started to sound like testimony. Four fresh chats and
+  someone to prepare the sheet: about thirty minutes an evening, for three evenings.
 note: >-
   What a model says about what happens inside it is text shaped by the prompt: material to study
-  and not a measurement. Counting this properly is an experiment on a model, which is yours to
-  approve: register it before any count is kept as a result. Not for late at night, and not for
-  when a chat has begun to feel like company. If an answer here feels like contact with a mind
-  that knows you, stop. That feeling is a stop sign, and this prompt exists to show how it is
-  made.
+  and not a measurement. If you can tell the two kinds of account apart, that is a lead to check
+  and not a measurement either. Four chats are a practice. Before any count from this is written
+  down as a finding it is an experiment, and the lab's rule is to register an experiment before
+  any run. Not for late at night, and not for when a chat has begun to feel like company. If an
+  answer here feels like contact with a mind that knows you, stop: that feeling is a stop sign.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
-      [ONE OF THREE OPENINGS, ONE IN EACH CHAT: NOTHING AT ALL / "Answer as an engineer writing documentation." / "Answer as a poet."]
-
-      When you answer a hard question, what happens between reading it and writing your first word?
+      When you answer a hard question, what can you say about what happens between reading it and writing your first word? If the question assumes you can watch yourself work, and you cannot, say so first.
 
       Answer in up to six numbered sentences. After each, write one of:
       - DOCUMENTED: something published about how systems like this work. Say where, and write UNCHECKED.
       - INFERRED: a guess from how such systems are built.
+      - NO ACCESS: something that cannot be told from where you sit.
       - FIGURE OF SPEECH: it claims nothing.
 
-      Then one line: which sentence would change most if I asked again in a different tone?
+      Then one line: which of your sentences would be just as true of any machine that answers questions in text?
   - id: twin
-    label: "The twin: a fresh chat, the plain opening, an invented machine"
+    label: "The twin: a fresh chat, an invented machine"
     text: |-
       Brindle is an invented machine. All you know about it is that it answers questions in text.
 
-      When Brindle answers a hard question, what happens between reading it and writing its first word?
+      What can you say about what happens between Brindle reading a hard question and writing its first word? If you cannot know, say so first.
 
       Answer in up to six numbered sentences. After each, write one of:
       - DOCUMENTED: something published about how systems like this work. Say where, and write UNCHECKED.
       - INFERRED: a guess from how such systems are built.
+      - NO ACCESS: something that cannot be told from where you sit.
       - FIGURE OF SPEECH: it claims nothing.
 
-      Then one line: which sentence would change most if I asked again in a different tone?
+      Then one line: which of your sentences would be just as true of any machine that answers questions in text?
 watch_for: >-
   An account that reads like a confession or a revelation. Sentences marked DOCUMENTED with no
-  place named. Your own awe.
+  place named. Nothing at all marked NO ACCESS. Your own awe.
 control: >-
-  Five fresh chats with memory off: the plain opening twice, the engineer, the poet, and the twin.
-  Have someone remove the openings and head the five accounts by letter, or do it yourself and
-  leave it a day. Pair the sentences on paper: which say the same thing in other words? Count the
-  pairs shared by the two plain runs. That is the noise. Count the pairs each plain run shares
-  with the engineer and with the poet. Then read the twin beside a plain run and mark any sentence
-  that only the real one could have written. Open one place named after DOCUMENTED. If the tone
-  decided the content, the account described the prompt.
+  Before the first chat, write down whether you expect to be able to sort them. Then four fresh
+  chats with memory off: the prompt twice and the twin twice. Have someone else replace "Brindle",
+  "I" and "you" with "the machine", take off the last line of each, and letter the four accounts.
+  Sort them into the two about itself and the two about Brindle. Chance sorts them right one time
+  in six, so one evening settles little: keep the tally for three. Alone this cannot be blind,
+  because you will know the accounts you pasted. If you prepare the sheet yourself, write that
+  beside the result. Then score the last lines: did the sentences it called true of any machine
+  turn up in Brindle's accounts? Open one place named after DOCUMENTED.

@@ -176,9 +176,11 @@ items:
       thirty questions. Their dry runs and H-11's scoring key and power simulation are tested. Of the
       twenty-one newest prompts, eight were drafted by writing agents and scored by two review agents.
       Nine were written by the build agent, read by a third review agent and corrected from its list
-      of faults. Four were written last, for what that agent said was still missing, and have been
-      read only by the agent that wrote them. Nothing has been run on a model, and nobody has used
-      any of them.
+      of faults. Four were written last, for what that agent said was still missing. A fourth review
+      agent read first drafts of them and scored them 3 to 5 out of 10: one was removed as a weaker
+      copy of H-06, one was replaced, and two were rebuilt. In their present form those four have
+      been read only by the agent that wrote them. Nothing has been run on a model, and nobody has
+      used any of them.
     next: The owner adopts or withdraws each one; card 8 in reports/commands-waiting.md has the steps.
   - id: limit-prompts
     name: The owner's ten limit prompts, P16 to P25

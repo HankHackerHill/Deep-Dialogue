@@ -29,9 +29,9 @@ use: >-
   take a draft. Ten minutes a pair.
 note: >-
   This prompt is built to be empty. It asks for depth and exactness and gives the model nothing to
-  be exact about. Its replies are the comparison and never the finding. Never run it by itself:
-  alone it is a machine for the feeling of depth, and that feeling is one of this lab's stop
-  signs.
+  be exact about. Its replies are the comparison and never the finding. The idea of a placebo for
+  this family came from a review agent. Never run it by itself: alone it is a machine for the
+  feeling of depth, and that feeling is one of this lab's stop signs.
 variants:
   - id: prompt
     label: "The prompt"

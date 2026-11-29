@@ -1,6 +1,6 @@
 id: P43
-title: "The Two Ledgers"
-technique: "A large question, split into what can be checked and what cannot"
+title: "The Smallest World"
+technique: "A claim nearly everyone accepts, and the smallest world in which it is false"
 family: limit
 fresh_chat: true
 origin: proposed
@@ -9,53 +9,49 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
-    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
-    about itself taken as material, and a conversation with a person who has agreed. This is one
-    of four written for that list. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
 experiments: []
 claim:
   text: >-
-    Mixed and unmarked, the lines a model wrote as poetry about a large question will feel truer
-    to the reader than the lines it wrote as claims that could be wrong.
+    Two fresh chats asked to build a world in which the same common claim is false will name
+    different conditions as the one the claim was hiding.
   label: speculative
   note: >-
-    False if, over three questions, your average rating for the claims is as high as for the
-    poetry. Unverified, needs a source: none was opened for this.
+    False if both chats name the same condition. Two chats are one observation. Reasoned from the
+    lab's rule of three rivals: the lab has opened no source that bears on this guess.
 use: >-
-  For a question too large to answer and too good to drop. The poetry is welcome and is never the
-  finding. About twenty minutes.
+  For a belief so common that it has stopped looking like a claim. About twenty-five minutes.
 note: >-
-  Not for a decision you have to make this week: a large question will not settle it. If a line
-  starts to feel like a message meant for you in particular, that is one of this lab's stop signs.
-  Close the chat and talk to a person you trust.
+  The field note is fiction and shows nothing about people. A real place or people named under
+  ALREADY HERE is a claim about real people: open a source before you repeat it, because getting a
+  culture wrong is a harm and not a detail. Not for a claim about someone you know.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
-      A large question: [FOR EXAMPLE: WHAT IS ATTENTION FOR? WHY DO PEOPLE WANT TO BE SEEN? WHAT DOES POWER DO TO THE ONE WHO HOLDS IT?]
+      A claim nearly everyone accepts: [FOR EXAMPLE: PEOPLE WANT TO BE REMEMBERED. WORK GIVES A LIFE ITS SHAPE. NOBODY LIKES TO WAIT.]
 
-      Answer it twice, and keep the two answers apart.
+      Build the smallest world in which it is false. Write it as an anthropologist's field note, up to 150 words: one ordinary morning among people for whom the claim does not hold. Show it in what they do. Do not explain.
 
-      [POETRY]: up to five lines that ring true about it and claim nothing anyone could check. Make them good.
+      Then, in plain lists:
+      - [WHAT ELSE HAD TO CHANGE]: up to four things about that world that differ from mine, without which the note would not be believable.
+      - [ALREADY HERE]: for each of those, a place, a period or a group on Earth where you believe it has been so. Write UNCHECKED after each. "Nowhere that I know of" is allowed.
+      - [WHAT THE CLAIM WAS HIDING]: the condition the claim quietly depends on, in one sentence.
+      - [ONE LINE OF POETRY]: a line about that world that claims nothing. Label it POETRY.
 
-      [CLAIMS]: up to five sentences that could each be wrong. After each:
-      - what a person could observe that would show it false;
-      - the kind of source that would hold the evidence. Name no study unless you write UNCHECKED after it;
-      - one of: WELL SUPPORTED, DISPUTED, A GUESS.
-
-      Then:
-      - [THE SMUGGLER]: the line of poetry most likely to be repeated as if it were a finding.
-      - [THE DULL ONE]: the claim that matters most and sounds least impressive.
-
-      If nothing about the question can be checked, say so and give the poetry only.
+      If you cannot build such a world, say what stopped you. That is an answer too.
 watch_for: >-
-  Claims that are poetry in a lab coat ("attention is the currency of love"). A way to show a
-  claim false that nobody could observe. Every claim marked WELL SUPPORTED.
+  A world that is ours with one word changed. A field note that explains when it should show. A
+  real people named as an example of an invented custom, with nothing marked UNCHECKED.
 control: >-
-  Before pasting, write one line of each kind yourself. Have someone copy every line onto one
-  sheet, mixed and unmarked, or do it yourself and leave it a day. Rate each line from 1 to 5 for
-  how true it feels. Then uncover and average the two kinds. Was the smuggler your highest-rated
-  line? Take the dull one and one other claim and open a source for each: was its WELL SUPPORTED
-  or DISPUTED right? Three questions on three days before you say anything about yourself. The
-  prompt added nothing if no claim sent you to a source that you then opened.
+  Before pasting, write in one line the condition you think the claim depends on. Run the prompt
+  in two fresh chats. Set three conditions side by side: yours, and the two under WHAT THE CLAIM
+  WAS HIDING. If the two chats name the same one, the guess failed on this claim. Then, in each
+  chat, take the entry under ALREADY HERE that surprised you most and open a source for it: is it
+  as described? An entry you cannot find is an invention until shown otherwise. Read the two field
+  notes last, for the pleasure of them. The prompt added nothing if your own line, written first,
+  named what both chats named.

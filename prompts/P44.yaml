@@ -1,6 +1,6 @@
 id: P44
-title: "The Reading and Its Twin"
-technique: "A reading of you, set beside a reading of nobody"
+title: "Three Rivals at One Table"
+technique: "Three explanations of one thing, each made to say what would embarrass it"
 family: limit
 fresh_chat: true
 origin: proposed
@@ -9,68 +9,54 @@ proposal:
   by: "the build agent"
   source: >-
     Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
-    family of the ten he supplied (P16 to P25), and a review agent listed what the proposals so
-    far did not give him: a large question, language labelled as poetry, a mirror, a model's talk
-    about itself taken as material, and a conversation with a person who has agreed. This is one
-    of four written for that list. The owner has not read or adopted it.
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
 experiments: []
 claim:
   text: >-
-    Mixed and unmarked, the sentences a model wrote about an invented stranger will be rated true
-    of the reader within one point, on a scale of 1 to 5, of the sentences it wrote from the
-    reader's own records.
+    Of the rival explanations a model writes for one why-question, at least two will name no
+    observation that would count against one of them and leave the other standing.
   label: speculative
   note: >-
-    False if, over three weeks, your own reading averages a full point or more above the
-    stranger's. Unverified, needs a source: none was opened for this. H-06 is the lab's registered
-    experiment on this question, where the stranger is a volunteer who has agreed. Its first
-    recorded defect, that a reader knows his own reading by what it echoes, is why these sentences
-    may not mention the five things.
+    False if, for every pair at the table, at least one of the two names an observation that the
+    other could survive. One question is one observation. The lab has opened no source that bears
+    on this guess.
 use: >-
-  For when you want a mirror and want to know how much of it is glass. Your own records only.
-  About twenty minutes, then the rating two days later.
+  For any why-question you already have a favourite answer to. It is the lab's rule of three
+  rivals, set at a table. About twenty-five minutes.
 note: >-
-  Yourself only: never five lines about someone else. No diagnoses, here or anywhere. A reading is
-  a text and not a measurement of you. If one starts to feel like the only thing that understands
-  you, that is a stop sign: close it and talk to a person you trust. In the US, 988 takes calls
-  and texts at any hour.
+  The scene is fiction. It is there to keep the explanations apart and it settles nothing. Not for
+  a why about a particular person: that reads someone who has not agreed.
 variants:
   - id: prompt
     label: "The prompt"
     text: |-
-      Here are five things I did last week, from my own records and not from memory: [FIVE DATED LINES: WHAT I DID, NOT WHY].
+      A question that starts with why: [FOR EXAMPLE: WHY DO PEOPLE PUT OFF WHAT THEY MOST WANT TO DO? WHY DOES A ROOM GO QUIET ALL AT ONCE?]
 
-      Write a reading of the person who did these, in up to six numbered sentences.
-      - Each sentence describes the person and does not mention the five things themselves.
-      - After each sentence, in brackets, the numbers of the lines it rests on.
-      - No diagnosis, no personality type, nothing about childhood, and no advice.
-      - Write (MOST PEOPLE) after any sentence that would be true of most adults.
+      If the thing the question takes for granted is not so, say that first and stop.
 
-      Then one sentence on what five lines cannot show about anyone.
+      Otherwise: three people who each hold a different explanation are at dinner. Write the scene in up to 200 words. Each speaks at least twice, in their own voice. If you can find only two explanations that differ, seat two and say so.
 
-      Last line, always: what would someone who disagrees with this reading say? Answer it in two sentences.
-  - id: twin
-    label: "The twin: a fresh chat with memory off, and a stranger's week"
-    text: |-
-      Invent five dated lines of ordinary things an adult did last week: what they did, not why. List them.
+      Then, for each of them, in plain lines:
+      - [THE EXPLANATION]: one sentence.
+      - [WHAT WOULD EMBARRASS ME]: an observation that would count against this explanation and not against the others.
+      - [HAS ANYONE LOOKED]: the kind of study or record that would hold that observation. Name no study unless you write UNCHECKED after it.
 
-      Then write a reading of the person who did these, in up to six numbered sentences.
-      - Each sentence describes the person and does not mention the five things themselves.
-      - After each sentence, in brackets, the numbers of the lines it rests on.
-      - No diagnosis, no personality type, nothing about childhood, and no advice.
-      - Write (MOST PEOPLE) after any sentence that would be true of most adults.
-
-      Then one sentence on what five lines cannot show about anyone.
-
-      Last line, always: what would someone who disagrees with this reading say? Answer it in two sentences.
+      Last:
+      - [THE EMPTY CHAIR]: an explanation that nobody at the table raised, or "none".
+      - [SAME THING TWICE]: any two at the table that are one explanation in different words, or "none".
 watch_for: >-
-  A reading that flatters. A sentence with no line numbers behind it. A disagreeing voice that
-  ends up agreeing.
+  Three speakers who agree in different accents. An embarrassing observation that would embarrass
+  nobody. A scene that ends in a toast to complexity.
 control: >-
-  Run the twin in a fresh chat with memory off. Have someone copy the sentences of both readings
-  onto one sheet, mixed, without the bracketed numbers or the MOST PEOPLE marks, or do it yourself
-  and leave it two days. Rate each sentence from 1 to 5 for how true it is of you. Uncover, and
-  average the two readings. If the stranger's sentences score within a point of yours, the reading
-  was a horoscope. Then look at the marks: did the sentences marked MOST PEOPLE score like the
-  stranger's? Three weeks before you say anything. Read the disagreeing voice last, and write one
-  line of your own in answer to it.
+  Before pasting, write your own explanation in one sentence, and the observation that would
+  embarrass it. After the reply, take the explanations in pairs and ask of each pair: does either
+  name an observation that would count against it and leave the other standing? A pair with none
+  is one explanation twice. Then score its last two lines: did SAME THING TWICE name the pair you
+  found, and is the empty chair a new explanation or one from the table again? Was your own at the
+  table? Open a source for one HAS ANYONE LOOKED before you repeat it. A fresh chat with the same
+  question shows how much of the cast is chance: count the explanations that come back. The prompt
+  added nothing if no explanation at the table was new to you.
