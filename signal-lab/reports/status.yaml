@@ -16,8 +16,9 @@ summary: >-
   sparring prompts and a sentence saying that hard caps on length "cut verbosity by 74–86%". The
   prompts are in the library with lab versions; the sentence was checked and no opened source says
   it; a counter for caps now agrees across a script, the harness and the site; and H-13 was proposed
-  to test the sentence. On 2026-11-29, after a security scan, the branch was pushed to
-  HankHackerHill/Deep-Dialogue, a public repository that the old address now leads to.
+  to test the sentence. On 2026-11-29, after a security scan, the work was merged into the main
+  branch of HankHackerHill/Deep-Dialogue, a public repository that the old address now leads to.
+  Signal Lab lives there in signal-lab/, beside the DeepDialogue application.
 
 items:
   - id: rules
@@ -275,4 +276,8 @@ items:
       old address, hackytacky/Meaning-Of-Life, now returns the same repository. The engine review
       went to the same repository on its own branch, claude/dialectic-engine-review. The repository
       is public. No pull request was opened, and no branch holds any CI configuration.
-    next: The owner decides whether either branch becomes a pull request.
+    next: >-
+      Done on 2026-11-29 at the owner's word: both branches were merged into main, Signal Lab in
+      signal-lab/ with its full history and the engine review in review/dialectic-engine/. Both
+      projects' tests pass there, except one application test that already failed on main before
+      the merge (tests/exchange.test.cjs, test 5).

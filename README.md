@@ -97,3 +97,8 @@ node --test tests/*.test.cjs
 ```
 
 Backend tests use synthetic data and a mock inference endpoint. The casebook suite checks references, experiment controls, research record handling, and vault compatibility. Session counters and confidence ratings describe user activity and judgments. They have no validated psychological interpretation.
+
+## Also in this repository
+
+- **`signal-lab/`**: Signal Lab, a daily practice for understanding minds (your own, other people's and AI's) by questioning, observing and testing. It is a separate project with its own site, tools, tests and rules: start with `signal-lab/README.md` and `signal-lab/CLAUDE.md`, and run its commands from that folder.
+- **`review/dialectic-engine/`**: a review of a dialectic engine module supplied for this application, the module as received, a corrected copy with 60 tests and a mutation test, and the reviewers' scripts. Nothing in it is wired into `app/`. Start with `review/dialectic-engine/REVIEW.md`.
