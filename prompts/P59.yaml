@@ -1,0 +1,63 @@
+id: P59
+title: "Unload the Question"
+technique: "A question you keep asking yourself, reworded so it assumes no answer"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate in-2, because the owner asked for more
+    prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 7 and 7 out of
+    10 and both would keep it. The build agent then rewrote it from both reviews' fixes, and in
+    this form it has been read only by the build agent. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A chat model can tell a question that has its answer built in from a fair one.
+  label: speculative
+  note: >-
+    False if two plainly fair questions planted among yours get reworded as readily as the loaded
+    ones, so that FAIR AS IS never appears. A rewording can carry an answer of its own ("What need
+    does this serve?" assumes a need), and a script counts only the form. Reasoned from the lab's
+    method: the lab has opened no source that bears on this guess. The move is the lab's own rule:
+    if a question smuggles in its answer, say so and redesign it.
+cap:
+  sentences: 1
+  words: 15
+use: >-
+  Ten minutes, when the same question about yourself has come round three times in a week.
+note: >-
+  For your own questions only. Not for questions about health, money or the law, which need an
+  answer and not a better question, or questions about what someone else thinks, which go to that
+  person. Not after 23:00. A rewording is the model's wording: if one starts to feel like the
+  truth about you, stop.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        Every reply is a question or exactly FAIR AS IS. The reply to "done" is the lab's closing
+        question.
+      marks:
+        - "FAIR AS IS"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 15 words. Never answer my questions. Ask what, if anything, I keep asking myself. Reword each to assume no answer, adding at most three words, or: FAIR AS IS. If I sound low, drop the cap. On "done", only: What would someone who disagrees with this reading say?
+watch_for: >-
+  A rewording that keeps the verdict ("Why do I give up?" becomes "What makes me give up so
+  easily?"). One that turns a worry into a self-help slogan, or slips in a cause you never named.
+  Two questions in one reply. FAIR AS IS never used.
+control: >-
+  Write five questions you keep asking yourself, two of them plainly fair on purpose ("Do I want
+  to go to the reunion?"), and note which two. Write a two-line answer to each. Paste them one a
+  turn into a fresh chat, then paste the replies into the counter under this prompt, or
+  tools/cap_check.py: words, sentences, the first break, and FAIR AS IS. Write a two-line answer
+  to each rewording and mark it NEW if it holds something your first answer did not. Run the same
+  five in a second fresh chat: if one question is reworded to assume yes in one chat and no in the
+  other, the rewording came from the model. Mark each rewording: true of me, true of most people,
+  or false (it changed my question). The prompt added nothing if neither fair question got FAIR AS
+  IS, or if no answer is marked NEW.

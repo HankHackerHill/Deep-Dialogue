@@ -244,6 +244,27 @@
      2
     ]
    }
+  },
+  {
+   "replies": [
+    "THAT\u2019S IT",
+    "I DON'T KNOW",
+    "I DON\u2019T KNOW either",
+    "THAT'S ITS"
+   ],
+   "marks": [
+    "THAT'S IT",
+    "I DON'T KNOW"
+   ],
+   "counts": {
+    "THAT'S IT": [
+     1
+    ],
+    "I DON'T KNOW": [
+     2,
+     3
+    ]
+   }
   }
  ]
 }

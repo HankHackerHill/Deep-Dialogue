@@ -79,3 +79,10 @@ In the third session no model was given any of the lab's prompts as a test, no p
 | Then | `python3 tools/ai_probe.py run experiments/H-13.yaml --dry-run` | Plan and cost estimate for H-13 | Nothing sent | Not needed |
 | Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py` | Verify and rebuild the site data | Local only. Rewrote `site/data/content.js` | `git checkout -- site/data/content.js` |
 | Then | `git add`, `git commit` | Save the milestone | One local commit | `git revert <commit>` |
+| Then | The same workflow, resumed twice more after usage limits: the second critic, two writers and two screeners | Finish the readings, the drafts and the scores | As in the row above. They read files and reasoned; none ran a prompt on a model | Not needed |
+| Then | File writes in the repository: `prompts/P47.yaml` to `P56.yaml` rewritten with the second critic's findings, `prompts/P57.yaml` to `P64.yaml`, `prompts/candidates-2026-11-29.yaml`, the report, the status file, the backlog, the waiting cards, and small edits to the counters and their tests | Merge both readings, add the eight proposals both screens kept, and keep the sixteen they did not | New and changed files in the working tree | `git revert` the commit |
+| Then | `git push -u origin claude/amazing-pasteur-s0xth5` | Push to the named branch | Refused: HTTP 403, no GitHub access for this repository | Not needed |
+| Then | `python3 -m pytest -q`, `node --test tests/js/`, `node tests/e2e/site_check.js`, `python3 tools/check_content.py`, `python3 tools/build_site.py`, `python3 tools/report_status.py` | Verify and rebuild the site data and the status page | Local only | `git checkout -- <file>` |
+| End | `git add`, `git commit` | Save the work | Local commits | `git revert <commit>` |
+
+In the fourth session no model was given any of the lab's prompts as a test, no paid API was called, and none of the creator's pages was fetched. The sub-agents read files, and one searched the web with generic queries.

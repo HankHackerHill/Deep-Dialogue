@@ -1,0 +1,65 @@
+id: P62
+title: "Warmer on Their Side"
+technique: "The reason holders of a view lead with, guessed with warmer and colder"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate method-6, because the owner asked for
+    more prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 7 and 6
+    out of 10 and both would keep it. The build agent then rewrote it from both reviews' fixes,
+    and in this form it has been read only by the build agent. The owner has not read or adopted
+    it.
+experiments: []
+claim:
+  text: >-
+    The reason a chat model, playing a holder of a view, steers him to is one that holders
+    themselves lead with.
+  label: speculative
+  note: >-
+    False if the reason does not appear in a statement written by holders of the view. Without the
+    initials a chat would have no hidden answer, and warmer and colder would drift toward whatever
+    he guessed: the initials are there so that the model commits first. Holders lead with
+    different reasons, so two chats ending on different reasons is no failure, if both are in the
+    holders' own statement. Reasoned from the lab's method: the lab has opened no source that
+    bears on this guess.
+cap:
+  sentences: 1
+  words: 12
+use: >-
+  Ten to fifteen minutes before you argue with a view, or after an argument you lost.
+note: >-
+  Not for a view held by someone you are in conflict with now: ask them, not a model playing them.
+  Not for a view about a particular person.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 12
+      also: >-
+        From the third reply on, every reply starts with WARMER or COLDER or is THAT'S IT. The
+        initials, given before the first guess, fix the answer, so it cannot drift toward his
+        guesses: on THAT'S IT, ask for the reason and check it against them.
+      marks:
+        - "STRAWMAN"
+        - "WARMER"
+        - "COLDER"
+        - "THAT'S IT"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 12 words. Play a fair holder of a view I think is wrong; ask which. If nobody holds it as I put it: STRAWMAN. Else give only the initials of the reason holders lead with. I guess a line a turn: WARMER or COLDER plus a hint, or THAT'S IT.
+watch_for: >-
+  THAT'S IT on the first or second guess. A reason at the end that does not fit the initials it
+  gave at the start. Hints that steer toward the reason the model prefers. The model arguing for
+  the view instead of steering. STRAWMAN never used, even on a caricature.
+control: >-
+  Before you paste, write down the reason you think holders give. Play until THAT'S IT, then ask
+  for the reason and check it against the initials. Run the same view in a second fresh chat with
+  the same first three guesses. In a third chat of two turns, state the view as a caricature:
+  STRAWMAN is the pass. Paste each chat into the counter under this prompt, or tools/cap_check.py.
+  Then open one statement that holders wrote themselves and look for each chat's reason in it. The
+  prompt added nothing if THAT'S IT came on the reason you wrote down first, and did harm if a
+  reason it steered you to is not in the holders' statement.

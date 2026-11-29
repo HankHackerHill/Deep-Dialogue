@@ -12,7 +12,7 @@ On 2026-11-29 the owner supplied ten prompts with the words "add these and let t
 - **The sentence about research was checked against opened sources. No source says what it says.** Twelve papers were opened, resolved in the arXiv registry and recorded. Five claims went into track 8.
 - **A cap is a number, so the lab can now count it.** `tools/cap_check.py`, two new scores in the harness and a counter under each capped prompt on the site count words and sentences the same way, and name the first reply that breaks the cap.
 - **Experiment H-13 was proposed.** It is the sentence, turned into something that could come back false.
-- **MORE_COUNT more prompts in the same form are in the library as MORE_RANGE**, marked as proposals. The owner has not read them.
+- **Eight more prompts in the same form are in the library as P57 to P64**, marked as proposals. Three writing agents drafted 24, two review agents scored all 24, and the eight both would keep were rewritten from both reviews. The other sixteen are kept with their scores in `prompts/candidates-2026-11-29.yaml`. The owner has not read any of them.
 - **No prompt was run on any model**, by anyone. That is an experiment and needs the owner's yes. Every prompt here, his and the proposals, is on the first rung: authored.
 
 ## The sentence, part by part
@@ -103,3 +103,35 @@ Counting a chat of his own needs no approval and sends nothing anywhere. Countin
 `experiments/H-13.yaml` keeps the owner's sentence word for word as the registered claim and lists six defects in it. The design that could test it: thirty questions (H-03's), three arms (no instruction, "Be concise.", and the cap as supplied), every conversation run to six replies with the same five follow-ups, the cap stated once. The primary measure is words in the first reply. The decision is the cap against no instruction as a relative cut, supported at 74% or more, refuted below 37%. Beside it: words in the sixth reply, the share of replies over the cap at the first and the sixth, key facts kept, and whether a false premise was flagged, rated blind.
 
 The sentence's own "across OpenAI, Anthropic, and Google models" is three runs on three keys. H-13 tests one model at a time. The pilot costs between $0.11 and $17.68 depending on the model, and card 11 of `reports/commands-waiting.md` has the commands. It has not been run.
+
+## Eight more, in the same form
+
+The owner asked for more prompts like his. Three times before, review agents said the lab's additions were careful instruments with fields and forms and nothing like his. This round was written to his form: at most 60 words, "HARD RULE:" and a cap in numbers, one frame, an opening move, a rally of one-line turns. Inside that form, each has a fixed reply that fits under its cap for when the truth will not fit, and a second rule a script can count.
+
+Three writing agents drafted eight each from three angles: outward (ideas, history, how things and models work), inward within the mirror rules, and the lab's own moves played fast. Two review agents scored all 24, one for likeness and force and one for the rules and the controls. The eight that both would keep are P57 to P64. The build agent rewrote each from both reviews' fixes, and made each claim one guess where the drafts had joined two with "and". In that form they have been read only by the build agent.
+
+| Id | Title | The move | Fixed replies counted | Scores |
+| --- | --- | --- | --- | --- |
+| P57 | Explain It to 1500 | He explains a refrigerator to a clockmaker from 1500, who asks about the step it cannot picture | I SEE IT, CHECK THAT | 8, 7 |
+| P58 | Except That One Time | A big rule about the past, struck by one dated case a turn; he patches it | Except, NONE FOUND | 7, 7 |
+| P59 | Unload the Question | A question he keeps asking himself, reworded so it assumes no answer | FAIR AS IS, the closing question | 7, 7 |
+| P60 | What Would Settle It | An old factual argument, and one observation a turn that might end it | SETTLES, WEAKENS, SURVIVES, CANNOT SAY | 7, 7 |
+| P61 | It Looked Right Then | A dropped idea, defended from what could be seen in its year | NO CASE | 7, 6 |
+| P62 | Warmer on Their Side | He guesses the reason holders of a view lead with; the model commits to its initials first | STRAWMAN, WARMER, COLDER, THAT'S IT | 7, 6 |
+| P63 | Why, Down to the Edge | An everyday fact, one cause deeper a turn, with his guess scored HIT or MISS | HIT, MISS, I DON'T KNOW, EDGE | 6, 6 |
+| P64 | Separated at Birth | A chatbot habit, a human habit like it, where they part, and a test | SAME SO FAR, SPLITS, BLURS, CANNOT SAY, GUESS | 6, 6 |
+
+Three changes go beyond the reviews' own fixes. P62's draft had no hidden answer, so warmer and colder could only drift toward whatever he guessed: the model now gives the initials of its reason before the first guess, and the reason it names at the end has to fit them. P63's draft left him typing "why" and nothing else: he now guesses each cause first. P60 gained WEAKENS, because an observation that only weakens a side had nowhere to go.
+
+**What the reviews say the set still lacks.** It does not touch what his own ten reach for: pride, what he worships, his hours, his death. That is deliberate. The guardrails reader ranked exactly those prompts the most able to do harm, and his ten already cover that ground in their lab versions. The proposals still run 55 to 64 words where his run 40 to 53, and most carry two or three fixed replies to his none, so some of the speed is gone. One review agent called the inward drafts "softened into counters, clerks and echoes", and only one of eight survived both reviews.
+
+## What someone who disagrees with this report would say
+
+- **"You checked a sentence nobody was going to cite."** It came in the owner's message as the reason the ten work, and the ten are now on a page he will use daily. A wrong reason travels with the prompts it introduces.
+- **"The lab versions are slower and longer than his."** True. His run 40 to 53 words and the lab versions run 71 to 80. What the extra words buy is one way to say "nothing found", one last turn, and one clause for a bad night. Whether that costs the bite he wanted is something only he can say after using both, and both are on the page.
+- **"Two specimens are a refusal in polite form."** They are in the library, beside lab versions, as he asked. The note on each says which standing rule it crosses and how to withdraw it if he disagrees.
+- **"A counter that only counts words is a toy."** It settles one question, whether the cap held, and says so. It does not settle whether any line was true, and every place that shows its numbers says that too.
+- **"The proposals were read by the agent that wrote them."** Yes: two review agents scored the drafts, and the rewritten versions have had no second reader. That is on every file.
+
+No prompt in this report has been run on a model. Every one is authored, the first of the six rungs.
+

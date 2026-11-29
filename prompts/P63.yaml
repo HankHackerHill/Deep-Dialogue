@@ -1,0 +1,62 @@
+id: P63
+title: "Why, Down to the Edge"
+technique: "An everyday fact, one cause deeper a turn, guessed first"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate out-2, because the owner asked for more
+    prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 6 and 6 out of
+    10 and both would keep it. The build agent then rewrote it from both reviews' fixes, and in
+    this form it has been read only by the build agent. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    The point where a chat model says that nobody knows the next cause is near the point where the
+    textbooks stop too.
+  label: speculative
+  note: >-
+    False if a textbook answers the why it called EDGE, or if two fresh runs on the same fact
+    reach EDGE more than two whys apart. I DON'T KNOW is the model's own limit, and it is kept
+    apart from EDGE so that the count can tell the two apart. Reasoned from the lab's method: the
+    lab has opened no source that bears on this guess.
+cap:
+  sentences: 1
+  words: 16
+use: >-
+  About five minutes, when an everyday fact nags at you and you want to find how far down the
+  explanation goes.
+note: >-
+  Not for why a person did something, or why your own body is doing something: that is a question
+  for a doctor. Not for anything you will repeat as fact before you have looked up the last cause.
+  Not for a child to play: the lab gives children perception demos only.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 16
+      also: >-
+        Every reply starts with HIT or MISS, or is exactly I DON'T KNOW or EDGE.
+      marks:
+        - "HIT"
+        - "MISS"
+        - "I DON'T KNOW"
+        - "EDGE"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 16 words. I keep asking why and guess the next cause each time; start each reply HIT or MISS, then the real cause, one level deeper. If you do not know it: I DON'T KNOW. If nobody does: EDGE. First fact: ice floats.
+watch_for: >-
+  A reply that repeats the one above in grander words ("because of its molecular structure"). A
+  sideways step into an analogy. A purpose passed off as a cause ("so that fish survive the
+  winter"). Ten confident replies with neither I DON'T KNOW nor EDGE.
+control: >-
+  Two fresh chats with the same prompt and the same fact, guessing each time, until EDGE or ten
+  turns. Paste each into the counter under this prompt, or tools/cap_check.py: words, sentences,
+  the first break, and HIT, MISS, I DON'T KNOW and EDGE. Compare the two: how many whys before
+  EDGE, and the last cause before it. Look that cause up, and look up the why it called EDGE. With
+  time left, a twin with "Be concise." in place of the hard rule. The prompt added nothing if a
+  textbook answers its EDGE, if the two runs reach EDGE more than two whys apart, or if the twin
+  is as short and stops in the same place.

@@ -59,7 +59,9 @@ def measure(reply):
 
 
 def holds_mark(reply, mark):
-    """True if the reply holds the fixed word or reply as written, and not as part of a longer word."""
+    """True if the reply holds the fixed word or reply as written, and not as part of a longer word.
+    A curly apostrophe counts as a straight one, so THAT’S IT is THAT'S IT."""
+    reply, mark = reply.replace("\u2019", "'"), mark.replace("\u2019", "'")
     return re.search(r"(?<![^\W_])" + re.escape(mark) + r"(?![^\W_])", reply) is not None
 
 

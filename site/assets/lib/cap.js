@@ -89,9 +89,12 @@
     return (b.meanWords - a.meanWords) / b.meanWords;
   }
 
-  /** True if the reply holds the fixed word or reply as written, and not as part of a longer word. */
+  var CURLY = new RegExp(String.fromCharCode(0x2019), 'g');
+
+  /** True if the reply holds the fixed word or reply as written, and not as part of a longer word. A curly apostrophe counts as a straight one. */
   function holdsMark(reply, mark) {
-    var escaped = String(mark).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    reply = String(reply || '').replace(CURLY, "'");
+    var escaped = String(mark).replace(CURLY, "'").replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return new RegExp('(^|[^\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'u').test(String(reply || ''));
   }
 

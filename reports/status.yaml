@@ -178,7 +178,7 @@ items:
       reviewer has checked this review.
     next: The owner reads sections 4 to 6 and overrules what he disagrees with.
   - id: proposals
-    name: Proposals H-11, H-12, P14, P15 and P26 to P46
+    name: Proposals H-11 to H-13, P14, P15 and P26 to P46, P57 to P64
     milestone: after the handoff
     rung: authored
     evidence: >-
@@ -193,8 +193,12 @@ items:
       agent read first drafts of them and scored them 3 to 5 out of 10: one was removed as a weaker
       copy of H-06, one was replaced, and two were rebuilt. In their present form those four have
       been read only by the agent that wrote them. Nothing has been run on a model, and nobody has
-      used any of them.
-    next: The owner adopts or withdraws each one; card 8 in reports/commands-waiting.md has the steps.
+      used any of them. On 2026-11-29 H-13 was added, the owner's sentence about caps as a three-arm
+      experiment with six-turn conversations, and P57 to P64, eight sparring prompts in his form.
+      Three writing agents drafted 24 of those, two review agents scored all 24, and the eight both
+      would keep were rewritten by the build agent from both reviews. In that form they have been
+      read only by the build agent. The sixteen not chosen are in prompts/candidates-2026-11-29.yaml.
+    next: The owner adopts or withdraws each one; cards 8 and 11 in reports/commands-waiting.md have the steps.
   - id: limit-prompts
     name: The owner's ten limit prompts, P16 to P25
     milestone: after the handoff
