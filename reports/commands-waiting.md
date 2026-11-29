@@ -4,7 +4,9 @@ Failure this file prevents: an action that needs the owner's yes being taken wit
 
 Each card gives the exact command, its purpose, its effects, the expected output, the signs of failure and the rollback. None of these has been run.
 
-## 1. Push the branch to GitHub
+## 1. Push the branch to GitHub (done 2026-11-29)
+
+**Done.** On 2026-11-29, once access was granted, both branches below were pushed to `HankHackerHill/Deep-Dialogue`, and `git ls-remote` shows the same head commits there as here. The old address, `hackytacky/Meaning-Of-Life`, now returns the same repository. No pull request was opened. What follows is kept as the record.
 
 The push was refused on 2026-11-22: GitHub returned HTTP 403 because the Claude GitHub App has no write access to `hackytacky/Meaning-Of-Life`. Reading works. Writing does not.
 

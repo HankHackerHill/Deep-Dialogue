@@ -16,7 +16,8 @@ summary: >-
   sparring prompts and a sentence saying that hard caps on length "cut verbosity by 74–86%". The
   prompts are in the library with lab versions; the sentence was checked and no opened source says
   it; a counter for caps now agrees across a script, the harness and the site; and H-13 was proposed
-  to test the sentence. The branch could not be pushed: GitHub refused write access (HTTP 403).
+  to test the sentence. On 2026-11-29, after a security scan, the branch was pushed to
+  HankHackerHill/Deep-Dialogue, a public repository that the old address now leads to.
 
 items:
   - id: rules
@@ -267,8 +268,11 @@ items:
   - id: push
     name: The branch on GitHub
     milestone: habits
-    rung: authored
+    rung: installed
     evidence: >-
-      All commits are on the local branch claude/amazing-pasteur-s0xth5. Every push was refused with
-      HTTP 403, most recently on 2026-11-28: the Claude GitHub App has no access to the repository.
-    next: The owner grants access, then card 1 in reports/commands-waiting.md pushes the branch.
+      On 2026-11-29, after the owner granted access, claude/amazing-pasteur-s0xth5 was pushed to
+      HankHackerHill/Deep-Dialogue, and git ls-remote shows the same head commit there as here. The
+      old address, hackytacky/Meaning-Of-Life, now returns the same repository. The engine review
+      went to the same repository on its own branch, claude/dialectic-engine-review. The repository
+      is public. No pull request was opened, and no branch holds any CI configuration.
+    next: The owner decides whether either branch becomes a pull request.
