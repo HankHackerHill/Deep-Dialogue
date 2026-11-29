@@ -134,7 +134,10 @@ class HTTPTests(unittest.TestCase):
     def test_static_and_status(self):
         status, headers, _ = self.call("GET", "/")
         self.assertEqual(status, 200)
-        self.assertEqual(dict(headers)["Referrer-Policy"], "no-referrer")
+        headers = dict(headers)
+        self.assertEqual(headers["Referrer-Policy"], "no-referrer")
+        self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
+        self.assertEqual(headers["X-Frame-Options"], "DENY")
         status, _, response = self.call("GET", "/api/status", headers=self.authorized())
         self.assertEqual(status, 200)
         self.assertFalse(json.loads(response)["available"])

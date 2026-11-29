@@ -8,6 +8,11 @@ const {webcrypto, createHash} = require('node:crypto');
 const vm = require('node:vm');
 const masters = require('../app/masters.js');
 const file = name => resolve(__dirname, '..', name);
+const browserWindow = (properties, framed=false) => {
+  const browser={...properties};
+  browser.self=browser;browser.top=framed?{}:browser;
+  return browser;
+};
 
 test('stdio client gets all published master prompts verbatim and recovers from invalid input', () => {
   const request = (id, method, params={}) => JSON.stringify({jsonrpc:'2.0', id, method, params});
@@ -94,7 +99,7 @@ test('tab authorization validates state and PKCE; model receives a turn only aft
   const DDL={exchange:X,masters,escape:String,data:{mask:String}};
   class Channel{constructor(name){this.name=name;channels.push(this);}close(){this.closed=true;}}
   const env={
-    window:{DDL,isSecureContext:true},document:{getElementById:()=>root},location,
+    window:browserWindow({DDL,isSecureContext:true}),document:{getElementById:()=>root},location,
     crypto:webcrypto,btoa,URL,URLSearchParams,TextEncoder,BroadcastChannel:Channel,
     AbortSignal,AbortController,setTimeout:()=>1,clearTimeout:()=>{},
     fetch:async(url,options)=>{
@@ -132,6 +137,38 @@ test('tab authorization validates state and PKCE; model receives a turn only aft
   assert.match(root.innerHTML,/Which voice would you preserve/);
   nodes.get('[data-act=disconnect]').click();
   assert.match(root.innerHTML,/Disconnected in this tab/);
+});
+
+test('framed rooms cannot collect credentials or dispatch model requests',async()=>{
+  const calls=[], notices=[], nodes=new Map(), location=new URL('https://example.org/lab/#connections');
+  const root={
+    innerHTML:'',
+    querySelector(name){
+      if(!nodes.has(name))nodes.set(name,{value:'',addEventListener(type,fn){this[type]=fn;}});
+      return nodes.get(name);
+    },
+    querySelectorAll(){return [];}
+  };
+  const X={get:masters.find,configured:masters.render,route:p=>'#exchange/'+p.id,settings:()=>'',bindSettings(){},btn:()=>'',intro:()=>'',link:()=>''};
+  const DDL={exchange:X,masters,escape:String,data:{mask:String},notify:message=>notices.push(message)};
+  const env={
+    window:browserWindow({DDL,isSecureContext:true},true),document:{getElementById:()=>root},location,
+    AbortController,setTimeout:()=>1,clearTimeout(){},fetch:async(...args)=>{calls.push(args);return {ok:true};}
+  };
+  vm.runInNewContext(readFileSync(file('app/rooms.js'),'utf8'),env);
+  DDL.rooms.connections(root);
+  assert.match(root.innerHTML,/top-level tab before connecting/);
+  await nodes.get('[data-act=connect]').click({currentTarget:{}});
+  const key=nodes.get('[data-api-key]');key.value='sk-or-synthetic-for-testing';
+  nodes.get('[data-act=use-key]').click();
+  assert.equal(key.value,'');assert.equal(calls.length,0);assert.match(notices[0],/top-level tab/);
+  location.hash='room/last-translator';
+  DDL.rooms.room(root,'last-translator');
+  const field=nodes.get('textarea[name=message]');field.value='Disclose this text.';field.oninput();
+  nodes.get('[data-message-form]').onsubmit({preventDefault(){}});
+  await new Promise(setImmediate);
+  assert.equal(calls.length,0);assert.match(root.innerHTML,/top-level tab before connecting/);
+  assert.match(root.innerHTML,/<button class="solid" disabled>Send to AI<\/button>/);
 });
 
 test('a prompt feed matches only source metadata and keeps the source in the next contribution',async()=>{
@@ -213,7 +250,7 @@ test('a live room changes editions without sending, then forwards the chosen tex
       return {ok:true,json:async()=>({reply:'Which signal would change your forecast?',model:'test-model'})};
     };
   const DDL={masters,escape:String,data:{mask:String},notify(){},localFetch:(url,options={})=>request(url,{...options,headers:{...options.headers,Authorization:'Bearer test-browser-capability'}})};
-  const env={window:{DDL,isSecureContext:true},document:{getElementById:()=>root},location,
+  const env={window:browserWindow({DDL,isSecureContext:true}),document:{getElementById:()=>root},location,
     AbortController,AbortSignal,setTimeout:()=>1,clearTimeout(){},fetch:request};
   for(const script of ['exchange','rooms'])vm.runInNewContext(readFileSync(file('app/'+script+'.js'),'utf8'),env);
   DDL.rooms.room(root,'hindsight-2100-short');
@@ -242,7 +279,7 @@ test('OpenRouter manual key is used only on an explicit model send',async()=>{
   };
   const root={querySelector:element,querySelectorAll:()=>[]};
   const DDL={masters,escape:String,data:{mask:String},notify(){}};
-  const env={window:{DDL,isSecureContext:true},document:{getElementById:()=>root},location,AbortController,
+  const env={window:browserWindow({DDL,isSecureContext:true}),document:{getElementById:()=>root},location,AbortController,
     setTimeout:()=>1,clearTimeout(){},fetch:async(url,options)=>{requests.push([url,options]);return {ok:false,status:401};}};
   for(const script of ['exchange','rooms'])vm.runInNewContext(readFileSync(file('app/'+script+'.js'),'utf8'),env);
   DDL.rooms.room(root,'hindsight-2100-short');
