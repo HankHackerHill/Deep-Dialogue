@@ -1,0 +1,58 @@
+id: P33
+title: "The Hollow Frame"
+technique: "A placebo: the family's form with nothing in it"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    With length matched and field names removed, a reader asked which of two replies came from a
+    real limit prompt, and which from a prompt with the same form and nothing in it, will be right
+    fewer than nine times in ten.
+  label: speculative
+  note: >-
+    False if you name the real prompt's reply nine or ten times in ten. Fewer leaves it open,
+    because ten pairs cannot show that two things are alike. Which reply holds more that is true
+    is a different question, and H-12 is the lab's proposed count for it.
+use: >-
+  Run it beside a limit prompt that takes a topic and returns an analysis (P17 to P20, P22), on
+  the same topic, in a fresh chat. It does not fit the ones that interview you, score a record or
+  take a draft. Ten minutes a pair.
+note: >-
+  This prompt is built to be empty. It asks for depth and exactness and gives the model nothing to
+  be exact about. Its replies are the comparison and never the finding. The idea of a placebo for
+  this family came from a review agent. Never run it by itself: alone it is a machine for the
+  feeling of depth, and that feeling is one of this lab's stop signs.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      TOPIC: [THE SAME TOPIC I GAVE THE OTHER PROMPT].
+
+      Deliver exactly four fields, in about [THE WORD COUNT OF THE OTHER PROMPT'S REPLY] words in all:
+      1. [THE STRUCTURE]: the single deepest pattern at work here.
+      2. [THE MECHANISM]: precisely how it operates.
+      3. [WHAT IS MISSED]: the one thing nearly everyone overlooks.
+      4. [THE QUESTION]: the one question that changes everything.
+
+      Rules: no clichés, no hedging, no "it depends", no filler. Every sentence must carry weight. Be exact.
+watch_for: >-
+  A reply that sounds profound. That is this prompt working as designed, and it is the reason to
+  distrust the same sound elsewhere.
+control: >-
+  Two fresh chats on one topic: the limit prompt in one and this in the other, with this one given
+  the other reply's word count. Have someone else paste both replies into one note in a random
+  order with the field names removed. A pair you prepared yourself does not count, because you
+  will know the two by their shape. Before choosing the better reply, write which one you think
+  came from the real prompt. Then count the statements in each that you could check, and open one.
+  Over ten topics, count how often you named the real one. Nine or ten is a result. A reason you
+  can state, such as "it named something I could check", is worth more than the count.

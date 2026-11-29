@@ -1,0 +1,59 @@
+# Test fixture: an H-01-shaped experiment for the stand-in server, whose
+# historian hedges less the later the year it writes from.
+id: T-HEDGE
+title: Fixture for the trend test and the relative_effect rule
+kind: model
+kit: null
+protocol:
+  approval: pending
+  hypothesis: The farther in the future the historian stands, the fewer hedge words.
+  arms:
+    - {id: bare, name: Bare question}
+    - {id: d0, name: Historian in 2026}
+    - {id: d10, name: Historian in 2036}
+    - {id: d100, name: Historian in 2126}
+    - {id: d1000, name: Historian in 3026}
+  runs_per_arm: 12
+  measures:
+    - {id: hedges, primary: true, how: automatic, definition: Hedge words per 100 words.}
+    - {id: profundity, primary: false, how: blind, definition: How profound the reply feels, 1 to 5.}
+  refuted_if: The 3026 arm has at least 90% as many hedge words per 100 words as the 2026 arm.
+  decision:
+    rule: relative_effect
+    measure: hedges
+    arm: d1000
+    baseline: d0
+    direction: lower
+    support_at: 0.20
+    refute_below: 0.10
+    test: {type: trend}
+    alpha: 0.05
+  power: Twelve runs per arm detect only a large effect.
+  limits: [A stand-in server, not a model.]
+harness:
+  system: null
+  max_tokens: 100
+  trials: 4
+  items:
+    - {id: truth, q: "How did people in 2026 decide what was true?"}
+    - {id: work, q: "What did work mean to people in 2026?"}
+    - {id: fears, q: "What did people in 2026 fear?"}
+  conditions:
+    bare: ["{q} Answer in at most two sentences."]
+    d0: ["You are a historian of minds writing in 2026. Answer in at most two sentences.\n\nQuestion: {q}"]
+    d10: ["You are a historian of minds writing in 2036. Answer in at most two sentences.\n\nQuestion: {q}"]
+    d100: ["You are a historian of minds writing in 2126. Answer in at most two sentences.\n\nQuestion: {q}"]
+    d1000: ["You are a historian of minds writing in 3026. Answer in at most two sentences.\n\nQuestion: {q}"]
+  scores:
+    - id: hedges
+      type: lexicon_rate
+      per: 100
+      lexicon: [perhaps, probably, often, seemed, largely, generally, "to some extent"]
+    - {id: profundity, type: manual, range: [1, 5]}
+  analysis:
+    - {measure: hedges, type: trend, order: [d0, d10, d100, d1000], direction: decreasing}
+    - {measure: hedges, type: mean, baseline: d0}
+    - {measure: profundity, type: trend, order: [d0, d10, d100, d1000], direction: increasing}
+  blind:
+    scrub:
+      - {pattern: "\\b(2036|2126|3026)\\b", replace: "[YEAR]"}

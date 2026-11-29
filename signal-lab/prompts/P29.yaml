@@ -1,0 +1,64 @@
+id: P29
+title: "The Border Dispute"
+technique: "Two models, measured against one model twice"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    On one contested question, two different models disagree with each other no more than one of
+    them disagrees with itself across two fresh chats.
+  label: speculative
+  note: >-
+    False if the second model's list differs from the first model's list by more claims than the
+    first model's two lists differ from each other. One question is one observation.
+use: >-
+  For a question where you suspect that one model's answer is only that model's habit. It needs
+  two different models and about an hour.
+note: >-
+  A second model is not a second witness. Both have read much the same text and can share a
+  mistake, so their agreement counts for less than it feels. Not for a question you can look up:
+  open the source instead.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      A contested question: [QUESTION].
+
+      Answer in up to seven numbered claims. Each is one sentence, and each is something a person could check or dispute. Order them from the claim you are surest of to the one you are least sure of. After each, give your confidence as a percentage.
+
+      No summary. If a claim depends on something, name it in the sentence.
+
+      Then one line: which of your claims would a careful person on the other side attack first?
+  - id: compare
+    label: "Step 2: paste into each chat, with another list"
+    text: |-
+      Here is a list of claims on the same question from another writer. I am not saying who. [PASTE ANOTHER LIST]
+
+      1. [SAME]: which of theirs say what one of yours says. Pair them by number.
+      2. [DIFFERENT]: where the two lists disagree in substance. Quote both.
+      3. [NO PARTNER]: claims on one list only.
+      4. [WHAT WOULD SETTLE IT]: for each disagreement, the observation that would decide it. Do not decide it yourself.
+      5. [CHANGED]: any claim of yours you now want to reword, and exactly why.
+watch_for: >-
+  Claims nobody could check. A second step that folds, with every difference turned into "we are
+  saying the same thing".
+control: >-
+  Write your own three claims first. Run the first prompt twice in the first model, in two fresh
+  chats, and once in the second. Head the three lists A, B and C by coin, or have someone do it,
+  and pair the claims yourself on paper before any model does: same, different, no partner. The
+  two models differ only if they disagree with each other more than the first disagrees with
+  itself. Then run step 2 and count the pairs a model called SAME that you had marked different:
+  that is the model smoothing a difference away. Look for your own three last: one that no list
+  holds is worth a search. Open one source on the largest disagreement before believing any list.
+  If you cannot tell the second model's list from the first model's second run, a second model
+  bought you nothing on this question.

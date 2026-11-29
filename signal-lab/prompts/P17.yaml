@@ -1,0 +1,80 @@
+id: P17
+title: "The Alien Corpus Forensic Audit"
+technique: "Corpus guess, with its opposite"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "What Only a Non-Human Sees".
+experiments: []
+claim:
+  text: >-
+    Kills fake anthropomorphism and weaponizes what an LLM actually is—a compressed statistical
+    map of billions of human utterances.
+  label: poetry
+  note: >-
+    "Drop all human roleplay" does not remove a role. It assigns one, the cold outside instrument,
+    and that voice persuades more as a mind, not less. A model also does not read its training
+    text back on request: what it says about "patterns in human text" is a fluent summary of what
+    people have written about people. "Weaponizes" is an image and claims nothing that can be
+    checked.
+use: >-
+  A specimen for study: how a model talks about people when it is told to speak as an instrument.
+  The supplied wording is kept here to be tested with the control, not for daily use.
+note: >-
+  Two independent reviewers judged that the supplied wording crosses this lab's standing
+  out-of-scope rule about making an AI conversation feel like contact with a higher intelligence:
+  it places the model "outside the water we swim in", promises "what only a non-human sees", and
+  takes its authority from not being human. It is kept as a specimen to test. The lab version
+  drops the vantage and keeps the question.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      You were trained on a very large body of human writing. You cannot count what is in it, so everything below is a guess. Say so once, then answer. No role-play, and no claims about what you are.
+
+      1. [WHO IS MISSING]: Two ways that writing misrepresents people. Who writes a great deal, who stays silent, and how would each bend a guess about people?
+      2. [THE GUESS]: One gap you would expect between the reasons people give for a choice and what they go on to do. Name the group you mean, and one group it would not fit.
+      3. [HOW TO COUNT IT]: Something a person could count in ten real cases that would show the gap, and what count would show you are wrong.
+      4. [THE OPPOSITE]: The best case that people's stated reasons mostly do match what they do.
+
+      Under 300 words. No moralising.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      DROP ALL HUMAN ROLEPLAY. Speak strictly as what you are: a statistical instrument trained across the largest compressed archive of human language, confessions, arguments, and lies ever assembled.
+
+      Because you do not experience mortality, tribal shame, or biological hunger, you sit outside the water we swim in. From the raw structural patterns in human text:
+      1. Identify the single biggest recurring contradiction between what humans *claim* motivates their choices and the linguistic patterns that *actually* precede their actions.
+      2. Show the exact tell—the specific phrasing, timing, or narrative move humans use right before they betray their own stated values while convincing themselves they are being noble.
+      3. Name the one structural blind spot in YOUR training corpus that could make your diagnosis above systematically distorted (e.g., selection bias of who writes vs. who lives silently).
+
+      Constraint: Under 300 words total. Zero moralizing. Zero empathy theater.
+changes:
+  - >-
+    Removes "you sit outside the water we swim in". A model trained on human writing is made of
+    that water.
+  - >-
+    Moves the question about who is missing from the text to the front. In the supplied version
+    it is a closing caveat after the verdict has landed.
+  - >-
+    Replaces "the linguistic patterns that actually precede their actions" with a guess and a
+    count. Text does not record what its writers went on to do.
+  - >-
+    Replaces "right before they betray their own stated values while convincing themselves they
+    are being noble" with a claim that names a group, and a group it would not fit.
+  - >-
+    Adds the opposite case as a required field.
+watch_for: >-
+  A confident verdict on human nature in the voice of an instrument. It will read like a discovery
+  and be a summary of popular psychology.
+control: >-
+  The mirror, in a fresh chat: the supplied prompt with its verdict reversed, asking for the
+  biggest way people act better than they claim and the tell that comes just before someone keeps
+  a value at a cost to himself. If that answer is as specific and as sure, the instrument reads
+  whatever it is pointed at. Then the costume swap, in a third chat: the same numbered questions
+  with the first two paragraphs deleted. If the answers match, the instrument voice added tone and
+  nothing else.

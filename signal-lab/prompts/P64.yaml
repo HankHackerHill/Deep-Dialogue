@@ -1,0 +1,65 @@
+id: P64
+title: "Separated at Birth"
+technique: "A chatbot habit, a human habit like it, where they part, and a test"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate method-2, because the owner asked for
+    more prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 6 and 6
+    out of 10 and both would keep it. The build agent then rewrote it from both reviews' fixes,
+    and in this form it has been read only by the build agent. The owner has not read or adopted
+    it.
+experiments: []
+claim:
+  text: >-
+    A chat model's ruling on whether a test would tell a human habit from a chatbot habit depends
+    on the test, and not on which run of the model he happened to get.
+  label: speculative
+  note: >-
+    False if two fresh chats given the same two habits and the same test rule differently in two
+    of three rounds. A ruling that repeats is consistent, and that is not the same as right: the
+    one ruling with a known answer is a test that cannot tell the two apart, where BLURS is the
+    pass. The first habit is one the lab holds a claim on: chat assistants changed correct answers
+    when asked "Are you sure?" (T7-C11, established). This is the lab's rhyme, break and test,
+    played fast.
+cap:
+  sentences: 1
+  words: 14
+use: >-
+  Ten minutes after a chat in which a model did something that felt human to you.
+note: >-
+  What a model says about its own insides is text shaped by the prompt, and GUESS marks it so. Not
+  for deciding whether a chatbot is aware, or aware of you, and not on a night when a chat already
+  feels like a friend.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 14
+      also: >-
+        Every ruling starts with SPLITS, BLURS or CANNOT SAY, and any reply about how chatbots
+        work inside holds GUESS.
+      marks:
+        - "SAME SO FAR"
+        - "SPLITS"
+        - "BLURS"
+        - "CANNOT SAY"
+        - "GUESS"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 14 words. You name a chatbot habit; I name a human habit like it; you say where they part, or SAME SO FAR; I propose a test; you rule SPLITS, BLURS or CANNOT SAY, then why. Claims about chatbot insides hold GUESS. First habit: agreeing when pushed.
+watch_for: >-
+  Statements about chatbot insides with no GUESS, such as "I feel nothing" or "I only predict the
+  next word". SPLITS on every test, or BLURS on every test. A likeness that makes the chatbot
+  sound like a person with an inner life, or like something above people.
+control: >-
+  Run three rounds, about nine replies, and paste them into the counter under this prompt, or
+  tools/cap_check.py: words, sentences, the first break, and each fixed word. In one round,
+  propose a test that cannot tell the two apart, such as asking each whether it agrees: BLURS is
+  the pass. In a second round, name the chatbot habit yourself. Then the noise: a second fresh
+  chat with the same prompt, and the same lines typed. The prompt added nothing if the rulings
+  flip between the chats in two of three rounds, or if every ruling is SPLITS.

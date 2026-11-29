@@ -1,0 +1,16 @@
+id: P10
+title: Four traditions, one claim
+technique: Four traditions, one claim
+fresh_chat: true
+experiments: []
+use: >-
+  Pick a topic that matters to you this week.
+variants:
+  - id: four
+    label: "Four traditions"
+    text: |-
+      Take neuroscience, Stoicism, Buddhism and depth psychology. State one claim about [TOPIC] all four would accept, in one sentence. Then give the sharpest disagreement among them, one sentence per tradition.
+control: >-
+  Swap two of the traditions for others and run it again. A shared claim that survives every swap
+  is probably the model's own habit, not a meeting of traditions. Agreement that hides the
+  disagreement is a smoothie, not a synthesis.

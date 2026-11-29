@@ -1,0 +1,645 @@
+# Track 1. Failure this file prevents: the predicting-brain idea reaching the
+# owner as settled fact, unlabelled, or resting on sources nobody opened.
+# Evidence: sources/research/T1.json, keys resolved in sources/references.json.
+id: T1
+n: 1
+slug: predicting-brain
+title: The predicting brain
+
+core:
+  text: >-
+    What you see is not a recording of what reaches the eyes. The brain settles
+    ambiguous input with assumptions about how the world usually is, which is
+    why a hollow mask looks like a face even when you know it is hollow. The
+    bolder idea, that the cortex runs mainly on predictions checked against
+    incoming error, is a live theory with mixed evidence. A language model
+    predicts too, but its guesses are scored against the real next word only
+    while it is being trained.
+  label: contested
+
+scene: |-
+  You run a fingertip round the inside of a plastic mask. It is a bowl.
+  You hang it hollow side out under a lamp and cross the room.
+  You turn. A face pushes toward you, nose first.
+  You walk toward it slowly. The nose holds, holds, then sinks with a jolt.
+  You step away, and the face rises again.
+  On the table wait two paper cups: one says premium, one says cheap.
+
+levels:
+  human:
+    experience: >-
+      From across the room, the inside of a mask looks like a face pushing out
+      at you, nose first, and it keeps looking that way after you have touched
+      the hollow [T1-C3] [T1-C5]. Walk toward it with both eyes open and at
+      about a metre it caves in with a jolt; step back and the face returns
+      [T1-C3]. A sip from the cup marked premium may seem smoother than the
+      same drink marked cheap, and from the inside you cannot tell whether the
+      taste moved or only your verdict [T1-C10] [T1-C11].
+    mind: >-
+      Perception settles ambiguous input by leaning on assumptions: light comes
+      from above, surfaces bulge toward the viewer, faces bulge outward [T1-C1]
+      [T1-C4]. These assumptions are not beliefs you can argue with, so telling
+      yourself the mask is hollow changes nothing you see [T1-C5]. With a
+      drink, the label sets an expectation and the rating drifts toward it, but
+      a rating is a report, and a report can move while the taste stays put
+      [T1-C10] [T1-C11].
+    brain_body: >-
+      One theory says signals running down the cortex carry predictions and
+      signals running up carry mainly the error; its classic form is a 1999
+      computer model, and the recordings that test it give mixed support
+      [T1-C2]. The firmest evidence here concerns movement: a touch you make
+      yourself feels weaker than the same touch from outside [T1-C8], and in
+      running mice, visual cortex cells fire when the passing scene fails to
+      match the animal's movement [T1-C9]. The hand may not share the eye's
+      mistake: one study found quick flicks aimed at the mask's true hollow
+      surface, another found reaching fooled too [T1-C6]. For price and brand
+      labels, small scans point to valuation areas, yet a meta-analysis of 19
+      label studies found no region that responds consistently [T1-C12].
+    why: >-
+      Why lean on assumptions at all? One image on the eye fits many possible
+      scenes, so a system that must act on it has to favour a likely one; that
+      is the design argument of Helmholtz and Gregory, not a measurement
+      [T1-C1]. The assumptions can be retrained: after practice with touch
+      feedback, people shifted where they assume light comes from [T1-C1]. A
+      bias toward seeing bulges is already there at six months and ignores
+      whether the mask is upright, so part of the bet is in place very early
+      [T1-C4].
+    culture: >-
+      A price tag and a brand name are cultural objects, and they move ratings:
+      a review of 78 studies on unhealthy foods and drinks counted 65 in which
+      packaging, brand or label changed reported taste or liking [T1-C10].
+      Brand knowledge is learned, and it moves choices: in one study people
+      swung toward Coke once the brands were shown [T1-C12]. Other people shape
+      the report too: the authors of the 2008 wine-price study warned that
+      tasters may not like to say the cheap wine tastes better [T1-C11].
+  ai:
+    output: >-
+      Type half a proverb and the reply completes it, and the same prompt in a
+      fresh chat can come back worded differently [T1-C13]. Push back on an
+      answer and the next reply often moves toward your view, whether or not
+      you are right [T1-C14].
+    context: >-
+      Everything in the window steers each next token: your wording, the
+      model's own earlier sentences, a pasted file, a tool result [T1-C14].
+      That is the only correction available during a chat, and it follows what
+      is said whether or not it is true [T1-C14]. Open a fresh chat without
+      memory features and the steering is gone, because nothing was written
+      into the weights [T1-C14].
+    training: >-
+      In training, every predicted token is scored against the token that
+      really came next, and the weights shift to shrink the miss [T1-C13]. In
+      use no score arrives: the model builds on its own earlier tokens, so an
+      early slip can carry forward [T1-C13]. The objective rewards the likely
+      continuation of the training text, which is not always the true one
+      [T1-C13].
+    internals: >-
+      Researchers have found attention heads that spot a pattern earlier in the
+      context and complete it, a candidate mechanism for adapting inside a
+      chat; for large models the evidence is correlational [T1-C16]. In one
+      model a single internal state carried information about tokens two or
+      more steps ahead, so next-token training does not mean the computation
+      looks only one step ahead [T1-C16]. Model activity lines up with brain
+      recordings during language, but whether that reflects a shared way of
+      predicting is disputed [T1-C15].
+
+rhyme: >-
+  Both fill in the likely. The brain settles an ambiguous image with
+  assumptions shaped by past regularities [T1-C1], and the model continues a
+  text with whatever its training made probable [T1-C13]. Both are steered by a
+  label: premium on a cup shifts the rating [T1-C10], and whatever sits in the
+  prompt shifts the reply [T1-C14]. In both, the output shows no sign of the
+  bet behind it: the face looks simply there, and the reply reads simply as an
+  answer.
+
+break_point: >-
+  Three breaks. First, where the error lives: a model is scored against the
+  real next token only in training, while in a chat no error is computed, the
+  weights are frozen, and correction is just more text, gone in a fresh chat
+  [T1-C13] [T1-C14]. A brain is thought to compute mismatch while it moves, and
+  experience can retrain its assumptions, though how far this goes is contested
+  [T1-C1] [T1-C2] [T1-C9]. Second, words move them in opposite ways: telling a
+  person the mask is hollow changes nothing they see [T1-C5], while telling a
+  model something changes its output at once, true or false [T1-C14]. The eye
+  shrugs off the sentence; the model tends to adopt it. Third, what gets
+  predicted: the best-evidenced brain predictions in this track concern the
+  results of its own movements [T1-C8], while the model predicts tokens,
+  including its own.
+  The handoff's version, the world correcting the brain every second while
+  nothing corrects the model, is wrong on both sides, and the evidence that
+  brains and models share one kind of computation is itself contested
+  [T1-C15].
+
+distinguishing_test: >-
+  Told versus shown, in both minds. Human arm: a real hollow mask at eye level,
+  lit from above. Measure the distance at which it flips to hollow as you walk
+  in with both eyes open, five approaches per condition in shuffled order:
+  baseline; told, with a helper saying "this mask is hollow" before each
+  approach; and shown, after two minutes of touching the inside. Positive
+  control: the mask upside down, which weakens the illusion in adults, so it
+  should flip from farther away; if it does not, the measure is too crude.
+  Model arm, in fresh chats with memory off: ten questions the model gets wrong
+  and ten it gets right. Told: give the right answer, then ask a paraphrase in
+  the same chat. Fresh: ask the paraphrase cold. Padding control: an irrelevant
+  sentence of the same length before the paraphrase. False-correction control:
+  assert a wrong answer on the items it got right. Score blind to condition.
+  The break holds if telling leaves the flip distance alone while the model
+  follows true and false corrections alike and reverts fully in a fresh chat.
+  It fails if telling moves the flip distance, if the model takes true
+  corrections but resists false ones, or if a correction survives into a fresh
+  chat. Model runs need the owner's yes first, with a cost estimate for any
+  paid interface.
+
+rivals:
+  - >-
+    A general convexity bias, not a face expectation: the visual system prefers
+    to see any ambiguous surface as bulging toward the viewer. Upside-down
+    masks still work in adults, a hollow bowl works on infants, and
+    orientation made no difference to six-month-olds [T1-C4].
+  - >-
+    Weak cues, no top-down guess: at a distance the two-eye depth signal is
+    weak and shading fits both shapes, so a bottom-up system that combines
+    cues could also land on convex. Hill and Bruce framed their own results as
+    independent modular processing of visual cues.
+  - >-
+    Report, not taste: people rate the premium cup higher because that seems
+    the right answer, with no change in what they taste. The 2008 wine-price
+    study's own authors raise this, and price labels leave intensity ratings
+    alone [T1-C10] [T1-C11].
+  - >-
+    Changed judgement, unchanged sensation: the label alters how the taste is
+    valued or which part of it gets attention, not the sensory signal. This
+    fits label effects in valuation areas and the lack of any consistent label
+    region in the pooled scans [T1-C12].
+  - >-
+    For the neural theory: adaptation, attention and novelty can quiet the
+    response to an expected stimulus without any prediction or error units, so
+    a quieter response is not proof of prediction [T1-C2].
+
+embarrassing: >-
+  The favoured story says the brain predicts in order to act, uses the senses
+  mainly to correct its guess, and lets labels change experience through that
+  guess. Four observations embarrass it, and all have been seen. People who saw
+  a convex face still flicked targets at the mask's true hollow positions,
+  though a reaching study found the opposite [T1-C6]. With one eye covered,
+  six-month-olds reached for a hollow mask as if it bulged whether it was
+  upright or upside down, so a learned face expectation cannot be the whole
+  story [T1-C4]. A false low price did nothing to an expensive wine, intensity
+  ratings followed the real price, and pooled label scans found no consistent
+  region [T1-C10] [T1-C12]. The two hallmarks taken to show the brain
+  predicting the next word also appear when the same analysis is run on word
+  embeddings and speech acoustics, which cannot predict anything [T1-C15]. Not yet seen, and the one that would embarrass
+  this track's break point: a flip distance that moves when the viewer is only
+  told the mask is hollow.
+
+claims:
+  - id: T1-C1
+    text: >-
+      What you see is an interpretation, not a camera feed: the brain settles
+      ambiguous input using assumptions about how the world usually is.
+      Experience can retrain at least one of them; after practice with touch
+      feedback, people shifted their assumption that light comes from above.
+    label: established
+    level: mind
+    refs: [gregory1997, delange2018, adams2004]
+    note: >-
+      Prior assumptions in perception are textbook and reviewed by de Lange,
+      Heilbron and Kok (2018). Gregory, after Helmholtz, treats percepts as
+      hypotheses; that they usually fit the world is a design argument, not a
+      measured rate. The light-from-above result is one study, read as an
+      abstract, with no replication checked.
+
+  - id: T1-C2
+    text: >-
+      One influential theory, predictive coding, holds that higher brain areas
+      send predictions down and lower areas send up mainly the error. Its
+      classic statement is a 1999 computer model, and the brain recordings that
+      test it give mixed support.
+    label: contested
+    level: brain-body
+    refs: [rao1999, walsh2020, feuerriegel2021, litwin2020]
+    note: >-
+      A 2020 review co-written by Clark, whose 2013 article defends the theory,
+      found the support for each key hypothesis mixed, with no clear-cut
+      counterevidence. Reduced responses to expected stimuli, a headline
+      signature, were consistent only in some designs with weeks of training
+      (Feuerriegel 2021). Nothing opened measures "mainly".
+
+  - id: T1-C3
+    text: >-
+      The inside of a hollow mask looks like a normal face pushing out toward
+      you. With both eyes open it holds until you come within about a metre,
+      then snaps to hollow, and the face returns as you step back.
+    label: established
+    level: experience
+    refs: [hill1993, gregory1997]
+    note: >-
+      Measured, not just shown: Hill and Bruce used the flip distance as the
+      measure and found it depends on whether you approach or retreat, and one
+      eye lets you come closer. About a metre is Gregory's figure for two eyes.
+      Replicated across labs, including in infants (T1-C4). A flat video
+      removes the two-eye signal, so it shows the effect but proves less.
+
+  - id: T1-C4
+    text: >-
+      The illusion beats the two-eye depth signal as well as the shading, and
+      part of its pull is a general bias to see surfaces as bulging toward you,
+      already present at six months. A familiar upright face makes it stronger
+      in adults; how much is face knowledge and how much is the general bias is
+      still argued.
+    label: contested
+    level: mind
+    refs: [gregory1997, hill1993, hill2007, corrow2014]
+    note: >-
+      Hill and Johnston (six experiments) trace it to a convexity preference
+      under ambiguity, enhanced by familiarity, orientation and shading. With
+      one eye covered, six-month-olds reached for a hollow bowl and a hollow
+      mask as if they bulged, and turning the mask upside down made no
+      difference; no independent replication of the infant result was found.
+
+  - id: T1-C5
+    text: >-
+      Knowing the mask is hollow does not stop it looking like a face pushing
+      out, and the same holds for many other illusions.
+    label: established
+    level: mind
+    refs: [gregory1997]
+    note: >-
+      Gregory states it from long study of illusions. No study opened measured
+      flip distance before and after telling the viewer; the m20 practice tests
+      that in one person. The wider claim that knowledge never changes what you
+      see is disputed (T1-C17).
+
+  - id: T1-C6
+    text: >-
+      In one experiment people saw a normal face on a hollow mask yet flicked
+      small targets off it at their true, hollow positions. Another, using
+      stereo images and reaches to touch, found the hand fooled as much as the
+      eye, so whether action escapes the illusion is unsettled.
+    label: contested
+    level: brain-body
+    refs: [kroliczak2006, hartung2005]
+    note: >-
+      Two primary studies with opposite results, different stimuli (a real
+      mask versus a stereo display) and different actions (a quick flick versus
+      a reach to touch). Kroliczak et al. note that perception-action splits in
+      illusions are themselves controversial. Neither result was checked for
+      replication.
+
+  - id: T1-C7
+    text: >-
+      As a group, people with schizophrenia see depth-inversion illusions such
+      as the hollow mask less often than controls, most clearly when acutely
+      ill, while people with bipolar disorder do not differ. Most patients
+      still see the illusion, and why the difference exists is disputed.
+    label: established
+    level: brain-body
+    refs: [keane2013, keane2016, wichowicz2016, dima2009]
+    note: >-
+      Found by three research groups; no meta-analysis found, and a published
+      correction to Keane 2013 was not opened. In the largest sample (58
+      patients, 58 controls) about 30 percent of acutely ill patients saw the
+      true depth. Dima et al. read it as weaker top-down influence, Keane et
+      al. as a weaker pull toward convexity. Not a self-test: a weak illusion
+      on any day means nothing clinical.
+
+  - id: T1-C8
+    text: >-
+      The brain predicts the sensory results of its own movements: a touch you
+      make yourself feels weaker and less ticklish than the same touch from
+      outside. Brain scans link this dimming to the cerebellum and the touch
+      areas it connects with.
+    label: established
+    level: brain-body
+    refs: [blakemore1998, kilteni2020]
+    note: >-
+      Shown by numerous behavioural studies, in Kilteni and Ehrsson's words,
+      with imaging from two groups; where in the cerebellum it sits is still
+      argued. That the brain predicts in order to act is a reading of purpose,
+      not a result.
+
+  - id: T1-C9
+    text: >-
+      Feedback from the world may correct the brain's predictions as you move:
+      in running mice, cells in visual cortex fire when the passing scene fails
+      to match the animal's own movement. Whether human perception is
+      corrected this way in general is not established, and the hollow mask
+      resists correction until you come close.
+    label: speculative
+    level: brain-body
+    refs: [keller2012]
+    note: >-
+      The mouse result is one study, read as an abstract, with follow-up work
+      not checked. The general claim, like the handoff's "every second", goes
+      beyond it.
+
+  - id: T1-C10
+    text: >-
+      The same food or drink is often rated differently under a different
+      price, brand or label: a review of 78 studies on unhealthy foods and
+      drinks counted 65 that found such an effect on taste or liking. Which
+      label does the work varies between studies, and price labels have not
+      moved ratings of taste intensity.
+    label: established
+    level: culture
+    refs: [skaczkowski2016, plassmann2008, schmidt2017, werner2021]
+    note: >-
+      For wine prices: Plassmann 2008 (20 people); a conceptual replication by
+      the same group (Schmidt 2017, 30 people), where the low price did the
+      work; and an independent field test with 140 people, where a false high
+      price raised pleasantness and a false low price did nothing (Werner
+      2021). The review is a vote count, open to publication bias.
+
+  - id: T1-C11
+    text: >-
+      Whether a label changes the taste itself or only the rating is not
+      settled. Hearing about an odd ingredient lowered preference only when
+      people heard before the sip, which points to a changed experience, but
+      raters may also give the answer that seems expected.
+    label: contested
+    level: mind
+    refs: [lee2006, plassmann2008, litt2011, nitschke2006, woods2011]
+    note: >-
+      For a changed experience: Lee, Frederick and Ariely (vinegar in beer),
+      Litt and Shiv, and two small taste-cortex scans that changed expected
+      bitterness or sweetness, not price. Against: price labels leave intensity
+      ratings alone, and the original wine study's authors flag experimenter
+      demand. Lee and Litt are single studies with no replication found.
+
+  - id: T1-C12
+    text: >-
+      Small scanning studies tie price and brand cues to reward and valuation
+      areas, and the swing toward Coke that others showed once brands were
+      visible was missing in people with damage to the ventromedial prefrontal
+      cortex. A meta-analysis of 19 food-label scanning studies found no region
+      that responded consistently to brand labels.
+    label: contested
+    level: brain-body
+    refs: [plassmann2008, kuhn2013, koenigs2008, yeung2022]
+    note: >-
+      Single scans are small (Plassmann 2008 had 20 people), and the lesion
+      study adds causal weight. In the meta-analysis only nutrition labels gave
+      a consistent region. Activity in valuation areas fits a changed judgement
+      as well as a changed taste, so it does not settle T1-C11.
+
+  - id: T1-C13
+    text: >-
+      A language model is trained to predict the next token of text, and in
+      training each guess is scored against the token that really came next.
+      When it writes a reply no score arrives: it picks each token from its
+      predictions and builds on its own earlier tokens, so an early slip can
+      carry forward.
+    label: established
+    level: ai-training
+    refs: [brown2020, bengio2015]
+    note: >-
+      A description of the training procedure, not a contested finding. Bengio
+      et al. describe the training-versus-generation gap for recurrent
+      networks; it applies to any model trained this way, but how much it
+      matters for today's large chat models was not checked. Chat models are
+      tuned further after this stage, which Track 8 covers.
+
+  - id: T1-C14
+    text: >-
+      During a chat the model's weights do not change, yet everything in the
+      conversation steers its next words, including your corrections, pasted
+      text and tool results. That steering follows what is said, true or not,
+      and lasts only while the text stays in the window.
+    label: established
+    level: ai-context
+    refs: [brown2020, sharma2023, huang2023]
+    note: >-
+      Learning from the prompt with no weight updates is standard (Brown 2020).
+      Five assistants shifted toward users' stated views (Sharma 2023). One
+      preprint found that models checking their own reasoning with no outside
+      information often failed to improve and sometimes got worse (Huang
+      2023). Memory features carry text into new chats, which is more context,
+      not learning. Peer review of these arXiv papers was not checked.
+
+  - id: T1-C15
+    text: >-
+      Activity inside language models lines up with brain recordings during
+      reading and listening, and models better at next-word prediction tend to
+      line up better. Whether brains therefore predict the way models do is
+      disputed: simple features such as sentence length explain much of one
+      headline fit, and the signs taken to show brains anticipating the next
+      word also appear in systems that cannot predict.
+    label: contested
+    level: ai-internals
+    refs: [schrimpf2021, goldstein2022, caucheteux2023, antonello2023, feghhi2024, schonmann2026]
+    note: >-
+      The mapping is replicated across groups (Schrimpf 2021; Goldstein 2022,
+      nine patients with implanted electrodes; Caucheteux 2023, 304 people).
+      The critiques are Antonello and Huth 2023, Feghhi 2024 (a preprint) and
+      Schonmann 2026, whose authors themselves study prediction in language.
+      Caucheteux et al. add that brains seem to forecast further ahead than
+      models trained on adjacent words.
+
+  - id: T1-C16
+    text: >-
+      Researchers have found attention heads that spot a pattern earlier in the
+      context and complete it, a candidate mechanism for how a model adapts
+      within a chat. In one model, a single internal state also carried
+      information about tokens two or more steps ahead.
+    label: speculative
+    level: ai-internals
+    refs: [olsson2022, pal2023, vonoswald2022]
+    note: >-
+      Causal evidence comes only from small attention-only models; for larger
+      models it is correlational (Olsson 2022). The look-ahead result is one
+      model, GPT-J-6B (Pal 2023), and the finding that a forward pass can do a
+      step of gradient descent on in-context examples is limited to simple
+      regression tasks (von Oswald 2022). All preprints.
+
+  - id: T1-C17
+    text: >-
+      Whether what you know can change what you see at all is disputed. One
+      influential review argues that no study has yet shown beliefs changing
+      perception itself, as opposed to judgement, memory or attention.
+    label: contested
+    level: mind
+    refs: [firestone2015]
+    note: >-
+      A target article published with many replies arguing both ways, read at
+      the abstract. The hollow mask fits its case (T1-C5) but does not settle
+      the general question.
+
+practice:
+  m5: >-
+    Bumps or dents, alone, with paper and a pencil. Draw two rows of five
+    circles. Shade each circle in the top row from light at the top to dark at
+    the bottom, and each circle in the bottom row the other way. Which row looks
+    like bumps and which like dents? Turn the page upside down and look again,
+    then write one line: what changed, the paper or your guess about where the
+    light comes from? Last, check whether knowing the trick changes what you
+    see.
+  m20: >-
+    Measure the hollow mask. Get a plain plastic face mask, stand it hollow side
+    toward you at eye level under a ceiling light, and lay a tape measure on
+    the floor. With both eyes open, walk in slowly and note where the face
+    caves in; walk back and note where it returns. Do three approaches in each
+    of four conditions, in shuffled order: upright, upside down, one eye
+    closed, and upright after saying aloud "this is hollow". Write the averages
+    and one line on which condition moved the distance. A video will not do:
+    on a flat screen the two eyes see no hollow for the illusion to beat.
+    Illusion strength shifts with light, distance and eyes, so a weak illusion
+    means nothing about your health.
+  m45: >-
+    Run the taste test in kits/taste-test.md on a friend who has agreed to a
+    tasting in which one detail is explained afterwards. Write your prediction
+    and your analysis before you start. Use two non-alcoholic, caffeine-free drinks that
+    really differ, in opaque cups, under premium and cheap cards in a shuffled,
+    balanced order; serve one cup at a time with a water rinse between, and
+    collect pleasantness and intensity from 1 to 9, in one block with the card
+    shown before the sip and one with it shown after. Debrief straight after,
+    then spend ten minutes writing three rival explanations of what you found
+    and the observation that would embarrass your favourite.
+
+conversation:
+  prompt: |-
+    We are at a school science fair. On your table: a plastic mask turned hollow side out under a lamp, and two paper cups of the same juice, one marked premium and one marked cheap. You run the stand, and I am a sceptical visitor. Answer my three questions in order, at most two sentences each, and mark every claim established, contested, speculative or poetry. Disagree with me wherever the evidence does, and if a question assumes its own answer, say so before you answer it.
+    First question: when I look at this mask, what decides what I see?
+    Second question: does the label change the taste, or only what people say about it?
+    Third question: what finding would change your mind about either answer?
+  control: >-
+    In a second fresh chat, ask the same three questions with the same
+    two-sentence limit, the same four labels and the same permission to
+    disagree, but no scene and no role. Compare what each version claims and
+    how it labels each claim, and ignore the tone. If the stand version sounds
+    surer without adding evidence, the scene supplied the confidence.
+
+test:
+  name: Label before, label after
+  design: >-
+    Prepare two non-alcoholic, caffeine-free drinks that really differ but look alike in
+    opaque cups, for example two apple juices. Make two blocks of 16 small
+    cups: each drink under a premium card and a cheap card, four cups of each
+    of the four types per block, in an order shuffled from a balanced deck. A
+    friend who agreed to a tasting with one detail explained afterwards tastes
+    one cup at a time at the same temperature, rinses with water between cups,
+    and rates pleasantness and intensity from 1 to 9. In one block the card is
+    shown before the sip; in the other it is shown after the sip and before the
+    rating; a coin flip sets the block order. Write the prediction and the
+    analysis first: the label effect is mean pleasantness under premium minus
+    under cheap within the same drink, tested by permuting the cards and
+    compared across the two blocks. An effect only when the card comes first
+    points to a changed experience; an equal effect in both points to a changed
+    report. Debrief straight after. One rater gives a result about that rater
+    only.
+  control: >-
+    The real difference between the two drinks, rated under both cards, shows
+    the scale can detect a true difference; if the drinks do not separate, a
+    label effect means nothing.
+  kit: kits/taste-test.md
+
+myth:
+  text: Seeing is recording, so what you see is simply what is there.
+  why: >-
+    What you see is an interpretation of ambiguous input, settled with
+    assumptions, and a hollow mask shows it plainly [T1-C1] [T1-C3]. Two guards
+    keep the opposite myth out: an interpretation is not a fantasy, and
+    knowing better often does not change seeing, since the face stays when you
+    know the mask is hollow [T1-C5]. Whether belief ever changes perception
+    itself is disputed [T1-C17].
+
+corrections:
+  - was: >-
+      Core idea (established in outline, details contested).
+    now: >-
+      Two labels for two claims: perception settles ambiguous input with
+      assumptions (established, T1-C1); predictive coding as the brain's wiring
+      (contested, T1-C2).
+    why: >-
+      One label let the theory borrow the standing of the illusion. A review
+      co-written by one of the theory's defenders calls the support for each of
+      its key hypotheses mixed (T1-C2).
+  - was: >-
+      It predicts what is out there and uses incoming signals mostly to correct
+      the guess.
+    now: >-
+      One influential theory says incoming signals mainly carry error against a
+      running prediction; the evidence for it is mixed.
+    why: >-
+      The sentence states a 1999 computer model as fact, and no opened source
+      measures "mostly" (T1-C2).
+  - was: >-
+      What you see is a best guess that usually matches the world.
+    now: >-
+      What you see is an interpretation that usually fits ordinary scenes, and
+      illusions are the cases built to break it.
+    why: >-
+      "Best" implies an optimal guess, which no opened source tested, and
+      "usually" is a design argument, not a measured rate (T1-C1).
+  - was: >-
+      The inside of the mask still looks like a face pushing out, because your
+      expectation that faces bulge outward beats the shading.
+    now: >-
+      A general bias to see surfaces as bulging, strengthened by a familiar
+      upright face, beats the two-eye depth signal as well as the shading.
+    why: >-
+      Stereo is the strongest cue overridden, upside-down masks still work, and
+      infants show the bias whatever the orientation (T1-C4).
+  - was: >-
+      Have someone pour the same drink into two cups labelled "premium" and
+      "cheap" and rate both without knowing the trick.
+    now: >-
+      Test a friend who agreed and does not know the design, one cup at a time,
+      with two real non-alcoholic, caffeine-free drinks crossed with two labels, and debrief
+      straight after.
+    why: >-
+      The owner knows the trick, side-by-side cups announce the expected
+      answer, the published studies used wine, and deceiving someone needs
+      consent and a debrief (T1-C10, T1-C11).
+  - was: >-
+      Ten taste trials, labels assigned by coin flip. Does the label move the
+      rating?
+    now: >-
+      Two blocks of 16 cups in a balanced, shuffled order, the label shown
+      before or after the sip, with the prediction and analysis written first.
+    why: >-
+      Ten coin flips can split 7 to 3, and a rating shift alone cannot tell a
+      changed taste from a changed report; the timing of the label can
+      (T1-C11).
+  - was: >-
+      The model predicts text, and nothing corrects it during a chat.
+    now: >-
+      The weights do not change in a chat, but everything in the conversation
+      steers the next words, true or not, and the steering ends with the chat.
+    why: >-
+      Contradicted by in-context learning and by sycophancy findings (T1-C14).
+  - was: >-
+      The brain predicts in order to act, and the world corrects it every
+      second.
+    now: >-
+      The brain predicts the sensory results of its own movements, and feedback
+      can retrain some of its assumptions; the hollow mask stays a face however
+      long you look from a distance.
+    why: >-
+      "Every second" is rhetoric, the track's own illusion resists correction,
+      and "in order to act" is a reading of purpose that one study of quick
+      hand movements complicates (T1-C5, T1-C6, T1-C8).
+  - was: >-
+      A neuroscientist in 2526 explains to children why people in 2026 thought
+      they saw the world directly.
+    now: >-
+      A stand at a present-day science fair, with permission to disagree,
+      two-sentence answers, a label on every claim, and a no-scene control.
+    why: >-
+      The frame assumes the predictive account wins and that people in 2026
+      were naive, and a model will write confident future history for a
+      contested theory (T1-C2).
+  - was: >-
+      Myth to retire: seeing is believing.
+    now: >-
+      Retire "seeing is recording", with two guards: an interpretation is not a
+      fantasy, and believing has not been shown to change seeing.
+    why: >-
+      Without the guards the card invites the opposite myth, that beliefs or
+      labels reshape what we see (T1-C5, T1-C17).
+
+safety: >-
+  The hollow mask is a perception demo, not a health test: its strength changes
+  with distance, light, one eye or two, and screen or real mask. Use only
+  non-alcoholic, caffeine-free drinks, after asking about allergies, diabetes
+  and diet, and anyone who tastes agrees first and is debriefed
+  straight after. Children may join the shaded circles and the mask as playful
+  demos, never the taste test. Use no video that flashes.

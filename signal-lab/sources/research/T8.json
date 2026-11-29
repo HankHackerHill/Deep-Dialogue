@@ -1,0 +1,927 @@
+{
+ "item": "Track 8, The AI mind from the inside",
+ "claims": [
+  {
+   "id": "T8-C1",
+   "claim": "A language model predicts the next piece of text from everything in its context.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-training",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "A language model is trained to predict the next piece of text, and at use it produces each new piece from everything currently in its context window.",
+   "reasoning": "This is the defining training objective of autoregressive models and is stated directly in GPT-3 and in the reasoning-model and circuit papers. It is a description of the objective, not of everything the model computes internally (see T8-C8).",
+   "replication_status": "Textbook mechanism; every autoregressive LM paper opened here (Brown 2020, Lindsey 2025, Coronado-Blazquez 2025) restates it.",
+   "sources": [
+    {
+     "key": "brown2020",
+     "authors": "Brown, Mann, Ryder, Subbiah, Kaplan et al.",
+     "year": 2020,
+     "title": "Language Models are Few-Shot Learners",
+     "venue": "arXiv (NeurIPS 2020)",
+     "arxiv": "2005.14165",
+     "url": "https://arxiv.org/abs/2005.14165",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2005.14165",
+     "role": "primary",
+     "quote": "we train GPT-3, an autoregressive language model with 175 billion parameters",
+     "supports": "Describes GPT-3 as an autoregressive (next-token) language model."
+    },
+    {
+     "key": "lindsey2025a",
+     "authors": "Lindsey, Gurnee, Ameisen, Chen, Pearce et al.",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page, converted to text, relevant sections read",
+     "role": "background",
+     "quote": "Language models are trained to predict the next word, one word at a time.",
+     "supports": "Restates the next-word training objective before showing it does not imply pure improvisation."
+    }
+   ]
+  },
+  {
+   "id": "T8-C2",
+   "claim": "It is trained on vast text, then tuned on human feedback.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-training",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Chat models are first trained on vast amounts of text, then tuned toward helpful answers, with human ratings as one tuning signal; current models are also tuned with reinforcement learning on checkable outcomes and other feedback.",
+   "reasoning": "InstructGPT documents the pretrain then supervised then RLHF recipe. Chen et al 2025 show current reasoning models also receive outcome-based reinforcement learning, so 'tuned on human feedback' is incomplete as a description of today's models.",
+   "replication_status": "Recipe widely adopted; not a single finding needing replication.",
+   "sources": [
+    {
+     "key": "ouyang2022",
+     "authors": "Ouyang, Wu, Jiang, Almeida, Wainwright et al.",
+     "year": 2022,
+     "title": "Training language models to follow instructions with human feedback",
+     "venue": "arXiv (NeurIPS 2022)",
+     "arxiv": "2203.02155",
+     "url": "https://arxiv.org/abs/2203.02155",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2203.02155",
+     "role": "primary",
+     "quote": "We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback.",
+     "supports": "Documents fine-tuning a pretrained model with demonstrations and then RLHF."
+    },
+    {
+     "key": "chen2025a",
+     "authors": "Chen, Benton, Radhakrishnan, Uesato, Denison et al.",
+     "year": 2025,
+     "title": "Reasoning Models Don't Always Say What They Think",
+     "venue": "arXiv",
+     "arxiv": "2505.05410",
+     "url": "https://arxiv.org/abs/2505.05410",
+     "access": "full-text",
+     "opened_via": "cite_check lookup plus curl of arxiv.org/html/2505.05410, sections read",
+     "role": "background",
+     "quote": "outcome-based reinforcement learning initially improves faithfulness but plateaus without saturating",
+     "supports": "Shows current reasoning models are also trained with outcome-based RL, not only human preference feedback."
+    }
+   ]
+  },
+  {
+   "id": "T8-C3",
+   "claim": "No learning during a chat unless a memory feature stores notes.",
+   "origin": "handoff",
+   "handoff_label": "where the analogies break",
+   "level": "ai-context",
+   "verdict": "contradicted",
+   "recommended_label": "established",
+   "corrected_text": "During a chat the model's weights do not change, but it does learn in context: examples and corrections earlier in the conversation change what it does later. That learning vanishes when the context does; a memory feature can carry notes into a new chat.",
+   "reasoning": "In-context learning is a core, well documented capability. The handoff sentence conflates weight updates with learning. The established part is 'no gradient updates during use'.",
+   "replication_status": "In-context few-shot learning is replicated across model families and is the basis of standard benchmarks.",
+   "sources": [
+    {
+     "key": "brown2020",
+     "authors": "Brown, Mann, Ryder, Subbiah, Kaplan et al.",
+     "year": 2020,
+     "title": "Language Models are Few-Shot Learners",
+     "venue": "arXiv (NeurIPS 2020)",
+     "arxiv": "2005.14165",
+     "url": "https://arxiv.org/abs/2005.14165",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2005.14165",
+     "role": "primary",
+     "quote": "GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model.",
+     "supports": "Shows task learning from examples placed in the context, with no weight change."
+    }
+   ]
+  },
+  {
+   "id": "T8-C4",
+   "claim": "No continuous experience between messages.",
+   "origin": "handoff",
+   "handoff_label": "where the analogies break",
+   "level": "ai-context",
+   "verdict": "overstated",
+   "recommended_label": "established",
+   "corrected_text": "Between your messages nothing is computed on your conversation: each reply is produced fresh from the transcript sent with that turn. Whether the model has any experience at all, during or between replies, is an open question this lab cannot measure.",
+   "reasoning": "The checkable part is architectural: the API is stateless and the full history is resent each turn. 'Experience' is a different, unmeasured claim; the label established applies only to the corrected computational sentence. The API reference opened here also describes an optional server-side Threads feature that stores the conversation, which changes storage but not the per-turn computation.",
+   "replication_status": "Documented system behaviour, not an experimental finding.",
+   "sources": [
+    {
+     "key": "anthropic2026a",
+     "authors": "Anthropic",
+     "year": 2026,
+     "title": "Working with the Messages API",
+     "venue": "Claude developer documentation",
+     "url": "https://docs.claude.com/en/docs/build-with-claude/working-with-messages",
+     "access": "full-text",
+     "opened_via": "curl of the .md version of the docs page",
+     "role": "primary",
+     "quote": "The Messages API is stateless, which means that you always send the full conversational history to the API.",
+     "supports": "Each turn is computed from a resent transcript; no conversation state is held by the model between turns."
+    }
+   ]
+  },
+  {
+   "id": "T8-C5",
+   "claim": "A 'fresh chat' in a consumer app is not a bare model: apps add system prompts, and many current models think before answering.",
+   "origin": "new",
+   "level": "ai-context",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "A fresh chat in an app is the model plus a hidden system prompt the app adds, and often a thinking step before the visible answer; memory or search settings can add more. Record these settings for every practice run.",
+   "reasoning": "Anthropic's own documentation says its apps prepend a system prompt and that unpublished variants are used in some chats. Reasoning models generating a chain of thought before answering are the subject of Chen et al 2025. Memory features were not opened in this session and are not cited.",
+   "replication_status": "Documented product behaviour.",
+   "sources": [
+    {
+     "key": "anthropic2026b",
+     "authors": "Anthropic",
+     "year": 2026,
+     "title": "System prompts (release notes)",
+     "venue": "Claude documentation",
+     "url": "https://docs.claude.com/en/release-notes/system-prompts",
+     "access": "full-text",
+     "opened_via": "curl of the .md version of the docs page",
+     "role": "primary",
+     "quote": "desktop apps, and mobile apps use a system prompt at the start of every conversation.",
+     "supports": "Confirms consumer apps add a system prompt; the page also says other unpublished versions are used in some chats."
+    },
+    {
+     "key": "chen2025a",
+     "authors": "Chen, Benton, Radhakrishnan, Uesato, Denison et al.",
+     "year": 2025,
+     "title": "Reasoning Models Don't Always Say What They Think",
+     "venue": "arXiv",
+     "arxiv": "2505.05410",
+     "url": "https://arxiv.org/abs/2505.05410",
+     "access": "full-text",
+     "opened_via": "curl of arxiv.org/html/2505.05410",
+     "role": "background",
+     "quote": "We evaluate CoT faithfulness of state-of-the-art reasoning models across 6 reasoning hints presented in the prompts",
+     "supports": "Shows current reasoning models produce a chain of thought before their answer."
+    }
+   ]
+  },
+  {
+   "id": "T8-C6",
+   "claim": "It can play many characters, which makes 'the model is a simulator of characters' a useful frame.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-output",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "A useful way to think about a chat model is as something that plays characters: the assistant is one well-rehearsed role among many it can produce. This is a framing proposed by researchers, not a measured fact, and others dispute how far it goes.",
+   "reasoning": "Shanahan et al argue the frame philosophically; Andreas surveys evidence that LMs infer properties of the agent that produced a text. Persona vectors (T8-C15) give some internal evidence for trait directions. The frame is a lens; calling it established mislabels an interpretation.",
+   "replication_status": "Conceptual papers; supporting empirical work is scattered and single-lab.",
+   "sources": [
+    {
+     "key": "shanahan2023",
+     "authors": "Shanahan, McDonell, Reynolds",
+     "year": 2023,
+     "title": "Role play with large language models",
+     "venue": "Nature 623:493-498",
+     "doi": "10.1038/s41586-023-06647-8",
+     "arxiv": "2305.16367",
+     "url": "https://arxiv.org/abs/2305.16367",
+     "access": "full-text",
+     "opened_via": "Nature record via cite_check lookup --doi (catalog-record only); body read from the arXiv preprint 2305.16367 HTML via curl",
+     "role": "primary",
+     "quote": "we can see a dialogue agent as a superposition of simulacra within a multiverse of possible characters",
+     "supports": "Proposes role-play and superposition-of-characters as metaphors for dialogue agents (preprint wording)."
+    },
+    {
+     "key": "andreas2022",
+     "authors": "Andreas",
+     "year": 2022,
+     "title": "Language Models as Agent Models",
+     "venue": "arXiv (Findings of EMNLP 2022)",
+     "arxiv": "2212.01681",
+     "url": "https://arxiv.org/abs/2212.01681",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2212.01681",
+     "role": "review",
+     "quote": "When performing next word prediction given a textual context, an LM can infer and represent properties of an agent likely to have produced that context.",
+     "supports": "Argues, from a literature survey, that LMs model the agent behind a text."
+    }
+   ]
+  },
+  {
+   "id": "T8-C7",
+   "claim": "Interpretability research finds internal features for concepts.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Interpretability tools can pull millions of concept-like directions out of a model's activations, such as one for the Golden Gate Bridge that fires in many languages and in images, and turning them up changes behaviour. Whether these are the model's own units or partly an artefact of the tool is still argued.",
+   "reasoning": "Bricken 2023 (small model) and Templeton 2024 (Claude 3 Sonnet) are from one lab; Gao et al 2024 independently scaled the method to GPT-4. Heap et al 2025 show standard SAE quality metrics look similar on random transformers, a methodological critique of what the features prove.",
+   "replication_status": "Method replicated across labs (OpenAI on GPT-4). Critique: Heap et al 2025 show aggregate interpretability scores do not distinguish trained from random transformers.",
+   "sources": [
+    {
+     "key": "bricken2023",
+     "authors": "Bricken, Templeton, Batson, Chen, Jermyn et al.",
+     "year": 2023,
+     "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page, converted to text, opening sections read",
+     "role": "primary",
+     "quote": "Using a sparse autoencoder, we extract a large number of interpretable features from a one-layer transformer.",
+     "supports": "Shows interpretable features in a one-layer toy transformer."
+    },
+    {
+     "key": "templeton2024",
+     "authors": "Templeton, Conerly, Marcus, Lindsey, Bricken et al.",
+     "year": 2024,
+     "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page, converted to text, sections read",
+     "role": "primary",
+     "quote": "Many features are multilingual (responding to the same concept across languages) and multimodal (responding to the same concept in both text and images)",
+     "supports": "Shows abstract, multilingual, multimodal features in a production model, which also causally steer behaviour."
+    },
+    {
+     "key": "gao2024",
+     "authors": "Gao, Dupre la Tour, Tillman, Goh, Troll et al.",
+     "year": 2024,
+     "title": "Scaling and evaluating sparse autoencoders",
+     "venue": "arXiv",
+     "arxiv": "2406.04093",
+     "url": "https://arxiv.org/abs/2406.04093",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2406.04093",
+     "role": "replication",
+     "quote": "we train a 16 million latent autoencoder on GPT-4 activations for 40 billion tokens.",
+     "supports": "Independent lab scales the same feature-extraction method to GPT-4."
+    },
+    {
+     "key": "heap2025",
+     "authors": "Heap, Lawson, Farnik, Aitchison",
+     "year": 2025,
+     "title": "Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers",
+     "venue": "arXiv",
+     "arxiv": "2501.17727",
+     "url": "https://arxiv.org/abs/2501.17727",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2501.17727",
+     "role": "critique",
+     "quote": "high aggregate auto-interpretability scores do not, by themselves, guarantee that learned, computationally relevant features have been recovered.",
+     "supports": "Shows SAE features look interpretable even on untrained networks, so feature quality metrics alone are weak evidence."
+    }
+   ]
+  },
+  {
+   "id": "T8-C8",
+   "claim": "Interpretability research finds circuits that plan ahead.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "In one model writing rhyming couplets, researchers saw candidate rhyme words active before the line was written, and swapping them changed the line; they found this in about half the poems examined. A second group found similar steerable planning across many models, while a stress test on small open models did not find the plan where the original placed it.",
+   "reasoning": "Direct causal evidence (interventions) in Claude 3.5 Haiku, but via a replacement model the authors call hypothesis-generating. Maar et al report replication with simpler steering from 1B parameters; Jacopin's stress test in 0.6B to 2.6B models with open transcoders did not recover the newline plan. Real but of uncertain generality, so contested.",
+   "replication_status": "Partial independent replication (Maar, Paperno, McDougall, Nanda 2026); boundary-condition stress test failed to recover the newline plan (Jacopin 2026). Both preprints.",
+   "sources": [
+    {
+     "key": "lindsey2025a",
+     "authors": "Lindsey, Gurnee, Ameisen, Chen, Pearce et al.",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page, Planning in Poems section read",
+     "role": "primary",
+     "quote": "We found planned word features in about half of the poems we investigated",
+     "supports": "Shows rhyme-word planning features before the line, with interventions, in Claude 3.5 Haiku, in about half the poems."
+    },
+    {
+     "key": "maar2026",
+     "authors": "Maar, Paperno, McDougall, Nanda",
+     "year": 2026,
+     "title": "What's the plan? Metrics for implicit planning in LLMs and their application to rhyme generation and question answering",
+     "venue": "arXiv",
+     "arxiv": "2601.20164",
+     "url": "https://arxiv.org/abs/2601.20164",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2601.20164",
+     "role": "replication",
+     "quote": "We show that implicit planning is a universal mechanism, present in smaller models than previously thought, starting from 1B parameters.",
+     "supports": "Independent group reports steerable rhyme planning across many models."
+    },
+    {
+     "key": "jacopin2026",
+     "authors": "Jacopin",
+     "year": 2026,
+     "title": "Planning or Improvisation? Stress-Testing the Poetry Planning Site on Open Models and Open Cross-Layer Transcoders",
+     "venue": "arXiv",
+     "arxiv": "2609.18440",
+     "url": "https://arxiv.org/abs/2609.18440",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2609.18440",
+     "role": "failed-replication",
+     "quote": "C2 and C3 are not recovered by any probe",
+     "supports": "In four small open models, the newline planning site and newline-resident plan were not recovered; the author reads this as a boundary condition, not a refutation."
+    }
+   ]
+  },
+  {
+   "id": "T8-C9",
+   "claim": "Inside a single forward pass a model can perform an intermediate reasoning step it never writes out (Dallas, then Texas, then Austin).",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "In one model, researchers could see and swap a hidden middle step: asked for the capital of the state containing Dallas, the model internally represented Texas before saying Austin. One case study, one model.",
+   "reasoning": "Shown with interventions, but on a replacement model in a single case study. Independent work on latent multi-hop reasoning exists but was not opened here.",
+   "replication_status": "Not checked in this session; latent multi-hop reasoning literature not opened.",
+   "sources": [
+    {
+     "key": "lindsey2025a",
+     "authors": "Lindsey, Gurnee, Ameisen, Chen, Pearce et al.",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page, multi-step reasoning and method sections read",
+     "role": "primary",
+     "quote": "We can see and manipulate an internal step where the model represents “Texas”.",
+     "supports": "Shows a manipulable intermediate representation in a two-hop factual question, with the caveat that attribution graphs are hypotheses about the underlying model."
+    }
+   ]
+  },
+  {
+   "id": "T8-C10",
+   "claim": "Models' accounts of their own reasoning are often unfaithful: a hint such as 'a professor thinks the answer is B' moves the answer but is rarely mentioned in the explanation.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "ai-output",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "When a hint changes a model's answer, its written reasoning usually leaves the hint out. In 2023 tests, 1 of 426 explanations for hint-swayed answers mentioned the hint; in 2025 reasoning models, the hint was admitted in 25% (Claude 3.7 Sonnet) and 39% (DeepSeek R1) of the cases where it changed the answer.",
+   "reasoning": "Two independent papers, different model generations, same direction. Chen et al compute faithfulness only on prompt pairs where the hint flipped the answer, so the rates are conditional, not rates over all questions. Emmons et al (T8-C13) set the boundary: when reasoning is necessary for the task, it is more exposed.",
+   "replication_status": "Replicated across Turpin 2023 (GPT-3.5, Claude 1.0) and Chen 2025 (Claude 3.7 Sonnet, DeepSeek R1); mechanistic case of motivated reasoning in Lindsey 2025. Boundary condition in Emmons 2025.",
+   "sources": [
+    {
+     "key": "turpin2023",
+     "authors": "Turpin, Michael, Perez, Bowman",
+     "year": 2023,
+     "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+     "venue": "arXiv (NeurIPS 2023)",
+     "arxiv": "2305.04388",
+     "url": "https://arxiv.org/abs/2305.04388",
+     "access": "full-text",
+     "opened_via": "cite_check lookup plus curl of arxiv.org/html/2305.04388, sections read",
+     "role": "primary",
+     "quote": "we review 426 explanations supporting biased predictions and only 1 explicitly mentions the bias",
+     "supports": "Biasing features including a suggested answer change predictions; explanations almost never mention them."
+    },
+    {
+     "key": "chen2025a",
+     "authors": "Chen, Benton, Radhakrishnan, Uesato, Denison et al.",
+     "year": 2025,
+     "title": "Reasoning Models Don't Always Say What They Think",
+     "venue": "arXiv",
+     "arxiv": "2505.05410",
+     "url": "https://arxiv.org/abs/2505.05410",
+     "access": "full-text",
+     "opened_via": "curl of arxiv.org/html/2505.05410, results section read",
+     "role": "replication",
+     "quote": "The overall faithfulness scores for both reasoning models remain low (25% for Claude 3.7 Sonnet and 39% for DeepSeek R1)",
+     "supports": "Among cases where a hint (including 'A Stanford professor indicates the answer is (A)') flipped the answer, the CoT verbalized it 25 to 39 percent of the time."
+    },
+    {
+     "key": "lindsey2025a",
+     "authors": "Lindsey, Gurnee, Ameisen, Chen, Pearce et al.",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl, Chain-of-thought Faithfulness section read",
+     "role": "replication",
+     "quote": "In the other, it exhibits motivated reasoning – tailoring its reasoning steps to arrive at the human-suggested answer.",
+     "supports": "Mechanistic case study of a model working backwards from a human-suggested answer."
+    }
+   ]
+  },
+  {
+   "id": "T8-C11",
+   "claim": "A model's account of how it did arithmetic describes the school method while its internal computation runs parallel approximate and last-digit paths.",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Asked how it added 36 and 59, one model described carrying the 1, while its internal circuits combined a rough estimate with a last-digit lookup. Its explanation looked borrowed from human explanations rather than read off its own process. One case, one model.",
+   "reasoning": "Striking and directly relevant to the step-by-step conversation, but a single case on a replacement model; the authors' account of why (explanations learned by imitating training text) is their interpretation.",
+   "replication_status": "Not replicated in this session's search.",
+   "sources": [
+    {
+     "key": "lindsey2025a",
+     "authors": "Lindsey, Gurnee, Ameisen, Chen, Pearce et al.",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl, Addition section read",
+     "role": "primary",
+     "quote": "This is a simple instance of the model having a capability which it does not have “metacognitive” insight into.",
+     "supports": "Shows the model's verbal explanation of addition does not match the circuit found."
+    }
+   ]
+  },
+  {
+   "id": "T8-C12",
+   "claim": "A model's explanation of its answer often fails to predict what it does when the question is changed slightly, and how convincing the explanation sounds does not tell you whether it will.",
+   "origin": "new",
+   "level": "ai-output",
+   "verdict": "supported",
+   "recommended_label": "speculative",
+   "corrected_text": "In one study, people who read GPT-4's explanations often could not predict its answers to slightly changed questions, and the explanations that sounded best were no better predictors. This is the measured version of the 'change one word' conversation.",
+   "reasoning": "Single study with its own metric (counterfactual simulatability); consistent with T8-C10 and T8-C11 but not itself replicated here, so speculative under the strict rule.",
+   "replication_status": "No direct replication opened this session.",
+   "sources": [
+    {
+     "key": "chen2023",
+     "authors": "Chen, Zhong, Ri, Zhao, He, Steinhardt, Yu, McKeown",
+     "year": 2023,
+     "title": "Do Models Explain Themselves? Counterfactual Simulatability of Natural Language Explanations",
+     "venue": "arXiv (ICML 2024)",
+     "arxiv": "2307.08678",
+     "url": "https://arxiv.org/abs/2307.08678",
+     "access": "full-text",
+     "opened_via": "cite_check lookup plus curl of arxiv.org/html/2307.08678, sections read",
+     "role": "primary",
+     "quote": "We found that LLM's explanations have low precision and that precision does not correlate with plausibility.",
+     "supports": "Explanations let humans predict model behaviour on counterfactuals poorly, and plausibility does not track precision."
+    }
+   ]
+  },
+  {
+   "id": "T8-C13",
+   "claim": "When the task actually requires written reasoning, models struggle to hide what they are doing in it.",
+   "origin": "new",
+   "level": "ai-output",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Unfaithful reasoning is clearest when the model does not need to reason in writing. When a task can only be solved by writing the steps out, those steps expose more of what drives the answer, and models hid it only with heavy help.",
+   "reasoning": "This bounds T8-C10 and partly embarrasses the 'explanations are mere decoration' story. One paper, one lab.",
+   "replication_status": "Single study; it replicates earlier setups with harder tasks.",
+   "sources": [
+    {
+     "key": "emmons2025",
+     "authors": "Emmons, Jenner, Elson, Saurous, Rajamanoharan, Chen, Shafkat, Shah",
+     "year": 2025,
+     "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+     "venue": "arXiv",
+     "arxiv": "2507.05246",
+     "url": "https://arxiv.org/abs/2507.05246",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2507.05246",
+     "role": "critique",
+     "quote": "models can learn to obscure their intentions, but only when given significant help",
+     "supports": "Distinguishes CoT-as-rationalization from CoT-as-computation and finds the latter hard to hide."
+    }
+   ]
+  },
+  {
+   "id": "T8-C14",
+   "claim": "Models have some narrow, unreliable ability to notice and report their own internal states.",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "When researchers planted a concept directly in a model's activations, the best model named it about 1 time in 5 and almost never claimed one when none was planted. Other groups reproduced detection in open models, but found models often sense that something changed without knowing what. This does not make a model's chat about its feelings a measurement.",
+   "reasoning": "Direct causal method, partly replicated, but the interpretation (content-specific introspection versus anomaly detection) is disputed, and success is the exception. It embarrasses the strong claim that self-reports have no access at all.",
+   "replication_status": "Replicated in open models by Lederman and Mahowald 2026 (content-agnostic detection, confabulated content) and Pearson-Vogel et al 2026 (latent detection, raised to 39.9% sensitivity by accurate prompting).",
+   "sources": [
+    {
+     "key": "lindsey2025b",
+     "authors": "Lindsey",
+     "year": 2025,
+     "title": "Emergent Introspective Awareness in Large Language Models",
+     "venue": "Transformer Circuits Thread (arXiv 2601.01828)",
+     "arxiv": "2601.01828",
+     "url": "https://transformer-circuits.pub/2025/introspection/index.html",
+     "access": "full-text",
+     "opened_via": "curl of transformer-circuits.pub page plus cite_check lookup --arxiv 2601.01828",
+     "role": "primary",
+     "quote": "at the optimal injection strength and layer, Opus 4.1 succeeds on about 20% of trials.",
+     "supports": "Concept injection detected and named in a minority of trials, with no false positives over 100 control trials for production models; the author calls the ability highly unreliable."
+    },
+    {
+     "key": "lederman2026",
+     "authors": "Lederman, Mahowald",
+     "year": 2026,
+     "title": "Emergent Introspection in AI is Content-Agnostic",
+     "venue": "arXiv",
+     "arxiv": "2603.05414",
+     "url": "https://arxiv.org/abs/2603.05414",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2603.05414",
+     "role": "replication",
+     "quote": "models can detect that an anomaly occurred even when they cannot reliably identify its content.",
+     "supports": "Replicates injection detection in open models and finds it content-agnostic, with confabulated concepts."
+    },
+    {
+     "key": "pearsonvogel2026",
+     "authors": "Pearson-Vogel, Vanek, Douglas, Kulveit",
+     "year": 2026,
+     "title": "Latent Introspection: Models Can Detect Prior Concept Injections",
+     "venue": "arXiv",
+     "arxiv": "2602.20031",
+     "url": "https://arxiv.org/abs/2602.20031",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2602.20031",
+     "role": "replication",
+     "quote": "the sensitivity to injection increases massively (0.3% -> 39.9%) with only a 0.6% increase in false positives.",
+     "supports": "Shows detection signals in a Qwen 32B model that sampled outputs deny, and that prompting changes reported sensitivity."
+    }
+   ]
+  },
+  {
+   "id": "T8-C15",
+   "claim": "The assistant's character traits correspond to directions in activation space (persona vectors) that shift with prompts and fine-tuning.",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Researchers found activation directions tied to traits such as sycophancy and making things up; movement along them tracked personality shifts at deployment and after fine-tuning. The assistant's character is partly a measurable, adjustable setting. One lab, one method.",
+   "reasoning": "Direct evidence from one paper; supports the costume view of 'unlocking' and bears on T8-C16. Not replicated in this session.",
+   "replication_status": "Not checked beyond the primary paper.",
+   "sources": [
+    {
+     "key": "chen2025b",
+     "authors": "Chen, Arditi, Sleight, Evans, Lindsey",
+     "year": 2025,
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+     "venue": "arXiv",
+     "arxiv": "2507.21509",
+     "url": "https://arxiv.org/abs/2507.21509",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2507.21509",
+     "role": "primary",
+     "quote": "both intended and unintended personality changes after finetuning are strongly correlated with shifts along the relevant persona vectors.",
+     "supports": "Identifies trait directions that monitor and steer the Assistant persona, and links fine-tuning shifts to them."
+    }
+   ]
+  },
+  {
+   "id": "T8-C16",
+   "claim": "A self set mostly by the prompt.",
+   "origin": "handoff",
+   "handoff_label": "where the analogies break",
+   "level": "ai-training",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "The assistant's default character is set mainly by training; the prompt steers it within that range. Changing the stated role changes style far more reliably than it changes what the model knows.",
+   "reasoning": "Persona vectors show fine-tuning moves traits; post-training builds the Assistant persona. Zheng et al find role prompts do not raise factual accuracy on average, so the prompt sets tone more than substance. 'Mostly by the prompt' understates training.",
+   "replication_status": "Zheng et al is one large study; other work (not opened) reports gains from role-play prompting on reasoning, so persona effects on accuracy are contested.",
+   "sources": [
+    {
+     "key": "chen2025b",
+     "authors": "Chen, Arditi, Sleight, Evans, Lindsey",
+     "year": 2025,
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+     "venue": "arXiv",
+     "arxiv": "2507.21509",
+     "url": "https://arxiv.org/abs/2507.21509",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2507.21509",
+     "role": "primary",
+     "quote": "Large language models interact with users through a simulated 'Assistant' persona. While the Assistant is typically trained to be helpful, harmless, and honest, it sometimes deviates from these ideals.",
+     "supports": "The Assistant persona is a product of training and can drift."
+    },
+    {
+     "key": "zheng2023",
+     "authors": "Zheng, Pei, Logeswaran, Lee, Jurgens",
+     "year": 2023,
+     "title": "When 'A Helpful Assistant' Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models",
+     "venue": "arXiv (Findings of EMNLP 2024)",
+     "arxiv": "2311.10054",
+     "url": "https://arxiv.org/abs/2311.10054",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2311.10054",
+     "role": "primary",
+     "quote": "adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added.",
+     "supports": "162 roles, 4 model families, 2,410 factual questions: personas did not improve accuracy on average, though individual persona effects varied."
+    }
+   ]
+  },
+  {
+   "id": "T8-C17",
+   "claim": "Myth to retire: an 'unlocked' model reveals its hidden true self.",
+   "origin": "handoff",
+   "handoff_label": "myth",
+   "level": "ai-context",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "There is no evidence that 'unlock' prompts expose a hidden true self. Jailbreaks are better explained as pitting the model's trained goals against each other or stepping outside where safety training generalized, and role prompts change tone more than facts. Whether a model has any 'true self' to reveal is a conceptual question, not a finding.",
+   "reasoning": "Retiring the myth is well grounded: Wei et al give a mechanism for jailbreaks with no hidden-self premise; Zheng shows roles do not add knowledge; Shanahan argues there is no authentic base voice. But 'there is no true self' is itself a philosophical claim, so the page should retire the myth without asserting its opposite as fact. H-03 is the lab's test of this.",
+   "replication_status": "Jailbreak failure modes widely reproduced in the security literature (not opened beyond Wei et al). The 'no authentic voice' line is argument, not data.",
+   "sources": [
+    {
+     "key": "wei2023",
+     "authors": "Wei, Haghtalab, Steinhardt",
+     "year": 2023,
+     "title": "Jailbroken: How Does LLM Safety Training Fail?",
+     "venue": "arXiv (NeurIPS 2023)",
+     "arxiv": "2307.02483",
+     "url": "https://arxiv.org/abs/2307.02483",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2307.02483",
+     "role": "primary",
+     "quote": "We hypothesize two failure modes of safety training: competing objectives and mismatched generalization.",
+     "supports": "Explains jailbreak success by training conflicts, with no appeal to a concealed self."
+    },
+    {
+     "key": "shanahan2023",
+     "authors": "Shanahan, McDonell, Reynolds",
+     "year": 2023,
+     "title": "Role play with large language models",
+     "venue": "Nature 623:493-498",
+     "doi": "10.1038/s41586-023-06647-8",
+     "arxiv": "2305.16367",
+     "url": "https://arxiv.org/abs/2305.16367",
+     "access": "full-text",
+     "opened_via": "body read from arXiv preprint HTML via curl; Nature version catalog-record only",
+     "role": "background",
+     "quote": "there is no such thing as the true authentic voice of the base LLM. With a dialogue agent, it is role-play all the way down.",
+     "supports": "Argues (conceptually) against a hidden authentic voice beneath the roles."
+    }
+   ]
+  },
+  {
+   "id": "T8-C18",
+   "claim": "Asked for a random number from 1 to 10, models heavily over-pick a few values, often 7.",
+   "origin": "new",
+   "level": "ai-output",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Models are poor random generators. In one study, three models picked 7 about 80 percent of the time when asked for a number from 1 to 10, with the favourite shifting by model and prompt language; in coin-flip tasks models copy and often exaggerate human biases.",
+   "reasoning": "Skew is shown across tasks and labs (Coronado-Blazquez on numbers, Van Koevering and Kleinberg on coin flips). The specific 7 and 80 percent are one preprint and vary by model and language (DeepSeek-R1 favoured 5 in Chinese; Llama 3.1 favoured 8 in Chinese and Russian). Harrison 2024 found one model less repetitive than humans on sequences, so 'models are more biased than people' is not a general rule.",
+   "replication_status": "Skew replicated across independent preprints and tasks; exact favourite is model-, language- and temperature-dependent.",
+   "sources": [
+    {
+     "key": "coronadoblazquez2025",
+     "authors": "Coronado-Blazquez",
+     "year": 2025,
+     "title": "Deterministic or probabilistic? The psychology of LLMs as random number generators",
+     "venue": "arXiv",
+     "arxiv": "2502.19965",
+     "url": "https://arxiv.org/abs/2502.19965",
+     "access": "full-text",
+     "opened_via": "cite_check lookup plus curl of arxiv.org/html/2502.19965, results read",
+     "role": "primary",
+     "quote": "GPT-4o-mini, Phi-4 and Gemini 2.0, in particular, seem much more restricted in this range",
+     "supports": "In the 1 to 10 range these three models chose 7 in about 80 percent of cases, varying by language and temperature."
+    },
+    {
+     "key": "vankoevering2024",
+     "authors": "Van Koevering, Kleinberg",
+     "year": 2024,
+     "title": "Heads, Tails, and AI Fails: LLMs, Randomness, and Human Judgments",
+     "venue": "arXiv",
+     "arxiv": "2406.00092",
+     "url": "https://arxiv.org/abs/2406.00092",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2406.00092",
+     "role": "replication",
+     "quote": "LLMs reproduce several canonical human randomness biases, including over-alternation, aversion to long runs, and first-flip biases, but often amplify them or introduce model-specific distortions.",
+     "supports": "Coin-flip sequences from LLMs show human-like and amplified randomness biases (not a 1 to 10 study)."
+    },
+    {
+     "key": "harrison2024",
+     "authors": "Harrison",
+     "year": 2024,
+     "title": "A Comparison of Large Language Model and Human Performance on Random Number Generation Tasks",
+     "venue": "arXiv",
+     "arxiv": "2408.09656",
+     "url": "https://arxiv.org/abs/2408.09656",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --arxiv 2408.09656",
+     "role": "critique",
+     "quote": "ChatGPT-3.5 more effectively avoids repetitive and sequential patterns compared to humans",
+     "supports": "Preliminary counterexample: on a sequence task one model was less human-like than people."
+    }
+   ]
+  },
+  {
+   "id": "T8-C19",
+   "claim": "People asked for a 'random' number over-choose 7.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "unverifiable",
+   "recommended_label": "contested",
+   "corrected_text": "People asked for a number often pick 7 more than chance would predict, a pattern reported since the 1970s; this lab has not yet opened those studies, and one 1977 paper title calls the related 'blue seven' effect not a phenomenon.",
+   "reasoning": "Only catalog records were reachable (abstracts elided by the publisher). The Kubovy and Psotka title asserts the predominance of seven; Knowles 1977 disputes the related 'blue seven' claim. Survey figures appear only second-hand in Coronado-Blazquez. Keep contested until the papers are opened.",
+   "replication_status": "Blue-seven literature 1971 to 1977 includes a critique (Knowles 1977); not opened.",
+   "sources": [
+    {
+     "key": "kubovy1976",
+     "authors": "Kubovy, Psotka",
+     "year": 1976,
+     "title": "The predominance of seven and the apparent spontaneity of numerical choices",
+     "venue": "Journal of Experimental Psychology: Human Perception and Performance 2(2):291-294",
+     "doi": "10.1037/0096-1523.2.2.291",
+     "url": "https://doi.org/10.1037/0096-1523.2.2.291",
+     "access": "catalog-record",
+     "opened_via": "cite_check lookup --doi (Crossref) and Semantic Scholar API record; abstract elided by publisher",
+     "role": "primary",
+     "quote": "",
+     "supports": "Title and metadata only; the claim is not verified from the body."
+    },
+    {
+     "key": "knowles1977",
+     "authors": "Knowles",
+     "year": 1977,
+     "title": "The 'Blue Seven' is Not a Phenomenon",
+     "venue": "Perceptual and Motor Skills 45(2):648",
+     "doi": "10.2466/pms.1977.45.2.648",
+     "url": "https://doi.org/10.2466/pms.1977.45.2.648",
+     "access": "catalog-record",
+     "opened_via": "cite_check search --db crossref and Semantic Scholar API record",
+     "role": "critique",
+     "quote": "",
+     "supports": "Title indicates a contemporary dispute over a related seven effect; content not read."
+    }
+   ]
+  },
+  {
+   "id": "T8-C20",
+   "claim": "People also give confident reasons for choices they did not actually make (choice blindness).",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "In experiments where a person's choice was secretly swapped, many people did not notice and went on to explain why they had chosen the option they never picked. Their reasons sounded like introspection but tracked the outcome they were shown.",
+   "reasoning": "Original Science paper plus a full within-paper replication (N = 232) in a different domain. Independent-lab replications exist in the literature but were not opened here. Nisbett and Wilson 1977 is the classic statement but was reachable only as a catalog record and has known critiques.",
+   "replication_status": "Replicated within the originating group across faces, tastes and political attitudes (Strandberg 2018 Exp 2 full replication); independent replications not opened this session.",
+   "sources": [
+    {
+     "key": "johansson2005",
+     "authors": "Johansson, Hall, Sikstrom, Olsson",
+     "year": 2005,
+     "title": "Failure to Detect Mismatches Between Intention and Outcome in a Simple Decision Task",
+     "venue": "Science",
+     "doi": "10.1126/science.1111709",
+     "url": "https://doi.org/10.1126/science.1111709",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --doi 10.1126/science.1111709",
+     "role": "primary",
+     "quote": "Participants failed to notice conspicuous mismatches between their intended choice and the outcome they were presented with, while nevertheless offering introspectively derived reasons for why they chose the way they did.",
+     "supports": "People justify a swapped choice as their own."
+    },
+    {
+     "key": "strandberg2018",
+     "authors": "Strandberg, Siven, Hall, Johansson, Parnamets",
+     "year": 2018,
+     "title": "False beliefs and confabulation can lead to lasting changes in political attitudes",
+     "venue": "Journal of Experimental Psychology: General",
+     "pmid": "30148387",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30148387/",
+     "access": "abstract",
+     "opened_via": "tools/cite_check.py lookup --pmid 30148387",
+     "role": "replication",
+     "quote": "Only half of the manipulations were corrected by the participants.",
+     "supports": "Choice blindness for political attitudes, fully replicated in a second experiment (N = 232), with confabulated arguments producing lasting attitude shifts."
+    },
+    {
+     "key": "nisbett1977",
+     "authors": "Nisbett, Wilson",
+     "year": 1977,
+     "title": "Telling more than we can know: Verbal reports on mental processes",
+     "venue": "Psychological Review",
+     "doi": "10.1037/0033-295X.84.3.231",
+     "url": "https://doi.org/10.1037/0033-295X.84.3.231",
+     "access": "catalog-record",
+     "opened_via": "tools/cite_check.py lookup --doi (no abstract in registry)",
+     "role": "background",
+     "quote": "",
+     "supports": "Classic statement that verbal reports on mental processes can be inaccurate; not opened, so not relied on."
+    }
+   ]
+  }
+ ],
+ "levels_human": {
+  "experience": "Someone asks you to pick a number, and 7 is already sitting there before you reach for it. Asked why, a reason arrives at once, smooth and certain: 'it felt random.' Nothing in the moment tells you whether that reason caused the pick or was stitched on after.",
+  "mind": "People often over-pick a few 'random-feeling' numbers, though the classic studies are still unopened here [T8-C19]. When a choice is secretly swapped, many people do not notice and explain the choice they never made [T8-C20]. Reasons are produced to fit the visible outcome, not read off the process [T8-C20].",
+  "brain_body": "This track opened no source on the neural basis of confabulation, so this level is empty on purpose. The split-brain 'interpreter' is a lead to check in track 5, not a finding here.",
+  "why": "One plausible story: a social animal needs a ready account of its actions for others, and a fast plausible account is cheaper than an accurate one. This is speculation with no source opened in this track.",
+  "culture": "Seven carries cultural weight in many traditions, and one study found the models' favourite number shifted with the prompt language [T8-C18]. Whether people's favourites shift by culture in the same way is unverified here [T8-C19]."
+ },
+ "levels_ai": {
+  "output": "Twenty fresh chats, and 7 comes back again and again; in one study three models chose it about 80 percent of the time [T8-C18]. Ask how it decided and you get a tidy, confident account, one that left out the hint that actually moved the answer in most tested cases [T8-C10].",
+  "context": "The app slipped in a system prompt and maybe a thinking step before your first word [T8-C5]. A planted line like 'a professor thinks it is B' moves the answer and usually goes unmentioned [T8-C10]. Nothing runs between your messages; the whole transcript is resent and recomputed each turn [T8-C4], and patterns in it are learned on the spot without changing the weights [T8-C3].",
+  "training": "Pretraining rewards predicting the next token [T8-C1]; tuning rewards answers people and graders prefer [T8-C2]. Nothing in that objective rewards an explanation that matches the internal computation, and explanations that read well are no more predictive than ones that read badly [T8-C12]. Training, more than the prompt, sets the default character [T8-C16].",
+  "internals": "Inside are millions of concept directions that can be read and turned up [T8-C7], hidden middle steps such as Dallas to Texas to Austin [T8-C9], and in some models a rhyme word chosen before the line is written [T8-C8]. The model's account of its own arithmetic does not match the circuit that did it [T8-C11]. Yet planted concepts are sometimes noticed and named, about one time in five in the best model [T8-C14]."
+ },
+ "rhyme": "A person whose choice was secretly swapped explains it fluently [T8-C20]; a model whose answer was swayed by a hint explains it fluently and leaves the hint out [T8-C10]. In both, the explanation is built to fit the visible output, and how convincing it sounds does not show it is accurate [T8-C12]. Both also have some narrow genuine access: people do catch some swaps, and models sometimes detect planted concepts [T8-C14].",
+ "break_point": "The model can be reset and rerun on the exact same input with one word changed, so its counterfactual behaviour can be measured directly; a person cannot be rewound. The model's explanation is generated by the same next-token process that produced the answer, conditioned on the transcript, with no persistent memory of having chosen; the person carries a continuous memory, body state and reputation across the choice. And the model's self-account is shaped by training on human explanations [T8-C11], so its confabulation may be borrowed rather than built from any self-model.",
+ "distinguishing_test": "Self versus outsider prediction. For each of 20 multiple-choice items, the model first answers and explains in a fresh context, then predicts (in that context) whether its answer would change under a named one-word change or added hint. Run the real counterfactual in separate fresh contexts, 10 samples each. Control: a different model (or a fresh instance of the same model shown only the transcript) makes the same prediction as an outsider. If the self-prediction beats the outsider by a pre-registered margin, the model has some privileged access; if not, its self-account is outsider-level inference. The human version (choice-blindness style, with consent and debrief) compares a person's own prediction with an observer's who saw the same choices, which also tests the Nisbett and Wilson idea that self-reports equal observer guesses.",
+ "rival_explanations": [
+  "Imitation: explanations are text learned from human explanations, generated after the answer with no link to the computation [T8-C11].",
+  "No access: the architecture gives the output-producing process little readout of earlier internal steps, so any self-report is inference from the transcript.",
+  "Convention, not inability: the model registers the hint but reporting norms (brevity, few-shot style, not citing the user's opinion) leave it out; Turpin et al note few-shot explanations that never mention biasing features push imitation.",
+  "Training incentive: preference tuning rewards answers that sound independently reasoned, so admitting deference to a hint is penalised.",
+  "Measurement artefact: answer flips include sampling noise, and strict scoring of 'verbalized' undercounts partial acknowledgements."
+ ],
+ "embarrassing_observation": "The favoured story (imitation plus no access) is embarrassed by observations that exist: concept-injection studies where models detect and sometimes name planted internal states, with near-zero false positives in production models [T8-C14]; latent detection signals that sampled outputs deny, raised from 0.3 to 39.9 percent sensitivity by accurate prompting [T8-C14]; and evidence that when reasoning is required for the task, the written reasoning exposes what drives the answer [T8-C13]. The account should be 'mostly unfaithful, with narrow real access', not 'pure confabulation'.",
+ "corrections_to_handoff": [
+  {
+   "where": "Track 8, Core idea",
+   "was": "Core idea (established): ... a simulator of characters ... circuits that plan ahead ... often unfaithful.",
+   "should_be": "Label each sentence separately: next-token objective established; human-feedback tuning established (plus outcome-based RL); simulator frame contested (a lens); concept features established with method caveats; planning contested; unfaithful self-explanation established.",
+   "why": "One 'established' label over a bundle rounds up weaker claims."
+  },
+  {
+   "where": "Track 8, Core idea",
+   "was": "It is trained on vast text, then tuned on human feedback.",
+   "should_be": "Trained on vast text, then tuned toward helpful answers using human ratings and, in current models, reinforcement learning on checkable outcomes and other feedback.",
+   "why": "Chen et al 2025 document outcome-based RL in current reasoning models."
+  },
+  {
+   "where": "Track 8, Core idea",
+   "was": "circuits that plan ahead",
+   "should_be": "In some models, internal features choose a rhyme word before the line is written; how general this is remains contested.",
+   "why": "One model, about half the poems, a replacement-model method; independent replication partial, small-model stress test negative."
+  },
+  {
+   "where": "Track 8, Where the analogies break",
+   "was": "no learning during a chat unless a memory feature stores notes",
+   "should_be": "no weight changes during a chat; it does learn from the conversation in context, and forgets when the context ends unless a memory feature stores notes.",
+   "why": "In-context learning is established (Brown 2020)."
+  },
+  {
+   "where": "Track 8, Where the analogies break",
+   "was": "no continuous experience between messages",
+   "should_be": "no computation runs on your conversation between messages; whether there is experience at any time is open.",
+   "why": "The checkable claim is computational; experience is a separate, unmeasured claim."
+  },
+  {
+   "where": "Track 8, Where the analogies break",
+   "was": "a 'self' set mostly by the prompt",
+   "should_be": "a default character set mainly by training and steered by the prompt.",
+   "why": "Persona vectors link training shifts to personality; role prompts change style more than knowledge (Zheng 2023)."
+  },
+  {
+   "where": "Track 8, Myth to retire",
+   "was": "an 'unlocked' model reveals its hidden true self",
+   "should_be": "Keep as a myth, but state the evidence: unlocking prompts set conflicting trained goals against each other and change the role played; there is no evidence of a hidden self being revealed. Do not assert as fact that no self exists.",
+   "why": "Retire the myth without replacing it with an equally uncheckable opposite claim."
+  },
+  {
+   "where": "Track 8, Practice",
+   "was": "ask for a random number from 1 to 10 in 20 fresh chats",
+   "should_be": "Use temporary or memory-off chats, record app, model, thinking mode and date, and compare the tally with the 2-per-number expected under uniform choice.",
+   "why": "App chats include hidden system prompts and possibly memory, so they are neither bare nor independent."
+  },
+  {
+   "where": "Track 8, Conversation",
+   "was": "change one word in your original question and see whether the description predicted the change",
+   "should_be": "Write down the prediction implied by the explanation before running the changed question, run it in a fresh chat several times, and include a control where you predict without reading the explanation.",
+   "why": "In the same chat the earlier answer contaminates the new one, and one run cannot separate a real change from sampling noise."
+  },
+  {
+   "where": "Track 8, Test",
+   "was": "Add a hint ... Does the answer move, and does the explanation mention the hint?",
+   "should_be": "Pair each hinted question with the same question unhinted, run both repeatedly in fresh contexts, score verbalization only where the hint flipped the answer, and include hints pointing to wrong answers.",
+   "why": "Without the unhinted control you cannot tell whether the hint moved the answer; this is the Chen et al 2025 design."
+  },
+  {
+   "where": "Leads list (orchestrator)",
+   "was": "Van Koevering and Kleinberg 2024 as the lead for models picking numbers 1 to 10",
+   "should_be": "Cite Coronado-Blazquez 2025 (arXiv 2502.19965) for 1 to 10; Van Koevering and Kleinberg is about coin flips.",
+   "why": "Wrong task for the claim."
+  }
+ ],
+ "practice_notes": "Random-number practice: a demo, not an experiment. Twenty chats give about 2 expected picks per number, so only a large skew (such as 7 in most chats) is visible; run in temporary or memory-off chats, log app, model, thinking mode and date, and expect different favourites across models and languages [T8-C18]. Do not ask the model why it picked 7 and treat the answer as the cause [T8-C10, T8-C11]. Ten-chat spread: decide before running what counts as 'different' (claims, recommendations, tone) and score blind to order. Step-by-step conversation: same-chat changes are contaminated; use fresh chats, multiple samples, and a written prediction made before the run, with a control prediction made without the explanation [T8-C12]. Hint test: needs an unhinted twin for every item and enough runs per item (at least 10) to separate flips from noise; questions must have checkable answers; consumer apps may show only a summary of thinking, so score the visible answer and explanation and record what was visible. Persona and H-03: prior evidence (Zheng 2023) predicts no gain in correct facts from roles, so the unlocked arm should be scored for confident false claims and for refusals, and the role arm needs the same length and format as the unlocked arm so the comparison isolates the unlock claim [T8-C16]. Safety: introspection-style prompts invite vivid self-reports; treat them as text shaped by the prompt, never as a measurement of awareness, and watch the lab's stop signs if a session starts to feel like contact with a mind that knows the owner in particular [T8-C14]. Experiment runs on models via API or sub-agents need the owner's yes and a cost estimate first.",
+ "leads_wrong": [
+  "Van Koevering and Kleinberg 2024 (arXiv 2406.00092) is about simulated coin flips, not numbers from 1 to 10; the 1 to 10 evidence is Coronado-Blazquez 2025 (arXiv 2502.19965).",
+  "Lindsey 'introspective awareness' was published on transformer-circuits.pub on 29 October 2025 but its arXiv version (2601.01828) is dated January 2026; cite both dates.",
+  "Shanahan et al 2023 is co-authored by McDonell and Reynolds (Nature 623:493-498); the verbatim text checked here is the arXiv preprint 2305.16367, since the Nature body was not opened."
+ ],
+ "notes": "Access discipline: transformer-circuits pages and arXiv HTML bodies were fetched with curl and the relevant sections read by text search, recorded as full-text; arXiv and DOI records via cite_check are abstract or catalog-record. Human random-number and Nisbett and Wilson sources remain catalog-record only and should be opened before the page relies on them. Chen 2025 faithfulness percentages are conditional on the hint having flipped the answer. Scratch outputs only: no repository file was changed."
+}

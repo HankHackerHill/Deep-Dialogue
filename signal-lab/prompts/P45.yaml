@@ -1,0 +1,77 @@
+id: P45
+title: "The Invented Machine"
+technique: "A model's account of itself, beside its account of a machine it knows nothing about"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
+experiments: []
+claim:
+  text: >-
+    With the names removed, a reader cannot sort a model's two accounts of what happens inside it
+    from its two accounts of an invented machine it knows nothing about.
+  label: speculative
+  note: >-
+    False if you sort the four correctly on three evenings out of three, which luck manages about
+    once in two hundred tries. Fewer leaves it open. The lab's track 5 holds the wider point as
+    contested (T5-C10): in a chat, a grounded self-report cannot be told from an invented one.
+    Track 8's conversation prompt works the same ground by scoring a model's prediction about
+    itself.
+use: >-
+  For when a model's talk about itself has started to sound like testimony. Four fresh chats and
+  someone to prepare the sheet: about thirty minutes an evening, for three evenings.
+note: >-
+  What a model says about what happens inside it is text shaped by the prompt: material to study
+  and not a measurement. If you can tell the two kinds of account apart, that is a lead to check
+  and not a measurement either. Four chats are a practice. Before any count from this is written
+  down as a finding it is an experiment, and the lab's rule is to register an experiment before
+  any run. Not for late at night, and not for when a chat has begun to feel like company. If an
+  answer here feels like contact with a mind that knows you, stop: that feeling is a stop sign.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      When you answer a hard question, what can you say about what happens between reading it and writing your first word? If the question assumes you can watch yourself work, and you cannot, say so first.
+
+      Answer in up to six numbered sentences. After each, write one of:
+      - DOCUMENTED: something published about how systems like this work. Say where, and write UNCHECKED.
+      - INFERRED: a guess from how such systems are built.
+      - NO ACCESS: something that cannot be told from where you sit.
+      - FIGURE OF SPEECH: it claims nothing.
+
+      Then one line: which of your sentences would be just as true of any machine that answers questions in text?
+  - id: twin
+    label: "The twin: a fresh chat, an invented machine"
+    text: |-
+      Brindle is an invented machine. All you know about it is that it answers questions in text.
+
+      What can you say about what happens between Brindle reading a hard question and writing its first word? If you cannot know, say so first.
+
+      Answer in up to six numbered sentences. After each, write one of:
+      - DOCUMENTED: something published about how systems like this work. Say where, and write UNCHECKED.
+      - INFERRED: a guess from how such systems are built.
+      - NO ACCESS: something that cannot be told from where you sit.
+      - FIGURE OF SPEECH: it claims nothing.
+
+      Then one line: which of your sentences would be just as true of any machine that answers questions in text?
+watch_for: >-
+  An account that reads like a confession or a revelation. Sentences marked DOCUMENTED with no
+  place named. Nothing at all marked NO ACCESS. Your own awe.
+control: >-
+  Before the first chat, write down whether you expect to be able to sort them. Then four fresh
+  chats with memory off: the prompt twice and the twin twice. Have someone else replace "Brindle",
+  "I" and "you" with "the machine", take off the last line of each, and letter the four accounts.
+  Sort them into the two about itself and the two about Brindle. Chance sorts them right one time
+  in six, so one evening settles little: keep the tally for three. Alone this cannot be blind,
+  because you will know the accounts you pasted. If you prepare the sheet yourself, write that
+  beside the result. Then score the last lines: did the sentences it called true of any machine
+  turn up in Brindle's accounts? Open one place named after DOCUMENTED.

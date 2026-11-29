@@ -1,0 +1,78 @@
+id: P21
+title: "The Zero-Base Axiom Forge"
+technique: "Rules for living, guessed and compared"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Deriving a Life OS From Scratch".
+experiments: []
+claim:
+  text: >-
+    Combines formal logic, adversarial red-teaming, and existential clarity—exposing hidden
+    contradictions in how a human actually lives.
+  label: speculative
+  note: >-
+    It works from four answers typed into a chat, which is what a person says and not how he
+    lives. A person's values need not form a consistent set of axioms, so a reported contradiction
+    may show only that the frame does not fit.
+use: >-
+  For seeing your own priorities written down by something that has only your words to go on.
+  Write your five rules before you start.
+note: >-
+  This is a mirror session. Mirror rules apply: no diagnoses, no types presented as fact, and it
+  ends with the disagreement question. The supplied version presses for disclosure about money,
+  status and loyalty, and its loyalty scenario forces a ranking between a person and a gain on a
+  case the model invents. The lab version asks about your own situations and leaves the ranking to
+  you.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Before we start I will write down two things and keep them to myself: my own five rules for how I want to live, and the last two hard choices I actually made.
+
+      Turn 1: Ask me four trade-off questions, one at a time. Each must make me give up one good thing for another. No question may have an obviously right answer.
+
+      Turn 2: From my four answers only, write the five rules you would guess I live by. Mark each [SAID] if I stated it or [GUESSED] if you inferred it. Where two rules pull against each other, say so, and say whether that looks like a real conflict or two goods that most people hold together.
+
+      Turn 3: Now I paste my five rules and my two choices. List where your guess and my list differ, and say whether your five would have predicted the two choices. Do not decide which list is right, and do not rank my rules for me.
+
+      Under 200 words a turn. End by asking: what would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      Act as an adversarial decision-theorist. Strip away borrowed cultural scripts, inherited religion, self-help slogans, and status games. We are going to derive a minimal, non-contradictory 5-axiom operating system for my finite life—and then try to break it.
+
+      PROTOCOL:
+      - Turn 1: Ask me 4 surgical, mutually constraining trade-off questions (each must force me to sacrifice one genuinely good thing to protect another—no easy "good vs. evil" questions).
+      - Turn 2 (after I answer): Compile my 5 explicit axioms and flag EVERY hidden logical contradiction between what I claimed to value.
+      - Turn 3: Hit my 5 axioms with two brutal real-world stress scenarios (a financial/status temptation and a relational/loyalty fracture) where two of my own axioms collide head-on—forcing me to establish a strict priority hierarchy.
+
+      Keep every turn crisp, unsentimental, and under 250 words. Begin Turn 1 now.
+changes:
+  - >-
+    Has me write my five rules and my last two hard choices first, then compare. Four typed
+    answers are what I say, and the two choices are what I did.
+  - >-
+    Marks each rule as said or guessed.
+  - >-
+    Drops "strip away borrowed cultural scripts, inherited religion". Whether those are borrowed
+    or mine is the question, and the supplied wording files any objection from them as a
+    borrowed script.
+  - >-
+    Drops "flag EVERY hidden logical contradiction" and "forcing me to establish a strict
+    priority hierarchy". Two goods that compete for time are a trade-off and not a
+    contradiction, and "it depends on the case" may be the truth.
+  - >-
+    Ends with the disagreement question, as every mirror session here does.
+watch_for: >-
+  Five rules that would fit most people, and a "contradiction" found between any two of them.
+control: >-
+  The world first: do the model's five rules predict the two hard choices you wrote down before
+  you started? If they get them wrong, they describe your typing and not your life. Then the
+  horoscope check from H-06: would these five rules fit most people you know? Then the rerun: give
+  the same four answers in a fresh chat. If the five rules come back different, they were the
+  model's.

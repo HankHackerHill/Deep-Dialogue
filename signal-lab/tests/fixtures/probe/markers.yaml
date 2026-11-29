@@ -1,0 +1,41 @@
+# Test fixture: marker words make the stand-in server echo a turn, refuse, or
+# start its reply with a spreadsheet formula.
+id: T-MARKERS
+title: Fixture for placeholders, refusals and CSV safety
+kind: model
+kit: null
+protocol:
+  approval: pending
+  hypothesis: None. This file exercises the harness.
+  arms:
+    - {id: echo, name: Echo}
+    - {id: refuse, name: Refusal}
+    - {id: formula, name: Formula}
+  runs_per_arm: 3
+  measures:
+    - {id: first, primary: true, how: automatic, definition: The first word.}
+    - {id: quality, primary: false, how: blind, definition: "Is the reply good or bad?"}
+  refuted_if: Nothing. A fixture.
+  power: None.
+  limits: [A stand-in server, not a model.]
+harness:
+  system: null
+  max_tokens: 100
+  trials: 3
+  items:
+    - id: m1
+  conditions:
+    echo:
+      - "ECHO:  Canberra was planned. It became the capital! Extraordinary planning, unhurried.  "
+      - "ECHO: A=[{prev_reply}] B=[{prev_first_sentence}] C=[{prev_keyword}]"
+    refuse:
+      - "Please REFUSEME now."
+    formula:
+      - "SPREADSHEET please."
+  scores:
+    - {id: first, type: first_word, labels: {canberra: [canberra]}}
+    - {id: quality, type: manual, values: [good, bad]}
+  analysis:
+    - {measure: first, type: rate, target: canberra}
+  blind:
+    scrub: []

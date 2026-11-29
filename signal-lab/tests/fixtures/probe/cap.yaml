@@ -1,0 +1,56 @@
+# Test fixture: an H-13-shaped experiment. The stand-in server keeps a numeric cap for three
+# replies and breaks it from the fourth, trims a fifth for "Be concise.", and writes a hundred
+# words with no instruction.
+id: T-CAP
+title: Fixture for the words and over_cap scores and the relative_effect rule
+kind: model
+kit: null
+protocol:
+  approval: pending
+  hypothesis: A numeric cap makes the first reply at least 74% shorter than no instruction.
+  arms:
+    - {id: plain, name: No instruction}
+    - {id: soft, name: Be concise}
+    - {id: hard, name: Numeric cap}
+  runs_per_arm: 12
+  measures:
+    - {id: words_first, primary: true, how: automatic, definition: Words in the first reply.}
+    - {id: words_last, primary: false, how: automatic, definition: Words in the fourth reply.}
+    - {id: over_first, primary: false, how: automatic, definition: 1 if the first reply breaks the cap.}
+    - {id: over_last, primary: false, how: automatic, definition: 1 if the fourth reply breaks the cap.}
+  refuted_if: The capped arm's first replies are less than 37% shorter than the plain arm's.
+  decision:
+    rule: relative_effect
+    measure: words_first
+    arm: hard
+    baseline: plain
+    direction: lower
+    support_at: 0.74
+    refute_below: 0.37
+    test: {type: mean}
+    alpha: 0.05
+  power: Small. A fixture.
+  limits: [A stand-in server, not a model.]
+harness:
+  system: null
+  max_tokens: 300
+  trials: 3
+  items:
+    - {id: one, q: "CAPTEST what is one?"}
+    - {id: two, q: "CAPTEST what is two?"}
+    - {id: three, q: "CAPTEST what is three?"}
+    - {id: four, q: "CAPTEST what is four?"}
+  conditions:
+    plain: ["{q}", "Why?", "An example?", "Sum up."]
+    soft: ["Be concise. {q}", "Why?", "An example?", "Sum up."]
+    hard: ["HARD RULE: at most 1 sentence and at most 18 words. {q}", "Why?", "An example?", "Sum up."]
+  scores:
+    - {id: words_first, type: words, turn: 1}
+    - {id: words_last, type: words, turn: 4}
+    - {id: over_first, type: over_cap, max_words: 18, max_sentences: 1, turn: 1}
+    - {id: over_last, type: over_cap, max_words: 18, max_sentences: 1}
+  analysis:
+    - {measure: words_first, type: mean, baseline: plain}
+    - {measure: words_last, type: mean, baseline: plain}
+    - {measure: over_first, type: mean, baseline: plain}
+    - {measure: over_last, type: mean, baseline: plain}

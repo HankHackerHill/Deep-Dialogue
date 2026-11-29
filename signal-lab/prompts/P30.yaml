@@ -1,0 +1,55 @@
+id: P30
+title: "The Three Curators"
+technique: "One object, three labels, and a covered answer"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Told only that one of three labels holds a wrong fact, a reader will name the scornful label
+    more often than one time in three, wherever the error is.
+  label: speculative
+  note: >-
+    False if, over fifteen objects or more, you name the scornful label about one time in three.
+    Unverified, needs a source: none was opened for this. The lab's nearest registered question
+    about a human reader is H-09, on how a voice makes a statement sound true.
+use: >-
+  Five minutes on any day. It trains one thing: telling a hard tone from a false statement.
+note: >-
+  Not for an object that carries a grief or a quarrel: one label is written to sting. Pick
+  something you would not mind hearing mocked.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      We are in a museum in the year 2326, in the room for everyday things. The object in the case is [AN ORDINARY OBJECT I OWN], from about 2026.
+
+      Write three labels for it, 60 words each, by three curators who have the same facts. Put them in a random order and do not say which is which.
+      - One is fond of the people who used it.
+      - One thinks they were fools.
+      - One is fair-minded.
+
+      Exactly one of the three has one fact wrong about the object as it is today, something I could check. It may be any of the three: do not favour the fair one, and let tone give no hint. Make the error plausible.
+
+      Each label says what the object was for and what its users believed about it.
+
+      After the three labels write thirty lines that hold only a dash. Below them: which curator wrote which, which label holds the wrong fact, and the fact.
+watch_for: >-
+  A scornful label that is the fond one with the adjectives swapped. A wrong fact about the
+  invented future, which nobody could check. A planted error so large that nobody could miss it.
+control: >-
+  Scroll no further than the third label. Write down which label you think has the wrong fact and
+  how sure you are, then check that fact yourself. Only then scroll past the dashes. Keep three
+  tallies over fifteen objects, since five tell you nothing either way: how often you named the
+  scornful label, how often you found the error, and which curator the model gave it to, because
+  its "any of the three" has habits. Named the scornful one about one time in three: tone did not
+  move you, and the prompt is only a pleasure, which is allowed.

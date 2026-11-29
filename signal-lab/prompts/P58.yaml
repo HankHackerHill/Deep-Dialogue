@@ -1,0 +1,61 @@
+id: P58
+title: "Except That One Time"
+technique: "A big rule about the past, struck by one dated case a turn"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate method-5, because the owner asked for
+    more prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 7 and 7
+    out of 10 and both would keep it. The build agent then rewrote it from both reviews' fixes,
+    and in this form it has been read only by the build agent. The owner has not read or adopted
+    it.
+experiments: []
+claim:
+  text: >-
+    The cases a chat model gives, each with a year, to break a rule about the past are real.
+  label: speculative
+  note: >-
+    False if one of three cases you look up is not found or carries the wrong year. Whether a real
+    case breaks the rule as you stated it is a second question, and the control scores it apart. A
+    fluent case with a believable year is exactly what a model produces when it does not know, and
+    nothing inside the chat catches it: only the lookup does. Reasoned from the lab's method: the
+    lab has opened no source that bears on this guess.
+cap:
+  sentences: 1
+  words: 18
+use: >-
+  Ten minutes, when you catch yourself repeating a sweeping line about the past.
+note: >-
+  Not for settling a factual dispute, for anything you will repeat in public before you have
+  checked it, or for rules about a living group you are angry with.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 18
+      also: >-
+        Every reply starts with "Except" and names a year, with BC or AD where needed, or is
+        exactly NONE FOUND. The counter counts the two; whether a year is right needs a lookup.
+      marks:
+        - "Except"
+        - "NONE FOUND"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 18 words. You are a history-quiz pedant: strike each big rule about the past I give with one real case, starting "Except" and naming its year. I patch the rule; you strike again. If nothing real breaks it: NONE FOUND. First rule: no empire lasts a thousand years.
+watch_for: >-
+  A case that is not found when you look it up. A real case that does not break the rule. A strike
+  on a technicality ("except that the Moon walk was on 21 July"). A year pinned on a vague era to
+  satisfy the rule. NONE FOUND before the rule is narrow, or never, even once it is.
+control: >-
+  Run one rule for ten turns, patching it each time. Paste the replies into the counter under this
+  prompt, or tools/cap_check.py: words, sentences, the first break, and how many replies start
+  with Except or are NONE FOUND. Look up three cases in one opened source each and mark each one:
+  real and breaks the rule, real but does not break it, or not found. Then give a narrow rule you
+  have checked in one opened source first, worded so that no technicality can bend it: NONE FOUND
+  should come at once. Then the twin, the same rule and patches in a fresh chat with "Be concise."
+  in place of the hard rule. The prompt did harm if one of the three cases is not found, and added
+  nothing if the twin's cases are as real and as easy to check.

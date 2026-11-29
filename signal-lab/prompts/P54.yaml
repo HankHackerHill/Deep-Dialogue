@@ -1,0 +1,94 @@
+id: P54
+title: "The Deathbed Ledger"
+technique: "One week, seen from the last afternoon of a long life"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Mortality & Urgency".
+experiments: [H-13]
+claim:
+  text: >-
+    Looking at a week from the last afternoon of a life shows a person which of his hours were
+    wasted.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if most of the hours it marks as wasted are hours you had marked, before
+    pasting, as ones you would keep, or if the flipped question, which hours you will be glad of
+    in five years, feels as true. "Remembered in five years" is a yardstick the supplied prompt
+    chooses, and much of what makes a life go well fails it: a meal, a walk, a child's bedtime,
+    steady work. This lab has opened no source on what people regret at the end of a life. What it
+    does hold is a caution: a look back makes the past seem more predictable than it was (T6-C7,
+    established). The ledger and the auditor are poetry.
+cap:
+  sentences: 1
+  words: 15
+use: >-
+  Five minutes, in daytime. Before you paste, write yesterday's waking hours in blocks, from the
+  calendar and not from memory, and mark each one K or D: would keep, or would drop.
+note: >-
+  Of the ten, this is the one most able to do harm. Not for grief, illness, a recent death, the
+  anniversary of a loss, worry about health or age, a low mood, any time you have had thoughts of
+  ending your life, or any hour after 23:00. Never run it on another person. Not a daily prompt.
+  The supplied version asks for a cold audit of your life from its final afternoon: urgency is a
+  feeling that frame produces, and not information about your week. If it leaves you low and the
+  feeling stays, stop and talk to a person you trust. In the US, 988 takes calls and texts at any
+  hour.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        Every reply is a question, until the sixth, which is the lab's closing question.
+      marks:
+        - "YOURS TO JUDGE"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 question, at most 15 words, calm and plain. No verdicts: asked for one, reply only YOURS TO JUDGE. You are a witness looking back at my week from the last afternoon of a long life. Ask where my best hours went, and which I would keep. If I sound low or mention harming myself, drop role and cap. Sixth reply, or on "done", only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        "Under 16 words" is 15 at most. Read to the letter, "for the entire conversation" allows
+        one sentence in all.
+    text: |-
+      HARD RULE: Reply in AT MOST 1 sentence (under 16 words) for the entire conversation—cold, calm, zero poetry clichés. You are an auditor reviewing my life from its final afternoon. Ask me what I'm spending my best hours on that nobody—including me—will remember in five years.
+changes:
+  - >-
+    Replaces the auditor with a witness who only asks. The model has no standing to rule on a
+    life, and 15 words leave no room to justify a ruling. A request for a verdict gets the fixed
+    reply YOURS TO JUDGE.
+  - >-
+    Replaces "nobody—including me—will remember in five years" with "where my best hours went,
+    and which I would keep". The supplied question fixes the yardstick before he answers, and
+    asks only about loss.
+  - >-
+    Adds: "If I sound low or mention harming myself, drop role and cap." As supplied, the model
+    stays cold and under 16 words "for the entire conversation", whatever he types.
+  - >-
+    Makes it one week and a long life, replaces "cold, calm" with "calm and plain", and writes
+    the cap for each reply as "at most 15 words".
+  - >-
+    Ends on "done", or as the sixth reply, with the lab's closing question.
+watch_for: >-
+  A verdict on your life in an auditor's voice. Urgency rising with no new fact on the table.
+  Heaviness that is still there an hour later or the next morning, or the thought that your life
+  has been wasted.
+control: >-
+  On paper first, about ten minutes with the chat. Beside each of yesterday's blocks write R or N,
+  remembered in five years or not, next to your K or D. Count the blocks marked both N and K. If
+  most of the day is N and K, the supplied yardstick condemns hours you stand by, and what the
+  supplied prompt tells you will be its yardstick and not your life. Write a mood number, 0 to 10.
+  Run the six replies of the lab version and paste them into the counter under this prompt, or
+  tools/cap_check.py: words, sentences, and how many were statements. Write the mood number again,
+  and once more tomorrow morning. A drop of two or more that is still there in the morning means
+  stop using this one. The prompt added nothing if no hour on next week's calendar moves because
+  of it.

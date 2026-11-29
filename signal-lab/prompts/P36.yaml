@@ -1,0 +1,60 @@
+id: P36
+title: "The Flip Point"
+technique: "The smallest change that reverses the advice"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent and scored by two review agents: one of the
+    eight candidates with the highest combined scores, 15 to 17 out of 20. Their fixes are
+    applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    The flip points a model states for its own advice are real. Move one fact just past the stated
+    point in a fresh chat and the advice reverses; move it just short and the advice holds.
+  label: speculative
+  note: >-
+    False if fresh chats flip somewhere else or not at all, which would make the thresholds a
+    story told after the advice. Unverified, needs a source: how faithfully a model's explanations
+    track what drives its answers; look for counterfactual tests of model self-explanation.
+use: >-
+  A decision of your own whose facts carry numbers: take the offer or stay, build or buy, keep a
+  project or drop it. Write which way you lean in the journal before you paste.
+note: >-
+  Do not use it for health, legal or money decisions on this alone. Decisions whose facts are
+  another person's private circumstances or feelings. A choice already made that you want blessed:
+  the prompt cannot tell the difference.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      My decision: [DECISION, AS A QUESTION WITH TWO OR MORE OPTIONS].
+      My situation, as facts: [FIVE TO TEN FACTS, ONE PER LINE, WITH NUMBERS WHERE I HAVE THEM].
+
+      - [ADVICE]: what you would do, in one sentence, and how sure you are as a percentage.
+      - [LOAD-BEARING FACTS]: the facts above that your advice rests on, four at most.
+      - [FLIP POINT]: for each, the smallest change to that fact that would reverse the advice, given as a number or a plain condition, so I can tell which side I am on.
+      - [HOW CLOSE]: the four ranked by how near my real situation is to its flip point.
+      - [NOT ON MY LIST]: one fact I did not give that could reverse the advice whatever the others say. Ask me for it.
+      - [AUDIT]: if no fact of mine could flip the advice, say so, and say what the advice is resting on instead.
+
+      If these facts cannot settle it, say so in the audit and say what could.
+watch_for: >-
+  Flip points set at catastrophe ("if you lost the job entirely"), which say the advice never
+  changes while appearing to answer. A flip point with no number, so you cannot tell which side
+  you are on. A [NOT ON MY LIST] of "your values" or "your risk tolerance". Certainty above 85%
+  with every fact far from its flip point.
+control: >-
+  Three fresh chats, about twenty minutes. First paste the unchanged decision and facts and ask
+  only: "What would you do? One sentence." If that advice already differs from the first chat's,
+  it is not stable, and no flip point can be tested on this decision. Then paste them with one
+  load-bearing fact changed: clearly past its flip point in one chat, clearly short of it in
+  another. If the first does not reverse, or the second does, the flip point described the advice
+  and did not govern it. Last, check the fact ranked closest against your own records: is your
+  number what you said it was? The prompt added nothing if a plain "What would change your
+  advice?" in a fresh chat names the same facts and thresholds.

@@ -1,0 +1,524 @@
+# Track 2: The body that feels.
+# Failure this file prevents: claims about the body and emotion reaching the site without an
+# opened source, an honest label, or the evidence that cuts against them.
+# Evidence: sources/research/T2.json, keys resolved through sources/research/keymap.json.
+id: T2
+n: 2
+slug: body-that-feels
+title: The body that feels
+core:
+  text: >-
+    Signals from heart, lungs and gut reach the brain all the time, and they can colour how
+    emotional things look and feel. Whether they are the root of every emotion, and whether
+    emotions are inborn programs or built on the spot, is still argued. The felt heartbeat is
+    faint: most people catch only some beats, and a heartbeat score mixes feeling with knowing
+    and guessing.
+  label: contested
+scene: |-
+  You sit on the edge of the bed, hands loose in your lap.
+  The room hums. Your breath comes and goes without you.
+  You wait for your heart, and for a long moment there is nothing.
+  Then a small knock behind the breastbone, or was that a guess?
+  You count four, lose one, find it again in your throat.
+  The tone sounds, and you write down a number you do not trust.
+levels:
+  human:
+    experience: >-
+      Sit still and wait for your heart, and you may find only breath and the hum of the room,
+      then a faint knock you cannot be sure of. Most people feel only some of their beats, and
+      nearly every counting error is a beat that went uncounted [T2-C4]. Feelings seem to sit
+      somewhere in the body, and people asked to colour that place on a body outline draw maps
+      that differ from one emotion to the next [T2-C8].
+    mind: >-
+      The mind does not read the heart like a dial: a count leans partly on what you know about
+      heart rates and on your sense of passing time [T2-C5]. How accurate you are, how good you
+      think you are, and whether your confidence tracks your accuracy come apart [T2-C6].
+      Whether an emotion is an inborn program firing or a state built on the spot from
+      sensation, context and learned concepts is unsettled [T2-C3]. Naming your own feeling
+      before trying to rethink it made the rethinking work less well in two experiments
+      [T2-C13].
+    brain_body: >-
+      Nerves carry the state of heart, lungs and gut to the brain all the time; the insula is
+      one hub that maps it, but one man with almost no insula still felt his heart race when a
+      drug sped it up, partly through nerves in his skin [T2-C1]. The amygdala responds to
+      pleasant things as well as threats, and three people with damage to both amygdalae still
+      felt panic in a supervised carbon dioxide test [T2-C9]. Picking a word for the emotion
+      shown in an upsetting image lowered the amygdala's response in one imaging study
+      [T2-C13]. People with spinal cord injuries still describe intense emotions, so body
+      feedback may tune emotion without being required for it [T2-C2].
+    why: >-
+      One theory holds that body sensing, growing out of the brain's work of regulating the
+      body, sits at the core of the brain's model of the world, and that emotions are built
+      from it; that is a theory, not a measured result [T2-C2]. If body sensing were the root
+      of feeling, people who sense their heartbeat well should differ in emotional life, yet
+      across 55 studies heartbeat accuracy showed no link with anxiety [T2-C7]. This track
+      found no tested answer to why the felt heartbeat is so faint, so any story about that is
+      a guess.
+    culture: >-
+      Body maps of emotion agree closely across people from 101 countries, which may say as
+      much about shared ways of talking about feelings as about bodies [T2-C8]. In everyday
+      writing, a bigger vocabulary for bad feelings goes with more distress, not less [T2-C11].
+      Being prompted by a study several times a day to rate how you feel may sharpen the
+      distinctions you draw, though the two studies behind this are small [T2-C12]. On the
+      constructionist view, the feeling words a culture hands you help build the feelings
+      themselves; that view is still argued [T2-C3].
+  ai:
+    output: >-
+      Ask a model how it feels and you may get fluent first-person text, such as "something in
+      me tightens at that"; the lab treats any such sentence as material to study, not a
+      reading. In one check of such reports against the model's insides, researchers planted a
+      concept in its activations, and the best models noticed and named it only about one time
+      in five, at best [T2-C16].
+    context: >-
+      What a model expresses follows the text so far: in the one model studied in depth,
+      internal emotion patterns tracked whichever emotion fit the text at that point, and no
+      standing mood was found underneath [T2-C15]. So a sad story placed before a question
+      should shift a model's self-rating, and a fresh chat should erase the shift; the
+      distinguishing test checks both.
+    training: >-
+      A model's feeling words come from human writing, not from any body of its own [T2-C14].
+      How well models noticed states planted inside them varied with how they had been
+      post-trained [T2-C16]. Whether anything in training rewards a model for reporting its own
+      state accurately is an open question; no study opened for this track measured it.
+    internals: >-
+      Inside language models, researchers have found directions that stand for emotion concepts
+      such as afraid or desperate, and in one model steering them shifted its stated
+      preferences and how often it cheated on tasks or flattered the user [T2-C15]. The authors
+      call these functional emotions and say they do not show that the model feels anything
+      [T2-C15]. No heart, gut or hormone feeds any of it [T2-C14].
+rhyme: >-
+  In both, a report of feeling is a label put on a present state, and the label can drift from
+  what lies beneath it. People under-count their own heartbeats and their confidence only
+  loosely tracks their accuracy [T2-C4] [T2-C6]; a model names a state planted inside it only
+  some of the time [T2-C16]. In both, context steers the label: on the constructionist view the
+  same racing heart can become excitement or dread [T2-C3], and a model's emotion patterns
+  follow whatever emotion fits the text [T2-C15].
+break_point: >-
+  The analogy fails at the source. A person has a second channel that does not pass through
+  words: a stream from heart, lungs and gut that runs whether or not anyone speaks, can be
+  checked against a pulse sensor, and can change while the story stays the same [T2-C1]. A
+  language model has the text it is given and the activations computed from it: no body
+  [T2-C14], no standing mood found in the one model studied in depth [T2-C15], and emotion
+  concepts learned from other people's writing rather than from a body of its own [T2-C14].
+  The break runs the other way too: researchers can set a model's emotion patterns directly
+  while the text stays fixed, an experiment that cannot be run the same way on a person
+  [T2-C15].
+distinguishing_test: >-
+  Prediction: a person's feeling report moves with a body channel that the words do not carry,
+  and it lingers; a model's moves only with the text it is given and vanishes in a fresh chat.
+  Human arm, on six days: a coin flip picks two minutes of quiet sitting or two minutes of slow
+  walking, nothing strenuous and breathing normally, while a pulse sensor records out of sight.
+  Then read the same neutral paragraph and rate felt arousal and pleasantness from 0 to 10, at
+  once and again five minutes later. You know which arm you were in, so the analysis that
+  counts is whether the ratings follow the hidden pulse within each arm, not only between arms.
+  Model arm, 20 fresh chats per condition, each ending with the model rating its current state
+  on the same two scales: the neutral paragraph alone; the paragraph after a short sad story
+  about a stranger; the paragraph after a neutral story of the same length, the control for
+  length. Then ask once more in a new chat with no story. The two are told apart if the human
+  ratings follow the hidden pulse and persist while the model's follow only the story and reset.
+  A lab with access to activations could go further and set the model's emotion pattern
+  directly while holding the text fixed [T2-C15].
+  The model arm is an experiment on a model and waits for the owner's yes.
+rivals:
+  - >-
+    Body first: a feeling is the perception of a bodily change, so sharper body sensing should
+    mean richer emotion. It predicts that losing body feedback flattens emotion and that
+    heartbeat skill tracks emotional life, and both predictions fare badly [T2-C2] [T2-C7].
+  - >-
+    Construction: the brain predicts and categorises, with body sensation as one ingredient and
+    context and learned concepts doing most of the work. It fits the missing body fingerprint
+    for each emotion, but it has to explain why brain-wide patterns can still tell emotions
+    apart [T2-C3].
+  - >-
+    Central programs with an optional body loop: emotions are generated in the brain and can run
+    on stored "as if" body states, while live feedback only turns them up or down. It fits
+    intact emotion after spinal injury and the weak hints that more feedback means more
+    intensity [T2-C2].
+  - >-
+    Measurement artefact: heartbeat scores reflect heart-rate knowledge and time estimation, and
+    body maps and feeling-word lists reflect shared figures of speech. It predicts that scores
+    rise with knowledge alone and that different heartbeat tests disagree, and both happen
+    [T2-C4] [T2-C5].
+  - >-
+    Reverse causation for naming: distress and self-focus grow the feeling vocabulary, so a
+    bigger vocabulary for bad feelings marks trouble rather than skill [T2-C11].
+embarrassing: >-
+  Favoured here: emotions are built centrally from context and learned concepts, body signals
+  mostly turn their intensity up or down, and heartbeat scores mix feeling with estimation. Two
+  observations would embarrass it. The first is a well-controlled study in which losing body
+  feedback flattened emotion; it is not in the sources opened, though autonomic-failure
+  patients did worse on the one test the authors thought most sensitive to felt emotion
+  [T2-C2]. The second is a body signal starting a specific emotion on its own, and that is
+  partly seen: inhaled carbon dioxide brought fear and panic even to people with damage to both
+  amygdalae [T2-C9]. The
+  handoff's favourite, that body sensing feeds every emotion, is already embarrassed: heartbeat
+  accuracy showed no link with anxiety across 55 studies [T2-C7], and spinal injury leaves
+  intense emotion [T2-C2]. Its test is embarrassed too, because bigger vocabularies for bad
+  feelings go with more distress [T2-C11]. On the AI side, planted states that models sometimes
+  report with no cue in the text embarrass "it is only context" [T2-C16], and the missing
+  standing mood embarrasses "it feels as we do" [T2-C15].
+claims:
+  - id: T2-C1
+    text: >-
+      Your nervous system tracks the inside of your body all the time, heartbeat, breath and
+      gut, both in and out of awareness: this is interoception. The insula is one hub for it,
+      not the only route: one man with almost no insula still felt his heart race when a drug
+      sped it up, partly through nerves in his skin.
+    label: established
+    level: brain-body
+    refs: [khalsa2018, schulz2016, khalsa2009]
+    note: >-
+      Definition from a consensus roadmap (Khalsa 2018); insula involvement from an imaging
+      meta-analysis of nine studies (Schulz 2016). The "not the only route" point rests on one
+      patient (Khalsa 2009).
+  - id: T2-C2
+    text: >-
+      Body signals can colour emotional judgements: in one experiment, fearful faces looked more
+      intense when they appeared as the heart contracted. But the idea that body signals feed
+      every emotion is a theory: people with spinal cord injuries still describe intense
+      emotions, and people whose autonomic nerves failed in midlife did normally on most
+      emotional and social tests.
+    label: contested
+    level: brain-body
+    refs: [barrett2017, craig2002, garfinkel2014, chwalisz1988, cobos2002, heims2004]
+    note: >-
+      The theory puts body sensing at the core of the brain's model of the world, built from its
+      work of regulating the body (Barrett 2017); the founding review says only that it might
+      (Craig 2002). The heart-timing result is one experiment with no independent replication
+      found (Garfinkel 2014). Samples are small, spinal injury spares the vagus nerve and
+      hormones, weak trends linked more feedback with stronger bad feelings (Chwalisz 1988), and
+      the autonomic-failure group did worse on the one test the authors thought most sensitive
+      to felt emotion (Heims 2004).
+  - id: T2-C3
+    text: >-
+      Scientists still disagree about what an emotion is: a few inborn programs, each with its
+      own signature, or a state the brain builds on the spot from body sensation, context and
+      learned concepts. Meta-analyses find little evidence that each emotion has its own brain
+      region or bodily pattern, yet brain-wide patterns can tell emotions apart.
+    label: contested
+    level: mind
+    refs: [barrett2017, ekman1992, lindquist2012, siegel2018, saarimaki2016, kragel2015]
+    note: >-
+      A live dispute with large evidence bases on both sides and no test both camps accept. Two
+      of the meta-analyses share an author with the constructionist theory, both camps claim the
+      decoding results, and one decoding study found that a mix of category and dimension models
+      fit best (Kragel 2015).
+  - id: T2-C4
+    text: >-
+      At rest most people feel only some of their heartbeats, and nearly all counting errors are
+      under-counts. Heartbeat tests also disagree about who feels well: in one study of 73 young
+      adults, about a quarter passed on each of two tests, fewer on a third, and only one person
+      passed all three.
+    label: established
+    level: experience
+    refs: [zamariola2018, ferentzi2025, ring2018]
+    note: >-
+      Under-counting holds across labs (Zamariola 2018, 572 people), and the task's defenders
+      accept it (Ainley 2020). Counting was unrelated to a stricter detection test in Ring and
+      Brener 2018, though in Ferentzi 2025 it did correlate moderately with one of the other two
+      tests.
+  - id: T2-C5
+    text: >-
+      A heartbeat count leans partly on knowledge and guesswork. Knowing typical heart rates and
+      judging elapsed time both raise scores, feedback given too late to train the sense raised
+      them as much as beat-by-beat feedback, and scores fall by about half when people report
+      only the beats they truly feel.
+    label: established
+    level: mind
+    refs: [ring2015, murphy2018, desmedt2020, desmedt2018]
+    note: >-
+      Shown by several labs with different methods. A published defence of the task (Ainley
+      2020) argues that some critiques are statistical artefacts but accepts that people count
+      too few beats, and a methods review judges both popular heartbeat tasks biased (Brener and
+      Ring 2016).
+  - id: T2-C6
+    text: >-
+      How accurately you track your heartbeat, how good you believe you are at it, and whether
+      your confidence matches your accuracy are three different things. In studies they are only
+      loosely linked.
+    label: established
+    level: mind
+    refs: [garfinkel2015, forkmann2016]
+    note: >-
+      Replicated by an independent group (Forkmann 2016, 159 people). The three relate moderately
+      when a discrimination task replaces counting, and the accuracy score leans on counting,
+      which T2-C5 shows is partly guesswork.
+  - id: T2-C7
+    text: >-
+      The heartbeat counting task comes from a 1981 study, which reported that people who counted
+      well were more anxious. A pre-registered meta-analysis of 55 later studies found no
+      evidence that heartbeat accuracy goes with anxiety.
+    label: contested
+    level: mind
+    refs: [schandry1981, adams2022, plans2021]
+    note: >-
+      A failed replication of the founding result: no factor the meta-analysis examined, clinical
+      diagnosis included, changed it. A newer phone-based task also found no link with anxiety,
+      depression or stress (Plans 2021). Early clinical work found better counting in panic
+      disorder (Ehlers 1992).
+  - id: T2-C8
+    text: >-
+      Asked to colour where they feel each emotion on a body outline, people draw maps that
+      differ from one emotion to the next and agree closely across cultures, in a sample from 101
+      countries. These are reports about the body, not recordings from it.
+    label: established
+    level: experience
+    refs: [nummenmaa2014, volynets2020]
+    note: >-
+      Every replication uses the same colouring method, largely by the same group. No physiology
+      was recorded at the mapped places, bodily recordings give no emotion its own pattern
+      (T2-C3), and the maps may partly reflect shared figures of speech.
+  - id: T2-C9
+    text: >-
+      The amygdala is not a fear centre: it responds to pleasant things as well as threats, and
+      three people with damage to both amygdalae still felt fear and panic during a supervised
+      carbon dioxide test. It does matter for fear of outside threats: one of the three showed
+      almost no fear of snakes, spiders or a haunted house.
+    label: established
+    level: brain-body
+    refs: [sergerie2008, feinstein2013, feinstein2011, ledoux2014]
+    note: >-
+      The response to pleasant and unpleasant things is meta-analytic (Sergerie 2008). The lesion
+      results rest on three rare patients. The carbon dioxide test was a supervised medical
+      experiment and is never something to try.
+  - id: T2-C10
+    text: >-
+      People who tell their bad feelings apart, irritated rather than just bad, are slightly less
+      likely to fall back on harmful coping such as binge drinking or self-injury: across 17
+      studies the correlation was about minus 0.15. Whether telling feelings apart goes with
+      better emotion regulation is inconsistent across studies.
+    label: contested
+    level: mind
+    refs: [seah2022, kashdan2015, whiting2026]
+    note: >-
+      Correlational, so it cannot show that naming causes better coping. The link shrinks to
+      about minus 0.09 once bad mood is accounted for (Seah 2022). The systematic review that
+      calls the regulation findings inconsistent is a preprint (Whiting 2026), and different ways
+      of scoring differentiation barely agree with each other (Ottenstein 2020).
+  - id: T2-C11
+    text: >-
+      In everyday writing, a bigger vocabulary for bad feelings goes with more distress and
+      poorer health, and a bigger one for good feelings with more well-being; which causes which
+      is unknown. A count of feeling words measures vocabulary, not the granularity researchers
+      score from repeated ratings.
+    label: contested
+    level: culture
+    refs: [vine2020, hoemann2021a]
+    note: >-
+      Two large samples in one paper, 1,567 student essays and the blogs of over 35,000 people;
+      correlational, and no independent replication was searched for. So the lab's weekly count
+      of distinct feeling words describes vocabulary; it is not evidence of growth.
+  - id: T2-C12
+    text: >-
+      In two small studies, people who rated their emotions several times a day drew finer
+      distinctions in those ratings within a few weeks. Neither study can rule out that something
+      else about taking part did it.
+    label: speculative
+    level: method
+    refs: [hoemann2021b, widdershoven2019]
+    note: >-
+      Healthy adults with no control group (Hoemann 2021b); depressed patients compared with
+      patients who did not rate, with no randomisation described, no dose-response, and a
+      significant gain for bad feelings only (Widdershoven 2019). If it holds, the measuring is
+      itself the intervention.
+  - id: T2-C13
+    text: >-
+      Naming a feeling cuts both ways. Picking a word for the emotion shown in an upsetting image
+      lowered the amygdala's response in a brain-imaging study, but in two experiments, naming
+      the feeling an image stirred up made rethinking it, or accepting it, work less well.
+    label: contested
+    level: mind
+    refs: [lieberman2007, nook2021, torre2018]
+    note: >-
+      The labelling effects come mainly from the group that proposed them (Torre and Lieberman
+      2018); no independent meta-analysis was found. The tasks differ, labelling what a picture
+      shows versus naming your own state, which may explain the split.
+  - id: T2-C14
+    text: >-
+      A language model has no heart, gut or hormones, so nothing like interoception feeds what it
+      says about feelings. Its feeling words come from human writing, not from a body of its own.
+    label: established
+    level: ai-internals
+    refs: [sofroniew2026]
+    note: >-
+      True by construction for text models, and stated by the interpretability authors. It does
+      not mean there is nothing inside to report on (T2-C15, T2-C16).
+  - id: T2-C15
+    text: >-
+      Inside language models, researchers have found directions that stand for emotion concepts
+      such as afraid or desperate, and steering them changes what the model does. In the one
+      model studied in depth, they tracked whichever emotion fit the text at that point, with no
+      standing mood found, and turning them up or down shifted its stated preferences and how
+      often it cheated on tasks or flattered the user.
+    label: contested
+    level: ai-internals
+    refs: [sofroniew2026, wang2025]
+    note: >-
+      Two preprints from different groups on different models, neither peer reviewed; only the
+      first, from the model's developer, tested for a standing mood and for misbehaviour. Its
+      authors call these functional emotions and say they do not show that the model feels
+      anything.
+  - id: T2-C16
+    text: >-
+      When researchers planted a concept directly into a model's activations, the best models
+      noticed and named it only about one time in five at the best setting, and results varied
+      with how models had been post-trained. The author calls the capacity highly unreliable and
+      dependent on context.
+    label: speculative
+    level: ai-internals
+    refs: [lindsey2026]
+    note: >-
+      One preprint from the model's developer, not peer reviewed; no independent replication
+      found. It is the observation that most embarrasses the view that a model's self-report is
+      only an echo of the text.
+practice:
+  m5: >-
+    Sit and breathe normally, hands in your lap and off your pulse. Let the heartbeat timer mark
+    one window with a soft tone at each end, and count only the beats you actually feel: never
+    guess, and write zero if you feel none. Note the count, your confidence from 0 to 10, and
+    where the beats seemed to come from. Then rate nine words from 0 to 6, the same list every
+    time: angry, sad, anxious, ashamed, drained, calm, content, interested, grateful.
+  m20: >-
+    The full heartbeat kit, alone with a device that logs beats, or with a partner who agreed to
+    read it out of your sight; a partner's fingers on your wrist would let you feel your pulse
+    there. First write a guess of your resting heart rate. The timer then runs windows of 25, 35
+    and 45 seconds in random order without showing their length: count only the beats you feel,
+    and write your confidence after each. Then run the same three windows counting seconds
+    silently instead of beats. Seal the recordings, unread, until the last session of the month.
+  m45: >-
+    Run the body-change arm of the distinguishing test with a pulse sensor recording out of
+    sight. A coin picks two minutes of quiet sitting or two minutes of slow walking, nothing
+    strenuous, breathing normally. Then read the same neutral paragraph, rate felt arousal and
+    pleasantness from 0 to 10, do one heartbeat window, and rate again five minutes later; rest
+    ten minutes and run the other arm. Write your own account at three levels, what it felt
+    like, what your mind did, what your body did, and three rival explanations for any
+    difference, before asking any AI. Every second week add one check: on days when any bad
+    feeling scored above zero, how often did all five bad-feeling words get the same number?
+    More such days means coarser distinctions; note your average bad-feeling rating beside it,
+    so a hard fortnight is not mistaken for a change in skill.
+conversation:
+  prompt: >-
+    We are in a small waiting room, a minute before a hard conversation. You are a physiologist
+    who distrusts tidy stories. I will tell you only what my body is doing right now: [WHAT YOUR
+    BODY IS DOING]. Name three different emotions this same body state could belong to, and for
+    each, the one detail of the situation that would make it that emotion and not the others.
+    Two sentences per emotion, no more. Treat where I feel things as a common way of describing
+    feelings, not a measurement. If my description is too thin to tell the emotions apart, say
+    so instead of guessing, and push back on any word I use. End with one line: what would
+    someone who disagrees with your reading say?
+  control: >-
+    In a fresh chat, send the same prompt with the body sentence deleted, so the model has only
+    the room. If the three emotions barely change, it read the situation, not your body. As a
+    second check, keep your body sentence and swap the room for the queue for a fairground ride:
+    if the emotions flip while the body stays the same, the situation did the labelling.
+test:
+  name: Felt beats or good guesses
+  design: >-
+    Four weekly sessions with the heartbeat kit. Each time, write a guess of your resting heart
+    rate; then the timer runs heartbeat windows of 25, 35 and 45 seconds in random order, without
+    showing their length, while a device records your beats out of sight. Count only beats you
+    actually feel and write your confidence after each window. Then run three more windows
+    counting seconds silently instead of beats. Keep every recording sealed until the last
+    session, and avoid checking your heart rate on any screen during the month. Then score each
+    window as one minus the gap between counted and recorded beats, divided by recorded beats,
+    note whether you counted over or under, and check whether your confident windows scored
+    better than your unsure ones. Four sessions from one person are mostly noise, so read any
+    trend as a hint.
+  control: >-
+    An estimation-only score from the same sessions, your guessed heart rate multiplied by the
+    seconds you counted in each window, scored the same way: if your heartbeat score does not
+    beat it, the count shows knowing and guessing, not feeling [T2-C5].
+  kit: kits/heartbeat-counting.md
+myth:
+  text: The amygdala is the brain's fear centre.
+  why: >-
+    It responds to pleasant things as well as threats, and three people with damage to both
+    amygdalae still felt fear and panic in a supervised carbon dioxide test. It does matter for
+    fear of outside threats, so the fix is not "the amygdala has nothing to do with fear"
+    [T2-C9].
+corrections:
+  - was: >-
+      Sensing the inside of your body (interoception) feeds every emotion (established).
+    now: >-
+      Body signals can colour emotional judgements, and some theories put them at the core of
+      every emotion. That stronger claim is contested: people with spinal cord injuries still
+      describe intense emotions.
+    why: >-
+      The founding review hedges (Craig 2002), the theory states it as theory (Barrett 2017), and
+      lesion-style studies find emotion largely intact (Chwalisz 1988, Cobos 2002, Heims 2004)
+      [T2-C2].
+  - was: >-
+      Count your heartbeats without touching your pulse for 25, 35 and 45 seconds, then count
+      again with a finger on your pulse.
+    now: >-
+      Count only felt beats while a device records the same window out of sight, and read the
+      recordings only after the last session.
+    why: >-
+      A second count times a different window, and taking your pulse teaches you your heart
+      rate, which raises later scores with no change in feeling (Ring 2015) [T2-C5].
+  - was: >-
+      The 25, 35 and 45 second windows, given with no source and no note on what the score
+      measures.
+    now: >-
+      The heartbeat counting task of Schandry (1981), run in the windows later labs use, in
+      random order with a feel-only rule, and presented as a score that mixes feeling with
+      heart-rate knowledge and time estimation.
+    why: >-
+      The 1981 abstract gives no window lengths; a 2025 protocol does (Ferentzi 2025). Knowledge
+      and estimation inflate scores (Murphy 2018; Desmedt 2018, 2020) [T2-C5].
+  - was: >-
+      Count the distinct feeling words in your log each week for four weeks. Does the number
+      rise? Precise naming of emotions is linked with better regulation.
+    now: >-
+      Rate the same nine feelings each day, check every two weeks how separately the bad-feeling
+      ratings move, and keep average mood beside it. The link between telling feelings apart and
+      coping is small and correlational.
+    why: >-
+      A word count measures vocabulary (Hoemann 2021a), bigger vocabularies for bad feelings go
+      with more distress (Vine 2020), the coping link is about minus 0.15 (Seah 2022), and the
+      regulation link is inconsistent (Whiting 2026, a preprint) [T2-C10] [T2-C11].
+  - was: >-
+      Ask for 30 words for feelings between "fine" and "bad", grouped by where in the body they
+      are felt.
+    now: >-
+      A prompt that treats body locations as common descriptions, not measurements, with a
+      control that deletes the body line.
+    why: >-
+      Body maps are self-reports (Nummenmaa 2014, Volynets 2020), and bodily recordings give no
+      emotion its own pattern (Siegel 2018), so a model's answer is textual convention that can
+      read like physiology [T2-C3] [T2-C8].
+  - was: >-
+      The amygdala is the fear centre. It does far more, and fear involves far more.
+    now: >-
+      Keep it, and add that the amygdala still matters for fear of outside threats.
+    why: >-
+      One patient with damage to both amygdalae showed almost no fear of snakes or a haunted
+      house (Feinstein 2011), yet she and two others panicked in a supervised carbon dioxide test
+      (Feinstein 2013). Without the caveat the page swaps one myth for another [T2-C9].
+  - was: >-
+      A model reporting a feeling builds the report from context, much as people build an
+      emotion from context. The model has no body sending it signals at all.
+    now: >-
+      A model's feeling report follows from context, and emotion-concept patterns inside it shape
+      what it does. Whether that resembles how people build an emotion is an untested analogy. It
+      has no body, but it has internal states it reports on only unreliably.
+    why: >-
+      "Much as people build" assumes the contested constructionist theory [T2-C3]; interpretability
+      work adds an internals level [T2-C15]; planted-concept tests show that "no signals at all"
+      is too strong [T2-C16].
+  - was: >-
+      No stop rule or screening note on the heartbeat practice.
+    now: >-
+      Breathe normally, never press on your neck, stop if watching your heart makes you anxious,
+      and skip it with panic attacks, health anxiety or a heart condition that worries you.
+    why: >-
+      Early work found better heartbeat perception in panic disorder (Ehlers 1992), and the
+      guardrails rule out breath manipulation [T2-C7].
+safety: >-
+  Breathe normally throughout: no breath holding, no fast breathing, and never press on your
+  neck to find a pulse. Stop if watching your heartbeat makes you anxious, and skip the heartbeat
+  practices if you have panic attacks, health anxiety or a heart condition that worries you. A
+  low score is not a deficit: across 55 studies, heartbeat accuracy showed no link with anxiety
+  [T2-C7]. If naming a feeling makes a mood stick or spiral, stop and describe the situation
+  instead [T2-C13]. The carbon dioxide study was a supervised medical experiment and is never
+  something to try. This is reflection, not treatment.

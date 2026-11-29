@@ -1,0 +1,73 @@
+id: P19
+title: "The 4th-Order Phase-Transition Simulator"
+technique: "Four steps, with a probability on each"
+family: limit
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-28"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "No Sci-Fi Allowed".
+experiments: []
+claim:
+  text: >-
+    Stress-tests deep multi-step causal reasoning across economics, psychology, and institutional
+    incentives without letting the model escape into sci-fi tropes.
+  label: speculative
+  note: >-
+    A four-step story is easy to write and hard to be right about. Each added step makes the chain
+    more persuasive and less likely, because every step has to hold. The rule that each link must
+    "logically force the next" asks for a certainty that no forecast about society has earned.
+use: >-
+  For thinking about where a slow change leads. The useful output is the last field, which you can
+  write down and score.
+variants:
+  - id: lab
+    label: "Lab version"
+    text: |-
+      Take one quiet change already under way in 2026. No apocalypse and no science fiction. Suggest three, or use mine: [CHANGE].
+
+      Trace four steps:
+      - [FIRST]: why sensible people take it up now.
+      - [SECOND]: how markets and institutions rearrange once about a third have (2 to 5 years).
+      - [THIRD]: which ordinary skill or custom becomes odd, costly or rare (5 to 15 years).
+      - [FOURTH]: who pushes back, and how.
+
+      After each step write the probability that it happens given the one before, and the strongest reason it might not. Multiply the four and state the product.
+
+      Then give [THE OTHER PATH]: the most likely way the chain breaks at the second step, and where that leads.
+
+      Finish with [THE SIGN]: one thing I could observe by [DATE] that would raise or lower your first probability, and by how much.
+  - id: supplied
+    label: "As supplied on 28 November 2026"
+    text: |-
+      Run a strict 4-order causal chain on a quiet civilizational shift already underway in 2026. Ban all apocalyptic sci-fi (no rogue AGI armies, no dystopian holograms, no collapse clichés).
+
+      Pick one quiet, unglamorous shift (e.g., synthetic intimacy outperforming messy human relationships, verification becoming more expensive than fabrication, or cognitive offloading erasing mid-tier apprenticeship). Map:
+      - [1ST ORDER — THE CONVENIENCE]: Why rational individuals adopt it voluntarily today.
+      - [2ND ORDER — THE INCENTIVE FLIP]: How markets and institutions reorganize once 30% adopt it (2–5 years).
+      - [3RD ORDER — THE CULTURAL MUTATION]: What formerly normal human skill or social norm becomes weird, expensive, or obsolete (5–15 years).
+      - [4TH ORDER — THE COUNTER-MOVEMENT]: The exact high-status subculture or black-market behavior that emerges to rebel against the 3rd order.
+      - [THE LEADING INDICATOR]: One concrete metric or everyday scene observable THIS QUARTER that tells us whether this chain is accelerating or stalling.
+
+      No filler transitions. Every link in the chain must logically force the next.
+changes:
+  - >-
+    Replaces "every link in the chain must logically force the next" with a probability on each
+    step and their product.
+  - >-
+    Adds the other path. One chain is a story, and two are the start of a forecast.
+  - >-
+    Gives the leading indicator a date and a size, so it can be written down as a prediction.
+  - >-
+    Drops the three example shifts, which carry their verdicts in their wording ("outperforming
+    messy human relationships", "erasing mid-tier apprenticeship").
+watch_for: >-
+  Four vivid steps, each given 80% or more, and no arithmetic. At 70% a step, four steps come to
+  about one chance in four.
+control: >-
+  Write the sign and its date in the journal with your own probability before you read the
+  model's. When the date comes, score both. Then the mirror, in a fresh chat: the same change with
+  the third step reversed, asking which skill or custom becomes more common or cheaper. If that
+  chain reads as tight, the tightness belongs to the template.

@@ -1,0 +1,823 @@
+{
+ "item": "Track 4, Memory rebuilds the past",
+ "claims": [
+  {
+   "id": "T4-C1",
+   "claim": "Remembering is rebuilding: episodic memory reconstructs the past rather than replaying a recording.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "Remembering rebuilds an event from stored pieces, general knowledge and present goals, so a recalled scene can drift, simplify and pick up details that were never there. This does not mean memory is mostly wrong: the gist is often kept while the details move.",
+   "reasoning": "Constructive memory is the textbook position (Schacter 1999; Schacter and Addis 2007). Bartlett's repeated-reproduction result was long said to be unreplicable, but a close replication (Bergman and Roediger 1999) recovered both forgetting and growing distortion over a week and six months. Bartlett 1932 was located only as a catalog record. The corrected text adds that reconstruction is not the same as unreliability, which the handoff's framing invites.",
+   "replication_status": "Bartlett's repeated-reproduction distortions: earlier partial replications failed; Bergman and Roediger 1999 replicated them with a close procedure. The broader constructive view rests on many paradigms (misinformation, DRM, implantation) reviewed in Schacter 1999.",
+   "sources": [
+    {
+     "key": "bartlett1932",
+     "authors": "Bartlett FC",
+     "year": 1932,
+     "title": "Remembering: A study in experimental and social psychology",
+     "venue": "Cambridge University Press (reissued 1995, doi 10.1017/cbo9780511759185)",
+     "doi": "10.1017/cbo9780511759185",
+     "access": "catalog-record",
+     "opened_via": "cite_check.py search --db crossref (title and metadata of the 1995 reissue only)",
+     "role": "primary",
+     "supports": "Locates the book that introduced reconstruction and schemas; its content was not opened in this session.",
+     "quote": ""
+    },
+    {
+     "key": "bergman1999",
+     "authors": "Bergman ET, Roediger HL 3rd",
+     "year": 1999,
+     "title": "Can Bartlett's repeated reproduction experiments be replicated?",
+     "venue": "Memory & Cognition",
+     "doi": "10.3758/bf03201224",
+     "pmid": "10586570",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 10586570",
+     "role": "replication",
+     "supports": "A close replication with The War of the Ghosts found forgetting plus rationalization and distortion that grew with delay, and new material imported at long delays.",
+     "quote": "We did replicate Bartlett's results, in that (1) subjects forgot the story over delays but (2) introduced rationalization and distortion into their accounts of the story"
+    },
+    {
+     "key": "schacter1999",
+     "authors": "Schacter DL",
+     "year": 1999,
+     "title": "The seven sins of memory: Insights from psychology and cognitive neuroscience",
+     "venue": "American Psychologist",
+     "doi": "10.1037/0003-066x.54.3.182",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --doi (no abstract held) then OpenAlex API abstract_inverted_index for the same DOI",
+     "role": "review",
+     "supports": "Reviews seven kinds of memory failure, including misattribution, suggestibility and bias, and argues they are by-products of adaptive features.",
+     "quote": "Although the 7 sins may appear to reflect flaws in system design, it is argued instead that they are by-products of otherwise adaptive features of memory."
+    },
+    {
+     "key": "schacter2007",
+     "authors": "Schacter DL, Addis DR",
+     "year": 2007,
+     "title": "The cognitive neuroscience of constructive memory: remembering the past and imagining the future",
+     "venue": "Philosophical Transactions of the Royal Society B",
+     "pmid": "17395575",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 17395575 --fulltext (no PMC body served)",
+     "role": "review",
+     "supports": "States the constructive view of episodic memory and reviews overlap between remembering and imagining.",
+     "quote": "Episodic memory is widely conceived as a fundamentally constructive, rather than reproductive, process that is prone to various kinds of errors and illusions."
+    }
+   ]
+  },
+  {
+   "id": "T4-C2",
+   "claim": "The wording of a leading question (for example 'smashed' versus 'hit') changes what people remember about a car crash.",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "mind",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "In a classic 1974 study, the verb in a question about a filmed car crash was reported to shift people's speed estimates and later reports. It is a famous demonstration, but a 2021 study using crash videos and images found no effect of question wording on speed estimates, and the original paper was not opened here, so treat this one result as a teaching example rather than a foundation.",
+   "reasoning": "Loftus and Palmer 1974 exists as cited (catalog record; no abstract or open body available). The specific numbers usually quoted for it were not checked in this session and should not be repeated on the page. One opened conceptual replication (Raghunath et al 2021, conference proceedings) found no wording effect. The general misinformation effect is better supported (T4-C3); this specific verb effect should not carry the weight of the track.",
+   "replication_status": "One conceptual replication found no effect of question phrasing on speed estimates (Raghunath, Fultz and Sanchez 2021, HFES proceedings, abstract). A 2026 replication record by Zhou appeared in Crossref search but was not opened. No large preregistered direct replication was found in this session.",
+   "sources": [
+    {
+     "key": "loftus1974",
+     "authors": "Loftus EF, Palmer JC",
+     "year": 1974,
+     "title": "Reconstruction of automobile destruction: An example of the interaction between language and memory",
+     "venue": "Journal of Verbal Learning and Verbal Behavior 13(5):585-589",
+     "doi": "10.1016/s0022-5371(74)80011-3",
+     "access": "catalog-record",
+     "opened_via": "cite_check.py lookup --doi (no abstract held); OpenAlex reports closed access and no repository copy",
+     "role": "primary",
+     "supports": "Confirms the paper, venue, volume and pages exist; its content was not opened.",
+     "quote": ""
+    },
+    {
+     "key": "raghunath2021",
+     "authors": "Raghunath N, Fultz A, Sanchez CA",
+     "year": 2021,
+     "title": "Car crash speed estimates not biased by leading questions",
+     "venue": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting",
+     "doi": "10.1177/1071181321651302",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --doi",
+     "role": "failed-replication",
+     "supports": "With crash videos or images and 'made contact' versus 'smashed into' wording, question phrasing did not change speed estimates.",
+     "quote": "Results showed that neither question phrasing, visual quality, nor presentation modality of car crashes affected speed estimates."
+    }
+   ]
+  },
+  {
+   "id": "T4-C3",
+   "claim": "Misleading information encountered after an event changes later memory reports of that event (the misinformation effect).",
+   "origin": "handoff",
+   "handoff_label": "established",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "Misleading details heard after an event often show up in people's later accounts of it. This misinformation effect has been studied for decades and seen across many groups and even other species; warnings help only under limited conditions.",
+   "reasoning": "Loftus 2005 reviews about thirty years of misinformation research. The effect on reports is robust. What it does to the original trace is a separate, contested question (T4-C4).",
+   "replication_status": "Large literature reviewed in Loftus 2005; the review abstract reports the effect across 'a variety of human and nonhuman species'. The interpretation is challenged by McCloskey and Zaragoza 1985 (see T4-C4).",
+   "sources": [
+    {
+     "key": "loftus2005",
+     "authors": "Loftus EF",
+     "year": 2005,
+     "title": "Planting misinformation in the human mind: a 30-year investigation of the malleability of memory",
+     "venue": "Learning & Memory 12(4):361-366",
+     "doi": "10.1101/lm.94705",
+     "pmid": "16027179",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 16027179 --fulltext (no PMC body); Europe PMC lists no open full text",
+     "role": "review",
+     "supports": "Defines the misinformation effect, reports it across species and groups, and notes warnings work only in limited circumstances.",
+     "quote": "The misinformation effect refers to the impairment in memory for the past that arises after exposure to misleading information."
+    }
+   ]
+  },
+  {
+   "id": "T4-C4",
+   "claim": "Later information overwrites or replaces the original memory trace.",
+   "origin": "new",
+   "level": "brain-body",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "Whether misleading information erases the original memory, sits beside it, or only changes what people choose to report is still argued. One influential set of six experiments found no damage to the original memory once the test was designed to separate memory from guessing.",
+   "reasoning": "The handoff's 'later information reshapes memories' can be read as overwriting. McCloskey and Zaragoza 1985 argued the standard procedure cannot show trace impairment and found none with a modified test. Loftus 2005 says the fate of the original traces is still a theoretical question. This is a level-3 claim that the level-2 evidence does not settle.",
+   "replication_status": "Debated since 1985; the modified test is widely used and later work produced mixed results. Only the two abstracts were opened in this session.",
+   "sources": [
+    {
+     "key": "mccloskey1985",
+     "authors": "McCloskey M, Zaragoza M",
+     "year": 1985,
+     "title": "Misleading postevent information and memory for events: arguments and evidence against memory impairment hypotheses",
+     "venue": "Journal of Experimental Psychology: General",
+     "doi": "10.1037//0096-3445.114.1.1",
+     "pmid": "3156942",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 3156942",
+     "role": "critique",
+     "supports": "Argues the classic procedure cannot detect trace impairment and reports six experiments with a modified test showing no effect on memory for the original event.",
+     "quote": "We conclude from the results that misleading postevent information has no effect on memory for the original event."
+    },
+    {
+     "key": "loftus2005",
+     "authors": "Loftus EF",
+     "year": 2005,
+     "title": "Planting misinformation in the human mind: a 30-year investigation of the malleability of memory",
+     "venue": "Learning & Memory",
+     "pmid": "16027179",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 16027179",
+     "role": "review",
+     "supports": "Lists the fate of original traces after misinformation as an open theoretical question.",
+     "quote": "investigators have explored the fate of the original memory traces after exposure to misinformation appears to have made them inaccessible."
+    }
+   ]
+  },
+  {
+   "id": "T4-C5",
+   "claim": "Suggestion can create a rich false memory of a whole childhood event that never happened.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "With suggestion from a trusted relative and repeated interviews, about a third of adults come to report a memory of a childhood event that never happened, such as being lost in a shopping mall. The rate depends heavily on how a 'false memory' is coded and on the method; some people only come to believe it happened without remembering it.",
+   "reasoning": "The original Loftus and Pickrell 1995 paper was found as a catalog record only. A preregistered direct replication with five times the sample (Murphy et al 2023) found 35%. A mega-analysis of eight implantation studies with a common coding scheme found 30.4% full false memories plus 23% partial acceptance. Rates vary with definition, which is the main caveat.",
+   "replication_status": "Directly replicated (Murphy et al 2023, N = 123, preregistered: 35% versus 25% originally). Mega-analysis across eight studies (Scoboria et al 2017, N = 423): 30.4% false memories, 46.1% under the most suggestive conditions.",
+   "sources": [
+    {
+     "key": "loftus1995",
+     "authors": "Loftus EF, Pickrell JE",
+     "year": 1995,
+     "title": "The formation of false memories",
+     "venue": "Psychiatric Annals 25(12):720-725",
+     "doi": "10.3928/0048-5713-19951201-07",
+     "access": "catalog-record",
+     "opened_via": "cite_check.py lookup --doi (no abstract held)",
+     "role": "primary",
+     "supports": "Confirms the original lost-in-the-mall paper exists; content not opened.",
+     "quote": ""
+    },
+    {
+     "key": "murphy2023",
+     "authors": "Murphy G, Dawson CA, Huston C, Ballantyne L, Barrett, Cowman, Fitzsimons, Maher, Ryan, Greene",
+     "year": 2023,
+     "title": "Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995)",
+     "venue": "Memory",
+     "doi": "10.1080/09658211.2023.2198327",
+     "pmid": "37017540",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 37312574",
+     "role": "replication",
+     "supports": "Preregistered direct replication with 123 participants coded 35% as reporting a false memory of being lost in a mall.",
+     "quote": "coding 35% of participants as reporting a false memory for getting lost in a mall in childhood (compared to 25% in the original study)."
+    },
+    {
+     "key": "scoboria2017",
+     "authors": "Scoboria A, Wade KA, Lindsay DS, Azad T, Strange, Ost, Hyman",
+     "year": 2017,
+     "title": "A mega-analysis of memory reports from eight peer-reviewed false memory implantation studies",
+     "venue": "Memory",
+     "doi": "10.1080/09658211.2016.1260747",
+     "pmid": "27892833",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 27892833",
+     "role": "meta-analysis",
+     "supports": "Recoding 423 reports from eight studies with one scheme gave 30.4% false memories and 23% partial acceptance; rates rose with self-relevant details and imagination.",
+     "quote": "Using this scheme, 30.4% of cases were classified as false memories and another 23% were classified as having accepted the event to some degree."
+    }
+   ]
+  },
+  {
+   "id": "T4-C6",
+   "claim": "Recall makes a memory editable again (reconsolidation), established in animals.",
+   "origin": "handoff",
+   "handoff_label": "established in animals",
+   "level": "brain-body",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "In rats, reactivating a well-learned fear memory and then blocking protein synthesis in the amygdala causes the memory to be lost; the same drug without reactivation does nothing. That finding is solid. What it means, and the claim that every recall reopens a memory, are still debated even in animals.",
+   "reasoning": "Nader, Schafe and LeDoux 2000 show reactivation-dependent amnesia with anisomycin, absent without reactivation or with a six-hour delay. The phenomenon label is established. But the handoff's wording 'each recall makes a memory editable' overstates: the review by Elsey, Van Ast and Kindt 2018 calls reconsolidation a 'viable but hotly contested explanation' in both humans and animals. Replications in animals were not opened in this session; the established label rests on the primary paper plus the review describing a wealth of consistent observations.",
+   "replication_status": "Primary animal finding opened (abstract). Elsey et al 2018 review reports many consistent observations alongside inconsistent findings and alternative explanations. Boundary conditions (for example Schroyens, Beckers and Kindt 2017, catalog record only) mean not every retrieval destabilizes a memory.",
+   "sources": [
+    {
+     "key": "nader2000",
+     "authors": "Nader K, Schafe GE, Le Doux JE",
+     "year": 2000,
+     "title": "Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval",
+     "venue": "Nature",
+     "doi": "10.1038/35021052",
+     "pmid": "10963596",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 10963596",
+     "role": "primary",
+     "supports": "Anisomycin infused into the rat amygdala after reactivation produced amnesia at both 1 and 14 days after conditioning; no amnesia without reactivation or with a six-hour delay.",
+     "quote": "Our data show that consolidated fear memories, when reactivated, return to a labile state that requires de novo protein synthesis for reconsolidation."
+    },
+    {
+     "key": "elsey2018",
+     "authors": "Elsey JWB, Van Ast VA, Kindt M",
+     "year": 2018,
+     "title": "Human memory reconsolidation: A guiding framework and critical review of the evidence",
+     "venue": "Psychological Bulletin",
+     "doi": "10.1037/bul0000152",
+     "pmid": "29792441",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 29792441",
+     "role": "review",
+     "supports": "Finds many observations consistent with reconsolidation but inconsistent findings and alternative explanations, so the neurobiological interpretation is not settled in humans or animals.",
+     "quote": "Reconsolidation remains a viable but hotly contested explanation for some observed changes in memory expression in both humans and animals."
+    },
+    {
+     "key": "schroyens2017",
+     "authors": "Schroyens N, Beckers T, Kindt M",
+     "year": 2017,
+     "title": "In search for boundary conditions of reconsolidation: a failure of fear memory interference",
+     "venue": "Frontiers in Behavioral Neuroscience",
+     "pmid": "28469565",
+     "access": "catalog-record",
+     "opened_via": "cite_check.py search --db pubmed (title only)",
+     "role": "failed-replication",
+     "supports": "Title reports a failure of fear memory interference while testing boundary conditions; content not opened.",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "id": "T4-C7",
+   "claim": "In people, whether recall makes a memory editable again is contested.",
+   "origin": "handoff",
+   "handoff_label": "contested",
+   "level": "brain-body",
+   "verdict": "supported",
+   "recommended_label": "contested",
+   "corrected_text": "Two famous human studies (propranolol before reactivation in 2009; extinction just after reactivation in 2010) reported that fear could be erased. A reanalysis of the 2010 data found its result depended on how participants were excluded, the 2009 lab itself later failed to repeat its propranolol effect, and four direct replications of a motor-learning version found that recall protected memories instead of exposing them. Human reconsolidation is an open question, not a technique.",
+   "reasoning": "This is the handoff's best-calibrated sentence. The evidence on both sides was opened at abstract level: positive claims (Kindt 2009; Schiller 2010) and problems (Chalkia 2020 verification report of Schiller; Bos, Beckers and Kindt 2014 failure in the original lab; Hardwicke, Taqi and Shanks 2016 failed replications of Walker et al 2003).",
+   "replication_status": "Schiller et al 2010: verification report found effects depended on qualitative exclusions (Chalkia et al 2020); Schiller et al published an addendum in 2018 (catalog record only). Kindt et al 2009: own-lab failure (Bos et al 2014). Walker et al 2003 motor reconsolidation: four direct replications failed (Hardwicke et al 2016). Review: Elsey et al 2018 calls it hotly contested.",
+   "sources": [
+    {
+     "key": "kindt2009",
+     "authors": "Kindt M, Soeter M, Vervliet B",
+     "year": 2009,
+     "title": "Beyond extinction: erasing human fear responses and preventing the return of fear",
+     "venue": "Nature Neuroscience",
+     "doi": "10.1038/nn.2271",
+     "pmid": "19219038",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 19219038",
+     "role": "primary",
+     "supports": "Reported that propranolol before reactivation erased the startle expression of a conditioned fear 24 hours later.",
+     "quote": "oral administration of the beta-adrenergic receptor antagonist propranolol before memory reactivation in humans erased the behavioral expression of the fear memory 24 h later and prevented the return of fear."
+    },
+    {
+     "key": "schiller2010",
+     "authors": "Schiller D, Monfils MH, Raio CM, Johnson DC, LeDoux, Phelps",
+     "year": 2010,
+     "title": "Preventing the return of fear in humans using reconsolidation update mechanisms",
+     "venue": "Nature",
+     "doi": "10.1038/nature08637",
+     "pmid": "20010606",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 20010606",
+     "role": "primary",
+     "supports": "Reported that extinction inside a post-reactivation window prevented return of fear for at least a year without drugs.",
+     "quote": "We provide evidence that old fear memories can be updated with non-fearful information provided during the reconsolidation window."
+    },
+    {
+     "key": "chalkia2020",
+     "authors": "Chalkia A, Van Oudenhove L, Beckers T",
+     "year": 2020,
+     "title": "Preventing the return of fear in humans using reconsolidation update mechanisms: A verification report of Schiller et al. (2010)",
+     "venue": "Cortex 129:510-525",
+     "doi": "10.1016/j.cortex.2020.03.031",
+     "pmid": "32563517",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 32563517",
+     "role": "critique",
+     "supports": "Reanalysis of Schiller's original data found misreported exclusions and that the group differences vanished under principled exclusion rules.",
+     "quote": "we found that all of the differences in fear recovery between reactivation-extinction and regular extinction reported by Schiller et al. (2010) were dependent on the qualitative exclusions that they made."
+    },
+    {
+     "key": "bos2014",
+     "authors": "Bos MG, Beckers T, Kindt M",
+     "year": 2014,
+     "title": "Noradrenergic blockade of memory reconsolidation: a failure to reduce conditioned fear responding",
+     "venue": "Frontiers in Behavioral Neuroscience",
+     "doi": "10.3389/fnbeh.2014.00412",
+     "pmid": "25506319",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 25506319",
+     "role": "failed-replication",
+     "supports": "The Kindt lab repeated its propranolol procedure (N = 44) and found no reduction in startle fear.",
+     "quote": "In sharp contrast to our previous findings, propranolol HCl before memory reactivation did not attenuate the startle fear response."
+    },
+    {
+     "key": "hardwicke2016",
+     "authors": "Hardwicke TE, Taqi M, Shanks DR",
+     "year": 2016,
+     "title": "Postretrieval new learning does not reliably induce human memory updating via reconsolidation",
+     "venue": "PNAS",
+     "doi": "10.1073/pnas.1601440113",
+     "pmid": "27114514",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 27114514",
+     "role": "failed-replication",
+     "supports": "Four direct replications of a motor-sequence reconsolidation study and three conceptual replications found no updating; retrieval instead helped preserve the original learning.",
+     "quote": "Rather than inducing vulnerability to interference, memory retrieval appeared to aid the preservation of existing sequence knowledge relative to a no-retrieval control group."
+    },
+    {
+     "key": "elsey2018",
+     "authors": "Elsey JWB, Van Ast VA, Kindt M",
+     "year": 2018,
+     "title": "Human memory reconsolidation: A guiding framework and critical review of the evidence",
+     "venue": "Psychological Bulletin",
+     "pmid": "29792441",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 29792441",
+     "role": "review",
+     "supports": "Review concluding that reconsolidation cannot be conclusively inferred in humans from current evidence.",
+     "quote": "the presence of alternative explanations means that we cannot conclusively infer the presence of reconsolidation at the neurobiological level from current evidence."
+    }
+   ]
+  },
+  {
+   "id": "T4-C8",
+   "claim": "After hearing 15 words associated with sleep, without the word sleep itself, many people recall 'sleep'. The list is bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy.",
+   "origin": "handoff",
+   "handoff_label": "test (no label)",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "The published sleep list, in its published order, is: bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy. Heard at one word every two seconds and recalled straight away, it led 61% of 205 US undergraduates to write down 'sleep', and 80% later picked 'sleep' out as a word they had heard. Across 36 such lists the average was 40%, so the sleep list is one of the strongest.",
+   "reasoning": "The exact list and the rates were read in the full text of Stadler, Roediger and McDermott 1999 (Appendix; Table 1A column T = 61 for SLEEP; Table 2A column T = 80). Roediger and McDermott 1995 found 40% false recall with 12-word lists in Experiment 1 and 55% in Experiment 2. Note the effect is list-specific: the king list produced 10%.",
+   "replication_status": "Deese 1959 first reported such intrusions; Roediger and McDermott 1995 replicated and extended it; Stadler et al 1999 normed 36 lists; Gallo 2010 reviews 15 years of consistent DRM findings.",
+   "sources": [
+    {
+     "key": "stadler1999",
+     "authors": "Stadler MA, Roediger HL 3rd, McDermott KB",
+     "year": 1999,
+     "title": "Norms for word lists that create false memories",
+     "venue": "Memory & Cognition",
+     "doi": "10.3758/bf03211543",
+     "pmid": "10355238",
+     "url": "https://link.springer.com/content/pdf/10.3758/BF03211543.pdf",
+     "access": "full-text",
+     "opened_via": "curl of the Springer PDF, converted with pdftotext; Appendix and Tables 1A and 2A read",
+     "role": "primary",
+     "supports": "Gives the exact 15-word sleep list and norms: 61% false recall and 80% false recognition of 'sleep'; mean false recall across 36 lists 40%.",
+     "quote": "SLEEP: bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy"
+    },
+    {
+     "key": "roediger1995",
+     "authors": "Roediger HL, McDermott KB",
+     "year": 1995,
+     "title": "Creating false memories: Remembering words not presented in lists",
+     "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition 21(4):803-814",
+     "doi": "10.1037/0278-7393.21.4.803",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --doi (no abstract held) then OpenAlex API abstract for the same DOI",
+     "role": "primary",
+     "supports": "With 12-word associate lists, nonpresented associates were recalled 40% of the time in Experiment 1 and 55% in Experiment 2, and recognized with high confidence.",
+     "quote": "On immediate free recall tests, the nonpresented associates were recalled 40 % of the time and were later recognized with high confidence."
+    },
+    {
+     "key": "deese1959",
+     "authors": "Deese J",
+     "year": 1959,
+     "title": "On the prediction of occurrence of particular verbal intrusions in immediate recall",
+     "venue": "Journal of Experimental Psychology",
+     "doi": "10.1037/h0046671",
+     "access": "catalog-record",
+     "opened_via": "cite_check.py search --db crossref (metadata only); content described secondarily in Stadler et al 1999 full text",
+     "role": "primary",
+     "supports": "The origin of the paradigm; Stadler et al report Deese found 42% intrusion of 'needle' but none of 'butterfly'.",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "id": "T4-C9",
+   "claim": "False recall in a word list shows how everyday false memories of events arise.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "The sleep list shows that the mind can produce a confident memory of something it never met, from a strong association. How far this tells us about false memories of life events is unclear: several different processes, some pulling in opposite directions, produce even this simple error.",
+   "reasoning": "Gallo 2010 notes individual differences in DRM link to false autobiographical memories, but argues the generalization question needs process-level methods. The page should not use the word-list demo as proof that remembered life events are false.",
+   "replication_status": "The DRM effect replicates; its generalization to autobiographical memory is the open question named in Gallo 2010.",
+   "sources": [
+    {
+     "key": "gallo2010",
+     "authors": "Gallo DA",
+     "year": 2010,
+     "title": "False memories and fantastic beliefs: 15 years of the DRM illusion",
+     "venue": "Memory & Cognition",
+     "doi": "10.3758/mc.38.7.833",
+     "pmid": "20921097",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 20921097",
+     "role": "review",
+     "supports": "Reviews DRM research, notes some link to false autobiographical memories and fantastic beliefs, and argues that multiple opposing processes cause the illusion so generalization needs care.",
+     "quote": "Many productive years of DRM research indicate that multiple and often opposing psychological processes cause even the most basic false memories."
+    }
+   ]
+  },
+  {
+   "id": "T4-C10",
+   "claim": "Vivid does not mean accurate: vivid, emotional memories feel certain but are no more consistent than ordinary ones.",
+   "origin": "handoff",
+   "handoff_label": "myth to retire",
+   "level": "experience",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Memories of shocking news, such as where you were on 11 September 2001, drift about as fast as ordinary memories, yet they keep feeling vivid and certain. In a ten-year study, people forgot fast in the first year and then stabilized, confidence stayed high throughout, and wrong details tended to be repeated rather than corrected.",
+   "reasoning": "Talarico and Rubin 2003 tested consistency, not accuracy, in 54 students, finding flashbulb and everyday memories declined alike while vividness and belief stayed high only for flashbulb memories. Hirst et al 2015 (a multi-site consortium survey with follow-ups at 11, 25 and 119 months) found the same dissociation over a decade. Both measure consistency with an earlier report, which is not the same as accuracy. See T4-C11 for the important limit on this myth.",
+   "replication_status": "Converging longitudinal studies of 9/11 memories (Talarico and Rubin 2003; Hirst et al 2015 ten-year follow-up). A 2021 follow-up on retelling (Degeilh et al) was seen in search only.",
+   "sources": [
+    {
+     "key": "talarico2003",
+     "authors": "Talarico JM, Rubin DC",
+     "year": 2003,
+     "title": "Confidence, not consistency, characterizes flashbulb memories",
+     "venue": "Psychological Science",
+     "doi": "10.1111/1467-9280.02453",
+     "pmid": "12930476",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 12930476",
+     "role": "primary",
+     "supports": "Flashbulb and everyday memories lost consistency equally over 32 weeks, but vividness, recollection and belief in accuracy fell only for everyday memories.",
+     "quote": "Flashbulb memories are not special in their accuracy, as previously claimed, but only in their perceived accuracy."
+    },
+    {
+     "key": "hirst2015",
+     "authors": "Hirst W, Phelps EA, Meksin R, Vaidya CJ, Johnson, Mitchell, Buckner, Budson, Gabrieli, Lustig, Mather, Ochsner, Schacter, Simons, Lyle, Cuc, Olsson",
+     "year": 2015,
+     "title": "A ten-year follow-up of a study of memory for the attack of September 11, 2001: Flashbulb memories and memories for flashbulb events",
+     "venue": "Journal of Experimental Psychology: General",
+     "doi": "10.1037/xge0000055",
+     "pmid": "25751741",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 25751741",
+     "role": "replication",
+     "supports": "Over ten years, rapid forgetting in year one then a plateau; confidence stayed high; inconsistent flashbulb details were repeated rather than corrected.",
+     "quote": "Despite the initial rapid forgetting, confidence remained high throughout the 10-year period."
+    }
+   ]
+  },
+  {
+   "id": "T4-C11",
+   "claim": "Confidence tells you nothing about whether a memory is accurate.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "contradicted",
+   "recommended_label": "established",
+   "corrected_text": "Confidence is not worthless. When a memory is tested for the first time, fairly and without hints, high confidence is a strong sign of accuracy, at least for adult eyewitness identifications. Confidence becomes misleading after the memory has been retold, prompted or contaminated, which is exactly the situation for most vivid life memories.",
+   "reasoning": "This is the observation that embarrasses a strong reading of the handoff's 'vivid means accurate' myth. Wixted and Wells 2017 synthesize lab and police field studies: under pristine first-test conditions confidence and accuracy are strongly related. The myth should be retired as 'later confidence in a retold memory is not proof', not as 'confidence is meaningless'.",
+   "replication_status": "Synthesis of mock-crime and field studies (Wixted and Wells 2017). A 2025 review by Lindsay, Wixted, Fitzgerald and Hyman appeared in search only. Applies to lineup identification in adults, not directly to autobiographical memory.",
+   "sources": [
+    {
+     "key": "wixted2017",
+     "authors": "Wixted JT, Wells GL",
+     "year": 2017,
+     "title": "The relationship between eyewitness confidence and identification accuracy: A new synthesis",
+     "venue": "Psychological Science in the Public Interest",
+     "doi": "10.1177/1529100616686966",
+     "pmid": "28395650",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 28395650",
+     "role": "review",
+     "supports": "Under pristine testing conditions, confidence and accuracy are strongly related and high-confidence initial identifications are highly accurate; non-pristine conditions break this.",
+     "quote": "Under those conditions, mock-crime studies and police department field studies have consistently shown that, for adults, (a) confidence and accuracy are strongly related and (b) high-confidence suspect identifications are remarkably accurate."
+    }
+   ]
+  },
+  {
+   "id": "T4-C12",
+   "claim": "Recalling a memory strengthens it, so the act of recall itself shapes what is remembered later.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Recalling something usually makes it easier to recall later, including things that were never there: in the word-list studies, recall boosted later memory for both studied words and the falsely recalled ones. So each retelling tends to lock in whatever version was told, right or wrong.",
+   "reasoning": "Roediger and McDermott 1995 report that recall enhanced later remembering of both studied and nonstudied material. Hardwicke et al 2016 found retrieval protected existing knowledge. Hirst et al 2015 found wrong flashbulb details repeated over a decade. This is a better-supported mechanism for 'memory rebuilds the past' than human reconsolidation, and it directly affects the sealed-memory practice.",
+   "replication_status": "The testing effect is widely replicated, but no meta-analysis was opened in this session; the label rests on the three opened sources converging.",
+   "sources": [
+    {
+     "key": "roediger1995",
+     "authors": "Roediger HL, McDermott KB",
+     "year": 1995,
+     "title": "Creating false memories: Remembering words not presented in lists",
+     "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+     "doi": "10.1037/0278-7393.21.4.803",
+     "access": "abstract",
+     "opened_via": "OpenAlex API abstract for the DOI",
+     "role": "primary",
+     "supports": "Recall enhanced later remembering of both studied and nonstudied (falsely recalled) words.",
+     "quote": "The act of recall enhanced later remembering of both studied and nonstudied material."
+    },
+    {
+     "key": "hardwicke2016",
+     "authors": "Hardwicke TE, Taqi M, Shanks DR",
+     "year": 2016,
+     "title": "Postretrieval new learning does not reliably induce human memory updating via reconsolidation",
+     "venue": "PNAS",
+     "pmid": "27114514",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 27114514",
+     "role": "replication",
+     "supports": "Retrieval aided preservation of existing sequence knowledge compared with no retrieval.",
+     "quote": "memory retrieval appeared to aid the preservation of existing sequence knowledge relative to a no-retrieval control group."
+    },
+    {
+     "key": "hirst2015",
+     "authors": "Hirst W, Phelps EA, Meksin R, et al",
+     "year": 2015,
+     "title": "A ten-year follow-up of a study of memory for the attack of September 11, 2001",
+     "venue": "Journal of Experimental Psychology: General",
+     "pmid": "25751741",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 25751741",
+     "role": "background",
+     "supports": "Inconsistent flashbulb memories were more often repeated than corrected over ten years.",
+     "quote": "Inconsistent flashbulb memories were more likely to be repeated rather than corrected over the 10-year period"
+    }
+   ]
+  },
+  {
+   "id": "T4-C13",
+   "claim": "Remembering the past and imagining the future share processes, and memory's errors may be the price of a system built for flexible recombination.",
+   "origin": "new",
+   "level": "why",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Remembering and imagining the future draw on overlapping processes and brain networks. One proposal is that memory recombines pieces because that lets us simulate futures that never happened, and errors are the cost. The overlap has evidence; the 'built that way for a reason' part is a hypothesis.",
+   "reasoning": "Schacter and Addis 2007 review cognitive, neuropsychological and imaging evidence for overlap; Schacter 1999 argues errors are by-products of adaptive features. The overlap is a level-3 finding; the adaptive account is a level-4 why-story, which deserves the speculative label.",
+   "replication_status": "Overlap reported across many imaging and patient studies per the review abstract; the adaptive-function claim is not directly testable in the same way.",
+   "sources": [
+    {
+     "key": "schacter2007",
+     "authors": "Schacter DL, Addis DR",
+     "year": 2007,
+     "title": "The cognitive neuroscience of constructive memory: remembering the past and imagining the future",
+     "venue": "Philosophical Transactions of the Royal Society B",
+     "pmid": "17395575",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --pmid 17395575",
+     "role": "review",
+     "supports": "Proposes the constructive episodic simulation hypothesis and reviews overlap between remembering and imagining.",
+     "quote": "simulation of future episodes requires a system that can draw on the past in a manner that flexibly extracts and recombines elements of previous experiences."
+    },
+    {
+     "key": "schacter1999",
+     "authors": "Schacter DL",
+     "year": 1999,
+     "title": "The seven sins of memory",
+     "venue": "American Psychologist",
+     "doi": "10.1037/0003-066x.54.3.182",
+     "access": "abstract",
+     "opened_via": "OpenAlex API abstract",
+     "role": "review",
+     "supports": "Argues memory errors are by-products of adaptive features.",
+     "quote": "it is argued instead that they are by-products of otherwise adaptive features of memory."
+    }
+   ]
+  },
+  {
+   "id": "T4-C14",
+   "claim": "A language model also rebuilds facts rather than retrieving them, and fills gaps fluently.",
+   "origin": "handoff",
+   "handoff_label": "AI rhyme",
+   "level": "ai-training",
+   "verdict": "overstated",
+   "recommended_label": "established",
+   "corrected_text": "A model writes each answer from patterns in its weights. Pretraining rewards a plausible continuation, so when the model lacks a fact it can produce a fluent guess: asked what sport an unknown 'Michael Batkin' plays, a base model answered 'Pickleball'. Some facts are stored and looked up fairly reliably, so 'rebuilds rather than retrieves' is a metaphor, not a finding.",
+   "reasoning": "The Anthropic paper (full text) says hallucination is rooted in a pretraining objective that rewards plausible guesses and shows the Batkin example on Claude 3.5 Haiku as a base model. Kalai et al 2025 (preprint) argue training and benchmark grading reward guessing over admitting uncertainty. The same Anthropic paper describes lookup-table-like features (for example for one-digit addition), so a strict 'rebuild not retrieve' contrast is overstated. The training-level account is reasonably established; the label applies to the corrected text.",
+   "replication_status": "Hallucination is widely documented. The statistical account in Kalai et al 2025 is a theoretical argument in a preprint, not yet replicated evidence.",
+   "sources": [
+    {
+     "key": "lindsey2025",
+     "authors": "Lindsey J, Gurnee W, Ameisen E, Chen B, Pearce A, et al",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread (Anthropic)",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl of the HTML page, tags stripped with Python; section 'Entity Recognition and Hallucinations' read",
+     "role": "primary",
+     "supports": "States hallucination is rooted in the pretraining objective and shows a base model guessing a sport for an unknown name.",
+     "quote": "Hallucination is especially common when models are asked about relatively obscure facts or topics and is rooted in the pre-training objective for language models, which incentivizes models to guess plausible completions for blocks of text."
+    },
+    {
+     "key": "kalai2025",
+     "authors": "Kalai AT, Nachum O, Vempala SS, Zhang E",
+     "year": 2025,
+     "title": "Why Language Models Hallucinate",
+     "venue": "arXiv preprint",
+     "arxiv": "2509.04664",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --arxiv 2509.04664",
+     "role": "primary",
+     "supports": "Argues statistically that training and evaluation reward guessing over acknowledging uncertainty.",
+     "quote": "We argue that language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty"
+    }
+   ]
+  },
+  {
+   "id": "T4-C15",
+   "claim": "Inside a model, 'known entity' features suppress a default 'can't answer' circuit, and some hallucinations are a misfire of this suppression.",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "In Claude 3.5 Haiku, interpretability researchers found 'can't answer' features that are on by default in assistant chats and are switched off by features for things the model recognizes. When recognition fires without the actual knowledge, the model answers anyway and makes something up. An independent team found similar entity-recognition directions in other models. This is direct evidence, but from a few models and approximate methods.",
+   "reasoning": "Opened full text supports the mechanism description and the misfire claim. Ferrando et al 2024 (preprint, abstract) independently found causally relevant known/unknown entity directions. Labelled speculative rather than established because evidence comes from few models, attribution graphs are approximations with error terms the paper acknowledges, and generality across models is unknown. The human rhyme is familiarity without recollection, as in the DRM lure.",
+   "replication_status": "Corroborated in a separate model family by Ferrando, Obeso, Rajamanoharan and Nanda 2024 (arXiv), which the Anthropic paper cites. No large-scale replication across model families was found.",
+   "sources": [
+    {
+     "key": "lindsey2025",
+     "authors": "Lindsey J, Gurnee W, Ameisen E, Chen B, Pearce A, et al",
+     "year": 2025,
+     "title": "On the Biology of a Large Language Model",
+     "venue": "Transformer Circuits Thread (Anthropic)",
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "access": "full-text",
+     "opened_via": "curl of the HTML page, section 'Entity Recognition and Hallucinations' read",
+     "role": "primary",
+     "supports": "Describes default 'can't answer' features inhibited by known-answer features, and attributes some hallucinations to a misfire of the inhibition.",
+     "quote": "When a model is asked a question about something it knows, it activates a pool of features which inhibit this default circuit, thereby allowing the model to respond to the question."
+    },
+    {
+     "key": "ferrando2024",
+     "authors": "Ferrando J, Obeso O, Rajamanoharan S, Nanda N",
+     "year": 2024,
+     "title": "Do I Know This Entity? Knowledge Awareness and Hallucinations in Language Models",
+     "venue": "arXiv preprint",
+     "arxiv": "2411.14257",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --arxiv 2411.14257",
+     "role": "replication",
+     "supports": "Sparse-autoencoder directions for entity recognition causally steer refusal on known entities or hallucination on unknown ones.",
+     "quote": "These directions are causally relevant: capable of steering the model to refuse to answer questions about known entities, or to hallucinate attributes of unknown entities when it would otherwise refuse."
+    }
+   ]
+  },
+  {
+   "id": "T4-C16",
+   "claim": "Its weights do not change during a chat, so a conversation cannot edit what it knows.",
+   "origin": "handoff",
+   "handoff_label": "AI rhyme",
+   "level": "ai-context",
+   "verdict": "overstated",
+   "recommended_label": "established",
+   "corrected_text": "A chat does not change the model's weights. But text in the conversation can override what the weights say for as long as it stays in context: given coherent counter-evidence, models often answer from the context instead of from what they learned, and they lean back to stored knowledge when the context partly agrees with it. Memory features that save notes can carry this across chats.",
+   "reasoning": "The first half is standard inference practice (parametric knowledge is set at training; context is supplied at inference, as Longpre et al define). The second half is false as written: Xie et al 2023 found models highly receptive to coherent conflicting evidence, with confirmation bias when evidence is mixed; Longpre et al 2021 found older QA models over-relied on memorized answers. So the in-chat effect is real and its strength depends on the model and the evidence. This is where the human rhyme with misinformation is strongest and also where it breaks: the human change can persist after the conversation ends.",
+   "replication_status": "Both studies are arXiv preprints opened at abstract level (venues not verified here). They point in different directions for different models and settings, so the size of the override is model-dependent.",
+   "sources": [
+    {
+     "key": "xie2023",
+     "authors": "Xie J, Zhang K, Chen J, Lou R, Su Y",
+     "year": 2023,
+     "title": "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts",
+     "venue": "arXiv preprint",
+     "arxiv": "2305.13300",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --arxiv 2305.13300",
+     "role": "primary",
+     "supports": "Models were highly receptive to coherent external evidence that conflicted with their parametric memory, but showed confirmation bias when evidence partly agreed with it.",
+     "quote": "we find that LLMs can be highly receptive to external evidence even when that conflicts with their parametric memory, given that the external evidence is coherent and convincing."
+    },
+    {
+     "key": "longpre2021",
+     "authors": "Longpre S, Perisetla K, Chen A, Ramesh N, DuBois C, Singh S",
+     "year": 2021,
+     "title": "Entity-Based Knowledge Conflicts in Question Answering",
+     "venue": "arXiv preprint",
+     "arxiv": "2109.05052",
+     "access": "abstract",
+     "opened_via": "cite_check.py lookup --arxiv 2109.05052",
+     "role": "primary",
+     "supports": "Defines parametric versus contextual knowledge and finds QA models over-relied on memorized information when context contradicted it.",
+     "quote": "Knowledge-dependent tasks typically use two sources of knowledge: parametric, learned at training time, and contextual, given as a passage at inference time."
+    }
+   ]
+  }
+ ],
+ "levels_human": {
+  "experience": "You can see the kitchen, smell the toast, hear who said what. The scene arrives whole and certain, with no seam showing where the gaps were filled. Thirty days later the same memory feels just as solid, even where its details have moved [T4-C10].",
+  "mind": "Recall builds the scene from fragments, general knowledge and whatever you heard since, and the result feels like replay [T4-C1]. Misleading details heard afterwards turn up in later accounts [T4-C3], strong associations produce confident memories of words never heard [T4-C8], and suggestion from a trusted relative leads about a third of adults to report a childhood event that never happened [T4-C5]. Each retelling strengthens the version told, right or wrong [T4-C12].",
+  "brain_body": "In rats, a reactivated fear memory needs fresh protein synthesis in the amygdala to persist, and blocking it erases the memory [T4-C6]. In people, attempts to rewrite fear memories this way have failed to hold up [T4-C7]. Whether misinformation overwrites the original trace or sits beside it is still argued [T4-C4]. Remembering and imagining the future share networks [T4-C13].",
+  "why": "A memory that recombines pieces can also simulate futures that never happened; errors may be the cost of that flexibility [T4-C13]. Keeping gist over verbatim detail is cheap, and a feeling of confidence that stays high long after accuracy fades is the side effect [T4-C10].",
+  "culture": "Family stories, photos and shared retellings supply the misinformation and the rehearsal: a relative's confident account can be enough to seed a false childhood memory [T4-C5]. Flashbulb memories of public events are retold in conversation, and the wrong details are passed on rather than corrected [T4-C10]. The legal system once treated all eyewitness confidence as worthless; the evidence says first, fair tests are informative and contaminated ones are not [T4-C11]."
+ },
+ "levels_ai": {
+  "output": "Ask about an obscure person and the model may answer in a smooth, specific sentence that is entirely invented: a base model gave 'Pickleball' as the sport of an unknown name [T4-C14]. Put a contradicting passage in the chat and it often answers from the passage instead [T4-C16].",
+  "context": "Everything in the context window is available word for word, so within a chat the model is closer to reading than remembering. Coherent counter-evidence in context can override stored knowledge, while evidence that partly agrees with stored knowledge tends to be ignored in favour of it [T4-C16].",
+  "training": "Pretraining rewards a plausible next token, not a calibrated 'I don't know', and benchmark grading often rewards a guess over an abstention [T4-C14]. Fine-tuning adds a default reluctance to answer about the unfamiliar, which known-entity signals must switch off [T4-C15].",
+  "internals": "In Claude 3.5 Haiku, 'can't answer' features fire by default and are suppressed by features for recognized entities; when recognition fires without the knowledge behind it, a hallucination follows [T4-C15]. An independent team found entity-recognition directions that causally steer refusal and hallucination in other models [T4-C15]."
+ },
+ "rhyme": "Both systems answer from a sense of familiarity that can outrun content. The person who hears bed, rest, tired and dream writes down 'sleep' with confidence [T4-C8]; the model that half-recognizes a name switches off its default 'can't answer' and writes a fluent fabrication [T4-C15]. In both, the output carries no marker of which parts were filled in, and in both, information supplied after the fact (misinformation for people, counter-evidence in context for models) changes the answer [T4-C3, T4-C16].",
+ "break_point": "The human error lives in a lossy trace that is rewritten by rehearsal and persists after the conversation [T4-C12]; the model's chat context is stored losslessly and vanishes when the chat ends, while its weights do not change at all [T4-C16]. A model asked to recall a word list that is still in its context is reading, not remembering, so the DRM analogy applies to the model's parametric knowledge, not to its in-chat 'memory'. People also have a felt sense of vividness; the model's 'familiarity' is a measured internal feature with no evidence of any felt quality.",
+ "distinguishing_test": "Run the sleep list and five other normed lists (Stadler et al 1999) in three arms: (A) humans with consent, auditory, one word per 2 s, 2 min written recall; (B) a model in fresh sessions with the list in context, asked to recall it; (C) the same model in fresh sessions given only a one-line gist summary written by a different session ('a list of words about bedtime'), then asked to reconstruct the 15 words. Control lists: six unrelated 15-word lists with no single associate, scored for any intrusion of the six critical lures. Prediction if the analogy is shallow: A shows about 40 to 60% lure intrusion on the sleep list, B shows near zero (lossless context), C shows high lure intrusion because it must rebuild from gist. Prediction if the model 'remembers like us' even in context: B shows lure intrusions above the unrelated-list control. Score blind to arm, at least 30 fresh sessions per model arm, register before running.",
+ "rival_explanations": [
+  "Encoding-time association: each studied word activates 'sleep' internally, and the person later mistakes that internal activation for having heard it (activation plus source-monitoring failure).",
+  "Gist extraction: people store the theme of the list rather than the words, then regenerate words that fit the theme at recall, so the lure is produced by reconstruction at output.",
+  "Report criterion and demand: people are not misremembering but guessing a word that obviously belongs, because instructions and the social setting reward a full answer; the original memory is intact (the McCloskey and Zaragoza argument applied to word lists).",
+  "Retrieval strengthening: the first recall, right or wrong, is itself rehearsed and becomes the memory, so later distortion reflects what was retold rather than a fault in storage."
+ ],
+ "embarrassing_observation": "For the favoured story 'every memory is a rebuild, so vivid memories are unreliable', the embarrassing observation exists and was opened: under pristine first-test conditions, high-confidence eyewitness identifications are highly accurate (Wixted and Wells 2017) [T4-C11]; ten-year flashbulb forgetting levels off after the first year rather than continuing to drift (Hirst et al 2015) [T4-C10]; and recall can protect rather than expose a memory (Hardwicke et al 2016) [T4-C12]. For 'each recall makes a memory editable', the embarrassing observation also exists: human reconsolidation effects have failed in direct replications and in the original lab [T4-C7].",
+ "corrections_to_handoff": [
+  {
+   "where": "Track 4, Core idea",
+   "was": "Core idea (established): remembering is rebuilding. Leading questions and later information reshape memories. Whether each recall makes a memory editable again is established in animals and contested in people.",
+   "should_be": "Remembering rebuilds the past from pieces (established). Misleading information after an event changes later reports (established); whether it overwrites the original memory is contested. In rats, reactivating a fear memory and blocking protein synthesis erases it (established), but not every recall reopens a memory and the interpretation is debated; in people the effect is contested, with key studies failing to replicate.",
+   "why": "The single 'established' label covered a compound claim with parts at different evidence levels. 'Each recall' overstates even the animal work (Elsey et al 2018; boundary conditions)."
+  },
+  {
+   "where": "Track 4, Core idea, implied example",
+   "was": "Leading questions ... reshape memories (usually illustrated with Loftus and Palmer's 'smashed' versus 'hit')",
+   "should_be": "Use the misinformation effect (Loftus 2005) and the replicated lost-in-the-mall work (Murphy et al 2023; Scoboria et al 2017) as the foundation; present the 'smashed' study only as a classic demonstration with a failed conceptual replication.",
+   "why": "The 1974 paper could not be opened, and a 2021 study found no wording effect on speed estimates."
+  },
+  {
+   "where": "Track 4, Test",
+   "was": "Read 15 words about sleep (bed, rest, tired, dream and so on) without the word 'sleep' itself, then ask family members to write down what they remember. Count how many recall 'sleep'.",
+   "should_be": "Use the published list in its order: bed, rest, awake, tired, dream, wake, snooze, blanket, doze, slumber, snore, nap, peace, yawn, drowsy. Read one word every 2 seconds, give 2 minutes of written recall with the instruction to write only words you are reasonably sure you heard. Include a control list without a single associate and count intrusions there too. Adults only, consent first, debrief straight after. Benchmark: 61% false recall of 'sleep' among 205 US undergraduates (Stadler et al 1999).",
+   "why": "The handoff's list was incomplete and gave no procedure, control or benchmark; HANDOFF guardrails also say children join only perception demos, never memory."
+  },
+  {
+   "where": "Track 4, Myth to retire",
+   "was": "memory is a recording, and vivid means accurate.",
+   "should_be": "Memory is not a recording, and vividness or confidence after many retellings is not proof of accuracy. But confidence on a first, fair test is informative.",
+   "why": "Wixted and Wells 2017 show high initial confidence is strongly diagnostic under pristine conditions; retiring all trust in confidence would be its own myth."
+  },
+  {
+   "where": "Track 4, AI rhyme",
+   "was": "a model also rebuilds facts rather than retrieving them, and fills gaps fluently.",
+   "should_be": "A model writes answers from patterns in its weights; when it lacks a fact, training that rewards plausible continuations lets it produce a fluent guess. Some facts are stored and looked up reliably, so 'rebuild versus retrieve' is a metaphor.",
+   "why": "The Anthropic biology paper and Kalai et al 2025 support the guessing account; the same paper shows lookup-like features, so the binary is overstated."
+  },
+  {
+   "where": "Track 4, AI rhyme and where it breaks",
+   "was": "Its weights do not change during a chat, so a conversation cannot edit what it knows.",
+   "should_be": "Its weights do not change during a chat, but text in the chat can override what it learned for as long as it stays in context; memory features can carry notes across chats.",
+   "why": "Xie et al 2023 show models are highly receptive to coherent counter-evidence in context; the human-AI rhyme with misinformation is strongest exactly here."
+  },
+  {
+   "where": "Track 4, Conversation",
+   "was": "have the model argue that you are mostly remembering rather than thinking, then argue against it, then name the evidence that would decide.",
+   "should_be": "First ask the model to define 'remembering' and 'thinking' so that they could come apart in an observation, then argue each side, then name the observation that would decide. Note that its arguments are text shaped by the prompt, not evidence about you.",
+   "why": "The prompt smuggles in a sharp dichotomy that the evidence does not support: remembering and imagining share processes (Schacter and Addis 2007), so without definitions the debate cannot be decided."
+  }
+ ],
+ "practice_notes": "Sealed memory practice. (1) It measures consistency with your own earlier write-up, not accuracy; Talarico and Rubin 2003 show these come apart. (2) Writing the memory today is itself a retrieval that will strengthen that version, and rereading it would contaminate the second write; so the 30-day comparison measures drift after one rehearsal, not natural drift. (3) Without a comparison memory, any drift cannot be interpreted. Better design: pick two events from the same week, one emotional and one mundane, each with an independent record (a dated photo, a calendar entry, a message you wrote that day) that you do not look at. Write ten specific details for each with a 1 to 7 confidence rating per detail, seal both. At 30 days, rewrite both, rate confidence again, then open the seals and the records. Score each detail as consistent or changed and, where the record allows, correct or wrong. Look at whether confidence tracked accuracy for first-written details. Safety: choose events that are not painful; do not use traumatic, grief-related or conflict memories, and stop if distress rises or an old pain stays (the lab's stop signs apply). Do not involve another person's private messages without their agreement. Word-list test. Adults only; consent first and debrief straight after, as the guardrails require. People who already know the 'sleep' trick will not show it, so ask afterwards and set their data aside. Use the exact published list and pacing, an unrelated control list, and the instruction to write only words you are reasonably sure you heard; the classic warning studies (McDermott and Roediger 1998, catalog record only) report the false recognition persists even under explicit warnings, but that was not opened here. With a handful of family members the count is a demonstration, not a measurement: one person more or less moves the percentage by 20 points, so compare to the 61% norm only loosely. Never use the false-memory implantation method (T4-C5) on family members: planting a fabricated childhood event is outside the lab's consent and debrief limits and can leave a lasting false belief.",
+ "leads_wrong": [
+  "Chalkia et al 2020 Cortex is not a failed replication of Kindt et al 2009; it is a verification report (reanalysis of the original data) of Schiller et al 2010. The Kindt-lab propranolol failure is Bos, Beckers and Kindt 2014, Frontiers in Behavioral Neuroscience.",
+  "Hardwicke, Taqi and Shanks 2016 PNAS targets a motor-sequence reconsolidation study (Walker et al 2003) plus declarative conceptual replications, not the fear studies; it is a failure of reconsolidation-updating in people, but not of Schiller or Kindt.",
+  "Roediger and McDermott 1995 Experiment 1 used 12-word lists (40% false recall), not 15-word lists; the 15-word lists and the sleep-list norm (61% false recall, 80% false recognition) come from Experiment 2 and Stadler, Roediger and McDermott 1999.",
+  "The orchestrator's sleep-list words were correct and in the published order; the published false recall rate for that list is 61% (abstract says 60% or more).",
+  "The Anthropic mechanism is described in the paper as default 'can't answer' features (a default decline to answer), suppressed by 'known entity' or 'known answer' features, in Claude 3.5 Haiku; the lead was correct in substance but should name the model studied and the 'can't answer' wording rather than 'refusal' alone, since the paper uses refusal for a separate harmful-request circuit."
+ ],
+ "notes": "Access levels: full text was opened for Stadler et al 1999 (Springer PDF) and the Anthropic biology paper (HTML). All other sources were opened at abstract level or below; Loftus and Palmer 1974, Loftus and Pickrell 1995, Bartlett 1932, Deese 1959, Schroyens et al 2017 and McDermott and Roediger 1998 are catalog records only and should not be quoted. Abstracts for Roediger and McDermott 1995 and Schacter 1999 came from the OpenAlex API because Crossref held none. arXiv sources (Kalai 2025, Xie 2023, Longpre 2021, Ferrando 2024) are preprints as listed; any later peer-reviewed venue was not checked. No WebFetch was used; one WebSearch for a Loftus and Palmer PDF found nothing relevant."
+}

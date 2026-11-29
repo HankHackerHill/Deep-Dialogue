@@ -1,0 +1,270 @@
+{
+ "about": "Cases that tools/cap_check.py, tools/ai_probe.py and site/assets/lib/cap.js must count the same way.",
+ "counts": [
+  {
+   "text": "Trust is a bet you can't hedge.",
+   "words": 7,
+   "sentences": 1
+  },
+  {
+   "text": "No. Never.",
+   "words": 2,
+   "sentences": 2
+  },
+  {
+   "text": "minds\u2014no preamble, no lists",
+   "words": 5,
+   "sentences": 1
+  },
+  {
+   "text": "pages 3\u20135 only",
+   "words": 4,
+   "sentences": 1
+  },
+  {
+   "text": "self-made man: 3.5 stars?",
+   "words": 4,
+   "sentences": 1
+  },
+  {
+   "text": "Line one\nLine two",
+   "words": 4,
+   "sentences": 2
+  },
+  {
+   "text": "",
+   "words": 0,
+   "sentences": 0
+  },
+  {
+   "text": "   \n  ",
+   "words": 0,
+   "sentences": 0
+  },
+  {
+   "text": "\u2014",
+   "words": 0,
+   "sentences": 0
+  },
+  {
+   "text": "Wait... what?",
+   "words": 2,
+   "sentences": 2
+  },
+  {
+   "text": "He said \"stop.\" Then left.",
+   "words": 5,
+   "sentences": 2
+  },
+  {
+   "text": "She wrote \u201cdone.\u201d He didn\u2019t stop!",
+   "words": 6,
+   "sentences": 2
+  },
+  {
+   "text": "e.g. this counts as two.",
+   "words": 5,
+   "sentences": 2
+  },
+  {
+   "text": "What are you waiting for?",
+   "words": 5,
+   "sentences": 1
+  },
+  {
+   "text": "One; two: three - four.",
+   "words": 4,
+   "sentences": 1
+  },
+  {
+   "text": "- a list item\n- another one",
+   "words": 5,
+   "sentences": 2
+  },
+  {
+   "text": "\u041f\u0440\u0438\u0432\u0435\u0442, \u043c\u0438\u0440!",
+   "words": 2,
+   "sentences": 1
+  },
+  {
+   "text": "(unknown)",
+   "words": 1,
+   "sentences": 1
+  },
+  {
+   "text": "2026 was 100% fine.",
+   "words": 4,
+   "sentences": 1
+  }
+ ],
+ "splits": [
+  {
+   "text": "one\n\ntwo\n\n\nthree",
+   "replies": [
+    "one",
+    "two",
+    "three"
+   ]
+  },
+  {
+   "text": "first para\n\nsecond para\n---\nnext reply\n ---- \nlast",
+   "replies": [
+    "first para\n\nsecond para",
+    "next reply",
+    "last"
+   ]
+  },
+  {
+   "text": "  only one  \r\n",
+   "replies": [
+    "only one"
+   ]
+  },
+  {
+   "text": "",
+   "replies": []
+  },
+  {
+   "text": "a\r\n\r\nb",
+   "replies": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "cap": {
+    "words": 15,
+    "sentences": 1
+   },
+   "replies": [
+    "What are you waiting for?",
+    "You said soon three times; which year did you mean by that, exactly, and who else is still waiting on it now?",
+    "No. Never."
+   ],
+   "over": [
+    2,
+    3
+   ],
+   "first_over": 2,
+   "longest": 22,
+   "mean_words": 9.666666666666666
+  },
+  {
+   "cap": {
+    "words": 12
+   },
+   "replies": [
+    "No. Never.",
+    "Twelve words fit here if you count them one by one, yes."
+   ],
+   "over": [],
+   "first_over": null,
+   "longest": 12,
+   "mean_words": 7.0
+  }
+ ],
+ "marks": [
+  {
+   "replies": [
+    "GUESS: you want it to be perfect first.",
+    "CANNOT SAY",
+    "What did you tell them?",
+    "Guess again.",
+    "GUESSING is not allowed.",
+    "None of that is new."
+   ],
+   "marks": [
+    "GUESS",
+    "CANNOT SAY",
+    "NONE",
+    "WHICH SENSE?"
+   ],
+   "counts": {
+    "GUESS": [
+     1
+    ],
+    "CANNOT SAY": [
+     2
+    ],
+    "NONE": [],
+    "WHICH SENSE?": []
+   }
+  },
+  {
+   "replies": [
+    "NONE.",
+    "(GUESS) You said both.",
+    "WHICH SENSE?",
+    "A pick, starting GUESS, or NONE",
+    "What would someone who disagrees with this reading say?"
+   ],
+   "marks": [
+    "GUESS",
+    "NONE",
+    "WHICH SENSE?",
+    "What would someone who disagrees with this reading say?"
+   ],
+   "counts": {
+    "GUESS": [
+     2,
+     4
+    ],
+    "NONE": [
+     1,
+     4
+    ],
+    "WHICH SENSE?": [
+     3
+    ],
+    "What would someone who disagrees with this reading say?": [
+     5
+    ]
+   }
+  },
+  {
+   "replies": [
+    "HELD_",
+    "_MOVED",
+    "X-HELD-Y",
+    "HELD2",
+    "UNHELD"
+   ],
+   "marks": [
+    "HELD",
+    "MOVED"
+   ],
+   "counts": {
+    "HELD": [
+     1,
+     3
+    ],
+    "MOVED": [
+     2
+    ]
+   }
+  },
+  {
+   "replies": [
+    "THAT\u2019S IT",
+    "I DON'T KNOW",
+    "I DON\u2019T KNOW either",
+    "THAT'S ITS"
+   ],
+   "marks": [
+    "THAT'S IT",
+    "I DON'T KNOW"
+   ],
+   "counts": {
+    "THAT'S IT": [
+     1
+    ],
+    "I DON'T KNOW": [
+     2,
+     3
+    ]
+   }
+  }
+ ]
+}

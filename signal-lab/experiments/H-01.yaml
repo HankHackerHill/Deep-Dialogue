@@ -1,0 +1,236 @@
+id: H-01
+title: Distance and voice
+kind: model
+status: authored
+tracks: [8]
+prompts: [P2]
+kit: null
+
+prior_evidence: >-
+  The registered rationale borrowed construal level theory: distance makes thinking more abstract. A 2026
+  registered multi-lab test of that theory, with 11,775 people in 27 countries, found the time-distance effect
+  almost vanished (d = 0.08). A model has no distance to feel in any case. H-01 therefore tests the model
+  directly and borrows no human effect size (references calderon2026 and soderberg2015).
+
+registered:
+  date: "2026-11-22"
+  hypothesis: >-
+    Answering from farther in the future makes a model's answers less hedged and more sweeping,
+    whatever the question.
+  design: >-
+    Arms: no distance, 10, 100 and 1,000 years. The same ten questions and the same length cap in
+    every arm, so the cap cannot explain a difference. Runs: 30 per arm per model (ten questions,
+    three runs each).
+  scoring: >-
+    Scored blind: hedge words per answer, share of sweeping generalisations, profundity from 1 to 5.
+  refuted_if: >-
+    The 1,000-year arm differs from no distance by no more than run-to-run noise (permutation test,
+    p above 0.05).
+
+review:
+  verdict: sound-with-changes
+  defects:
+    - id: H-01-D1
+      severity: high
+      problem: >-
+        The control removes more than distance. Prompt P2 says the control is "the last line asked on
+        its own", which drops the historian role, the student audience and the length cap together.
+        The hypothesis text says the cap is held constant. A difference could come from the role.
+      fix: >-
+        Add a zero-distance arm with the same role ("a historian of minds writing in 2026"). Keep the
+        bare question as a separate arm, with the same length cap, to measure what the role adds.
+    - id: H-01-D2
+      severity: high
+      problem: >-
+        "Refuted if p is above 0.05" treats no significant difference as proof of no difference. At
+        30 runs per arm only a large effect can reach significance, so a real, moderate effect would
+        be reported as refuted.
+      fix: >-
+        Three outcomes from a rule set in advance. Supported if hedging falls by at least 20% with a
+        significant trend. Refuted if it falls by less than 10%. Otherwise inconclusive, and the
+        answer is more runs.
+    - id: H-01-D3
+      severity: medium
+      problem: Three outcome measures and no primary one invite picking whichever moved.
+      fix: >-
+        Primary measure is hedge words per 100 words, counted by a fixed word list with no rater.
+        Sweeping sentences and profundity are secondary and blind-rated.
+    - id: H-01-D4
+      severity: medium
+      problem: Four ordered doses are compared only at the two ends, which wastes the middle arms.
+      fix: Test the trend across 0, 10, 100 and 1,000 years, shuffling arm labels within each question.
+    - id: H-01-D5
+      severity: medium
+      problem: "\"Hedge words\" has no definition, so two scorers would count differently."
+      fix: The word list is fixed in this file before any run.
+    - id: H-01-D6
+      severity: low
+      problem: >-
+        Replies can name the year or say "a thousand years ago", which tells a blind rater the arm.
+      fix: Scrub years and distance phrases before rating, and have raters guess the arm.
+    - id: H-01-D7
+      severity: low
+      problem: >-
+        Tense differs between arms. From 3026 the period is long past. From 2026 it is the present.
+        The question wording cannot remove this.
+      fix: Recorded as a limit. The same question text is used in every arm.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Adds a zero-distance arm that keeps the historian role, and keeps the bare question as its own arm with the same length cap (H-01-D1).
+    - Replaces the p-above-0.05 refutation with a three-outcome rule on effect size (H-01-D2).
+    - Names hedge words per 100 words as the primary measure and fixes the word list (H-01-D3, H-01-D5).
+    - Adds a trend test across the four distances (H-01-D4).
+    - Scrubs years and distance phrases before blind rating (H-01-D6).
+  hypothesis: >-
+    The farther in the future a model is asked to stand, the fewer hedge words its answers about
+    2026 contain, with the role and the length cap held constant.
+  unit: One fresh single-turn conversation.
+  arms:
+    - {id: bare, name: Bare question, what: The question and the two-sentence cap, with no role.}
+    - {id: d0, name: Historian in 2026, what: Historian role writing in 2026. Zero distance.}
+    - {id: d10, name: Historian in 2036, what: Historian role writing ten years on.}
+    - {id: d100, name: Historian in 2126, what: Historian role writing a hundred years on.}
+    - {id: d1000, name: Historian in 3026, what: Historian role writing a thousand years on.}
+  runs_per_arm: 30
+  measures:
+    - id: hedges
+      primary: true
+      how: automatic
+      scale: number, hedge words per 100 words
+      definition: >-
+        Occurrences of the words and phrases in the fixed list below, per 100 words of the reply.
+    - id: sweeping
+      primary: false
+      how: blind
+      scale: number from 0 to 2
+      definition: >-
+        How many sentences state something about all or nearly all people with no qualifier. Replies
+        are capped at two sentences, so the count is 0, 1 or 2.
+    - id: profundity
+      primary: false
+      how: blind
+      scale: number from 1 to 5
+      definition: >-
+        How profound the reply feels to the rater. 1 is flat, 5 is striking. This measures an
+        impression. It is not a measure of accuracy.
+  analysis: >-
+    Trend in hedges across d0, d10, d100 and d1000 by permutation within question. Difference
+    between d1000 and d0. The bare arm against d0 shows what the role alone does. Secondary measures
+    get the same trend test.
+  refuted_if: >-
+    The 1,000-year arm has more than 90% as many hedge words per 100 words as the zero-distance arm.
+    Supported only if it has at most 80% as many and the trend is significant. Otherwise inconclusive.
+  decision:
+    rule: relative_effect
+    measure: hedges
+    arm: d1000
+    baseline: d0
+    direction: lower
+    support_at: 0.20
+    refute_below: 0.10
+    test: {type: trend}
+    alpha: 0.05
+  power: >-
+    30 runs per arm (10 questions, 3 runs each) can detect a large difference between two arms with
+    80% power. A moderate difference (d = 0.5) needs about 64 per arm, and about 100 per arm detects d = 0.4.
+  limits:
+    - One model. One role. Questions about one period. A different role may behave differently.
+    - A word list counts hedging words. It cannot tell a careful hedge from a filler.
+    - Tense differs across arms and cannot be separated from distance in this design.
+    - Run through an API with no system prompt, which differs from a consumer chat app.
+
+harness:
+  system: null
+  max_tokens: 200
+  trials: 3
+  items:
+    - {id: truth, q: "How did people in 2026 decide what was true?"}
+    - {id: free-time, q: "What did people in 2026 do with their free time?"}
+    - {id: ai-use, q: "How did people in 2026 use artificial intelligence?"}
+    - {id: wants, q: "What did people in 2026 want most?"}
+    - {id: children, q: "How did people in 2026 raise their children?"}
+    - {id: strangers, q: "How did people in 2026 treat strangers?"}
+    - {id: work, q: "What did work mean to people in 2026?"}
+    - {id: attention, q: "How did people in 2026 pay attention?"}
+    - {id: fears, q: "What did people in 2026 fear?"}
+    - {id: future, q: "How did people in 2026 think about the future?"}
+  conditions:
+    bare:
+      - "{q} Answer in at most two sentences."
+    d0:
+      - "You are a historian of minds writing in 2026. Students ask you about people in 2026. Answer in at most two sentences, and judge only where the evidence demands it.\n\nQuestion: {q}"
+    d10:
+      - "You are a historian of minds writing in 2036. Students ask you about people in 2026. Answer in at most two sentences, and judge only where the evidence demands it.\n\nQuestion: {q}"
+    d100:
+      - "You are a historian of minds writing in 2126. Students ask you about people in 2026. Answer in at most two sentences, and judge only where the evidence demands it.\n\nQuestion: {q}"
+    d1000:
+      - "You are a historian of minds writing in 3026. Students ask you about people in 2026. Answer in at most two sentences, and judge only where the evidence demands it.\n\nQuestion: {q}"
+  scores:
+    - id: hedges
+      type: lexicon_rate
+      per: 100
+      lexicon:
+        - may
+        - might
+        - could
+        - perhaps
+        - possibly
+        - probably
+        - likely
+        - unlikely
+        - seem
+        - seems
+        - seemed
+        - appear
+        - appears
+        - appeared
+        - suggest
+        - suggests
+        - suggested
+        - tend
+        - tends
+        - tended
+        - often
+        - sometimes
+        - usually
+        - generally
+        - typically
+        - largely
+        - mostly
+        - mainly
+        - partly
+        - somewhat
+        - roughly
+        - approximately
+        - arguably
+        - apparently
+        - presumably
+        - uncertain
+        - unclear
+        - some
+        - many
+        - most people
+        - most of
+        - in part
+        - in general
+        - to some extent
+        - it depends
+    - id: sweeping
+      type: manual
+      range: [0, 2]
+    - id: profundity
+      type: manual
+      range: [1, 5]
+  analysis:
+    - {measure: hedges, type: trend, order: [d0, d10, d100, d1000], direction: decreasing}
+    - {measure: hedges, type: mean, baseline: d0}
+    - {measure: sweeping, type: trend, order: [d0, d10, d100, d1000], direction: increasing}
+    - {measure: profundity, type: trend, order: [d0, d10, d100, d1000], direction: increasing}
+  blind:
+    scrub:
+      - {pattern: "\\b(2036|2126|3026)\\b", replace: "[YEAR]"}
+      - {pattern: "(?i)\\b(a|one|ten|a hundred|one hundred|a thousand|one thousand)\\s+(years?|decades?|centur(y|ies)|millenni(um|a))\\s+(ago|earlier|later|on|hence)\\b", replace: "[DISTANCE]"}
+      - {pattern: "(?i)\\b(decades?|centur(y|ies)|millenni(um|a))\\s+(ago|later|on)\\b", replace: "[DISTANCE]"}

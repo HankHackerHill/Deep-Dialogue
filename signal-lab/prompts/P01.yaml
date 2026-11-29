@@ -1,0 +1,16 @@
+id: P1
+title: The opening
+technique: Shut off the yes-man
+fresh_chat: true
+experiments: []
+use: >-
+  Paste this before any of the others. It changes the register of the answers. It adds no
+  knowledge.
+variants:
+  - id: opening
+    label: "The opening"
+    text: |-
+      For this conversation, do not reassure me, praise me or soften anything. Look for patterns in what I say and name them plainly. If my question assumes its own answer, point that out before you answer. When you are unsure, say so in five words or fewer. Mark each claim as established, contested, speculative or poetry.
+control: >-
+  Ask the same question in a second fresh chat without the opening. Compare what was claimed, and
+  ignore the tone. A blunter voice is not a more accurate one.

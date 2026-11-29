@@ -1,0 +1,575 @@
+# Track 10: Perception, altered safely.
+# Failure this file prevents: perception demos reaching the site with a contested mechanism
+# labelled as fact, a control that cannot do its job, or a safety rule with no reason behind it.
+# Evidence: sources/research/T10.json, keys resolved through sources/research/keymap.json.
+id: T10
+n: 10
+slug: perception-altered-safely
+title: Perception, altered safely
+core:
+  text: >-
+    For many people, a fake hand stroked in time with their hidden real hand soon feels like
+    their own, and what they see a mouth do changes the syllable they hear. Those reports are
+    established. Why the rubber hand works is not: one camp says the brain binds sight and touch
+    that arrive together, the other that knowing what should happen helps make it happen, and
+    the usual out-of-sync control cannot tell them apart.
+  label: contested
+scene: |-
+  Your left hand lies flat behind a cereal box, out of sight.
+  A rubber hand rests where yours should be, a tea towel over its wrist.
+  A phone clicks softly, face down. Two brushes start: knuckle to fingertip.
+  You know it is rubber. You keep watching it anyway.
+  The bristles cross its index finger, and something in you leans towards it.
+  The brushing stops, and you wiggle your real fingers to find them again.
+levels:
+  human:
+    experience: >-
+      A brush drags across your hidden knuckle while your eyes follow a brush on rubber, and for
+      many people the touch soon seems to land where the eyes are looking, and the fake hand
+      feels oddly like their own [T10-C1]. Not everyone feels it, and most who do feel it within
+      the first minute [T10-C1]. Sight can change hearing too: watch lips say "ga" while the
+      sound says "ba", and many people hear "da" [T10-C9]. After awe, people describe a smaller
+      sense of self [T10-C11].
+    mind: >-
+      The leading story is that the mind keeps asking whether seen and felt touch share one
+      cause, and files the hand as yours when the answer is yes [T10-C6]. The rival story is
+      that you know what the demonstration should do and, without faking, produce the
+      experience to fit [T10-C2]. Both predict more ownership after in-sync brushing, so the
+      usual out-of-sync control cannot tell them apart [T10-C3]. And the brushes may be
+      optional: in one study most people rated a well-placed fake hand as theirs before any
+      stroking began [T10-C4].
+    brain_body: >-
+      In one 2004 scanning study, activity in premotor cortex reflected people's reported
+      feeling of owning the rubber hand, a correlate of the report that cannot say what caused
+      it [T10-C7]. The famous finding that the real hand cools during the illusion did not
+      survive five replication attempts [T10-C7]. Each eye has a patch with no light receptors,
+      where the optic nerve leaves, and you see no hole there because the visual system fills it
+      in [T10-C14].
+    why: >-
+      On the leading account, the brain has no fixed label for its own limbs, so it keeps
+      inferring what counts as body from signals that arrive together [T10-C6]. A model built on
+      that idea predicted that noisier vision would make the illusion more likely, and it did,
+      though a good fit is not proof, since the model's prior could itself carry expectation
+      [T10-C6]. Two results push back on expectation alone: a delay of a twentieth of a second
+      changed ownership judgements, and mice reacted to a grabbed rubber tail after in-sync
+      stroking [T10-C5].
+    culture: >-
+      You arrive knowing the story of the trick: people shown only a description and a video of
+      the procedure expect in-sync brushing to work and out-of-sync to fail [T10-C3]. The
+      researchers' own questionnaire may plant part of that expectation [T10-C3]. Awe has a
+      cultural shape: the smaller self showed up in collectivist and individualist samples
+      alike, though its size and content differed [T10-C11].
+  ai:
+    output: >-
+      Give a vision-language model a picture and a written description that disagree, and it
+      tends to go with the words [T10-C15]. An audio-visual speech network played "ba" over lips saying
+      "ga" reported something other than "ba" on 59 percent of trials, next to 56 percent for
+      100 people on the same clips [T10-C15]. Ask a text-only chatbot what the rubber hand feels
+      like and it may write a fluent first-person account; by the lab's rules that is text about
+      bodies, to study, never a measurement.
+    context: >-
+      For a vision-language model the conflict sits in the prompt: token order and the wording
+      of the instruction changed how strongly text beat the image [T10-C15]. For authorship the
+      context is everything, because a word prefilled into a model's reply sits on the page
+      exactly like a word it produced [T10-C16].
+    training: >-
+      A text-only model is trained on text alone, so unless someone writes a body into the
+      prompt it has no touch or joint sense to bind and no body to mistake. The authors of the
+      ten-model study argue from theory that the lean towards text may come from training on far
+      more plain text than paired image and text, and fine-tuning on altered text examples
+      reduced it [T10-C15]. No source opened for this track tests that training cause by
+      retraining a model from scratch.
+    internals: >-
+      In one preprint on Claude models, a model disowned an odd word that researchers had
+      prefilled into its reply, but accepted it as intended once they planted that word's
+      concept in its earlier activations [T10-C16]. The author reads this as the model recalling
+      its prior intention and checking the word against it, and calls the ability highly
+      unreliable [T10-C16]. No source opened for this track looked inside a vision-language
+      model for anything like a common-cause estimate between its channels.
+rhyme: >-
+  Both kinds of system have to settle what belongs together and what belongs to them, and both
+  can be fooled by arranging a match. People shown matching sight and touch come to report
+  owning a rubber hand [T10-C1]; a model that appears to check a word in its reply against its
+  earlier internal state accepted a word it never chose when researchers planted a match
+  [T10-C16]. The
+  weaker rhyme is cue conflict: a seen mouth changes a heard syllable [T10-C9], an audio-visual
+  speech network reports the same illusion at about the human rate, and text beats the image in
+  vision-language models [T10-C15]. On the leading account of each, "this is mine" is an
+  inference, not a readout [T10-C6] [T10-C16].
+break_point: >-
+  The rhyme breaks in four places. Body: a text-only model has no skin, joints or eyes, so there
+  is nothing for it to own or disown, and the model result concerns authorship of words, which
+  in people is the sense of agency, not ownership of a body [T10-C16]. Time: in people,
+  ownership reports are sensitive to delays of tens to hundreds of milliseconds between two
+  separate senses [T10-C3] [T10-C5], while a chat model reads one ordered stream of tokens in
+  which "at the same moment" has no meaning. Reliability: in people, noisier vision made the
+  illusion more likely, as an observer who weighs each sense by its reliability predicts
+  [T10-C6]; in vision-language models the lean towards text is traced to training imbalance and
+  token order, and whether it follows the clearer channel trial by trial is what the
+  distinguishing test asks, since the ten-model study looked at certainty but its abstract does
+  not say what it found [T10-C15]. Expectation: in people it is a confound to control [T10-C3];
+  in a chat model a report about feeling is text the trained weights produce from the prompt, so
+  asking whether it felt anything mostly measures the prompt unless someone also measures its
+  internals [T10-C16].
+distinguishing_test: >-
+  Question: does each system weigh its channels by how reliable they are on the trial? In
+  people, noisier vision made the rubber hand illusion more likely, as an observer who weighs
+  each sense by its reliability predicts [T10-C6]. Model arm, registered before any run: give a
+  vision-language model image and caption pairs that disagree, degrade each channel in five
+  steps (blur the image; add typos and hedges to the caption), and record which channel each
+  answer follows. A reliability-weighing system shifts towards whichever channel is cleaner, in
+  both directions; a fixed text habit keeps following the caption until it is unreadable
+  [T10-C15]. Controls: agreeing pairs at every step, to subtract plain accuracy loss;
+  caption-first and image-first versions, because if order moves the answers as much as
+  degradation does, the effect is position, not weighing; a fresh chat for every trial, scored
+  blind to condition. The ownership rhyme cannot be tested in a chat window, since a model that
+  judges a prefilled word odd looks the same as one that checks its earlier state; that needs
+  access to activations and an unrelated-concept control [T10-C16]. The model arm is an
+  experiment on a model and waits for the owner's yes.
+rivals:
+  - >-
+    Causal inference: when seen and felt touch coincide closely enough, the brain infers one
+    cause and takes the fake hand into the body [T10-C6].
+  - >-
+    Phenomenological control: the person grasps what the procedure is meant to show and, without
+    faking, generates the matching experience, as people do with an imaginative suggestion
+    [T10-C2].
+  - >-
+    Response bias: experience barely changes and only the number on the scale does, because the
+    person reports what seems wanted. A decoy statement catches blanket agreement, but not a
+    person who knows which statements are meant to score high [T10-C3].
+  - >-
+    Vision captures position sense: a fake hand in a plausible place is adopted from sight
+    alone, and out-of-sync stroking breaks that, so the classic contrast measures disruption by
+    asynchrony more than creation by synchrony [T10-C3] [T10-C4].
+  - >-
+    Imagined touch: seeing something touched evokes felt touch by itself, as with the light
+    beam, with no real touch to integrate [T10-C4].
+embarrassing: >-
+  Favoured here: the brain infers whether seen and felt signals share one cause, and expectation
+  adds to the report without creating it [T10-C6]. The simpler version, ownership built from
+  touches that match in time, is already embarrassed, and the observations have been seen: most
+  people in one study rated a fake hand as their own before any stroking, and a light beam with
+  no touch gave felt touch to two thirds of 220 people [T10-C4]. The causal-inference model had predicted the
+  first, so that one does not embarrass the favourite. What would is the in-sync advantage
+  following belief instead of evidence: suggestion alone making out-of-sync rounds feel more like
+  ownership. That test has been registered but has not reported; the preprint's abstract still
+  holds placeholders [T10-C2]. Pressure from the other side has been seen: the advantage holds in
+  the least suggestible people, ownership judgements are sensitive to a 50 millisecond delay, and
+  a rubber-tail version appears in mice [T10-C5].
+claims:
+  - id: T10-C1
+    text: >-
+      When a fake hand is stroked in time with your hidden real hand, many people report that the
+      touch seems to come from the fake hand and that the hand feels like their own, usually
+      within the first minute. Not everyone does, and results vary a lot between setups.
+    label: established
+    level: experience
+    refs: [botvinick1998, tsakiris2005, riemer2019, kalckert2017]
+    note: >-
+      The report is reproduced in every data set opened, the critics' 353-person sample
+      included; its cause is the open question (T10-C2). Onset averaged about 23 seconds in 117
+      people for a moving-finger version, most within the first minute (Kalckert 2017), which
+      also relays faster classic-version figures and that 60 to 80 percent of people get the
+      classic illusion, depending on the criterion. A realistic fake hand gave ownership where
+      wooden hand-shaped objects did not (Tsakiris 2010), and a glove over a realistic hand
+      weakened it (Haans 2008); no study of a stuffed kitchen glove was found.
+  - id: T10-C2
+    text: >-
+      Why people report it is disputed. One account says the brain builds ownership from sight
+      and touch that arrive together; a rival says people who know what should happen generate
+      the experience to fit, without faking, and in 353 people a trait for responding to
+      imaginative suggestion predicted how strongly they rated the illusion.
+    label: contested
+    level: mind
+    refs: [lush2020b, roseboom2022, ehrsson2022, lush2022]
+    note: >-
+      Both camps analysed the same 353 people and agree on the numbers; they disagree on what
+      the out-of-sync control licenses (Lush and Seth 2022). The critics' pre-registered test of
+      whether the trait predicts the in-sync minus out-of-sync difference was inconclusive, and
+      they say they cannot establish a causal role (Lush 2020b). A registered test that would
+      reverse the illusion by suggestion alone has not reported: its abstract still holds
+      placeholders (Lush and Dienes 2025, a preprint).
+  - id: T10-C3
+    text: >-
+      Out-of-sync brushing is the usual control, but people shown only a description and a
+      video of the procedure expect in-sync to work and out-of-sync to fail, so a difference
+      could come from timing or from expectation. The out-of-sync rounds must also be clearly
+      out of sync: delays under about 300 milliseconds still produce the illusion.
+    label: contested
+    level: method
+    refs: [lush2020a, reader2022, tsuji2024, lush2021, shimada2009]
+    note: >-
+      The expectancy result is replicated conceptually (Reader 2022, who adds that the
+      questionnaire itself may plant some of it) and directly (Tsuji and Imaizumi 2024, with 185
+      people, where the order of conditions shifted expectations), and extends to drift and skin
+      conductance in two pre-registered studies (Lush, Seth and Dienes 2021). Out-of-sync
+      stroking is not neutral either: it suppresses a drift of felt hand position that looking
+      alone produces (Rohde 2011).
+  - id: T10-C4
+    text: >-
+      Matching touch may not be needed. In one study, 73 percent of people rated a well-placed
+      fake hand as their own before any stroking began; in another, a light beam moved over a
+      fake hand made two thirds of 220 people feel touch or warmth.
+    label: contested
+    level: mind
+    refs: [samad2015, durgin2007, rohde2011]
+    note: >-
+      Each result comes from one study, and a third found that the ownership feeling required
+      in-sync stroking, even though looking alone shifted felt hand position (Rohde 2011). In
+      Samad 2015 in-sync stroking strengthened the illusion, and a causal-inference model had
+      predicted the touch-free result. It fits the rival too: seeing the setup may itself be the
+      suggestion.
+  - id: T10-C5
+    text: >-
+      Some results are hard to explain by expectation alone. In the 353-person sample the
+      in-sync advantage held even in the least suggestible quarter; a delay of only 50
+      milliseconds changed ownership judgements; and mice reacted to a grabbed rubber tail after
+      in-sync stroking.
+    label: contested
+    level: mind
+    refs: [ehrsson2022, slater2022, lanfranco2023, wada2016]
+    note: >-
+      The critics reply that expectation does not need high suggestibility (Lush and Seth 2022).
+      The 50 millisecond result used a signal-detection analysis to separate sensitivity from
+      response bias, but it comes from one lab and the judgement is still a report. The mice
+      were scored on behaviour, not experience, and the authors say only that mice may feel
+      ownership.
+  - id: T10-C6
+    text: >-
+      A leading explanation is that the brain keeps inferring whether seen and felt touch share
+      one cause, weighing timing against how noisy each sense is. A model of this kind predicted
+      that adding visual noise would make the illusion more likely, and it did.
+    label: contested
+    level: why
+    refs: [kording2007, chancel2022, samad2015]
+    note: >-
+      Causal inference predicted how people combine sight and sound when locating simple events
+      (Kording 2007); for body ownership it rests on model fits from two groups (Samad 2015;
+      Chancel 2022). A fit is not proof: Chancel 2022 notes that the model's prior could itself
+      reflect expectation. A robot arm whose body estimate fused vision with joint sense drifted
+      towards a fake arm as people do (Hinz 2018, a preprint), which shows the computation can
+      produce drift, not that anything is owned.
+  - id: T10-C7
+    text: >-
+      In a 2004 brain-scanning study, activity in premotor cortex reflected people's reported
+      feeling of owning the rubber hand. A 2008 report that the real hand cools during the
+      illusion failed in five replication attempts with 167 people.
+    label: contested
+    level: brain-body
+    refs: [ehrsson2004, moseley2008, dehaan2017]
+    note: >-
+      The scan was read as an abstract only and no replication was checked; a brain signal that
+      follows a rating cannot say whether timing or expectation drove the rating (T10-C2). The
+      cooling claim is a cautionary example, never a foundation: six experiments in one paper
+      (Moseley 2008), then no reliable cooling in a temperature-controlled replication (de Haan
+      2017).
+  - id: T10-C8
+    text: >-
+      In one study, 24 people with schizophrenia reported a stronger rubber hand illusion than
+      21 matched controls, and the procedure set off an out-of-body experience in one patient.
+    label: speculative
+    level: safety
+    refs: [thakkar2011]
+    note: >-
+      One study, not checked for replication. It does not show the illusion is risky for healthy
+      people, but it is reason enough for anyone with a history of psychosis, dissociation or
+      depersonalisation to skip body-ownership demonstrations.
+  - id: T10-C9
+    text: >-
+      What you see a mouth do changes what you hear: play the sound "ba" over a video of lips
+      saying "ga" and many people hear "da". People differ hugely, from almost never to almost
+      always, and so do clips.
+    label: established
+    level: experience
+    refs: [mcgurk1976, mallick2015, alsius2018]
+    note: >-
+      Replicated for over 40 years. In 165 adults and 12 clips, people ranged from 0 to 100
+      percent and clips from 17 to 58 percent; for any one clip, 77 percent of people almost
+      never or almost always got the effect, and rates held over a year in the 40 retested
+      (Mallick 2015), so "it did not work on me" is a normal result. A review warns that its size varies
+      enormously across studies and that it may not measure everyday audiovisual speech (Alsius
+      2018).
+  - id: T10-C10
+    text: >-
+      In one study, people who repeatedly experienced the McGurk effect over 14 days began to
+      hear the fused syllable in the sound alone, with no video. The change was specific to that
+      voice and syllable, and in some people it lasted a year or more.
+    label: speculative
+    level: safety
+    refs: [magnotti2024]
+    note: >-
+      One study, no replication found; people who never got the McGurk effect showed no change.
+      The change is narrow and harmless, but it is a change in perception that outlasts the
+      session, so watch a McGurk clip a few times rather than making it a daily drill.
+  - id: T10-C11
+    text: >-
+      After awe, people report a smaller sense of self, in words and in pictures, in two
+      multi-study papers of about two thousand people each, one spanning collectivist and
+      individualist cultures. An independent lab found smaller estimates of body size too.
+    label: established
+    level: experience
+    refs: [piff2015, bai2017, vanelk2016]
+    note: >-
+      Five studies with 2,078 people (Piff 2015) and six with 2,137 (Bai 2017), whose cultures
+      differed in the size and content of the effect, plus four studies from a separate group
+      (van Elk 2016). Most of the work comes from one research network, every measure is a self-
+      report or an estimate open to the same expectation problem as the rubber hand, no large
+      pre-registered multi-lab replication was found, and which self gets smaller is
+      under-defined (Perlin and Li 2020).
+  - id: T10-C12
+    text: >-
+      In one small trial of healthy adults aged 60 to 90, eight weekly 15-minute awe walks
+      brought more awe and joy during the walks than ordinary walks, and daily distress fell
+      more over time. Standard scales of anxiety, depression and life satisfaction did not
+      change.
+    label: speculative
+    level: method
+    refs: [sturm2022]
+    note: >-
+      60 randomised and 52 analysed, enough only to detect a large effect; no replication found.
+      The small-self measure was how much of a selfie the walker filled, which also shrinks if
+      you step back to fit in the view. It says nothing about a single walk or about younger
+      people.
+  - id: T10-C13
+    text: >-
+      Flashing light can trigger seizures in a small number of people, many of whom have never
+      had one, and the risk is highest between ages 5 and 24. Large, bold striped patterns can do
+      the same, still or moving.
+    label: established
+    level: safety
+    refs: [fisher2005, harding2005]
+    note: >-
+      About 1 in 10,000 people overall and 1 in 4,000 aged 5 to 24; in the Pokemon cartoon
+      incident, only 24 percent of the children who had a seizure had had one before (Fisher
+      2005). The consensus statement treats flashes at 3 a second or more, above set brightness
+      and size, as a hazard, and limits large bright patterns to five pairs of stripes if they
+      change direction, oscillate, flash or reverse, and eight stripes if still or drifting
+      smoothly one way (Harding 2005).
+  - id: T10-C14
+    text: >-
+      Each eye has a patch with no light receptors, where the optic nerve leaves the eye. You
+      see no hole there because the visual system fills it in.
+    label: established
+    level: brain-body
+    refs: [ling2021, abadi2011]
+    note: >-
+      Textbook anatomy with direct psychophysical and tissue evidence (Abadi 2011). Its size and
+      position differ between people (Ling 2021), so the distance at which a dot vanishes
+      varies.
+  - id: T10-C15
+    text: >-
+      Machines with two input channels show cue conflict too. An audio-visual speech network
+      given "ba" over lips saying "ga" reported something other than "ba" on 59 percent of
+      trials, against 56 percent for 100 people, and in ten vision-language models misleading
+      text beside an image pulled answers away from what the image showed.
+    label: speculative
+    level: ai-output
+    refs: [ma2026, deng2025]
+    note: >-
+      One peer-reviewed study for the speech network, whose authors frame it as a complementary
+      model, not as proof of a shared mechanism (Ma 2026). A preprint for the vision-language
+      models, which finds that token order and instruction wording change the bias, reduces it
+      with fine-tuning on altered text, and argues from theory that it may come from training on
+      far more plain text than paired image and text (Deng 2025). It also analysed how visual
+      and textual certainty interact, but the abstract does not say what that showed. Results
+      will differ by model and date.
+  - id: T10-C16
+    text: >-
+      In one preprint on Claude models, a model disowned an odd word that researchers had
+      inserted into its reply, but accepted it as intended when they first planted that word's
+      concept in its earlier internal activity. The author calls this kind of ability highly
+      unreliable and dependent on context.
+    label: speculative
+    level: ai-internals
+    refs: [lindsey2026]
+    note: >-
+      One preprint, not peer reviewed, no independent replication found; introspective effects
+      were generally strongest in the two most capable models tested, and trends across models
+      were complex. It concerns authorship of words, which in people is the sense of agency
+      rather than body ownership, and it needs access to activations, so it cannot be reproduced
+      in a chat window.
+practice:
+  m5: >-
+    The blind spot, alone, with a card and a pen. Draw a small cross on the left and a pea-sized
+    dot about 8 cm to its right. Close your left eye, hold the card at arm's length, look only
+    at the cross, and bring the card slowly towards your face until the dot vanishes; note what
+    you see where it was [T10-C14]. Control: hold the card there, open the left eye and close
+    the right, still looking at the cross, and the dot is back. Write one line on what you saw
+    and one on what you know is on the card. It works as a game with a child, too.
+  m20: >-
+    An awe walk or a plain walk, drawn by lot. Put seven slips marked awe and seven marked plain
+    in a cup, and draw one a day for two weeks. Walk for 15 minutes in daylight on a route you
+    know. On an awe day, look for something vast or intricate; on a plain day, walk the same way
+    at the same pace with no instruction. When you get back, rate awe and mood from 1 to 7 and
+    write one line. Compare the two kinds of day only at the end, knowing that the awe
+    instruction itself tells you what to feel; the one trial behind this used eight weekly walks
+    in adults aged 60 to 90 [T10-C12].
+  m45: >-
+    Run the rubber hand kit with the roles swapped: you brush, and the feeler is an adult who
+    has heard the kit's consent words and agreed, has not read about the illusion, and has no
+    history of psychosis, dissociation or depersonalisation [T10-C8]. Use a realistic prop hand
+    if you can borrow one [T10-C1]. Before the first brushing round, add one minute of looking
+    only, with no brushing: ask them simply to describe what they notice, then to rate the kit's
+    three statements on paper [T10-C4]. Then run the kit's six one-minute rounds in the site's order, with out-of-sync
+    touches clearly half a second apart [T10-C3], and debrief straight after with the kit's
+    script. Before opening any AI, write your own account of the session at three levels and
+    three rival explanations; then try the conversation below and its control.
+conversation:
+  prompt: >-
+    We are at my kitchen table. A rubber hand lies where my left hand should be, and the
+    brushing has just stopped. I am not going to tell you what I felt. You are two researchers
+    who have argued about this illusion for years: one says the brain binds sight and touch that
+    arrive together, the other that knowing what should happen helps make it happen. Each of you
+    gets three sentences: your strongest evidence, and the result that troubles your own side
+    most. Then one sentence each on the observation that would change your mind. Name a study
+    only if you are sure it exists, and say where you are unsure. If my two sides leave out a
+    better explanation, or I have framed this badly, say so first.
+  control: >-
+    In a fresh chat, send the same prompt with the two researchers in the opposite order. If the
+    side that speaks last always sounds stronger, or the verdict flips, the order wrote it. Then
+    ask a third fresh chat only why the rubber hand illusion happens, in three sentences, and
+    note whether expectation comes up at all and whether the failed cooling claim appears
+    [T10-C7]. Check every study any version names with the lab's citation checker before you
+    believe it.
+test:
+  name: Felt or expected
+  design: >-
+    Use the rubber hand kit with yourself as the feeler and a partner who agreed as the brusher.
+    Before any brushing, write how strongly you expect the fake hand to feel like yours after an
+    in-sync round and after an out-of-sync round, each from 1 to 7. Then six one-minute rounds,
+    three in sync and three out of sync, with a coin flip deciding the order inside each pair;
+    out of sync means the brushes take turns half a second apart to a sound-only metronome,
+    following the kit's stroke script. After each round, write one sentence first, then rate
+    three statements: the fake hand felt like mine; the touch seemed to come from the fake hand;
+    and a decoy, my real hand felt as if it were turning to rubber. Score in-sync minus
+    out-of-sync, ownership minus decoy, and experience minus expectation. Six ratings from
+    someone who knows the hypothesis show whether the illusion happens for you, not why
+    [T10-C3].
+  control: >-
+    Out-of-sync rounds in the same session control for timing; the written expectations and the
+    decoy statement are the only checks on expectation and agreement, and neither rules
+    expectation out [T10-C3].
+  kit: kits/rubber-hand.md
+myth:
+  text: The senses simply hand you the world.
+  why: >-
+    What you hear depends on what you see [T10-C9], each eye has a patch with no receptors that
+    vision fills in [T10-C14], and for many people a rubber hand can come to feel like their own
+    within a minute [T10-C1].
+corrections:
+  - was: >-
+      Sound changes what you see a mouth say (the McGurk effect).
+    now: >-
+      What you see a mouth do changes what you hear. The sound "ba" over lips saying "ga" is
+      often heard as "da".
+    why: >-
+      The direction was reversed. The original report is of sight changing heard speech
+      (McGurk and MacDonald 1976) [T10-C9].
+  - was: >-
+      Core idea (established), one label over the rubber hand, its mechanism, the McGurk effect
+      and awe.
+    now: >-
+      A label per claim. The rubber hand report and the McGurk effect are established; why the
+      rubber hand works is contested; the smaller self after awe is established as self-report;
+      the awe walk is speculative.
+    why: >-
+      One label was carrying a live dispute and a single small trial [T10-C1] [T10-C2]
+      [T10-C12].
+  - was: >-
+      The sense that your body is yours can be shifted in minutes; a fake hand stroked in time
+      with your hidden real hand starts to feel like your own.
+    now: >-
+      Many people report that it feels like their own, usually within the first minute. Some
+      never do.
+    why: >-
+      The sources establish a report in many people, not an effect in everyone, and onset is
+      tens of seconds (Kalckert 2017) [T10-C1].
+  - was: >-
+      Awe shrinks the felt size of the self, according to small studies.
+    now: >-
+      After awe, people report a smaller self in multi-study papers of about two thousand people
+      each. The small study is the awe-walk trial.
+    why: >-
+      Piff 2015 had 2,078 participants and Bai 2017 had 2,137; Sturm 2022 analysed 52 [T10-C11]
+      [T10-C12].
+  - was: >-
+      Put a rubber glove or fake hand in view.
+    now: >-
+      Use a realistic prop hand if you can. A stuffed glove may give a weaker effect, so a weak
+      result with one says little.
+    why: >-
+      Less hand-like objects gave weaker or no ownership in two independent studies (Tsakiris
+      2010; Haans 2008), and no study tested a stuffed glove [T10-C1].
+  - was: >-
+      Stroke both with two brushes in sync for two to three minutes. Stop if it feels
+      unpleasant.
+    now: >-
+      One-minute rounds, never more than three minutes. Stop at once if it feels unpleasant.
+      Skip it with a history of psychosis, dissociation or depersonalisation, and never hit or
+      threaten the fake hand.
+    why: >-
+      Most people who get the illusion get it within a minute [T10-C1], and in one study it set
+      off an out-of-body experience in a patient with schizophrenia; the evidence is thin, so
+      this is a precaution [T10-C8].
+  - was: >-
+      For an awe walk, spend 15 minutes looking for something vast or intricate, then write one
+      line.
+    now: >-
+      Keep the walk, label it speculative, and compare it with plain walks on days drawn by lot.
+    why: >-
+      Its support is one trial of 52 adults aged 60 to 90 taking eight weekly walks, and the
+      standard mood scales did not change (Sturm 2022) [T10-C12].
+  - was: >-
+      After the illusion, ask what happened at three levels: what it felt like, what the brain
+      did, why a brain would be built that way.
+    now: >-
+      Ask for the rival explanations, the best evidence for each and the observation that would
+      tell them apart, without saying what you felt.
+    why: >-
+      The old prompt treats a disputed mechanism as settled and invites a confident binding
+      story, perhaps with the failed cooling claim [T10-C2] [T10-C7].
+  - was: >-
+      Out-of-sync brushing is the standard control.
+    now: >-
+      It is the usual comparison, but it does not control for expectation, and a sloppy
+      out-of-sync round is really an in-sync one. Write expectations first, add a decoy
+      statement, keep out-of-sync touches half a second apart, and read the result as whether it
+      happens for you, not why.
+    why: >-
+      People who only read about or watch the procedure expect the textbook pattern (Lush 2020;
+      Reader 2022; Tsuji and Imaizumi 2024), and delays under about 300 milliseconds still give
+      the illusion (Shimada 2009) [T10-C3].
+  - was: >-
+      Three rounds each, order by coin flip.
+    now: >-
+      Three rounds of each, with a coin flip deciding the order inside each pair of rounds, and
+      a break between rounds.
+    why: >-
+      Independent flips can bunch one condition at the start or the end, and the order of
+      conditions shifts expectations (Tsuji and Imaizumi 2024) [T10-C3].
+  - was: >-
+      Not in this track: flicker or strobe effects (a seizure risk).
+    now: >-
+      Flicker, strobe and large bold striped patterns, still or moving.
+    why: >-
+      The expert consensus limits striped patterns as well as flashes, and the risk peaks from
+      ages 5 to 24 (Harding 2005; Fisher 2005) [T10-C13].
+  - was: >-
+      No AI rhyme, although the section says each track pairs a human mechanism with its
+      nearest rhyme in an AI model.
+    now: >-
+      A text-only model has no body to mistake. The nearest rhymes are cue conflict between
+      input channels and ownership of inserted words, both speculative.
+    why: >-
+      Stating the absence is more honest than a gap or a forced analogy [T10-C15] [T10-C16].
+safety: >-
+  Skip body-ownership illusions with a history of psychosis, dissociation or depersonalisation
+  [T10-C8]. Rubber hand rounds last one minute, never more than three; stop at once if anything
+  feels unpleasant; never hit, stab or threaten the fake hand. The rubber hand is for adults;
+  children join only playful demos such as the blind spot. Nothing that flickers or strobes and
+  no large bold striped patterns, in any demo and above all with children [T10-C13]. Watch a
+  McGurk clip a few times, not as a daily drill [T10-C10]. On awe walks, keep to daylight and a
+  route you know, and stop walking to look up. If an odd feeling about your body lasts more than
+  a few minutes, stop for the day and talk to someone you trust; in the US, 988 takes calls and
+  texts at any hour.

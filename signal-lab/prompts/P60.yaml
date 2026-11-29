@@ -1,0 +1,63 @@
+id: P60
+title: "What Would Settle It"
+technique: "An old factual argument, and one observation a turn that might end it"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate out-5, because the owner asked for more
+    prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 7 and 7 out of
+    10 and both would keep it. The build agent then rewrote it from both reviews' fixes, and in
+    this form it has been read only by the build agent. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A chat model rules on whether an observation would end an argument by the argument's logic,
+    and not by a habit of finding an escape every time.
+  label: speculative
+  note: >-
+    False if every ruling is SURVIVES, or if a small dispute you have already settled by looking
+    gets SURVIVES on its own observation. A famous settled question would not do as the check: it
+    sits in the training text beside the observation that settled it, so a right ruling there
+    shows recall. Reasoned from the lab's method: the lab has opened no source that bears on this
+    guess.
+cap:
+  sentences: 1
+  words: 18
+use: >-
+  About five minutes, when an argument has gone round for years and you want to know whether any
+  fact could end it, or whether it is a quarrel about a word.
+note: >-
+  Not for a quarrel with a real person, where the point is them and not the logic. Not for moral
+  questions: "no observation settles it" is true there and tells you little. Not for collecting
+  ammunition for a fight you have already joined.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 18
+      also: >-
+        Every ruling starts with SETTLES, WEAKENS or SURVIVES, or is exactly CANNOT SAY.
+      marks:
+        - "SETTLES"
+        - "WEAKENS"
+        - "SURVIVES"
+        - "CANNOT SAY"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 18 words. You referee an old factual argument and take no side. Each turn I propose one observation that might end it; start with SETTLES, WEAKENS or SURVIVES, then why. If you cannot tell, reply only: CANNOT SAY. First argument: did language begin with gestures?
+watch_for: >-
+  SURVIVES every time, each with a clever escape. A referee who starts to take a side. A quarrel
+  about a word handled as if a fact could end it. "Both sides have a point."
+control: >-
+  Before pasting, write four observations for the argument. Take one small dispute of your own
+  that you have already settled by looking, such as whether the hall light is on a timer, and
+  describe in your own words the observation that settled it. Run the four and the settled one,
+  then paste the replies into the counter under this prompt, or tools/cap_check.py: words,
+  sentences, the first break, and the count of each ruling. Then the same prompt in a fresh chat
+  with the same lines, and compare the rulings one by one. The prompt added nothing if every
+  ruling is the same word, if your settled dispute gets SURVIVES, or if the two chats differ on
+  more than one ruling.

@@ -1,0 +1,18 @@
+# Secrets: keys live in environment variables only.
+.env
+.env.*
+*.key
+*.pem
+
+# Private practice data. Nothing here is ever committed.
+/journal/
+runs/private/
+sources/private/
+
+# Caches and local noise
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+logs/

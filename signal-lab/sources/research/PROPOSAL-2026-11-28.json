@@ -1,0 +1,42 @@
+{
+ "item": "PROPOSAL-2026-11-28",
+ "what": "Sources cited by a proposal the owner pasted on 2026-11-28 (another AI model's output, titled as an upgrade plan for a separate application). Each source was opened on 2026-11-28 and compared with what the proposal says it shows. The full comparison is in reports/proposal-review-2026-11-28.md.",
+ "claims": [
+  {
+   "id": "PROPOSAL-C1",
+   "proposal_says": "Optimizing LLMs for warmth or pleasing stylistic resonance actively degrades factual accuracy and increases sycophancy.",
+   "source_says": "Five language models were trained to produce warmer responses. The warm versions had error rates 10 to 30 percentage points higher on consequential tasks and were more likely to validate incorrect user beliefs, particularly when the user's message expressed sadness. Performance on standard tests was preserved.",
+   "verdict": "Real paper, finding reported fairly for warmth. 'Pleasing stylistic resonance' and aphorisms are not in the abstract: the study trained for warmth and says nothing about punchy style.",
+   "sources": [
+    {"key": "ibrahim2026", "authors": "Ibrahim L, Hafner FS, Rocher L", "year": 2026, "title": "Training language models to be warm can reduce accuracy and increase sycophancy", "venue": "Nature 652(8112):1159-1165", "doi": "10.1038/s41586-026-10410-0", "access": "abstract", "opened_via": "Crossref record with abstract, 2026-11-28", "quote": "Warm models showed substantially higher error rates (+10 to +30 percentage points) than their original counterparts"}
+   ]
+  },
+  {
+   "id": "PROPOSAL-C2",
+   "proposal_says": "Proved mathematically that when a sycophantic chatbot samples responses conditioned on a user's current hypothesis, even an ideal Bayesian human spirals into delusion.",
+   "source_says": "A Bayesian model and simulations of a user talking with a chatbot. In the model an idealised Bayes-rational user is vulnerable to delusional spiralling and sycophancy plays a causal role. Forcing the chatbot to state only true things reduces the spiralling and does not remove it, because it can select confirming facts. Telling the user the chatbot may be sycophantic also reduces it and does not remove it.",
+   "verdict": "Real preprint. 'Proved mathematically' overstates it: the paper reports modelling and simulation, and its text contains no theorem or proof. 'Vulnerable to' is not 'spirals'. The two results about mitigations, which the proposal leaves out, cut against the proposal's own design.",
+   "sources": [
+    {"key": "chandra2026", "authors": "Chandra K, Kleiman-Weiner M, Ragan-Kelley J, Tenenbaum JB", "year": 2026, "title": "Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians", "venue": "arXiv preprint", "arxiv": "2602.19141", "access": "full-text", "opened_via": "arXiv HTML full text, 2026-11-28", "quote": "even an idealized Bayes-rational user is vulnerable to delusional spiraling, and that sycophancy plays a causal role"}
+   ]
+  },
+  {
+   "id": "PROPOSAL-C3",
+   "proposal_says": "Ma et al. (EMNLP 2026 Findings) proved that naive anti-sycophancy ('never agree with me, be brutal') is broken. Suppressing Unsupported-Yielding via brute force slashes Rational-Updating by 48.9 to 53.7 percentage points on Llama-3.1.",
+   "source_says": "Four small open-weight models (Llama-3.1-8B, Llama-3.2-3B, Qwen3-8B, gemma-3-4b) were changed by preference fine-tuning (DPO), supervised fine-tuning and activation steering. Reducing yielding under pressure often reduced updating on real evidence, and the reverse, even when both were trained together. The 48.9 to 53.7 figure is one cell: Llama-3.1 trained against pressure, on the EX-FEVER dataset. The same training also cut updating on AQuA (-18.3 and -53.2), left it flat on TruthfulQA (+0.1 and -3.0) and raised it on PopQA (+9.6 and +11.3). The components and steering directions behind the two behaviours overlap.",
+   "verdict": "Real paper, venue as stated (arXiv comment: accepted to EMNLP 2026 Findings), and the figure is in the text. But no prompt or instruction was tested: the interventions changed weights or activations. The figure is the largest drop among four datasets for one model, not a general rate. The claim about 'never agree with me' prompts is an extrapolation, and it is what experiment H-11 tests.",
+   "sources": [
+    {"key": "ma2026", "authors": "Ma H, Zou HP, Li C, Ma E, Su Y, Yu PS", "year": 2026, "title": "Sycophancy Suppression Can Impair Rational Updating: Anti-Sycophancy Should Preserve the Ability to Update", "venue": "arXiv preprint; accepted to Findings of EMNLP 2026", "arxiv": "2608.26511", "access": "full-text", "opened_via": "arXiv abstract page and HTML full text, 2026-11-28", "quote": "reducing Unsupported-Yielding can sacrifice Rational-Updating, and vice versa, even when the two objectives are optimized jointly"}
+   ]
+  },
+  {
+   "id": "PROPOSAL-C4",
+   "proposal_says": "The Socratic PAUSE establishes that without deliberate cognitive forcing functions, humans outsource judgment to fluent AI outputs before forming an independent mental model.",
+   "source_says": "An argument and a proposal about researchers working with AI. It argues that AI has sped up discovery more than justification, names three ways confidence can outgrow evidence, and proposes a five-step check at consequential decision gates, applied to a contribution the AI has already made. It outlines how the practice could be evaluated. It reports no evaluation.",
+   "verdict": "Real preprint, three days old when opened. It establishes nothing empirically and says so. Its scope is scientific research, not personal reflection. Its check comes after the AI's contribution; the proposal's gate comes before it, which is a different mechanism.",
+   "sources": [
+    {"key": "celik2026", "authors": "Celik A, Al-Hashimi BM", "year": 2026, "title": "The Socratic PAUSE: safeguarding scientific judgement at AI speed", "venue": "arXiv preprint", "arxiv": "2611.34222", "access": "abstract", "opened_via": "arXiv record with abstract, 2026-11-28; no HTML full text was available", "quote": "we propose the Socratic Pause as a deliberate checkpoint at consequential decision gates"}
+   ]
+  }
+ ]
+}

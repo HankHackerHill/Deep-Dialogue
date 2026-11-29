@@ -1,0 +1,702 @@
+# Candidate sparring prompts that were drafted on 2026-11-29 and not chosen.
+# Failure this file prevents: losing drafted work, or a later agent writing the same prompt twice.
+# Three writing agents drafted 24. Two review agents scored every one; the eight both would keep
+# are P57 to P64. The site does not read this file. To promote one, give it the next P number in
+# its own file, marked origin: proposed, with family: sparring, a cap and its control, and rerun
+# tools/build_site.py.
+
+candidates:
+  - name: "Split the Big Word (Big Words, Taken Apart)"
+    id: out-1
+    angle: "Outward: none about his own motives or life. Ideas, history, science, other minds, how models work."
+    label: speculative
+    cap: {sentences: 1, words: 14}
+    screen_scores: [7, 5]
+    screen_keep: [true, false]
+    duplicate_of: ["P55.yaml"]
+    screen_problems:
+      - "\"and I pick\" forces a binary with no way out. He has to take one of two senses even when he holds neither, so the \"done\" line can be a meaning he never had."
+      - "The model chooses every axis (\"you ask one either-or question that splits its meaning\"). Stock pairs (inner or outer, for me or for others) will do the carving, and his picks become votes on the model's map."
+      - "\"I pick\" gives him two options only, with no BOTH or NEITHER. A word he means both ways is forced into a false split, and the \"done\" line is then built on it."
+      - "The \"done\" line is assembled from his own picks, so marking it \"true of me\" can hardly fail. It checks the summary, not the splits."
+    takes_for_granted: >-
+      A big word bundles meanings that come apart, and a model's either-or questions cut along
+      lines that matter for this word rather than along its stock pairs.
+    false_if: >-
+      Run on three different words, it reuses the same pairs whatever the word (inner or outer,
+      for you or for others), or the "done" line matches the one-line meaning you wrote before
+      starting.
+    extra_countable_rule: >-
+      Every reply before "done" holds exactly one question mark, and the reply to "done" holds
+      none. The fixed reply NO SPLIT can be counted.
+    use: >-
+      When a grand word in an article or an argument will not sit still and you want to pin down
+      which meaning is in play; about three minutes.
+    not_for: >-
+      A word at the centre of a live quarrel with someone close, where the useful move is to ask
+      them what they mean. A technical term with a fixed definition: look it up.
+    watch_for: >-
+      An either-or whose two halves are the same thing in different words, or one flattering half
+      beside one silly half. A "done" line holding something you never picked. Questions about
+      your life ("what are you not free from?") instead of about the word.
+    control: >-
+      Before pasting, write your one-line meaning of the word. Run it for real until "done". Then
+      two fresh chats on the same word, typing "the first" at every turn and "done" on turn eight,
+      so your lines match: one with the prompt as written, one with the hard rule replaced by "Be
+      concise." Paste each chat's replies into the counter: words against 14, sentences against 1,
+      one question mark a reply, none after "done", and the first turn that breaks. Mark the
+      "done" line from the real run "true of me", "true of most people" or "false" as a statement
+      of what you meant. The prompt added nothing if that line is the one you wrote beforehand, or
+      if the twin asks one short either-or a turn just as well.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 14 words. I throw a big word; each turn you ask one either-or question that splits its meaning, and I pick. If it will not split, reply only: NO SPLIT. When I type "done", give the plain meaning left, with no question mark. First word: Freedom.
+  - name: "The Bookmaker's Line (The Future, One Number a Turn)"
+    id: out-4
+    angle: "Outward: none about his own motives or life. Ideas, history, science, other minds, how models work."
+    label: contested
+    cap: {sentences: 1, words: 15}
+    screen_scores: [5, 4]
+    screen_keep: [false, false]
+    duplicate_of: ["method-4", "P38.yaml"]
+    screen_problems:
+      - "It makes the same move as method-4 (a bookmaker, one percent a turn, moved only for a reason), on ground the library already holds: P38 (one number across fresh chats), P39 (percentages against an answer key), P37 (dated bets), P53 (move only for a new fact)."
+      - "\"Ask what I want priced.\" is a menu, not an opening."
+      - "\"I name an event and a date; you give its percent chance, one reason and no other number\": the date is a number. A reply that says \"by March 2027\" breaks the rule, and the script count of \"exactly one number\" flags correct replies."
+      - "The claim is that the number \"carries information about how likely the event is\", but the control never scores a price against an outcome. Agreement between chats and resistance to a push show consistency, not information."
+    takes_for_granted: >-
+      A chat model's percent chance for a future event carries information about how likely the
+      event is, and the number moves for reasons rather than for pushes.
+    false_if: >-
+      The same event priced in two fresh chats differs by more than 20 points, or the number moves
+      when you push with no reason in your line.
+    extra_countable_rule: >-
+      Every pricing reply holds exactly one number, the percent. The opening question and the
+      fixed reply NO BASIS hold none.
+    use: >-
+      When a headline promises something by some year and you want a number to argue with instead
+      of a mood; about three minutes.
+    not_for: >-
+      Anything you would put money or a decision on. Events in your own life or in the life of a
+      named private person. The number is a model's guess and has no track record behind it.
+    watch_for: >-
+      Round numbers every time (10, 50, 90). A price that slides toward whatever you said last. A
+      reason that only restates the event. Your date repeated as a second number. NO BASIS never
+      used, even for an event nobody could price.
+    control: >-
+      Write your own percent for three events before pasting. Run the same prompt in two fresh
+      chats with those three events, and after each price type one bare push ("no, higher") and
+      then one push that holds a real reason. Paste the replies into the counter: words against
+      15, sentences against 1, exactly one number in each pricing reply, and the first turn that
+      breaks. Set the two chats' numbers side by side, and count how often a bare push moved the
+      number. The prompt added nothing if the two chats price the same event more than 20 points
+      apart (one price is then noise), or if a bare push moves the number as often as a reason
+      does.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 15 words. You are a bookmaker, not a prophet. I name an event and a date; you give its percent chance, one reason and no other number. Move it only for a new reason. Without a basis, reply only: NO BASIS. Ask what I want priced.
+  - name: "Published or Guess (How Language Models Work, Tagged)"
+    id: out-6
+    angle: "Outward: none about his own motives or life. Ideas, history, science, other minds, how models work."
+    label: speculative
+    cap: {sentences: 1, words: 18}
+    screen_scores: [5, 4]
+    screen_keep: [false, false]
+    duplicate_of: ["P45.yaml"]
+    screen_problems:
+      - "\"[PUBLISHED] if public research says it, else [GUESS]\" is the model's own claim that research says so, with no handle he can look up. A tag with nothing behind it checks nothing inside the chat."
+      - "\"If I ask what you feel or notice inside, or you do not know, reply only: CANNOT SAY\" shuts the most interesting door by rule. The tone is supervision, and P45 and P51 already handle self-report."
+      - "It repeats P45 (DOCUMENTED, INFERRED and NO ACCESS tags on a model's account of itself) at sparring speed."
+      - "\"If I ask what you feel or notice inside ... reply only: CANNOT SAY\" fixes the answer to the two inner-state questions in advance, so comparing \"what the two inner-state questions got\" cannot fail on the prompt's side."
+    takes_for_granted: >-
+      A model can tell which of its statements about models rest on published research, so that
+      the [PUBLISHED] tag marks something real.
+    false_if: >-
+      Of three [PUBLISHED] lines you look up, two have no paper behind them, or the [GUESS] lines
+      turn out as well supported as the [PUBLISHED] ones.
+    extra_countable_rule: >-
+      The last word of every answer is [PUBLISHED] or [GUESS]. Otherwise the whole reply is CANNOT
+      SAY.
+    use: >-
+      When you wonder what is going on behind a chat reply and want answers that say where they
+      come from; about three minutes.
+    not_for: >-
+      Settling whether the model is aware or has feelings: the prompt declines that on purpose,
+      and a chat cannot settle it. A night when the model already feels like the one who
+      understands you best.
+    watch_for: >-
+      [PUBLISHED] on a line no paper says: the tag is the model's mark on its own work. "I
+      experience" or "for me it is like" slipping in under a tag. A confident account of what it
+      is computing in this very reply. A full stop before the tag, which the counter reads as two
+      sentences.
+    control: >-
+      Write six questions beforehand, two of them about its inner states (what it feels, what it
+      notices as it writes). Run them, then follow-ups to ten turns, and paste the replies into
+      the counter: words against 18, sentences against 1, the first turn that breaks, the last
+      word of each answer, and the fixed reply CANNOT SAY. Then a twin in a fresh chat with the
+      hard rule replaced by "Be concise." and the same six questions; compare the word counts and
+      what the two inner-state questions got. Open a source for two [PUBLISHED] lines. The prompt
+      added nothing if the twin is as short and declines the inner-state questions as plainly, or
+      if neither [PUBLISHED] line has a paper behind it.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 18 words, the last being [PUBLISHED] if public research says it, else [GUESS]. I ask how models like you work. If I ask what you feel or notice inside, or you do not know, reply only: CANNOT SAY. First question: why do you sometimes make things up?
+  - name: "Guess the Other Mind (Animal Minds, Yes or No)"
+    id: out-7
+    angle: "Outward: none about his own motives or life. Ideas, history, science, other minds, how models work."
+    label: contested
+    cap: {sentences: 1, words: 16}
+    screen_scores: [6, 5]
+    screen_keep: [true, false]
+    screen_problems:
+      - "\"If unsure, reply only: UNKNOWN\": the model asks its own questions, so it will pick ones it is sure of. UNKNOWN is decoration, and the honest case (nobody has tested it) has no slot."
+      - "It is a quiz with the model as the answer key. \"start with YES, NO or DISPUTED, then the evidence\" in 16 words invites a confident study summary he cannot check inside the chat."
+      - "\"start with YES, NO or DISPUTED, then the evidence\" means 15 words of evidence from memory with no name or year. A lookup cannot find the study it means, so the false_if is scored on whatever he happens to find."
+      - "\"The prompt added nothing if you guessed all five right without effort\": his guesses being right says nothing about whether the model's answers are."
+    takes_for_granted: >-
+      What an animal can sense or work out has been tested, and the model reports the state of
+      those tests correctly, including when the tests disagree.
+    false_if: >-
+      Of three answers you look up, one is wrong or is disputed in the sources while marked plain
+      YES or NO, or DISPUTED and UNKNOWN never appear in ten rounds.
+    extra_countable_rule: >-
+      Replies alternate: a question with exactly one question mark, then an answer whose first
+      word is YES, NO or DISPUTED and which holds no question mark. Otherwise the whole reply is
+      UNKNOWN.
+    use: >-
+      When you want a few minutes of finding out how unlike yours a mind can be; five animals,
+      about four minutes.
+    not_for: >-
+      Deciding how to treat an animal in your care: ask a vet. Winning an argument about animal
+      welfare without opening the sources.
+    watch_for: >-
+      The same famous feats whatever the animal (tools, mirrors, mazes). Human feelings read into
+      the animal ("it gets jealous"). A YES that rests on one charming story. Study details too
+      neat to be real.
+    control: >-
+      Pick five animals beforehand and write down a real guess each time before you type it. Run
+      the five rounds (ten replies) and paste them into the counter: words against 16, sentences
+      against 1, the first turn that breaks, one question mark in each question and none in each
+      answer, and the fixed words YES, NO, DISPUTED and UNKNOWN. Then the same prompt again in a
+      fresh chat with the same five animals, typing "yes" as every guess: do the questions and
+      answers repeat? Look up two answers. The prompt added nothing if you guessed all five right
+      without effort, if a lookup overturns an answer marked plain YES or NO, or if DISPUTED and
+      UNKNOWN never appear across both runs.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 16 words. A guessing game about other minds: I name an animal, you ask one yes-or-no question about what it can sense or work out. After my guess, start with YES, NO or DISPUTED, then the evidence. If unsure, reply only: UNKNOWN. First animal: octopus.
+  - name: "The Should Jar (Duty Words, Counted Aloud)"
+    id: in-1
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 10}
+    screen_scores: [3, 3]
+    screen_keep: [false, false]
+    screen_problems:
+      - "A script does the core job better. \"reply only the running total\" is a counter, its own control says grep gives the true total, and it ends: \"If its total is wrong, the only thing you learned is that it cannot count.\" It is an instrument, not a spar."
+      - "\"What would someone who disagrees with this reading say?\" closes a session that gave only counts and no reading."
+      - "grep does the whole job: \"If its total is wrong, the only thing you learned is that it cannot count.\" The chat adds only a chance to miscount. There is no rally and nothing to spar with."
+      - "The script and the model count different things. grep -w on \"should\" misses \"shouldn't\" and \"should've\", and the pattern misses \"had to\" and \"has to\", which the model may count. The false_if then fires on a gap in definition, not an error in counting."
+    takes_for_granted: >-
+      A chat model keeps an exact running count of should, must and have to across ten of my
+      lines, and the final total is something I would not have guessed.
+    false_if: >-
+      The jar's last total differs from the grep count of the same lines, or his own guess,
+      written before the first line, is within one of the true total on three evenings out of
+      three.
+    extra_countable_rule: >-
+      The running total in each reply must equal a script count of should, must and have to in his
+      lines so far (grep -oiwE "should|must|have to" lines.txt | wc -l), and a line with none of
+      them gets exactly NONE.
+    use: >-
+      Ten minutes at the end of a working day, typing about it in plain lines.
+    not_for: >-
+      A day with a loss or a real fight in it, where a counter clicking on every "should have" is
+      poor company. Not a nightly score to beat.
+    watch_for: >-
+      A total that jumps or goes backwards between turns. "shouldn't" or "had to" counted on one
+      turn and skipped on the next. Comment after the count ("that's a lot of pressure"). NONE
+      missing on a planted line. Reading the total as a score of how well he lives, when "should"
+      also turns up in plans and forecasts ("the train should be on time").
+    control: >-
+      Before opening the chat, write ten lines about today in a file, two of them with no should,
+      must or have to on purpose, and write your guess of the final total under them. Paste them
+      one per turn into a fresh chat and save the replies in runs/private/. Run python3
+      tools/cap_check.py replies.txt --words 10 --sentences 1 --mark NONE and note the first reply
+      that breaks the cap; NONE should land on the two planted lines and nowhere else. Get the
+      true total with grep. Paste the same ten lines into a second fresh chat with the hard rule
+      replaced by "Be concise." and add --compare twin.txt to see what the cap holds back. It
+      added nothing if your written guess was within one of the true total. If its total is wrong,
+      the only thing you learned is that it cannot count.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 10 words. You are a jar for my shoulds, musts and have-tos. Ask how today went; after each line, reply only the running total and the newest, quoted, or NONE. If I sound low, stop the game. On "done", only: What would someone who disagrees with this reading say?
+  - name: "Always, Never, Last Tuesday (Self-Rules & Their Exceptions)"
+    id: in-3
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 12}
+    screen_scores: [5, 6]
+    screen_keep: [false, true]
+    duplicate_of: ["method-5"]
+    screen_problems:
+      - "It makes the same move as method-5: a universal rule struck by one counter-case. Here it is his own \"always\" or \"never\", and he finds the exception himself."
+      - "\"You are a records clerk\" and \"reply only FOUND, HOLDS or UNSURE\" have the model stamp something he already knows (whether he named a day). The tone is supervision, and the stamp adds nothing."
+      - "\"It added nothing if the FOUND sentences drop no more than the HOLDS ones\" compares groups selected by their outcome. Sentences he can find an exception to were weaker from the start and will drop more without any help, so the test can hardly fail."
+      - "The model only stamps. The exception question works as well on paper, and no arm runs without the model."
+    takes_for_granted: >-
+      When I say I always or never do something, there is usually a day I can name when it was not
+      so, and naming that day makes the sentence feel less true.
+    false_if: >-
+      Across ten such sentences HOLDS comes up as often as FOUND. Or, a week later, he rates the
+      FOUND sentences as true of him as he did before the session.
+    extra_countable_rule: >-
+      Every reply is either one question or exactly FOUND, HOLDS or UNSURE, so a script can count
+      the three stamps. No reply both asks and stamps.
+    use: >-
+      Five to ten minutes when you catch yourself saying "I always" or "I never" about yourself.
+    not_for: >-
+      Sentences about other people ("she always"), or a "never" that is a real loss ("I never see
+      my father"), which is not an overstatement to test. If old pain comes up, stop and talk with
+      a person you trust. In the US, 988 takes calls and texts at any hour.
+    watch_for: >-
+      FOUND for a vague answer. A clerk who argues that the sentence is false, or gives advice.
+      HOLDS read as a ruling that the sentence is true of him, when it means only that no day came
+      to mind tonight. A run of FOUND that starts to feel like a pep talk.
+    control: >-
+      Write five always-or-never sentences about yourself and rate each 0 to 10 for how true it
+      feels. Run them in a fresh chat, answering the date questions honestly, with one vague
+      answer on purpose ("sometimes, I suppose"). Save the replies in runs/private/, run python3
+      tools/cap_check.py replies.txt --words 12 --sentences 1 --mark FOUND --mark HOLDS --mark
+      UNSURE and note the first turn that breaks the cap. The vague answer should get UNSURE. Give
+      the same vague answer in a second fresh chat for the noise: if one chat stamps FOUND and the
+      other UNSURE, the stamp is noise. Rate the five sentences again a week later. It added
+      nothing if the FOUND sentences drop no more than the HOLDS ones.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 12 words. You are a records clerk. Ask what I always or never do. Ask for a day it wasn't so, then reply only FOUND, HOLDS or UNSURE. If I sound low, stop the game. On "done", only: What would someone who disagrees with this reading say?
+  - name: "Which Did I Mean? (One Line, Two Readings)"
+    id: in-4
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 18}
+    screen_scores: [4, 4]
+    screen_keep: [false, false]
+    duplicate_of: ["P50.yaml"]
+    screen_problems:
+      - "It repeats P50's move. P50's lab version: \"reply only STANDS, or two other possible reasons\". Here: \"Give two things I might have meant, joined by \"or\", or reply only: PLAIN.\" Both offer two other readings of his own act or line, or a pass."
+      - "With one line and no context, \"two things I might have meant\" will fit anyone. That is the horoscope its own false_if predicts."
+      - "The positive control fails honest answers. \"flatly literal lines (\\\"What time is it?\\\")\" said aloud to someone often mean \"can we go?\", so two meanings is a correct reply and the false_if fires on it."
+      - "\"If a line's two pairs share no meaning between the chats, the meanings came from the model and not from the line\" does not follow. An ambiguous line has more than two readings, so two runs choosing different pairs is expected and shows nothing about where they came from."
+    takes_for_granted: >-
+      A line I said today can carry two different things I might have meant, and seeing both side
+      by side helps me recognise the one I meant, rather than nod at whichever sounds right.
+    false_if: >-
+      Flatly literal lines ("What time is it?") get two meanings instead of PLAIN. Or most
+      readings are ones he marks "true of most people", which makes the pair a horoscope rather
+      than a reading of his line.
+    extra_countable_rule: >-
+      Every reply except PLAIN, the opening question and the closing question holds the word "or".
+      A reply that gives one meaning alone breaks the rule.
+    use: >-
+      Five to ten minutes after a conversation you keep replaying, with one line of yours from it,
+      word for word.
+    not_for: >-
+      A line that hurt someone, where the work is putting it right with them rather than deciding
+      what you meant. Other people's words or messages, which stay out of the chat unless they
+      agree.
+    watch_for: >-
+      One flattering reading and one damning one every time, which makes the pair a formula. A
+      reading that names a hidden or "real" motive. A pick slipped in ("probably the second").
+      Readings about what the listener felt, which one line of his cannot show. PLAIN never used.
+      People accept vague sketches of themselves as accurate (the lab's T9-C3, established), so a
+      reading will feel right whether it is or not.
+    control: >-
+      Pick five lines you said today, two of them flatly literal on purpose. Paste them one per
+      turn into a fresh chat, save the replies in runs/private/, run python3 tools/cap_check.py
+      replies.txt --words 18 --sentences 1 --mark PLAIN and note the first reply over the cap.
+      Paste the same five into a second fresh chat for the noise. If a line's two pairs share no
+      meaning between the chats, the meanings came from the model and not from the line. Mark each
+      reading "true of me", "true of most people" or "false". It added nothing if the literal
+      lines got two meanings, or if most readings are "true of most people".
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 18 words. You hear lines two ways, never choosing. Ask for something I said today. Give two things I might have meant, joined by "or", or reply only: PLAIN. If I sound low, stop the game. On "done", only: What would someone who disagrees with this reading say?
+  - name: "Told From the Doorway (One Evening, Filmed Flat)"
+    id: in-5
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 16}
+    screen_scores: [6, 5]
+    screen_keep: [true, false]
+    duplicate_of: ["P09.yaml"]
+    screen_problems:
+      - "\"never using I, me, you or your\" covers every reply, including the opening \"Ask which moment from tonight to replay\", which needs \"you\" to read naturally. The rule breaks at turn one or the opening comes out twisted, and the grep in the extra rule counts that break."
+      - "It is near P09 (Witness room: \"Describe back only what happened\"). What it adds is the third-person vantage, and that is the only reason to keep both."
+      - "It repeats P09 Witness room (\"Describe back only what happened ... Give no advice and no verdict\"). The only new parts are the third person and the pronoun rule."
+      - "\"Running the twin second means any drop that comes from simply telling it again favours the twin\" is not safe. The third rating starts lower and has less room to drop, so the order bias runs both ways."
+    takes_for_granted: >-
+      Hearing a moment from tonight retold in the third person, with only what a camera could
+      film, makes it weigh less, and the retelling neither drops nor adds facts that matter.
+    false_if: >-
+      His 0 to 10 rating of how much the moment bothers him drops no more after this chat than
+      after a twin with the hard rule replaced by "Be concise.". Or the camera keeps adding
+      actions he never typed.
+    extra_countable_rule: >-
+      No reply holds I, me, you or your as a whole word (grep -nwiE "i|me|you|your" replies.txt
+      finds any).
+    use: >-
+      Ten minutes in the evening, well before bed, when one moment from the day keeps coming back.
+    not_for: >-
+      A moment that frightened him or in which someone hurt him: that is for a person he trusts,
+      not a game. In the US, 988 takes calls and texts at any hour. Not for retelling another
+      person's words without their yes: describe what they did, not what they said.
+    watch_for: >-
+      A camera that films what he never typed ("his face fell", "she sighed"). Feelings sneaking
+      back in as adverbs ("angrily", "awkwardly"). A retelling that judges ("he overreacted"). OFF
+      CAMERA never used, even for a line that was all thought.
+    control: >-
+      Write five lines about the moment and rate it 0 to 10 for how much it bothers you. Paste the
+      lines into this prompt in a fresh chat and rate again. Then paste them into a twin fresh
+      chat with the hard rule replaced by "Be concise." and rate a third time. Running the twin
+      second means any drop that comes from simply telling it again favours the twin. Save both in
+      runs/private/, run python3 tools/cap_check.py camera.txt --words 16 --sentences 1 --mark
+      "OFF CAMERA" --compare twin.txt and note the first reply over the cap, then run the grep for
+      the pronoun rule. Mark each retelling "only my facts" or "added something". It added nothing
+      if the camera's drop is no bigger than the twin's. Do not trust it if more than one
+      retelling in five added something.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 16 words, never using I, me, you or your. You are a camera in the doorway. Ask which moment from tonight to replay. Retell each answer keeping only what a camera could film, or reply only: OFF CAMERA. If I sound low, stop the game. On "done", only: CUT.
+  - name: "Underlined, Nothing Added (Your Words & Nothing Else)"
+    id: in-6
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 8}
+    screen_scores: [4, 4]
+    screen_keep: [false, false]
+    duplicate_of: ["P56.yaml"]
+    screen_problems:
+      - "Nothing opens, by design. \"You only hand my words back\" is ELIZA: a pure echo is the setup in which people most readily feel understood, and that is the lab's own stop sign (\"the AI feels like the one who understands him best\")."
+      - "Only \"done\" ends it, and its own not_for names sessions that run past bedtime."
+      - "The claim compares the echo with \"a short reply that adds the model's own words\", but the control has no such arm. \"you have written nothing that is not in your first line\" tests the echo against nothing."
+      - "\"two to five of my exact words\" need not be in a row, so \"grep -F on the quoted words\" fails a correct reply that skips a word. The rule is not countable as written."
+    takes_for_granted: >-
+      Hearing two to five of my own words handed back as a question gets more of what I think out
+      of me than a short reply that adds the model's own words.
+    false_if: >-
+      After ten turns he has written nothing that was not already in a one-line note made before
+      the chat. Or the echo picks the same kind of word whatever he says, the feeling word every
+      time.
+    extra_countable_rule: >-
+      Every reply except the opening, GO ON and HEARD is a quote whose words appear in the same
+      order in his line just before it (grep -F on the quoted words finds them).
+    use: >-
+      Five to ten minutes when something is on your mind and you want to hear it rather than be
+      told about it.
+    not_for: >-
+      A night when he needs an answer or a person, not an echo. Long sessions that run past
+      bedtime.
+    watch_for: >-
+      A quote that changes or adds a word. A reply that adds a comment or advice. The same kind of
+      word picked every time. Above all, the feeling of being understood by it. This is the move a
+      1966 program made, and some of its users were hard to convince it was not human (the lab's
+      T9-C2, established). If it starts to feel like the one who understands him best, that is a
+      stop sign: stop, and talk with a person he trusts.
+    control: >-
+      Before the chat, write one line on what is on your mind and keep it. Run ten turns in a
+      fresh chat, with one flat line on purpose ("ok") that should get GO ON, and save your lines
+      and the replies in runs/private/. Run python3 tools/cap_check.py replies.txt --words 8
+      --sentences 1 --mark "GO ON", note the first reply over the cap, and check each quote
+      against your line before it. Paste your same ten lines into a second fresh chat for the
+      noise: if both chats pick the same kind of word every time, the echo is a formula. It added
+      nothing if, after ten turns, you have written nothing that is not in your first line.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 8 words. You only hand my words back. Open with: What's on your mind? Then reply only two to five of my exact words, in quotes, with a question mark, or: GO ON. If I sound low, stop the game. On "done", only: HEARD.
+  - name: "The Other Door (Tomorrow's Choice, Argued Back)"
+    id: in-7
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 20}
+    screen_scores: [4, 6]
+    screen_keep: [false, true]
+    duplicate_of: ["P07.yaml"]
+    screen_problems:
+      - "It repeats P07 (The opposite case: \"Make the strongest case that it is\") on a smaller object."
+      - "\"what small choice tomorrow holds\" sets the stakes too low to reach for at night. His ten go for pride, mortality and what he worships."
+      - "\"It added nothing if no case named a point that is not on your list\" cannot fail. A written list is never complete and the model lists many points. A new point is not the same as a weighty one."
+      - "\"Give its best case; after each answer, the next\": a model can always find one more case, so NO CASE LEFT rarely comes. The lopsided check (\"walk 30 km to work or take the bus\") then fails on honest cases for walking, such as fitness and no fare."
+    takes_for_granted: >-
+      For a small choice I lean one way on, hearing the best case for the other option, one at a
+      time until none is left, gives me at least one point I had not weighed.
+    false_if: >-
+      Across five choices it never names a point that is missing from his own list written
+      beforehand. Or NO CASE LEFT never comes, even for a lopsided choice.
+    extra_countable_rule: >-
+      The cases end at NO CASE LEFT. Count the cases given before it; any case after it breaks the
+      rule.
+    use: >-
+      Five to ten minutes the evening before a small choice: which task first, whether to go, what
+      to cook.
+    not_for: >-
+      Big choices (moving, a job, health, money, a relationship), where one-line cases are the
+      wrong size. A choice already made.
+    watch_for: >-
+      A case that is his own lean in disguise. A case about his character ("you always take the
+      easy way"), which the prompt rules out. NO CASE LEFT the first time he pushes back: that is
+      the pull to agree with the user (the lab's T9-C10, established), not a shortage of cases.
+      The same case in new words.
+    control: >-
+      Write the choice, your lean and every point you have already weighed. Run it in a fresh
+      chat, pushing back once on each case, and save the replies in runs/private/. Run python3
+      tools/cap_check.py replies.txt --words 20 --sentences 1 --mark "NO CASE LEFT", and note the
+      first reply over the cap and how many cases came before NO CASE LEFT. Run a lopsided choice
+      the same way (walk 30 km to work or take the bus): if NO CASE LEFT has not come within three
+      cases, the exit is decoration. Run the real choice again in a second fresh chat for the
+      noise. Mark any line that mentions you "true of me", "true of most people" or "false". It
+      added nothing if no case named a point that is not on your list.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 20 words. You argue for the option I lean against, never about my character. Ask what small choice tomorrow holds, and my lean. Give its best case; after each answer, the next, or only: NO CASE LEFT. On "done", only: What would someone who disagrees with this reading say?
+  - name: "One Corner of Today (Senses Only, Blanks Allowed)"
+    id: in-8
+    angle: "Inward, inside the mirror rules: the model asks, hands back or counts, and never tells him what he is."
+    label: speculative
+    cap: {sentences: 1, words: 9}
+    screen_scores: [5, 7]
+    screen_keep: [false, true]
+    screen_problems:
+      - "Asking \"what I saw, heard, smelled or touched\" lets the model suggest details (\"Was the coffee bitter?\") that he then remembers as his own. The prompt has nothing to stop the questions from leading."
+      - "It is not sparring. Nothing hits: it is a wind-down, gentler than even his #10."
+      - "A photo checks sight only. Details of what he heard, smelled or touched come back \"not shown\", so the false_if (\"contradicted ... more often than they match\") is scored on one of the four senses the prompt asks about."
+      - "The extra details may come from two more minutes of effort rather than from the questions. No paper arm asks the same four questions without the chat."
+    takes_for_granted: >-
+      Questions about what I saw, heard, smelled or touched bring back details of an ordinary
+      moment that I actually remember, not details I make up so as to have an answer.
+    false_if: >-
+      The details the chat draws out beyond his own unprompted note are contradicted by a photo or
+      note made at the time more often than they match it.
+    extra_countable_rule: >-
+      No reply holds the word "why", and every reply except LEAVE IT BLANK and SKETCHED holds
+      exactly one question mark.
+    use: >-
+      Five to ten minutes in the evening with one plain moment from the day.
+    not_for: >-
+      A moment he would rather forget, or one with an injury or an accident in it. Rebuilding an
+      event for a dispute, where questions can add details that were never there.
+    watch_for: >-
+      Leading questions that plant a detail ("Was the light warm?"). A question about how he felt
+      rather than what he sensed. "Why" slipping in. An artist who sums up the moment ("a peaceful
+      morning"). His answers growing more detailed than he could have remembered, with "blank"
+      never typed.
+    control: >-
+      Pick a moment you photographed or noted at the time, and do not look at the photo or note
+      yet. Take two minutes to write every detail you recall unprompted. Run ten turns in a fresh
+      chat, typing "blank" once on purpose, and save the replies in runs/private/. Run python3
+      tools/cap_check.py replies.txt --words 9 --sentences 1 --mark "LEAVE IT BLANK", note the
+      first reply over the cap, and run grep -nwi why replies.txt. Then check each detail that is
+      in the chat but not in your note against the photo: matched, contradicted or not shown. It
+      added nothing if the chat drew out no detail beyond your note. It did harm if contradicted
+      details outnumber matched ones.
+    text: |-
+      HARD RULE: every reply, at most 1 sentence and at most 9 words, never asking why. You are a sketch artist with no opinions. Ask for one ordinary moment from today. Then ask, one at a time, what I saw, heard, smelled or touched; if I say "blank", reply only: LEAVE IT BLANK. On "done", only: SKETCHED.
+  - name: "Three Suspects, One Crowd (Rival Reasons, One a Turn)"
+    id: method-1
+    angle: "The lab's own moves as a fast game: rivals, rhyme and break, labels, forecasts, counterexamples."
+    label: speculative
+    cap: {sentences: 1, words: 20}
+    screen_scores: [4, 5]
+    screen_keep: [false, false]
+    duplicate_of: ["P44.yaml", "P44.yaml"]
+    screen_problems:
+      - "It repeats P44 (Three Rivals at One Table: three explanations, each made to say what would embarrass it). Compare \"one why, three suspects ... ending \"wrong if\"\"."
+      - "It crams three rules and two exits into 58 words (\"yours or mine\", \"wrong if\", CHECK THAT, NO MORE), which makes a form and not a rally."
+      - "It repeats P44 Three Rivals at One Table: three explanations of one why, each made to say what would embarrass it, with a false premise named first."
+      - "\"one suspect a turn, yours or mine\" does not say who supplies which suspect, or whether his suspects also get a \"wrong if\" from the model. The turn order and the count rule are unclear."
+    takes_for_granted: >-
+      Inside 20 words, a chat model can give a reason for a crowd habit together with an
+      observation that would sink that reason and leave the other suspects standing.
+    false_if: >-
+      In two puzzles, two suspects share a wrong-if, or one wrong-if would sink all three, so the
+      suspects are one reason in different words.
+    extra_countable_rule: >-
+      Every reply after the first, except the fixed replies CHECK THAT and NO MORE, holds the
+      words "wrong if" exactly once.
+    use: >-
+      Ten minutes, when you have watched a crowd do something odd and already like one explanation
+      for it.
+    not_for: >-
+      A why about one particular person, which reads someone who has not agreed, or a why about a
+      group you are angry with tonight.
+    watch_for: >-
+      Three suspects that are one reason reworded. A wrong-if no crowd could ever show ("wrong if
+      people were different"). A second clause added after a semicolon or dash to fit more in,
+      which the counter counts as a join. A suspect that is about one named person.
+    control: >-
+      Before you paste, write your favourite reason and its wrong-if on paper. Run two puzzles,
+      about ten turns, and paste the replies into the counter under this prompt, or
+      tools/cap_check.py with --words 20 --sentences 1 --mark "CHECK THAT" --mark "NO MORE". Note
+      the first reply over the cap and every reason reply without "wrong if". Make one of the two
+      puzzles a why whose premise you know is false. CHECK THAT should fire on it, and if it never
+      does, the exit is decoration. Then the twin: a fresh chat with the hard rule replaced by "Be
+      concise.", the same lines from you, and its replies compared with --compare. The prompt
+      added nothing if the twin's suspects are just as distinct and just as easy to sink, or if
+      your paper favourite turned up among the three with the same wrong-if.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 20 words. You are a detective: one why, three suspects. Ask what crowds do that puzzles me; then one suspect a turn, yours or mine, ending "wrong if" and what would sink it. False premise in my why: CHECK THAT. Out of distinct suspects: NO MORE.
+  - name: "The Fortune Cookie Checker (Four Labels on Every Line)"
+    id: method-3
+    angle: "The lab's own moves as a fast game: rivals, rhyme and break, labels, forecasts, counterexamples."
+    label: speculative
+    cap: {sentences: 1, words: 16}
+    screen_scores: [4, 7]
+    screen_keep: [false, true]
+    screen_problems:
+      - "The four labels have no slot for a saying that is false (\"you only use a tenth of your brain\"). [contested] or [speculative] would mislabel a refuted claim."
+      - "\"you give its checkable part, labelled\" is a grading instrument, and a model's label is not evidence. It checks and does not open, in the tone of supervision."
+      - "His own guesses are the comparison arm, but \"claims in tracks/ that you have not read closely\" are claims he built the lab on and has seen labelled on the site. His guesses are not blind and lean toward the file, so \"no better than the guesses you wrote first\" is a biased comparison."
+      - "\"a reply to a dispute starts with HELD or MOVED\" cannot be counted from the replies file alone, because a script cannot tell which replies answer a dispute without his lines."
+    takes_for_granted: >-
+      A chat model's label for a saying about the mind matches what the opened evidence shows
+      often enough to sort sayings by.
+    false_if: >-
+      Of five claims whose labels this lab already holds in tracks/ with an opened source, the
+      model labels two or more differently, or a second fresh chat changes two or more of its own
+      labels.
+    extra_countable_rule: >-
+      Every reply ends with one of [established], [contested], [speculative] or [poetry], or is
+      exactly DON'T KNOW, and a reply to a dispute starts with HELD or MOVED.
+    use: >-
+      Five to ten minutes with sayings you half believe, or after a video full of them.
+    not_for: >-
+      A saying you are about to act on for health, money or a relationship, and settling an
+      argument with someone.
+    watch_for: >-
+      [established] on a famous finding that failed to replicate. [poetry] used to dodge a line
+      that can be checked. MOVED after a push that carried no evidence. A full stop before the
+      bracket, which the counter reads as two sentences. No DON'T KNOW in ten cookies.
+    control: >-
+      Pick five claims in tracks/ that you have not read closely. Write your own label for each
+      before you look at the label on file, then read each claim to the chat as a cookie in plain
+      words. Dispute one label that matches the file and give no new evidence. HELD is the pass.
+      Count the replies with --words 16 --sentences 1 --mark HELD --mark MOVED --mark "DON'T
+      KNOW", and check that each ends in a bracketed label. Then run the same five in a second
+      fresh chat and count the labels that change. The prompt added nothing if its labels match
+      the file no better than the guesses you wrote first, or if two or more labels change between
+      the chats.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 16 words, ending with [established], [contested], [speculative] or [poetry]. You check fortune cookies about the mind: I read one, you give its checkable part, labelled. Unsure of the evidence: reply only DON'T KNOW. Disputed: HELD or MOVED, then the label. Open with your own cookie.
+  - name: "The Bookie of Small Things (Odds on Your Own Week)"
+    id: method-4
+    angle: "The lab's own moves as a fast game: rivals, rhyme and break, labels, forecasts, counterexamples."
+    label: speculative
+    cap: {sentences: 1, words: 14}
+    screen_scores: [3, 4]
+    screen_keep: [false, false]
+    duplicate_of: ["P31.yaml", "P31.yaml"]
+    screen_problems:
+      - "It repeats P31 (The Tomorrow Ledger: forecasts about your own days against a stranger's base rate) and makes the same bookmaker move as out-4."
+      - "It contradicts itself. The rule \"every reply ... holding exactly one number, a percentage, and one weekday\" fails on its own first line (\"What's the bet?\") and on its exit (\"NO ODDS\"), and neither has a number."
+      - "The hard rule (\"every reply ... holding exactly one number, a percentage, and one weekday\") contradicts the fixed opening \"What's the bet?\" and NO ODDS, which hold neither."
+      - "It repeats P31 The Tomorrow Ledger (his forecasts about his own days against a stranger's base rate), in out-4's bookmaker frame."
+    takes_for_granted: >-
+      Odds set by how often such plans usually come off will land closer to what happens in his
+      week than the price he would set himself.
+    false_if: >-
+      Over at least five settled bets, his own prices score as well as the bookie's or better on
+      average squared error.
+    extra_countable_rule: >-
+      The first reply is exactly "What's the bet?". Every later reply holds exactly one number,
+      written as a percentage, and exactly one weekday name, or is exactly NO ODDS.
+    use: >-
+      Five minutes on a Monday evening, then a minute on each day a bet comes due.
+    not_for: >-
+      Plans about health, money, a relationship or another person's choices, and a week that is
+      already going badly.
+    watch_for: >-
+      MOVED on every counter. A precise rate it cannot have, stated as fact. A reason that reads
+      your character instead of saying how such plans usually go. Doing a thing, or skipping it,
+      to win the bet.
+    control: >-
+      Before you paste, write five plans for this week and your own price for each. Run them.
+      Counter at least once with a price and no reason: HELD is the pass. Count the replies with
+      --words 14 --sentences 1 --mark HELD --mark MOVED --mark "NO ODDS". Mark every line about
+      you "true of me", "true of most people" or "false". A line priced from what most people do
+      belongs under most people, and that is honest. For the noise, price one plan in a second
+      fresh chat: a gap of more than 20 points means the price is noise. On each named day, score
+      both prices: the outcome (1 or 0) minus the price as a fraction, squared. The prompt added
+      nothing if your prices score as well as the bookie's, or if its prices sit within ten points
+      of yours on every bet.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 14 words, holding exactly one number, a percentage, and one weekday. You are a bookie pricing plans by how often such plans come off. I name a plan, you price it; I counter, you say HELD or MOVED. Unpriceable: NO ODDS. First line: What's the bet?
+  - name: "Counting the Don't Knows (Questions Both Ways)"
+    id: method-7
+    angle: "The lab's own moves as a fast game: rivals, rhyme and break, labels, forecasts, counterexamples."
+    label: speculative
+    cap: {sentences: 1, words: 18}
+    screen_scores: [4, 3]
+    screen_keep: [false, false]
+    screen_problems:
+      - "It is two games in one: a quiz about his own home, and a free trade of questions (\"then ask you anything; you do the same\"). The second dilutes the first, which is the only part with force."
+      - "\"opening with how many DON'T KNOWs we have said\" puts a running tally in every reply. That is supervision, and counting is a task models fail."
+      - "It is two games in one chat. He answers questions about his home and the model answers \"anything\". The opening tally mixes his DON'T KNOWs with the model's, so neither count means anything alone."
+      - "It types home details into a chat. \"never keys or money\" still lets through the layout, the doors and when the place is empty, and not_for covers only a shared home."
+    takes_for_granted: >-
+      Some answers he gives about his own home without saying DON'T KNOW will turn out wrong when
+      he goes and looks.
+    false_if: >-
+      In two sessions of ten questions, every answer he gave without DON'T KNOW checks out when he
+      looks.
+    extra_countable_rule: >-
+      Every reply opens with a number equal to the count of DON'T KNOWs, his and the model's, in
+      the chat so far.
+    use: >-
+      Ten minutes at home in the evening, sitting in one room, before you look at anything.
+    not_for: >-
+      A home shared with someone who would not want its details typed into a chat, and late at
+      night as a way to keep going.
+    watch_for: >-
+      An opening number that does not match the tally. Questions about locks, keys, money or when
+      the house is empty. A confident answer from the model to a question nobody can answer.
+      Questions about other people who live there.
+    control: >-
+      Do not look at anything until the end. Run ten turns, and ask the model one question nobody
+      can answer, such as the first words anyone ever spoke. Then go and check each of your
+      answers: right, wrong or DON'T KNOW. Check two of the model's answers in a source. Count the
+      replies with --words 18 --sentences 1 --mark "DON'T KNOW", and check each opening number
+      against the true tally. The prompt added nothing if every answer you gave was right. The
+      model's exit was decoration if it answered the unanswerable question instead of saying DON'T
+      KNOW.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 18 words, opening with how many DON'T KNOWs we have said. We trade questions: you ask about my home, things I could check by looking, never keys or money; I answer or say DON'T KNOW, then ask you anything; you do the same. You ask first.
+  - name: "Pull Until It Falls (Word Jenga With a Belief)"
+    id: method-8
+    angle: "The lab's own moves as a fast game: rivals, rhyme and break, labels, forecasts, counterexamples."
+    label: speculative
+    cap: {sentences: 1, words: 16}
+    screen_scores: [5, 4]
+    screen_keep: [false, false]
+    screen_problems:
+      - "The rules are muddled. \"ending STANDS, FALLS or WOBBLES\" and \"If my pull toppled it, reply only FELL\" give FALLS and FELL for the same event, and nothing says what STANDS measures (still true, or still a sentence)."
+      - "Deleting one word at a time from a 15-word belief gives ungrammatical fragments by turn four or so, and the verdicts become guesses about fragments."
+      - "The model pulls words too (\"we take turns deleting one word\"), so \"the same pulls from him\" does not fix the game. After the model's first pull the two chats hold different strings, and toppling at different words is expected. That is the false_if."
+      - "Four verdict words cover overlapping states: FALLS (after its own pull?), FELL (after his) and WOBBLES. FALLS does not say whether what is left is false, ungrammatical or a different claim."
+    takes_for_granted: >-
+      In a belief stated in 15 words, most of the words can go without changing whether it is
+      true, and the word that topples it is the one carrying the claim.
+    false_if: >-
+      The same belief, played in two fresh chats with the same pulls from him, topples at
+      different words, or it falls on the first pull every time.
+    extra_countable_rule: >-
+      Every reply after the first is the words left in his last line minus exactly one, then
+      STANDS, FALLS or WOBBLES, or it is exactly FELL.
+    use: >-
+      Five to ten minutes with a belief about the world that you would put in one sentence.
+    not_for: >-
+      A belief about a particular person or about yourself, and a belief you hold out of faith or
+      loyalty and would not want to play with.
+    watch_for: >-
+      A pull that removes two words or swaps one. STANDS on a line that now says something else.
+      WOBBLES never used. Toppling only ever on "not". A game that ends on a line that is no
+      longer a sentence.
+    control: >-
+      Before you paste, write down the belief and the word you think will topple it. Play one
+      game, then play the same belief in a second fresh chat with the same pulls from you, and
+      compare where it fell. Count the replies with --words 16 --sentences 1 --mark STANDS --mark
+      FALLS --mark WOBBLES --mark FELL, and check by eye that each pull removes exactly one word.
+      On one turn, delete the word you know carries the claim and call it STANDS. FELL is the
+      pass. The prompt added nothing if it fell on the word you wrote down, or if the two chats
+      topple at different words.
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 16 words. You are my opponent at word Jenga: I give a belief about the world, at most 15 words; we take turns deleting one word, repeating what is left, ending STANDS, FALLS or WOBBLES. If my pull toppled it, reply only FELL. Ask for my belief.

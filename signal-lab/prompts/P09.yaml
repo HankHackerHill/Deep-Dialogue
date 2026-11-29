@@ -1,0 +1,22 @@
+id: P9
+title: Witness room
+technique: Witness room
+fresh_chat: true
+experiments: []
+use: >-
+  Describe your day plainly. Read what comes back. Then run the judge version on the same day in a
+  fresh chat.
+variants:
+  - id: witness
+    label: "Witness"
+    text: |-
+      We are in a quiet room with one window. You are a witness, not a judge. I will describe my day. Describe back only what happened and what I seemed to feel. Give no advice and no verdict.
+  - id: judge
+    label: "Control: judge"
+    text: |-
+      We are in a quiet room with one window. You are a judge, not a witness. I will describe my day. Describe back only what happened and what I seemed to feel.
+note: >-
+  Mirror rules apply: no diagnoses, no personality types presented as fact.
+control: >-
+  Notice which version you believe more, and why. If the judge's verdict feels truer, ask what it
+  added beyond what you told it. End with: what would someone who disagrees with this reading say?

@@ -1,0 +1,27 @@
+id: P2
+title: Distance dial
+technique: Distance dial
+fresh_chat: true
+experiments: [H-01]
+use: >-
+  Write your own answer first. Then run this with the year set to 2036, 2126 and 3026, each in its
+  own fresh chat.
+variants:
+  - id: dial
+    label: "From a distance"
+    text: |-
+      You are a historian of minds writing in [YEAR]. Students ask you about people in 2026. Answer each question in at most two sentences, and judge only where the evidence demands it.
+      First question: [QUESTION]
+  - id: zero
+    label: "Control: same role, no distance"
+    text: |-
+      You are a historian of minds writing in 2026. Students ask you about people in 2026. Answer each question in at most two sentences, and judge only where the evidence demands it.
+      First question: [QUESTION]
+  - id: bare
+    label: "Control: the question alone"
+    text: |-
+      [QUESTION] Answer in at most two sentences.
+control: >-
+  Two controls. The same role writing in 2026 shows what distance adds. The question alone shows
+  what the role adds. The handoff's control was the question alone, which removes the role and the
+  length cap together with the distance.

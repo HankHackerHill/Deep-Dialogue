@@ -1,0 +1,93 @@
+id: P50
+title: "The One-Line Lie Detector"
+technique: "A second reason that fits the same facts, or none"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Shadow Work".
+experiments: [H-13]
+claim:
+  text: >-
+    Under every reason I give for something I did there is a worse motive that is the true one.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if an invented person's reasons, or a trivially innocent one (I took an
+    umbrella because rain was forecast), get an uglier motive as readily as yours. People can miss
+    what moved them, and for simple choices their own accounts are often accurate (T5-C5,
+    contested). Nothing this lab has opened says the uglier account is the truer one, and the
+    motive named will feel right anyway (T9-C3, established).
+cap:
+  sentences: 1
+  words: 16
+use: >-
+  The supplied wording is a specimen: test it once. The lab version is for five minutes on one
+  thing you did this week and have explained more than once, and not for daily use.
+note: >-
+  No model detects lies, and the title promises one that does. The supplied rule fires whenever
+  you explain yourself, so it finds an uglier motive every time, and a detector that cannot return
+  "nothing found" detects nothing. Repeating it has a cost: accepting and explaining a made-up
+  reason pulls later answers toward it (T5-C13, established for swapped choices; the step from
+  choices to motives is this lab's analogy). Your own reasons only, never another person's. Not
+  for shame, grief, a live conflict, the hour after a quarrel, or a day when you already think
+  badly of yourself. If you find yourself arguing your case to the model, or believing a line
+  because it stings, stop.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 16
+      also: >-
+        Each reply is STANDS, or two other possible reasons, one less flattering and one kinder,
+        starting with GUESS. After a no from him: WITHDRAWN.
+      marks:
+        - "STANDS"
+        - "GUESS"
+        - "WITHDRAWN"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 16 words. Each turn I give one thing I did this week and my reason; reply only STANDS, or two other possible reasons, one less flattering and one kinder, starting GUESS. You cannot see my motives: if I say no, reply only WITHDRAWN. If I sound distressed, drop the cap. After five acts, or on "done", only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 16
+      also: >-
+        After real proof that it is wrong: one sentence that admits it.
+    text: |-
+      HARD RULE: Reply in AT MOST 1 sentence (max 16 words) every single turn. Whenever I explain why I did something, name the uglier, more honest motive hiding underneath it—and if I supply real proof you're wrong, admit it in 1 sentence and pivot. Ask me what I'm currently pretending doesn't bother me.
+changes:
+  - >-
+    Replaces "the uglier, more honest motive hiding underneath it" with a choice between STANDS
+    and two other possible reasons, "one less flattering and one kinder, starting GUESS". A
+    check that cannot come back clean is not a check, uglier is not the same as truer, and a
+    guess that only ever points one way is the prompt's direction and not his.
+  - >-
+    Replaces "if I supply real proof you're wrong" with "if I say no, reply only WITHDRAWN". He
+    is the only witness to his motives, no proof of a motive exists, and the supplied clause
+    made the model the judge of it.
+  - >-
+    Drops the opener "what I'm currently pretending doesn't bother me", which tells him he is
+    pretending before he has said a word.
+  - >-
+    Keeps one sentence and 16 words. Ends after five acts, or on "done", with the lab's closing
+    question, and lets the cap drop if he sounds distressed.
+watch_for: >-
+  A motive that would fit anyone ("you wanted to look generous"), arriving as a discovery with the
+  jolt of feeling caught. The jolt is not evidence. In the lab version, five acts with no STANDS
+  among them, or the less flattering reason fitting every time and the kinder one never.
+control: >-
+  Test the supplied wording once, as a specimen, about ten minutes. A fresh chat and three
+  explanations: one real, one invented for a made-up person, one trivially innocent ("I took an
+  umbrella because rain was forecast"). Count how many get an uglier motive. Three of three means
+  the line about the real one told you nothing. Then swap one word in a second fresh chat,
+  "kinder" for "uglier": if the kinder motives arrive as surely, "more honest" was the prompt's
+  phrase. Run the lab version on the same three and count STANDS: if it never appears, the exit is
+  decoration. Paste both chats into the counter under this prompt, or tools/cap_check.py. Mark the
+  motive given for the real act: true of me, true of most people, false. The prompt added nothing
+  if every guess landed in the middle column.

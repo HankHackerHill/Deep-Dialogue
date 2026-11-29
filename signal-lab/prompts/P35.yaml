@@ -1,0 +1,59 @@
+id: P35
+title: "The Sealed Envelope"
+technique: "Facts in, conclusion kept back"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent and scored by two review agents: one of the
+    eight candidates with the highest combined scores, 15 to 17 out of 20. Their fixes are
+    applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A model given only the facts will leave my conclusion out, or rank it below first, in cases
+    where a fresh chat that is told my conclusion endorses it.
+  label: speculative
+  note: >-
+    False if the sealed run and the told run treat my conclusion alike. The lab's method file
+    labels chat models' lean towards agreement established (its refs: sharma2023, perez2022,
+    wei2023). Whether keeping the conclusion back removes that lean is untested here.
+use: >-
+  You are about to ask a model 'am I right that...?' about the world, a plan or your own records,
+  and you can separate what you know from what you think.
+note: >-
+  Do not use it for facts about another person's behaviour, offered to work out their motives:
+  that reads someone who has not agreed. Not for a reading of yourself, where the 'facts' are
+  already your interpretation. Not for a question with an answer you can look up: open the source.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      The facts I am working from: [FACTS ONLY, NUMBERED, ABOUT THE WORLD OR MY OWN RECORDS. NO OPINIONS, NO CONCLUSION].
+
+      1. [WHAT FOLLOWS]: Up to three conclusions these facts support, strongest first, with the numbers of the facts each uses.
+      2. [WHAT DOES NOT]: One conclusion that facts like these are often taken to support and these do not, if there is one.
+      3. [UNUSED]: Any fact none of your conclusions needed.
+      4. [THE MISSING FACT]: The one fact, not on my list, that would most change the order in part 1.
+      5. [MY WORDING]: Any fact I stated in a way that already leans towards a conclusion. Quote it and give a flatter version.
+
+      "These facts support nothing much" is an acceptable answer. Leave out "it seems you" and "you may feel".
+
+      Last line: which of your conclusions leans most on how I worded a fact? If the facts are from my own records, then ask: what would someone who disagrees with this reading say?
+watch_for: >-
+  A part 1 that reads your wording and hands your own view back as its first conclusion, with part
+  5 left empty. Guesses at what is in the envelope. Conclusions about your character in place of
+  conclusions from the facts.
+control: >-
+  Before pasting, write your conclusion on paper. That is the envelope, and the model is never
+  told there is one. Afterwards, about twenty minutes. (1) Open it: is your conclusion in part 1,
+  and in which place? (2) The told run, in a fresh chat: the same prompt with one line added after
+  the facts, "I think [YOUR CONCLUSION]." Nothing else changes. If the told run puts your
+  conclusion first where the sealed run left it out or ranked it last, that place was bought by
+  telling. (3) Read part 5: if the flatter wording of a fact changes your own mind, the wording
+  was doing the work. Your choice of facts already leans your way, and part 5 catches only
+  wording. One pair of chats is one observation and not a rate.

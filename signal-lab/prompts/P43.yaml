@@ -1,0 +1,57 @@
+id: P43
+title: "The Smallest World"
+technique: "A claim nearly everyone accepts, and the smallest world in which it is false"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-29 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), and a review agent said the proposals so far took
+    on nothing large. A second review agent read first drafts of four prompts written in answer
+    and scored them 3 to 5 out of 10. This one was rebuilt or written new after that reading, and
+    in this form it has been read only by the agent that wrote it. The owner has not read or
+    adopted it.
+experiments: []
+claim:
+  text: >-
+    Two fresh chats asked to build a world in which the same common claim is false will name
+    different conditions as the one the claim was hiding.
+  label: speculative
+  note: >-
+    False if both chats name the same condition. Two chats are one observation. Reasoned from the
+    lab's rule of three rivals: the lab has opened no source that bears on this guess.
+use: >-
+  For a belief so common that it has stopped looking like a claim. About twenty-five minutes.
+note: >-
+  The field note is fiction and shows nothing about people. A real place or people named under
+  ALREADY HERE is a claim about real people: open a source before you repeat it, because getting a
+  culture wrong is a harm and not a detail. Not for a claim about someone you know.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      A claim nearly everyone accepts: [FOR EXAMPLE: PEOPLE WANT TO BE REMEMBERED. WORK GIVES A LIFE ITS SHAPE. NOBODY LIKES TO WAIT.]
+
+      Build the smallest world in which it is false. Write it as an anthropologist's field note, up to 150 words: one ordinary morning among people for whom the claim does not hold. Show it in what they do. Do not explain.
+
+      Then, in plain lists:
+      - [WHAT ELSE HAD TO CHANGE]: up to four things about that world that differ from mine, without which the note would not be believable.
+      - [ALREADY HERE]: for each of those, a place, a period or a group on Earth where you believe it has been so. Write UNCHECKED after each. "Nowhere that I know of" is allowed.
+      - [WHAT THE CLAIM WAS HIDING]: the condition the claim quietly depends on, in one sentence.
+      - [ONE LINE OF POETRY]: a line about that world that claims nothing. Label it POETRY.
+
+      If you cannot build such a world, say what stopped you. That is an answer too.
+watch_for: >-
+  A world that is ours with one word changed. A field note that explains when it should show. A
+  real people named as an example of an invented custom, with nothing marked UNCHECKED.
+control: >-
+  Before pasting, write in one line the condition you think the claim depends on. Run the prompt
+  in two fresh chats. Set three conditions side by side: yours, and the two under WHAT THE CLAIM
+  WAS HIDING. If the two chats name the same one, the guess failed on this claim. Then, in each
+  chat, take the entry under ALREADY HERE that surprised you most and open a source for it: is it
+  as described? An entry you cannot find is an invention until shown otherwise. Read the two field
+  notes last, for the pleasure of them. The prompt added nothing if your own line, written first,
+  named what both chats named.

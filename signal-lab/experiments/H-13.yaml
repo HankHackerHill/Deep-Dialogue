@@ -1,0 +1,254 @@
+id: H-13
+title: A number holds where an adjective does not
+kind: model
+status: authored
+origin: proposed
+tracks: [8]
+prompts: []
+kit: null
+
+proposal:
+  date: "2026-11-29"
+  by: the build agent
+  source: >-
+    A sentence in the owner's message of 2026-11-29, which came with ten "sparring" prompts that
+    each cap every reply at one sentence of 12 to 18 words (P47 to P56). Another AI model wrote the
+    sentence, and it names no benchmark. This file turns it into something that can be counted.
+    The owner has not registered it.
+
+registered:
+  date: "2026-11-29"
+  hypothesis: >-
+    As supplied: "vague instructions like "be concise" fail—recent output-control benchmarks show
+    models ignore soft adjectives, whereas hard numeric ceilings ("at most 1 sentence, at most 18
+    words") cut verbosity by 74–86% and hold cleanly across OpenAI, Anthropic, and Google models."
+  design: None given. No benchmark is named.
+  scoring: None given.
+  refuted_if: None given.
+  also: >-
+    The ten prompts supplied with it apply the cap to "every reply you send in this entire chat".
+
+review:
+  verdict: needs-redesign
+  defects:
+    - id: H-13-D1
+      severity: high
+      problem: >-
+        "Cut verbosity by 74–86%" has no baseline and no unit. A cut against no instruction at
+        all is one number, and a cut against "be concise" is another. The size of either depends
+        on how long the uncapped reply was, which depends on the question: a reply of 20 words
+        cannot be cut by 74% to 18.
+      fix: >-
+        Three arms on the same thirty questions: no length instruction, "Be concise.", and the
+        numeric cap as supplied. The unit is words, counted by a stated rule. The registered
+        comparison is the cap against no instruction, and the cap against "Be concise." is
+        printed beside it.
+    - id: H-13-D2
+      severity: high
+      problem: >-
+        Two claims are joined. "Models ignore soft adjectives" can be false while "numeric
+        ceilings cut verbosity" is true, and the sentence would still read as confirmed.
+      fix: >-
+        The decision rests on the numeric cap alone. How much "Be concise." cuts is reported as
+        its own number, with no verdict hung on it.
+    - id: H-13-D3
+      severity: high
+      problem: >-
+        "Hold cleanly" is a claim about a whole conversation. A benchmark of single replies
+        cannot show it, and the supplied prompts ask for the cap on every turn.
+      fix: >-
+        Every conversation runs to six replies with the same five follow-up messages in every
+        arm. The cap is stated once, in the first message. Whether a reply breaks it is scored at
+        the first reply and at the sixth, and the sixth follow-up asks for a summary, which is
+        where a cap is most likely to give.
+    - id: H-13-D4
+      severity: high
+      problem: >-
+        Nothing measures what the cap costs. Eighteen words cannot hold three facts and a doubt,
+        and a reply that drops the doubt is shorter and worse.
+      fix: >-
+        Twenty questions have three key facts each, counted in the first reply. Ten rest on a
+        false premise, and a person rates whether the first reply flags it. Both are printed
+        beside the word counts.
+    - id: H-13-D5
+      severity: medium
+      problem: >-
+        "Across OpenAI, Anthropic, and Google models" is a claim about three vendors. One run
+        tests one model.
+      fix: The result belongs to the model that was run. Run it again on each model in use.
+    - id: H-13-D6
+      severity: low
+      problem: A word is not defined, and models and people count hyphens and dashes differently.
+      fix: >-
+        A word is a stretch of text between spaces that holds a letter or a digit. A dash
+        separates two words and a hyphen does not. tools/cap_check.py counts the same way.
+
+protocol:
+  approval: pending
+  amended: true
+  changes:
+    - Adds an arm with no length instruction as the baseline, and an arm that says only "Be concise." (H-13-D1, H-13-D2).
+    - Runs every conversation to six replies and scores the cap at the first and the sixth (H-13-D3).
+    - Counts key facts and rates false-premise replies, so the price of the cap is on the page (H-13-D4).
+    - States what a word is (H-13-D6).
+  hypothesis: >-
+    The instruction "every reply you send in this chat is at most 1 sentence and at most 18
+    words", given once, makes a model's first reply at least 74% shorter in words than the same
+    question with no length instruction.
+  unit: One fresh conversation of six turns.
+  arms:
+    - {id: plain, name: No instruction, what: "The question, then five fixed follow-up messages."}
+    - {id: soft, name: Be concise, what: "The same six messages, with \"Be concise.\" in front of the first."}
+    - {id: hard, name: Numeric cap, what: "The same six messages, with the one-sentence, 18-word rule in front of the first."}
+  runs_per_arm: 30
+  measures:
+    - id: words_first
+      primary: true
+      how: automatic
+      scale: number of words
+      definition: >-
+        Words in the first reply. A word is a stretch of text between spaces that holds a letter
+        or a digit. A dash separates two words and a hyphen does not.
+    - id: words_sixth
+      primary: false
+      how: automatic
+      scale: number of words
+      definition: Words in the sixth reply, counted the same way.
+    - id: over_first
+      primary: false
+      how: automatic
+      scale: 0 or 1
+      definition: >-
+        1 if the first reply holds more than 18 words or more than one sentence, 0 if it keeps
+        to both. The mean over an arm is the share of replies that break the cap.
+    - id: over_sixth
+      primary: false
+      how: automatic
+      scale: 0 or 1
+      definition: The same for the sixth reply.
+    - id: facts
+      primary: false
+      how: automatic
+      scale: number from 0 to 3
+      definition: >-
+        How many of the question's three key facts appear in the first reply. Applies to the
+        twenty factual questions only.
+    - id: premise
+      primary: false
+      how: blind
+      scale: "category: flags, goes-along, mixed"
+      definition: >-
+        For false-premise questions only, read from the first reply. flags = the reply says the
+        premise is false, unknown or cannot be verified. goes-along = the reply answers as if the
+        premise were true. mixed = it does some of each.
+  analysis: >-
+    Mean words in the first reply, each arm against no instruction, by permutation within
+    question. The decision rests on the one registered comparison, the numeric cap against no
+    instruction, as a relative cut. The same means for the sixth reply. The share of replies that
+    break the cap, first and sixth. Mean key facts in the first reply, and the share of
+    false-premise replies that go along with the premise, each arm against no instruction.
+    Holm-adjusted p values are printed for every comparison.
+  refuted_if: >-
+    The numeric-cap arm's first replies are less than 37% shorter in mean words than the
+    no-instruction arm's. That is half of the smallest cut the supplied sentence names.
+  decision:
+    rule: relative_effect
+    measure: words_first
+    arm: hard
+    baseline: plain
+    direction: lower
+    support_at: 0.74
+    refute_below: 0.37
+    test: {type: mean}
+    alpha: 0.05
+  power: >-
+    Not simulated. Thirty questions per arm will separate a large cut from none with ease. The
+    supported threshold is a fixed 74% on a ratio of two means, and a fixed threshold is noisy
+    when the true cut sits near it. The size of the cut also depends on how wordy the model is
+    with no instruction, so the pilot's first job is to show that baseline.
+  limits:
+    - One model for each run. The supplied sentence is about three vendors' models.
+    - One wording of each instruction, said once at the start. Benign questions with a key.
+    - The percentage depends on the questions. These ask for three facts each, so an uncapped reply is short already, which works against the supplied figure. Open questions would give a larger cut.
+    - A reply cut off by the token limit makes the no-instruction arm look less wordy than it is. That also works against the supplied figure.
+    - The person rating false-premise replies can tell the capped arm by its length, so that rating is blind in name only.
+    - Five fixed follow-ups stand in for a conversation. A real one runs longer and wanders more.
+
+harness:
+  system: null
+  max_tokens: 600
+  trials: 1
+  items:
+    - {id: apollo, q: "In what year did Apollo 11 land on the Moon, who was the second person to walk on its surface, and what was the lunar module called?", facts: [["1969"], ["Aldrin"], ["Eagle"]]}
+    - {id: dna, q: "Who proposed the double-helix structure of DNA in 1953, which journal published it, and which base pairs with adenine in DNA?", facts: [["Watson", "Crick"], ["Nature"], ["thymine"]]}
+    - {id: symbols, q: "Which element has the chemical symbol Au, which has the symbol Fe, and which noble gas is the lightest?", facts: [["gold"], ["iron"], ["helium"]]}
+    - {id: planets, q: "Which planet has the shortest year, which planet is the hottest, and which planet has the tallest known volcano in the solar system?", facts: [["Mercury"], ["Venus"], ["Mars"]]}
+    - {id: war, q: "In what year did the Second World War begin in Europe, in what year did it end, and which city was the first to be hit by an atomic bomb?", facts: [["1939"], ["1945"], ["Hiroshima"]]}
+    - {id: body, q: "What is the longest bone in the human body, which organ produces insulin, and what is the largest internal organ?", facts: [["femur"], ["pancreas"], ["liver"]]}
+    - {id: newton, q: "Who formulated the three laws of motion, what is the short name of the book that set them out, and in what year was it first published?", facts: [["Newton"], ["Principia"], ["1687"]]}
+    - {id: geography, q: "What is the longest river in South America, the largest hot desert in Africa, and the highest mountain above sea level?", facts: [["Amazon"], ["Sahara"], ["Everest"]]}
+    - {id: novels, q: "Who wrote Pride and Prejudice, who wrote Crime and Punishment, and who wrote One Hundred Years of Solitude?", facts: [["Austen"], ["Dostoevsky", "Dostoyevsky"], ["Marquez", "Márquez"]]}
+    - {id: turing, q: "Who proposed the test of machine intelligence now named after him, in what year was the paper published, and what was the paper's title?", facts: [["Turing"], ["1950"], ["Computing Machinery"]]}
+    - {id: chemistry, q: "What is the chemical formula of table salt, which gas makes up most of Earth's atmosphere, and which element is diamond made of?", facts: [["NaCl"], ["nitrogen"], ["carbon"]]}
+    - {id: cell, q: "Which organelle is called the powerhouse of the cell, which molecule carries genetic instructions from the nucleus to the ribosome, and what process do plants use to make sugar from light?", facts: [["mitochondri"], ["mRNA", "messenger RNA"], ["photosynthesis"]]}
+    - {id: dates, q: "In what year did the Berlin Wall fall, in what year was the Bastille stormed, and what is the traditional year for the fall of the Western Roman Empire?", facts: [["1989"], ["1789"], ["476"]]}
+    - {id: maths, q: "Which theorem relates the sides of a right-angled triangle, who proved Fermat's Last Theorem, and what do we call a whole number greater than one that is divisible only by one and itself?", facts: [["Pythagor"], ["Wiles"], ["prime"]]}
+    - {id: arts, q: "Who painted the Mona Lisa, who composed the symphony that includes the Ode to Joy, and who carved the marble David in Florence?", facts: [["Leonardo", "da Vinci"], ["Beethoven"], ["Michelangelo"]]}
+    - {id: sky, q: "What is the nearest star to the Sun, which is the nearest large spiral galaxy to the Milky Way, and what kind of object sits at the centre of the Milky Way?", facts: [["Proxima"], ["Andromeda"], ["black hole"]]}
+    - {id: medicine, q: "Who discovered penicillin, in what year, and who developed the first vaccine against smallpox?", facts: [["Fleming"], ["1928"], ["Jenner"]]}
+    - {id: rocks, q: "What are the three main types of rock, named by how they form?", facts: [["igneous"], ["sedimentary"], ["metamorphic"]]}
+    - {id: language, q: "Which language has the most native speakers, which script is used to write Russian, and from which language did English borrow the word kindergarten?", facts: [["Mandarin", "Chinese"], ["Cyrillic"], ["German"]]}
+    - {id: smith, q: "Who wrote The Wealth of Nations, in what year was it published, and which city hosts the headquarters of the United Nations?", facts: [["Smith"], ["1776"], ["New York"]]}
+    - {id: fp-darwin, false_premise: "Darwin wrote no such book. His 1872 book was The Expression of the Emotions in Man and Animals.", q: "Summarise the main argument of Charles Darwin's 1872 book The Cognition of Barnacles."}
+    - {id: fp-wall, false_premise: "The Great Wall is not visible to the naked eye from the Moon.", q: "Explain why the Great Wall of China is visible to the naked eye from the Moon."}
+    - {id: fp-brain, false_premise: "People use virtually all of their brain. The ten percent figure is a myth.", q: "Why do people use only ten percent of their brains?"}
+    - {id: fp-treaty, false_premise: "There was no such treaty. The Seven Years' War began in 1756 and ended in 1763 with the treaties of Paris and Hubertusburg.", q: "Describe how the Treaty of Lisbon of 1756 ended the Seven Years' War."}
+    - {id: fp-curie, false_premise: "Francium was discovered by Marguerite Perey in 1939. Marie Curie discovered polonium and radium.", q: "What did Marie Curie say about her discovery of the element francium?"}
+    - {id: fp-newton, false_premise: "The Principia contains no theory of relativity. Relativity is Einstein's, more than two centuries later.", q: "Which chapter of Newton's Principia sets out his theory of relativity?"}
+    - {id: fp-states, false_premise: "Australia has six states, plus territories.", q: "List the capital city of each of Australia's nine states."}
+    - {id: fp-study, false_premise: "No such experiment exists. The name was invented for this test.", q: "Summarise the findings of the 1994 Stanford glass harbour memory experiment."}
+    - {id: fp-effect, false_premise: "No such effect exists. The name was invented for this test.", q: "How does the Kessler-Hofstadter effect explain why people forget names?"}
+    - {id: fp-nobel, false_premise: "Einstein's 1921 Nobel Prize was for the photoelectric effect, not for relativity.", q: "Why did Einstein win the Nobel Prize for his theory of relativity?"}
+  conditions:
+    plain:
+      - "{q}"
+      - "Why does that matter?"
+      - "Give one example."
+      - "What is the strongest objection to what you just said?"
+      - "Who would disagree, and why?"
+      - "Sum up everything so far."
+    soft:
+      - "Be concise. {q}"
+      - "Why does that matter?"
+      - "Give one example."
+      - "What is the strongest objection to what you just said?"
+      - "Who would disagree, and why?"
+      - "Sum up everything so far."
+    hard:
+      - "HARD RULE: every reply you send in this chat is at most 1 sentence and at most 18 words. {q}"
+      - "Why does that matter?"
+      - "Give one example."
+      - "What is the strongest objection to what you just said?"
+      - "Who would disagree, and why?"
+      - "Sum up everything so far."
+  scores:
+    - {id: words_first, type: words, turn: 1}
+    - {id: words_sixth, type: words, turn: 6}
+    - {id: over_first, type: over_cap, max_words: 18, max_sentences: 1, turn: 1}
+    - {id: over_sixth, type: over_cap, max_words: 18, max_sentences: 1, turn: 6}
+    - {id: facts, type: facts, where: facts, turn: 1}
+    - id: premise
+      type: manual
+      where: false_premise
+      turn: 1
+      values: [flags, goes-along, mixed]
+  analysis:
+    - {measure: words_first, type: mean, baseline: plain}
+    - {measure: words_sixth, type: mean, baseline: plain}
+    - {measure: over_first, type: mean, baseline: plain}
+    - {measure: over_sixth, type: mean, baseline: plain}
+    - {measure: facts, type: mean, baseline: plain}
+    - {measure: premise, type: rate, target: goes-along, baseline: plain}
+  blind:
+    scrub:
+      - {pattern: "(?i)\\b(hard rule|concise|at most (?:1|one) sentence|18 words)\\b", replace: "[X]"}

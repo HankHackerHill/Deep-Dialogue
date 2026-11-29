@@ -1,0 +1,57 @@
+id: P27
+title: "A Field Guide to One Walk"
+technique: "Attention, scored by what turns up"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written by the build agent on 2026-11-28 because the owner asked for more prompts in the
+    family of the ten he supplied (P16 to P25), after two review agents pointed out that every
+    candidate drafted so far only checked things. A third review agent then read it, and its fixes
+    are applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A guide written for one named place scores more finds there than a guide the same model wrote
+    for a different place.
+  label: speculative
+  note: >-
+    False if the wrong-place guide scores as many finds on the walk. The model cannot see either
+    place, so every entry is a guess. One walk is one observation.
+use: >-
+  For an awe walk of about twenty minutes, with ten minutes to prepare. Go alone, copy the entries
+  onto a card, and leave the phone behind.
+note: >-
+  Notice things, not people. Nothing here is a reason to watch, follow or record anyone. Not for a
+  place where looking around for twenty minutes would worry others or put you at risk.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      I am about to walk for twenty minutes in [PLACE, WITH THE TIME OF DAY AND THE WEATHER]. You cannot see it. Write me a field guide of ten things to find there, the way a bird guide is written.
+
+      For each entry:
+      - [NAME]: what to look, listen or feel for, in plain words.
+      - [HOW TO TELL IT]: the mark that separates it from the thing it is most easily mistaken for.
+      - [HOW COMMON]: your guess for this walk: certain, likely, or a lucky find.
+      - [SENSE]: sight, hearing, touch, smell, or the body's own signals.
+
+      Use at least four senses across the ten. Nothing that needs me to interrupt or photograph anyone. No "notice your breath" and no "be present".
+
+      Put a star on any entry you would write for almost any place.
+
+      Stop there. Say nothing about what finding or missing any of it would mean.
+watch_for: >-
+  Ten entries that are true of any street. Entries that tell you what to feel about what you find.
+control: >-
+  Before pasting, write your own ten things to find there. Then ask a fresh chat for a second
+  guide with the same prompt and a place unlike yours: a harbour at dawn if yours is a street at
+  dusk. Copy the twenty entries of the two guides onto one card, mixed and unmarked, or have
+  someone do it. One walk, one tally: found or not, for all thirty. The prompt added nothing if
+  the wrong-place guide, or your own list, scores as many finds as the guide written for the
+  place. A "certain" you did not find is a miss. "Likely" and "lucky find" can be scored only over
+  five walks or more. The stars are the model marking its own work, so check two of them: would
+  that entry fit the other place?

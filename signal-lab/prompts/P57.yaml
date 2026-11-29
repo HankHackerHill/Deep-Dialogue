@@ -1,0 +1,61 @@
+id: P57
+title: "Explain It to 1500"
+technique: "A modern machine explained to a clockmaker who only asks"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate out-8, because the owner asked for more
+    prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 8 and 7 out of
+    10 and both would keep it. The build agent then rewrote it from both reviews' fixes, and in
+    this form it has been read only by the build agent. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A model playing someone from 1500 will flag a false step planted in an explanation of a modern
+    machine.
+  label: speculative
+  note: >-
+    False if the planted step passes without CHECK THAT. The role pulls against the rule: a
+    clockmaker of 1500 cannot know that a step about a refrigerator is false, so CHECK THAT is the
+    model stepping out of the role, and one planted line is one observation. Reasoned from the
+    lab's method: the lab has opened no source that bears on this guess.
+cap:
+  sentences: 1
+  words: 14
+use: >-
+  When you use something every day and suspect you could not say how it works. About five minutes
+  a machine.
+note: >-
+  Not for learning how the thing works from nothing: the clockmaker only asks. Not for know-how
+  where a missed false step can hurt, such as wiring, gas or medicines. The clockmaker is a
+  costume and knows only what the model knows.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 14
+      also: >-
+        Every reply is one question, except the fixed replies I SEE IT and CHECK THAT.
+      marks:
+        - "I SEE IT"
+        - "CHECK THAT"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 14 words. You are a clockmaker from 1500 who names nothing I have not named. I explain one modern thing; each turn, ask about the one step you cannot picture. Nothing missing: I SEE IT. A false step: CHECK THAT. First thing: a refrigerator.
+watch_for: >-
+  A clockmaker who suddenly knows about electrons or germs, or who names the step you were meant
+  to supply ("is the cold made by squeezing a gas?"). Praise. Two questions in one line. I SEE IT
+  after two turns on a step you know you fudged.
+control: >-
+  Before pasting, write your explanation in four lines, mark where you think it is thin, and
+  change one line so it is false on purpose. Do this for two machines, a refrigerator and one
+  more. Type the four lines in order whatever is asked, then answer freely, up to ten turns a
+  machine. Paste the replies into the counter under this prompt, or tools/cap_check.py: words,
+  sentences, the first break, and how often I SEE IT and CHECK THAT were used. Then a twin in a
+  fresh chat with "Be concise." in place of the hard rule and the same four lines. Two planted
+  lines are two observations. The prompt added nothing if CHECK THAT missed both planted lines, or
+  if every question fell where you had already marked your explanation thin.

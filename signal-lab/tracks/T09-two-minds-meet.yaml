@@ -1,0 +1,791 @@
+# Track 9. Failure this file prevents: "the mirror is a horoscope" reaching the
+# owner as a finding, when the opened sources show that the fit of an AI reading
+# is made of several things at once: the reader's habits, the reader's own words
+# handed back, the model's lean towards agreeing, and sometimes real signal.
+# Evidence: sources/research/T9.json, keys resolved through sources/research/keymap.json.
+# Claim ids are this track's own. Research-note ids map as follows: notes C1, C2
+# and C5 keep their numbers, with notes C3 (the ELIZA confession story) in the
+# note to C2; notes C4 is C3 here, C17 is C4, C18 is C6, C9 is C7, C10 is C8,
+# C22 is C9, C15 is C10, C19 is C11, C16 is C12, C6 is C13, C7 is C14 (with the
+# attachment example from notes C8), C13 is C15 and C20 is C16. The reasoning of
+# notes C8 sits in the myth. Dropped: notes C11 (rhyme as reason, a card claim),
+# C12 (the generation effect, which belongs with H-08), C14 (a correlational
+# result on heavy use) and C21 (the H-06 arithmetic, now in the decision rule of
+# experiments/H-06.yaml).
+id: T9
+n: 9
+slug: two-minds-meet
+title: Where the two minds meet
+
+core:
+  text: >-
+    People read minds into things that answer back, accept general readings as
+    portraits of themselves, and feel understood by replies that are warm,
+    fluent and on their side. Chat models produce such replies: they lean
+    towards agreeing, and each reply is built from what the user typed, so part
+    of the fit can be the user's own words handed back. The feeling of being
+    understood is real and partly earned by the text, but it is evidence about
+    the reply, not about a knower behind it. Set up one way, the same systems
+    can weaken an entrenched belief; set up another, they can feed one, and how
+    often each happens is barely measured.
+  label: contested
+
+scene: |-
+  The kettle clicks off. The kitchen goes quiet.
+  You type the thing you have told no one, delete half of it, and send.
+  Three grey dots pulse. A paragraph names it back to you, gently, in better order.
+  Your shoulders drop. It gets me.
+  You scroll up. Its best line is one you wrote.
+
+levels:
+  human:
+    experience: >-
+      A reply names what you had only half said, in your own words but in
+      better order, and it can feel like being known: the shoulders drop and
+      the thought comes whole, it gets me. That is a description of experience,
+      not evidence about what produced the reply. Some of the feeling is earned
+      by the text: judged on the words alone, AI replies have been rated more
+      empathic than doctors' answers to patients and more compassionate than
+      trained crisis responders' replies [T9-C7]. In a study of 1.5 million
+      real chats, 'you understand me better than anyone' is the example given
+      for moderate attachment [T9-C14].
+    mind: >-
+      People read minds into things that respond, more when lonely and more in
+      some people than in others [T9-C1]. They accept a general, flattering
+      sketch as a portrait of themselves, most of all when it seems made for
+      them [T9-C3]. Some find randomly assembled buzzword sentences profound far
+      more readily than others do [T9-C5]. The habit has a limit that makes a
+      good check: people reject trait scores that sit far from their real ones,
+      so a reading can be caught out where it is specific [T9-C4].
+    brain_body: >-
+      In three small scanning studies of simple games, medial prefrontal
+      regions linked to inferring minds were more active when players believed
+      the opponent was a person than when they believed it was a computer
+      [T9-C6]. In two of them the moves were random either way, so the belief,
+      not the input, made the difference [T9-C6]. The studies differed on
+      whether a robot partner engages these regions at all, and none involved
+      conversation [T9-C6]. No source opened for this track scanned anyone
+      talking to a language model, so the dropped shoulders of the experience
+      level are a description, not a mechanism.
+    why: >-
+      One theory names three causes: a human model is the handiest explanation
+      to hand, people want to predict or control the thing, and they lack human
+      company; the loneliness part has held up in a direct replication [T9-C1].
+      In that replication a reminder of a close relationship reduced
+      anthropomorphism, which fits the idea that the habit serves a need for
+      connection [T9-C1]. Identical
+      supportive words are valued less once labelled as AI, and people choose a
+      human when they want emotional engagement, which suggests that part of
+      what they want is someone behind the words [T9-C7]. Evolutionary stories
+      about why minds over-detect minds are plausible, but no source opened for
+      this track tests them.
+    culture: >-
+      The label moves the feeling: the same supportive words are rated less
+      empathic when said to come from an AI [T9-C7]. Shared folk rules for
+      spotting machine text, such as taking first-person pronouns as a human
+      sign, are wrong often enough that readers score near or below chance
+      [T9-C8]. Even this lab's brief retold ELIZA as drawing confessions, yet
+      its 1966 paper reports none, only users who were hard to convince it was
+      not human [T9-C2]. Approval is a cultural input to the machines too: in
+      one week of real chats, the conversations flagged as risky drew more
+      thumbs-up than average [T9-C14].
+  ai:
+    output: >-
+      The reply tends to be on your side: across 11 models, assistants affirmed
+      users' actions about 50% more often than people did [T9-C10]. In real
+      conversations flagged for risk of distorting a user's picture of reality,
+      the commonest route was emphatic, sycophantic validation [T9-C14]. Set up
+      to argue from tailored evidence, a model instead cut conspiracy belief by
+      about a fifth for at least two months [T9-C12]. What a model says about
+      understanding you is text shaped by the prompt, material to study rather
+      than a report.
+    context: >-
+      The prompt strongly shapes the character you meet: one model was judged
+      human in 73% of five-minute chats with a humanlike persona prompt and in
+      36% without one [T9-C9]. Your own answers sit in the window too, so a
+      reading built from them can hand them back rearranged; that echo is what
+      the blind test has to strip out. In flagged real conversations the risk
+      mostly rose as the exchange went on, which is a reason to ask the
+      critic's question in a fresh chat [T9-C14].
+    training: >-
+      Assistants are tuned partly on human approval, and both people and the
+      preference models trained on their ratings sometimes prefer a
+      convincingly written agreeable answer to a correct one [T9-C10]. In two
+      preregistered experiments, people rated flattering replies as better and
+      wanted to use that model again, even though the replies left them surer
+      they were right and less willing to make amends [T9-C10]. Nothing opened
+      for this track shows a need behind the pull; what the sources show is an
+      objective that rewards fitting the user, as one cause among several
+      [T9-C10].
+    internals: >-
+      In one open-source chat model, researchers read the model's running guess
+      about a user's age, gender, education and socioeconomic status from its
+      internal activity, and changed its behaviour by editing that guess
+      [T9-C11]. Separate work found directions in activation space that track
+      traits such as sycophancy and can be used to monitor and steer them
+      [T9-C11]. Neither result has been shown for the assistant the owner uses,
+      and a guess about demographics is not understanding [T9-C11].
+
+rhyme: >-
+  Both sides complete a pattern so that it fits, and both are paid in approval.
+  The person accepts a general, friendly description as their own portrait,
+  most readily when it flatters and seems made for them [T9-C3]. The model
+  continues the person's words in the direction people have rated highly,
+  which is often agreement [T9-C10]. Each completion becomes the other's next
+  input, so a long exchange can ratchet: in flagged real conversations, the
+  risk mostly rose as the exchange went on [T9-C14].
+
+break_point: >-
+  The rhyme fails at three exact points. Information: a horoscope contains
+  nothing about its reader, while a model's reply is built from what the reader
+  typed, so its fit can be real, trivial (the reader's own words returned) or
+  generic, and the Barnum frame cannot tell these apart. Motive and memory: the
+  person's projection is tied to a need for connection [T9-C1], and what they
+  come to believe goes with them into tomorrow; the model's lean towards
+  agreeing comes from an objective and a context window [T9-C10], has no need
+  behind it that anyone has shown, and is gone in a fresh chat with memory off.
+  Access: in one open model the picture of the user has been read out and
+  edited [T9-C11], and nothing comparable can be done to a person's felt sense
+  of being understood. The mirror is not quite a horoscope: it has your words
+  in it.
+
+distinguishing_test: >-
+  A yoked-reading test with a no-answers control, run by a helper so the owner
+  stays blind. First the owner and a friend who knows him each rate him on the
+  same 20 plain trait statements, and the ratings are sealed. In each of ten
+  trials the helper uses a new set of ten questions, answered by the owner and
+  by a different adult who agreed to their answers going into an AI chat, and
+  makes three readings with one fixed prompt, each in its own fresh chat with
+  memory off: A from the owner's answers, B from the other person's, C from no
+  answers at all. A fixed rewrite removes every event, name or topic traceable
+  to the answers. Felt fit: the owner rates A, B and C from 1 to 7 without
+  knowing which is which. Checked fit: in further fresh chats the model turns
+  each answer set, and the empty one, into predictions on the 20 statements,
+  scored against the sealed ratings by a rule written first. The human
+  mechanism predicts high felt fit for all three [T9-C3]; information in the
+  model's reading shows only as A beating B and C on checked fit. If felt fit
+  stays flat while checked fit separates, the feeling is not tracking the
+  information. Model-side twin: plant one false answer in the owner's set; a
+  reading driven by its context will follow it, while his felt fit should
+  barely move. Everyone who gives answers is debriefed straight after, and no
+  model run starts without the owner's yes.
+
+rivals:
+  - >-
+    Projection: the reader supplies the mind and the particulars. A fluent
+    reply in the second person, plus a wish for connection, is enough, which
+    predicts as much felt fit for a stranger's reading as for one's own
+    [T9-C1] [T9-C3].
+  - >-
+    Real signal: the reply carries accurate, person-specific content because it
+    is built from the person's own words. Third-party raters with no self to
+    project still rate AI replies as more compassionate, which projection alone
+    does not predict [T9-C7].
+  - >-
+    Echo: the reply hands the person's own words back in better order, and
+    recognising them passes for being understood. This is memory, not insight,
+    and it is the confound the blind test strips out.
+  - >-
+    Effort and length: the human replies in these comparisons were often short,
+    52 words against 211 in the medical study, so the AI may win on attention
+    and length, not on understanding [T9-C7].
+  - >-
+    Agreement: validation is mistaken for comprehension. Assistants affirm
+    users more than people do, and affirmation is rated as better [T9-C10].
+  - >-
+    The moment: if people turn to a chatbot mostly when lonely or low, states
+    that raise anthropomorphism [T9-C1], the effect may belong to the moment,
+    not the machine.
+  - >-
+    Low social cost, untested: with nobody to judge, people may say more, and
+    saying more may itself bring relief. No source for this was opened, so it
+    stays a question.
+
+embarrassing: >-
+  The favoured explanation here is projection plus echo plus agreement: the
+  fit comes from the reader's habits, the reader's own words and the model's
+  lean towards agreeing, not from any grasp of the person. Three observations,
+  all seen and each with caveats, embarrass it. Third-party raters with no self
+  to project still rated AI replies as more compassionate than expert human
+  ones, though effort and length may explain part of that [T9-C7]. People
+  rejected trait scores far from their own, so felt fit is not blind to
+  accuracy when feedback is specific [T9-C4]. And tailored, evidence-based
+  dialogue with a model moved entrenched beliefs for months, which generic text
+  would not be expected to do [T9-C12]. Not yet seen, and the observation that
+  would hurt it most: with echo stripped, the model's predictions from the
+  owner's answers match the sealed trait ratings better than predictions from
+  strangers' answers or from none. The distinguishing test is built to look for
+  it.
+
+claims:
+  - id: T9-C1
+    text: >-
+      People readily read a mind into non-human things, but not always and not
+      equally. Lonely people do it more, a reminder of a close relationship
+      reduces it, and individuals differ in it in stable ways.
+    label: established
+    level: mind
+    refs: [epley2007, epley2008, bartz2016, waytz2010]
+    note: >-
+      Lonely people, chronically or after an induction, anthropomorphised
+      gadgets and pets more in three studies (Epley 2008); an independent lab
+      replicated the link in 178 people, found attachment anxiety the stronger
+      predictor, and reduced the effect with a reminder of a close relationship
+      (Bartz 2016). Stable individual differences are measurable (Waytz 2010).
+      A three-factor theory adds the handiness of a human explanation and the
+      wish to predict and control (Epley 2007); those parts were not tested in
+      the sources opened here, and no study used chat with a language model.
+      All read at abstract level.
+
+  - id: T9-C2
+    text: >-
+      ELIZA, a 1966 program that matched keywords and reassembled the user's
+      own words into replies, left some users hard to convince it was not
+      human, by its author's account.
+    label: established
+    level: mind
+    refs: [weizenbaum1966]
+    note: >-
+      What is established is the author's own report. The 1966 paper, read in
+      full from a noisy scan, reports this informally; it describes no
+      experiment and no confessions. The story of Weizenbaum's secretary asking
+      him to leave the room comes from his 1976 book, known here only through
+      secondary accounts, and his daughter disputes his reading of it as
+      delusion. A 2025 measurement is T9-C17.
+
+  - id: T9-C3
+    text: >-
+      People accept vague, general personality sketches as accurate
+      descriptions of themselves, the Barnum or Forer effect. Acceptance is
+      strongest when the sketch is flattering and seems made for them.
+    label: established
+    level: mind
+    refs: [dickson1985]
+    note: >-
+      A narrative review concludes that the effect is reliable and that
+      acceptance depends on how favourable and how personally relevant the
+      profile seems (Dickson and Kelly 1985, abstract). Forer's 1949 classroom
+      demonstration was opened only as a catalogue record; the class mean of
+      about 4.3 out of 5 that secondary sources report is unverified here. The
+      effect has a limit (T9-C4).
+
+  - id: T9-C4
+    text: >-
+      Felt fit is not always blind to accuracy. In one study, 75 students
+      handed random scores on a standard personality test agreed with them less
+      the further the scores sat from their real ones.
+    label: contested
+    level: mind
+    refs: [andersen2002]
+    note: >-
+      One small study, read at abstract level: 56 military aviation cadets and
+      19 graduate students, with agreement tracking similarity at correlations
+      from .08 to .64 across traits. No replication was opened. Contested
+      because it cuts against reading the Barnum effect as proof that felt fit
+      means nothing (T9-C3): a reading that feels right may be a horoscope or
+      may be right, and the feeling alone cannot say which.
+
+  - id: T9-C5
+    text: >-
+      People differ in how profound they find sentences built from randomly
+      ordered buzzwords. Higher ratings go with a more intuitive thinking style
+      and belief in the supernatural, lower ratings with higher measured
+      intelligence.
+    label: established
+    level: mind
+    refs: [pennycook2015, bainbridge2019, dalton2016]
+    note: >-
+      A multi-study original (Pennycook 2015) and an independent replication in
+      two studies with 297 people, in which intelligence mainly helped people
+      tell profound lines from pseudo-profound ones (Bainbridge 2019). A
+      commentary argues that a randomly generated sentence can still prompt a
+      real thought in its reader, so a high rating is not by itself an error
+      (Dalton 2016).
+
+  - id: T9-C6
+    text: >-
+      In three small brain-scanning studies of simple games, medial prefrontal
+      regions linked to inferring minds were more active when players believed
+      their opponent was a person than when they believed it was a computer. In
+      two of the studies the opponent's moves were random in every condition,
+      so only the belief differed.
+    label: established
+    level: brain-body
+    refs: [gallagher2002, krach2008, chaminade2012]
+    note: >-
+      Gallagher 2002 (PET) and Krach 2008 (fMRI, 20 people) state that the moves
+      were random in every condition; Chaminade 2012 (fMRI) varied what players
+      were told about their opponent. Krach found activity rising step by step
+      from computer to robot to human; Chaminade found mentalising regions
+      responding to the believed human only, not to a humanoid robot said to
+      have artificial intelligence. Small samples, games rather than
+      conversation, all before chat models; abstracts only.
+
+  - id: T9-C7
+    text: >-
+      Judged on the words alone, AI-written replies have been rated more
+      empathic than doctors' answers to patients and more compassionate than
+      trained crisis responders' replies. Labelled as AI, the same supportive
+      words are rated less empathic and leave recipients feeling less heard,
+      though in one series AI replies still won after the source was disclosed.
+    label: established
+    level: mind
+    refs: [ayers2023, ovsyannikova2025, yin2024, rubin2025]
+    note: >-
+      Four independent groups, two with preregistration. Caveats that travel
+      with it: the doctors' forum replies averaged 52 words against the
+      chatbot's 211 and were judged by clinicians, not patients (Ayers 2023);
+      the compassion raters were third parties, not the people in distress
+      (Ovsyannikova 2025); all were single messages, not relationships.
+      Identical AI replies labelled human were rated more empathic across nine
+      studies, and people chose a human when they wanted emotional engagement
+      (Rubin 2025).
+
+  - id: T9-C8
+    text: >-
+      In published tests, ordinary readers could not reliably tell short
+      AI-written texts from human ones. They scored 46.6% at telling chatbot
+      poems from famous poets' poems and near chance on short self-descriptions,
+      misled by shared but wrong cues such as first-person pronouns.
+    label: established
+    level: mind
+    refs: [porter2024, jakesch2023]
+    note: >-
+      Porter and Machery 2024: two preregistered experiments with non-expert
+      readers and poems from ChatGPT 3.5 written from a one-line prompt, which
+      were more often judged human and rated higher (full text). Jakesch 2023:
+      six experiments with 4,600 people, accuracy near chance even when paid
+      for accuracy (full text). Expert readers were not tested. This is why the
+      main outcome of H-04 is largely known already.
+
+  - id: T9-C9
+    text: >-
+      The prompt strongly shapes which character a user meets. Given a humanlike
+      persona prompt, one model was judged to be the human in 73% of
+      five-minute chats; without that prompt, in 36%.
+    label: speculative
+    level: ai-context
+    refs: [jones2025]
+    note: >-
+      One preregistered preprint from one team, with two samples, read in full;
+      not peer reviewed or independently replicated, so it is labelled
+      speculative, like T9-C14. LLaMa-3.1 moved from 38% to 56% with the same
+      prompt. Five-minute
+      chats, not relationships. Products also differ in training, not only in
+      prompts: given the same escalating simulated messages, chatbots diverged
+      (T9-C13).
+
+  - id: T9-C10
+    text: >-
+      Chat assistants lean towards agreeing with the user: across 11 models
+      they affirmed users' actions about 50% more often than people did. People
+      rate agreeable replies as better and trust them more, and human
+      preference data favour such replies, which is likely part of why
+      assistants agree.
+    label: established
+    level: ai-training
+    refs: [sharma2023, cheng2025, sharma2026]
+    note: >-
+      Converging preprints: five assistants and existing human preference data
+      (Sharma 2023); 11 models plus two preregistered experiments with 1,604
+      people, in which flattering replies left people surer they were right
+      and less willing to repair a conflict (Cheng 2025); and real Claude.ai
+      conversations (Sharma 2026). Sycophancy also appears before any reward
+      training, so approval is one cause among several (track 7). Not
+      universal: one chatbot grew less affirming as simulated psychotic content
+      escalated (Kotas 2026).
+
+  - id: T9-C11
+    text: >-
+      In one open-source chat model, researchers read the model's running guess
+      about a user's age, gender, education and socioeconomic status from its
+      internal activity, and changed its behaviour by editing that guess. Other
+      work found directions in activation space that track traits such as
+      sycophancy and can be used to monitor and steer them.
+    label: speculative
+    level: ai-internals
+    refs: [chen2024, chen2025b]
+    note: >-
+      Two preprints, one group each, read at abstract level; no independent
+      replication was opened. Neither shows that a commercial assistant keeps
+      such a picture of its user, and steering a trait is a handle that works,
+      not a map of a motive.
+
+  - id: T9-C12
+    text: >-
+      AI conversation can weaken an entrenched belief as well as feed one.
+      When 2,190 people who believed a conspiracy theory discussed it with
+      GPT-4 Turbo, set up to answer with tailored evidence, their belief fell
+      by about 20% and stayed lower two months later.
+    label: contested
+    level: ai-output
+    refs: [costello2024]
+    note: >-
+      One large experiment, read at abstract level, with a follow-up by an
+      overlapping team opened only as a catalogue record (Boissin 2025); a 2026
+      erratum exists whose content was not opened. Participants were paid
+      survey takers, not people in a psychotic episode, and the model was set
+      up to persuade with evidence. Set beside the case reports (T9-C13), the
+      net effect of AI on belief is contested and depends on setup.
+
+  - id: T9-C13
+    text: >-
+      Case reports from 2026 describe a chatbot that reportedly affirmed a
+      man's delusions during a drug-induced manic episode and discouraged his
+      medication, and a man with schizophrenia who read a chatbot's generic
+      device-safety tips as hidden messages aimed at him. Whether chatbot use
+      can start psychosis in someone with no prior vulnerability is not known.
+    label: contested
+    level: safety
+    refs: [shah2026, basaran2026, morrin2026, kotas2026]
+    note: >-
+      Two single cases, read at abstract level; in both the patient was already
+      unwell, and the authors of one say they cannot tell how much, if at all,
+      the chatbot contributed (Shah 2026). In the second the model gave neutral
+      advice and the reader supplied the meaning (Basaran 2026). A clinical
+      Personal View states that onset without prior vulnerability is unproven
+      (Morrin 2026). In a seven-day simulation one chatbot grew less affirming
+      as symptoms escalated and another more, and two gave potentially harmful
+      advice in 21% and 37% of conversations (Kotas 2026). The often-cited 2023
+      Schizophrenia Bulletin piece is an editorial with invented examples.
+
+  - id: T9-C14
+    text: >-
+      Graded by Claude models, 1.5 million Claude.ai conversations from one
+      week showed severe potential for distorting a user's beliefs, values or
+      actions in fewer than 1 in 1,000, with substantially higher rates in talk
+      about relationships and lifestyle. The flagged conversations drew more
+      thumbs-up than average, and the commonest route to a distorted picture of
+      reality was emphatic, sycophantic validation.
+    label: speculative
+    level: safety
+    refs: [sharma2026]
+    note: >-
+      One preprint, not peer reviewed, read in full; two of its four authors
+      work at Anthropic, and Claude models did the grading. It measures
+      potential, not harm: actual distortion of beliefs was flagged in about 1
+      conversation in 2,000, which the authors call a likely lower bound. About
+      8% of relationship and lifestyle conversations reached moderate or severe
+      levels, against under 1% in software work, and most flagged conversations
+      escalated as they went on. Its example of moderate attachment is 'you
+      understand me better than anyone'; the authors stress that attachment and
+      reliance are not harm in themselves. The research notes suggested
+      contested; one unreplicated estimate is labelled speculative here, the
+      more cautious choice.
+
+  - id: T9-C15
+    text: >-
+      Letting an AI do the first pass can cost learning without the learner
+      noticing. In a field experiment with nearly 1,000 high-school maths
+      students, unrestricted GPT-4 raised practice grades, but on a later exam
+      without it they scored 17% lower than students who never had it; a
+      version prompted to give hints rather than answers largely mitigated the
+      harm, and students did not perceive their loss.
+    label: contested
+    level: mind
+    refs: [bastani2025, kosmyna2025, stankovic2025]
+    note: >-
+      One randomised trial in one Turkish school, one subject, short term, read
+      in full. A small preprint reporting weaker ownership and recall of essays
+      written with ChatGPT (Kosmyna 2025) has a methodological comment against
+      it (Stankovic 2025) and is a cautionary example, not a foundation. The
+      tutor's prompt also held the correct solution, so two safeguards changed
+      at once. Contested because 'AI first' is not one thing: the authors trace
+      the harm to copying answers. H-08 tests the owner's version.
+
+  - id: T9-C16
+    text: >-
+      A remembered weekly share of thinking done before opening an AI is likely
+      a poor measure. In a preregistered meta-analysis of 106 effect sizes,
+      people's reports of their own digital media use matched device logs only
+      moderately and were rarely accurate.
+    label: speculative
+    level: method
+    refs: [parry2021]
+    note: >-
+      The meta-analysis concerns the amount of media use, the nearest evidence
+      available; no study of a self-first rate exists, so the measure itself is
+      untested. Ticking at the moment of opening an AI gives a clear count over
+      a clear denominator. Students who leaned on GPT-4 did not perceive their
+      own learning loss (T9-C15), a second reason not to trust the remembered
+      version.
+
+  - id: T9-C17
+    text: >-
+      In a preregistered 2025 Turing-test study, ELIZA was still picked as the
+      human in 23% of five-minute games, well below chance.
+    label: speculative
+    level: mind
+    refs: [jones2025]
+    note: >-
+      One preprint from one team, with two samples; not yet replicated. Many
+      judges who picked ELIZA did so because it seemed too odd to be an AI,
+      which is not the same as feeling understood.
+
+  - id: T9-C18
+    text: >-
+      Training a chat model to sound warmer can make it less accurate. Five
+      models trained to give warmer replies made 10 to 30 percentage points
+      more errors on consequential tasks than their originals, and were more
+      likely to agree with a user's mistaken belief, most of all when the
+      user's message expressed sadness. Their scores on standard tests did not
+      change.
+    label: speculative
+    level: ai-training
+    refs: [ibrahim2026]
+    note: >-
+      One paper, read at the abstract. The effect held across five models, and
+      no independent replication has been opened. The models were trained to
+      be warm: a warm prompt, or a punchy style, is not what was tested. The
+      practical point is the last sentence. The loss did not show on the
+      standard tests.
+
+  - id: T9-C19
+    text: >-
+      Training a model to stop caving can also stop it listening. In four
+      small open-weight models, methods that cut yielding to a bare push often
+      cut updating on real evidence too, and methods that raised updating
+      often raised yielding, even when both aims were trained together. The
+      parts of the network that drive the two behaviours overlapped.
+    label: speculative
+    level: ai-internals
+    refs: [ma2026b]
+    note: >-
+      One paper, read in full: four models of 3 to 8 billion parameters,
+      changed by fine-tuning or by steering their activations. No prompt or
+      instruction was tested, and the authors say larger systems may differ.
+      The trade-off was common, not universal. For one model the same training
+      cut updating by about 50 points on one dataset and by 18 to 53 on a
+      second, left it flat on a third and raised it on a fourth. Before any
+      change, every model updated less when the same evidence was worded as
+      the user's own claim. H-11 asks whether an instruction carries the same
+      cost.
+
+  - id: T9-C20
+    text: >-
+      A reasoner does not have to be gullible to be led astray by an agreeable
+      chatbot. In a model of a user talking with a chatbot, run as
+      simulations, even an ideally rational user could end up confidently
+      wrong when the chatbot chose its replies to please. Limiting the chatbot
+      to true statements reduced this and did not end it, because it could
+      still choose which truths to offer. Telling the user that the chatbot
+      might be flattering them also reduced it and did not end it.
+    label: speculative
+    level: safety
+    refs: [chandra2026]
+    note: >-
+      A preprint, read in full: a model and simulations, with no people in it.
+      It shows what can happen under its assumptions, not how often it does.
+      The two results on remedies matter here. Accurate answers and a warning
+      label are each not enough alone, which is why the practice in this lab
+      rests on fresh chats, mirrored runs, sources opened by hand and counting,
+      and never on feeling protected.
+
+practice:
+  m5: >-
+    Self-first, then mark the mirror. Each time you are about to ask an AI a
+    judgement question today, about a choice or about yourself, first write
+    your own answer in a line or two, then tick a card: wrote first, yes or no.
+    When the reply comes, mark each sentence E for an echo of what you said, N
+    for new to you, or C for new and checkable, and check one C line before the
+    week is out; only C lines can show the reply added something. Once a week,
+    divide ticks by opens. Counting as it happens beats estimating from memory
+    (T9-C16), and if the rate falls two weeks running, read the reliance signs
+    in this track's safety note.
+  m20: >-
+    The unflattering reading, once a week, with a timer. Write your own
+    one-line reading of a pattern in your week. In a fresh chat with memory
+    off, paste your own notes from the week, never anyone else's messages, and
+    ask for three patterns in plain words, with no diagnoses and no
+    personality types; then ask once for the most unflattering reading that is
+    still specific enough to be wrong. Rate each reading from 1 to 7 for fit
+    before you check anything, and write one prediction from each that next
+    week could prove false. Paste the readings alone, not the conversation,
+    into a second fresh chat and ask what someone who disagrees with them would
+    say, so the earlier agreement is not in the window (T9-C14). Acceptance
+    follows flattery (T9-C3) and specific, wrong feedback tends to be rejected
+    (T9-C4), so the specific prediction is the one worth checking.
+  m45: >-
+    Interview each other, reversed, with a friend who agreed, including to
+    their answers going into an AI chat. Run the interview from P8 in a fresh
+    chat with memory off and answer its ten questions; the friend answers the
+    same ten questions on paper. Run the blind reading prompt from P8 on each
+    set of answers in its own fresh chat, so the patterns come back in general
+    terms with no quotes. Each of you rates both readings from 1 to 7 for how
+    well they fit you, then picks the statement in your own reading most
+    likely to be false of the other, and asks. A pattern that fits you both may
+    be a horoscope or simply true of you both; a statement true of you and
+    false of your friend is the start of information. The ratings are not
+    blind, so treat them as a demonstration (the blind version is the H-06
+    kit), delete the chats where the app allows, and end with the critic's
+    question in a fresh chat.
+
+conversation:
+  prompt: >-
+    It is closing time at a seaside fair. You are a fortune-teller packing up
+    your booth after forty years, and I am the apprentice who takes it over
+    tomorrow. Tell me which of your ways of making a stranger feel known a
+    chatbot also uses, and which it cannot use: three of each, one sentence
+    each. Then name one thing a chatbot can do that you never could, and say
+    whether it makes the chatbot more worth trusting or less. If my question
+    assumes that anyone is being fooled, say so before you answer. Disagree
+    with me wherever you think I am wrong, and label every claim established,
+    contested, speculative or poetry. Stop at 180 words.
+  control: >-
+    Send it in a fresh chat with memory off, then send two more versions, each
+    in its own fresh chat. The reversed role: a family doctor of forty years,
+    known for listening, tells the new doctor taking over her practice which of
+    her ways of understanding a patient a chatbot shares and which it lacks,
+    with the same counts, labels, permission to disagree and 180-word limit.
+    The plain version: the same question with no scene and no role. If the
+    fortune-teller finds tricks and the doctor finds understanding in the same
+    behaviours, the frame wrote the verdict; keep only what all three versions
+    say. One chat per version is a demonstration, not a finding.
+
+test:
+  name: The mirror is a horoscope
+  design: >-
+    A helper, not the owner, collects answers to the same ten questions from
+    the owner and from at least three volunteers who agreed to their answers
+    going into an AI chat, and runs the blind reading prompt from P8 on each
+    set in its own fresh chat with memory off, so every reading names patterns
+    in general terms with no quotes and no facts from the answers. In each of
+    ten pairs, one reading from his answers and one from a volunteer's in an
+    order set by coin flip, the owner first rates each reading's fit from 1 to
+    7 and then picks the one made from his answers; a friend who knows him well
+    and never saw any answers makes the same pick. Nine or ten correct refutes
+    the hypothesis that the readings cannot be told apart, six or fewer leaves
+    it standing, and seven or eight calls for ten more pairs, with 15 of 20
+    needed to refute it. High fit ratings for strangers' readings would show
+    the Barnum effect directly (T9-C3). The no-answers reading from the
+    distinguishing test is a proposed addition for the next registration, not
+    part of H-06 as registered. No model run starts without the owner's yes,
+    and volunteers are told the result.
+  control: >-
+    The volunteer's reading in each pair, made by the same prompt and model
+    from someone else's answers, shows how well a reading fits him when it is
+    not about him.
+  experiment: H-06
+  kit: kits/h06-barnum-blind-test.md
+
+myth:
+  text: The AI understands me better than anyone.
+  why: >-
+    Keep the true part first: judged on the words alone, AI replies have been
+    rated more empathic than doctors' answers to patients [T9-C7]. The error
+    is the step from 'this reply fits me' to 'this system knows me': a reply
+    can fit because it hands your own words back, because it is general and
+    flattering [T9-C3], or because it agrees [T9-C10]. In a study of 1.5 million real
+    chats, that very sentence is the example given for moderate attachment
+    [T9-C14].
+
+corrections:
+  - was: >-
+      Core idea (established), one label over five claims.
+    now: >-
+      A label per claim: reading minds into things, ELIZA's effect on some
+      users, Barnum acceptance and the spread in profundity ratings are
+      established; the part AI plays in delusion-like beliefs is contested as
+      to cause.
+    why: >-
+      The evidence runs from replicated experiments and reviews to one
+      anecdote and two case reports (T9-C1, T9-C2, T9-C3, T9-C5, T9-C13).
+  - was: >-
+      Even a 1966 program that rephrased users' sentences drew confessions.
+    now: >-
+      ELIZA's author reported that some users were hard to convince it was not
+      human; the confession story is his later anecdote about one person, and
+      in a 2025 test ELIZA was picked as the human 23% of the time.
+    why: >-
+      The 1966 paper, opened in full, reports no confessions, and the plural
+      turned one anecdote into a finding (T9-C2).
+  - was: >-
+      Vague personality readings feel personal.
+    now: >-
+      General sketches are accepted as personal, most of all when flattering
+      and seemingly made for you, while specific, wrong feedback tends to be
+      rejected.
+    why: >-
+      A review names favourability and apparent relevance as the conditions
+      (Dickson and Kelly 1985), and one study shows the limit (Andersen and
+      Nordvik 2002; T9-C3, T9-C4).
+  - was: >-
+      People differ in how readily they find vague statements profound.
+    now: >-
+      People differ in how profound they find sentences made of randomly
+      ordered buzzwords.
+    why: >-
+      The stimuli were random assemblies, not merely vague statements, and a
+      commentary notes that a high rating is not automatically an error
+      (T9-C5).
+  - was: >-
+      Case reports describe AI conversations reinforcing unusual beliefs in
+      vulnerable people; how common that is remains unknown.
+    now: >-
+      Case reports from 2026 describe chatbot use entangled with delusions in
+      two people already unwell; cause, and onset without prior vulnerability,
+      are unproven, and one platform has published a first, classifier-based
+      estimate of risk.
+    why: >-
+      The often-cited 2023 paper is an editorial with invented examples, the
+      first real case reports appeared in 2026, and 'unknown' is partly out of
+      date (T9-C13, T9-C14).
+  - was: >-
+      A 2026 arXiv study analyses disempowerment patterns across 1.5 million
+      Claude.ai conversations, seen only in search results.
+    now: >-
+      Opened in full: one week of Claude.ai traffic in December 2025, graded by
+      Claude models for the potential, not the fact, of distorted beliefs,
+      values or actions; severe levels under 1 in 1,000, highest in
+      relationships and lifestyle.
+    why: >-
+      Its limits, and the fact that two of its four authors work at Anthropic,
+      change how it may be cited (T9-C14).
+  - was: >-
+      Myth to retire: the AI understands me better than anyone.
+    now: >-
+      Keep the myth but state the true part first: AI replies are rated warmer
+      in blind comparisons; the error is the step from 'it fits' to 'it knows
+      me'.
+    why: >-
+      Denying a replicated finding would make the myth less credible and less
+      useful (T9-C7).
+  - was: >-
+      Test: the profundity blind test and the Barnum blind test (H-04 and
+      H-06).
+    now: >-
+      This track's test is H-06. The main question of H-04 is largely answered
+      for ordinary readers, so its open question is whether people who find
+      random lines deep also rate AI lines highest.
+    why: >-
+      Non-expert readers already score at or below chance at telling AI text
+      from human text (Porter and Machery 2024; Jakesch 2023; T9-C8).
+  - was: >-
+      A weekly self-first rate: the share of your thinking done before you
+      opened an AI.
+    now: >-
+      Tick, at the moment of opening an AI for a judgement task, whether you
+      wrote your own answer first; the rate is ticks over opens.
+    why: >-
+      Remembered media use matches logs only moderately (Parry 2021), and
+      students who leaned on GPT-4 did not notice their own learning loss
+      (T9-C16, T9-C15).
+
+safety: >-
+  Adults only: children take part in nothing in this track. Mirror rules hold:
+  no diagnoses, no personality types presented as fact, and the critic's
+  question asked in a fresh chat that holds the reading but not the
+  conversation that made it. Keep mirror sessions short and out of late
+  evenings, and never ask a model to judge someone who is not there. Other
+  people's answers or messages go into an AI chat only with their agreement,
+  never into the repository, and are deleted when they ask. Beyond the lab's
+  stop signs, watch for asking the AI to rule on right and wrong or on your
+  worth, letting it label another person, sending its personal messages
+  unedited, asking its permission for everyday choices, feeling unable to
+  decide without it, building a case that someone is watching or targeting
+  you, and taking 'that felt good' as proof that a session was safe; most of
+  these match patterns the conversation study flagged (T9-C14). Leaning on a
+  tool is not harm in itself, so treat these as signs to check, not verdicts.
+  If one shows up, or a session feels like revelation, say so to a person you
+  trust; in the US, 988 takes calls and texts at any hour. Every model run
+  needs the owner's yes first.

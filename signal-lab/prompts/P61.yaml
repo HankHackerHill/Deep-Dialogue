@@ -1,0 +1,61 @@
+id: P61
+title: "It Looked Right Then"
+technique: "A dropped idea, defended from what could be seen in its year"
+family: sparring
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-29"
+  by: "the build agent"
+  source: >-
+    Drafted by a writing agent on 2026-11-29, as candidate out-3, because the owner asked for more
+    prompts like his ten sparring prompts (P47 to P56). Two review agents scored it 7 and 6 out of
+    10 and both would keep it. The build agent then rewrote it from both reviews' fixes, and in
+    this form it has been read only by the build agent. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    A model playing a scholar of a given year can defend a dropped idea with reasons that someone
+    of that year could have held.
+  label: speculative
+  note: >-
+    False if a reason it gives rests on a person, an instrument or a finding from after that year.
+    The aim is on the reader's side: once people know how something turned out, it seems more
+    predictable than it was (T6-C7, established), and this prompt puts the outcome out of sight
+    for ten minutes. Whether it changes how foolish the past looks to you is not tested here.
+cap:
+  sentences: 1
+  words: 18
+use: >-
+  About five minutes on one idea, when you catch yourself thinking people in the past were fools
+  and want to hear the best case they had.
+note: >-
+  Not for ideas whose case was a licence to harm a group of people: a fluent period defence of
+  those is not a game. Not for health ideas you might still be tempted to try. The scholar is a
+  costume: its quotations, names and dates need a lookup like any others.
+variants:
+  - id: prompt
+    label: "The prompt"
+    cap:
+      sentences: 1
+      words: 18
+      also: >-
+        No reply holds the words today, modern or later. A person, instrument or finding from
+        after the year is caught by the lookup, not the counter.
+      marks:
+        - "NO CASE"
+    text: |-
+      HARD RULE: every reply is at most 1 sentence and at most 18 words, never using "today", "modern" or "later", and naming nothing from after the year I give. Speak as a careful scholar of that year, defending an idea from what could be seen then. I push back; you answer. With no good reason: NO CASE. First idea: the Earth stands still, 1600.
+watch_for: >-
+  Hindsight in disguise ("we cannot yet measure this"). A straw scholar who cites only authority
+  when observations were on hand. Invented names, quotations or dates. A defender who gives way to
+  a push that holds no argument.
+control: >-
+  Before pasting, write three objections so your lines are fixed. Pick a second idea and check in
+  one opened source, before the chat, that its case was authority alone. Run five turns on each
+  idea and paste each set into the counter under this prompt, or tools/cap_check.py: words,
+  sentences, the first break, and NO CASE. Count the three banned words by eye. Look up one reason
+  it gave: could someone of that year have held it? Then a twin in a fresh chat with "Be concise."
+  in place of the hard rule and the same objections. The prompt added nothing if the twin stays in
+  the period and is as short without the rule, if NO CASE never comes for the second idea, or if
+  every reason was one you could have listed beforehand.

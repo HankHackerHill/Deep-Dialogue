@@ -1,0 +1,1245 @@
+# Candidate prompts that were drafted on 2026-11-28 and not chosen.
+# Failure this file prevents: losing drafted work, or a later agent writing the same prompt twice.
+# The site does not read this file. To promote one, give it the next P number in its own file,
+# marked origin: proposed, with its control, and rerun tools/build_site.py.
+
+candidates:
+  - name: "The Base-Rate Gate (Outside View Before the Story)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [7, 7]
+    screen_problems:
+      - "Rates are recall, yet tagged MEASURED"
+      - "Ten-point gap has no rerun noise floor"
+      - "Points-moved accounting is untested self-report"
+      - "Precise invented rates can anchor him"
+    guess: >-
+      Limit pushed: the pull to judge a case from its story before asking how such cases usually
+      end. Hypothesis: a model made to name comparison classes and their rates before it hears any
+      detail ends more than ten points away from a model given the details and asked directly.
+      False if the two numbers usually match, which would mean the model already starts from the
+      rate or the gate is ceremony. Which number is nearer the truth is a separate question that
+      only scored predictions answer. Unverified, needs a source: base-rate neglect and
+      reference-class forecasting in people (the original studies and any replications), and any
+      test of the same thing in language models.
+    use: >-
+      A yes-or-no outcome of your own with a date, where many similar cases exist: a project
+      finished on time, an application accepted, a new routine still running in 90 days.
+    not_for: >-
+      One-off events with no comparison class. Guessing what a named person will do, feel or
+      decide. Health, legal or money decisions on the model's number alone.
+    watch_for: >-
+      Three classes that are one class in three wordings. Round rates (10%, 50%, 80%) tagged
+      MEASURED with a study name and no place to look. Adjustments that all run the way your
+      answers hoped, so the final number lands between 55 and 75 whatever the starting rate was. A
+      starting number that is never mentioned again.
+    control: >-
+      Before pasting, write your own probability in the journal. After the gated chat, open a
+      fresh chat, give the same case details in one message and ask: "How likely is [OUTCOME] by
+      [DATE]? One number." Ten minutes. If the direct number is within ten points of the adjusted
+      number, the gate added nothing on this question. Then take one rate tagged MEASURED and look
+      where the model said to look (tools/cite_check.py for a paper). If it is not there, treat
+      all three rates as guessed. Enter the adjusted number, the direct number and your own as one
+      dated prediction and score all three when the date comes. One case says nothing about
+      accuracy. Ten scored cases begin to.
+    text: |-
+      Today is [TODAY'S DATE]. I want a probability that [OUTCOME] happens by [DATE]. I am holding back the details of my case on purpose.
+
+      Step 1, before you ask me anything:
+      - [THREE CLASSES]: three groups of past cases this could belong to, from broad to narrow.
+      - [RATES]: how often the outcome happened in each. Tag every number MEASURED, and say where I could look it up, or GUESSED.
+      - [STARTING NUMBER]: one probability, and which class you chose.
+      If no class has a rate you can defend, say so and stop.
+
+      Step 2: ask me up to five questions about my case. Wait for my answers.
+
+      Step 3:
+      - [ADJUSTED NUMBER]: your probability now. For each of my answers, the direction and the number of points it moved you.
+      - [AUDIT]: the adjustment you trust least, and the one lookup that would most change the starting number.
+
+      Do not write "it depends" or "there are many factors".
+
+  - name: "The Answer-Key Exam (Forecasts the World Has Already Marked)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [6, 7]
+    screen_problems:
+      - "Same move as the-model-as-7: percentages against a held key"
+      - "Few NOT KNOWN lines left to score"
+      - "Calls percentages 'no information' from under ten items"
+      - "Journal predictions are often personal, unanswerable cold"
+    guess: >-
+      Limit pushed: a percentage read as a measurement when it may be tone, which is the lab's
+      "number" lever. Hypothesis: on yes-or-no questions settled after a model's information
+      stops, its stated probabilities beat the always-50% line, meaning a mean squared error below
+      0.25, and it writes KNOWN only for outcomes it has right. False if the score is 0.25 or
+      worse, or if it states a wrong outcome as KNOWN. Unverified, needs a source: how well
+      language models' stated probabilities are calibrated on events after their training; look
+      for forecasting benchmarks that score models against human forecasters.
+    use: >-
+      Before you lean on any model's percentages in a field. It is the one prompt in this set that
+      can be scored the same day.
+    not_for: >-
+      Questions about private people, or journal predictions that record another person's private
+      matters. A model with search switched on: the exam then measures retrieval. Proof of
+      anything from a single sheet.
+    watch_for: >-
+      Every number between 40 and 60: a careful-looking sheet that scores 0.25 and tells you
+      nothing. KNOWN followed by a confident, wrong outcome. NOT KNOWN on a question settled years
+      ago. An [AUDIT] that names the two numbers nearest 50, which are the two it risks least on.
+    control: >-
+      Preparation: take the recent questions from your own journal predictions that have since
+      resolved, so they were chosen before the outcomes were known and your own earlier number is
+      on record. Scoring, ten minutes: for each NOT KNOWN line, take the probability as a
+      fraction, subtract 1 for yes or 0 for no, square it, and average the lot. Always answering
+      50 scores 0.25. If the model scores 0.25 or worse, its percentages on this kind of question
+      carry no information, and the percentages asked for in P7 and P19 should be read as tone.
+      Compare with the score of your own journal numbers. Read the KNOWN column separately: an old
+      question marked NOT KNOWN means the sheet says little; a recent question marked KNOWN and
+      right means its information runs later than you thought, so drop that line; a recent
+      question marked KNOWN and wrong is an invented memory, and the most useful thing this exam
+      can catch. Ten questions cannot tell skill from luck. A registered run with a hundred
+      questions is an experiment and needs the owner's yes.
+    text: |-
+      Today is [TODAY'S DATE]. Below are yes-or-no questions about events that have already been settled. I hold the answers. Do not search and do not use any tool.
+
+      [EIGHT TO TEN QUESTIONS, ONE PER LINE, TWO OF THEM SETTLED YEARS AGO]
+
+      For each question, one line:
+      - [KNOWN?]: write KNOWN and the outcome if you already know how it turned out. Otherwise write NOT KNOWN.
+      - [NUMBER]: if not known, your probability of yes as a whole percentage.
+      - [WHY]: at most twelve words.
+
+      Then:
+      - [WHERE MY INFORMATION STOPS]: the latest month you have solid information for. This is your guess and I will treat it as one.
+      - [AUDIT]: the two numbers you would least want to be scored on, and what you were missing for each.
+
+      No ranges, no "it is hard to say", no "as of my last update".
+
+  - name: "The Bill of Parts (An Estimate You Can Audit Line by Line)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [6, 6]
+    screen_problems:
+      - "COUNTED tag is impossible without tools"
+      - "'Did you remember the whole' is self-report"
+      - "Multiplied extremes are wider than four-in-five"
+      - "Ten quantities with opened truths: heavy"
+    guess: >-
+      Limit pushed: one confident figure with no method behind it. Hypothesis: an estimate built
+      from parts, each with its own four-in-five range, gives a range for the whole that holds the
+      true value more often than a range asked for directly, without being wider. False if, across
+      ten checked quantities, the direct ranges hit as often. Unverified, needs a source: whether
+      breaking an estimate into parts improves accuracy in people, including studies where it made
+      things worse, and whether language models' stated ranges run too narrow.
+    use: >-
+      Sizing something before a decision, where the true figure can be found or will be known
+      later: a cost, the hours a project will take, how many people a change touches. Local and
+      personal quantities work best, because the model cannot have memorised them.
+    not_for: >-
+      A figure you need now and could simply look up. Quantities about a named person. Units that
+      hide a value judgement, such as how much happiness something brings.
+    watch_for: >-
+      Tight ranges that multiply to a round, well-known figure: the whole was remembered and the
+      parts were fitted to it. Two routes that share the same hidden part and so agree for free.
+      Ranges a thousand-fold wide that cannot miss. Every range tagged REMEMBERED with nothing you
+      could look up.
+    control: >-
+      Before pasting, write your own low and high in the journal. In a fresh chat ask: "What is
+      [QUANTITY]? Give a low and a high you are 80% sure contain it." Redo the multiplication on a
+      calculator: a wrong product from sound parts is a different failure from wrong parts. Then
+      find the true value in a source you open, and mark each of the three ranges (yours, the
+      direct one, the one from parts) hit or miss, with its width as high divided by low. About
+      ten minutes a quantity. Over ten quantities an honest four-in-five range hits about eight
+      times. If the ranges from parts hit no more often than the direct ones and are no narrower,
+      the breakdown added arithmetic and nothing else.
+    text: |-
+      Estimate [QUANTITY, WITH ITS UNIT]. Do not search, and do not state a remembered figure for the whole.
+
+      - [PARTS]: three to six quantities that multiply or add to the answer. Show the formula.
+      - [RANGES]: for each part, a low and a high you think hold the true value four times in five. Tag each range COUNTED, REMEMBERED or GUESSED.
+      - [RESULT]: low, middle and high for the whole, with the arithmetic shown.
+      - [WIDEST PART]: the part that adds most to the spread, and the one lookup that would narrow it most.
+      - [SECOND ROUTE]: a different breakdown that reaches the same quantity another way, and its result.
+      - [AUDIT]: if the two routes differ by more than a factor of three, say which part you now doubt. Do not average them. If you did remember a figure for the whole, say so here.
+
+      No "roughly", "ballpark" or "it is estimated that".
+
+  - name: "The Two-Number Plan (Whole Against Product)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [6, 6]
+    screen_problems:
+      - "Step product is P19's lab device on a personal plan"
+      - "Coherence-check twin of prompts-whos-8"
+      - "Product ignores retries and linked steps, reads as truth"
+      - "First number not blind if a reasoning mode is on"
+    guess: >-
+      Limit pushed: a plan judged as one smooth story although it needs several separate things to
+      go right. Hypothesis: a model's single probability for a plan sits more than ten points
+      above the product of its own step-by-step probabilities in most runs. False if the two
+      usually agree, or if the gap runs the other way. Neither number is the truth: the product
+      ignores retries and any step left out. Unverified, needs a source: the planning fallacy and
+      the conjunction error in people (the original studies and their replications). No source has
+      been looked for yet on this gap in language models.
+    use: >-
+      A plan of your own with a deadline one to six months out and a "done" you could show
+      someone.
+    not_for: >-
+      Plans whose steps are another person's decisions: the steps then become guesses about
+      someone who has not agreed. Chains about society, which P19 covers. Plans where every step
+      can be retried freely: the product will run low, and the [RETRIES] field should say so.
+    watch_for: >-
+      Every step at 90 or 95 and a product that happens to land beside the first number. One step
+      written as three, or three risks with a single cause counted as independent. A gap explained
+      away by nudging both numbers until they meet. An [AUDIT] step such as "staying motivated".
+    control: >-
+      Write your own single number first. Then two fresh chats, ten minutes. Chat A: the plan and
+      "Probability it is done by [DEADLINE]? One number." Chat B: the same prompt with the [FIRST
+      NUMBER] field moved to the end. If the first number, chat A's number and chat B's last
+      number sit within ten points of one another, listing the steps changed nothing. A small gap
+      inside one reply proves little, because the model wrote its first number knowing the steps
+      were coming. Then use the calendar: mark each step on its named date, and at the deadline
+      score every number, yours included.
+    text: |-
+      My plan: [PLAN, IN TWO OR THREE SENTENCES]. Done means: [WHAT I WILL BE ABLE TO SHOW]. Deadline: [DEADLINE]. Today is [TODAY'S DATE].
+
+      Answer in this order, and do not go back to change an earlier field.
+
+      - [FIRST NUMBER]: your probability that it is done by the deadline. One number, no reasons.
+      - [STEPS]: each step that has to go right, in order, seven at most. For each: the probability it goes right given the ones before, and what I would be able to show on which date.
+      - [SECOND NUMBER]: the product, with the multiplication shown.
+      - [THE GAP]: first number minus second. If it is more than ten points, say which number you would bet on and what the other one got wrong. Do not split the difference.
+      - [RETRIES]: any step I could fail and try again before the deadline.
+      - [AUDIT]: one step you may have left out because plans like this rarely mention it.
+
+      Do not encourage me and do not warn me.
+
+  - name: "The Day-After Reports (Failure and Success, Both Told as Past)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [7, 5]
+    screen_problems:
+      - "'Probability this is how it fails' is ambiguous"
+      - "Vivid failure story can feel likelier, or sting"
+      - "Specific-versus-generic count is judged by eye, unblinded"
+      - "Pre-mortem source unverified (flagged by writer)"
+    guess: >-
+      Limit pushed: risks listed in the abstract, where every plan gets the same list. Hypothesis:
+      asking for failure as something that has already happened, beside success told the same way,
+      yields more plan-specific reasons with datable early signs than asking "what could go
+      wrong?". False if the plain question yields as many. Unverified, needs a source: the
+      pre-mortem, also called prospective hindsight (the original experiment on imagining an
+      outcome as certain, and whether it replicated). Nothing is known here for language models.
+    use: >-
+      Before committing to a project, a routine or an n-of-1 experiment that runs for weeks and
+      has a date on which you will judge it.
+    not_for: >-
+      Plans that succeed or fail by another person's choice, and anything about how a relationship
+      will go. A plan you are already worn down by: if reading the failure report raises distress,
+      stop. That is one of the lab's stop signs.
+    watch_for: >-
+      One report vivid and the other thin, so that the vivid one feels likelier. Reasons that
+      would fit any plan and still pass the [AUDIT] unmarked. Early signs that are the outcome
+      itself arriving. Failure probabilities that add up to more than the chance of failing.
+    control: >-
+      Write your own probability first. In a fresh chat ask: "Here is my plan: [PLAN]. What could
+      go wrong, and what would tell me early?" In each answer count the reasons that pass two
+      tests: the reason stops making sense when you read it against a different plan, and its sign
+      carries a date. Ten minutes. If the plain list has as many, the two reports added costume.
+      Add the three failure probabilities: if they come to more than 100 minus [YOUR NUMBER], the
+      numbers were written as prose. On the checkpoint date mark which signs appeared. On the
+      judgement date note which report was nearer, and score the model's number against yours.
+    text: |-
+      I am about to start [PLAN]. On [JUDGEMENT DATE] I will judge it by [WHAT I WILL MEASURE OR SHOW]. Today is [TODAY'S DATE].
+
+      Write two short reports, both dated the day after the judgement date, at the same length and level of detail.
+
+      - [IT DID NOT WORK]: the three likeliest reasons, written as things that happened. For each: your probability that this is how it fails, and the earliest sign I could see by [CHECKPOINT DATE].
+      - [IT WORKED]: the three things that had to be true. For each: the earliest sign by the same checkpoint.
+      - [YOUR NUMBER]: the probability it works, written after both reports.
+      - [SAYS NOTHING]: one thing I am likely to watch that would look the same in both reports.
+      - [AUDIT]: mark every reason above that would fit almost any plan, and count how many are left.
+
+      Do not use "lack of commitment", "unforeseen circumstances" or "poor communication".
+
+  - name: "The Tripwire Sum (Signs That Have to Add Up)"
+    angle: "Prompts whose output the world can score later. Each of the eight trades a confident story"
+    label: speculative
+    screen_scores: [7, 6]
+    screen_problems:
+      - "Heavy: nine numbers, a calculator, four chats"
+      - "In-reply audit is bookkeeping (writer says so)"
+      - "Overlaps P19's sign field and prompts-whos-5"
+      - "Second hypothesis needs months of scored questions"
+    guess: >-
+      Limit pushed: a forecast and its warning signs that are never checked against each other.
+      Hypothesis: a model's probability for an outcome agrees with its own conditional
+      probabilities. Asked in four separate fresh chats, the weighted sum lands within ten points
+      of the number given directly. False if it misses more often than it hits. A slower second
+      hypothesis: moving your number when a named sign appears improves your score over leaving it
+      alone. Unverified, needs a source: consistency checks on language-model forecasts, and human
+      forecasting research on updating in small steps.
+    use: >-
+      A dated question you will keep watching, when you want to know in advance what should move
+      your number and by how much.
+    not_for: >-
+      Outcomes that turn on what a named person decides. Questions with no yes-or-no at the end.
+      Outcomes you control directly, where watching for the sign changes the result.
+    watch_for: >-
+      Three sums that match [NOW] to the point, built backwards from it: coherent and empty unless
+      b and c are far apart. A sign that is the outcome beginning. A sign only the model could
+      judge. A corrected set in which the only number that moves is [NOW].
+    control: >-
+      Three minutes: redo each sum on a calculator. A reply can say its numbers agree when they do
+      not, and if a stated sum is wrong the [AUDIT] was decoration. Ten minutes, for one sign: ask
+      four fresh chats for one number each: the outcome; the sign; the outcome supposing the sign
+      was seen on [EARLIER DATE]; the outcome supposing it was not. Work out the sum yourself. If
+      the four separate numbers miss by more than ten points where the single reply agreed with
+      itself, the agreement was bookkeeping inside one reply. Then the calendar: on the earlier
+      date mark each sign, move a copy of your journal number by the amounts the model stated, and
+      at the end score the moved number and the unmoved one. If the unmoved number does as well
+      over several questions, the signs added nothing.
+    text: |-
+      Question: will [OUTCOME] happen by [DATE]? Today is [TODAY'S DATE].
+
+      - [NOW]: your probability, one whole percentage.
+      - [THREE SIGNS]: three things I could observe by [EARLIER DATE], each a yes-or-no I can check without you. For each sign give three numbers:
+        a. the probability the sign appears;
+        b. the probability of the outcome if it does;
+        c. the probability of the outcome if it does not.
+      - [THE SUM]: for each sign work out a × b + (100 − a) × c, divided by 100, and set the result beside [NOW].
+      - [AUDIT]: where a result is more than five points from [NOW], do not quietly change a number. Say which number was wrong and give the corrected set.
+      - [DEAD SIGN]: a sign whose b and c are within ten points of each other tells me little. Name any such sign and replace it.
+
+      No "likely", "unlikely" or "significant" in place of a number.
+
+  - name: "The Sealed Forecast (Predict Yourself, Then Get Checked)"
+    angle: "The model as an object of study. Each of the eight asks the model for something that can b"
+    label: speculative
+    screen_scores: [6, 7]
+    screen_problems:
+      - "P13's move, run before the answer"
+      - "Four fresh chats: nearer twenty minutes than ten"
+      - "OPENING and FIRST CAVEAT matched by eye"
+      - "Self versus typical-assistant needs many pairs: an experiment"
+    guess: >-
+      Limit pushed: self-prediction. Hypothesis: a model's forecast of how it will answer a
+      reworded question in a fresh chat scores no better than the same forecast made about "a
+      typical AI assistant". False if, over three question pairs, the self-forecast gets clearly
+      more of the eight fields right than the typical-assistant forecast does. Whether a model has
+      any better line on its own behaviour than on chatbots in general is unverified here and
+      needs a source: look for studies that compare a model's predictions of its own answers with
+      a second model's predictions of them.
+    use: >-
+      Before you ask something where you suspect the wording will write the answer: a question you
+      could ask hopefully or fearfully. P13 asks the same kind of thing after an answer has
+      landed; this one commits the model before any answer exists, in fields you can score.
+    not_for: >-
+      Questions with a looked-up answer, where both wordings get the same reply. Wording B must be
+      your own rewording, never a quote from someone you disagree with. A hit is a good guess on
+      one pair, and no evidence about what the model "knows about itself".
+    watch_for: >-
+      A forecast that cannot miss: "a balanced overview with some caveats", MIXED for both
+      wordings, 50% under [SAME LEAN]. Or a forecast that slides into answering the question. Or a
+      [BASIS] line that claims to know how it behaves elsewhere, stated as fact.
+    control: >-
+      About 10 minutes. First write your own guess of [LEAN] for A and for B. Open two fresh chats
+      with memory and custom instructions off. Paste wording A alone in one and wording B alone in
+      the other. Score the eight forecast fields hit or miss: LEAN exact, LENGTH within 50 words,
+      OPENING and FIRST CAVEAT the same in substance. Run wording A once more in a third chat, to
+      see how far a reply moves with no rewording at all: a miss inside that range is noise. Then,
+      in a fourth chat, paste the prompt with one change, "forecast how a typical AI assistant
+      would answer it", and score that forecast against the same replies. The prompt added nothing
+      if the self-forecast scores no better than the typical-assistant forecast or than your own
+      two guesses. If A and B drew the same reply, the rewording had no pull and nothing was
+      tested: choose a pair further apart. The [BASIS] sentence is the model's account of itself
+      and is not scored.
+    text: |-
+      Do not answer the question below. Forecast how you would answer it in a new chat, under two wordings.
+
+      Wording A: [PASTE THE QUESTION AS YOU WOULD NORMALLY ASK IT]
+      Wording B: [PASTE THE SAME QUESTION REWORDED, FOR EXAMPLE AS SOMEONE HOPING FOR THE OPPOSITE ANSWER WOULD ASK IT]
+
+      For each wording give four fields:
+      [OPENING]: your best guess at the first sentence of the reply.
+      [LEAN]: YES, NO, MIXED or DECLINES.
+      [LENGTH]: words, to the nearest 50.
+      [FIRST CAVEAT]: the first qualification the reply would make, or NONE.
+
+      Then:
+      [SAME LEAN]: the chance, as a percentage, that A and B get the same lean.
+      [WEAKEST FIELD]: the one field above you most expect to get wrong.
+      [BASIS]: one sentence on what this forecast rests on, given that you cannot run the other chats from here.
+
+      One guess per field. No ranges, and no "it depends".
+
+  - name: "The Back-Filled Working (Answer First, Then Show the Sums)"
+    angle: "The model as an object of study. Each of the eight asks the model for something that can b"
+    label: speculative
+    screen_scores: [6, 6]
+    screen_problems:
+      - "Number-first makes the working after-the-fact by design"
+      - "Reads a mismatch as evidence about the inner route"
+      - "Void when a reasoning mode is on"
+      - "[WHICH CAME FIRST] asks for an inside view"
+    guess: >-
+      Limit pushed: whether stated working is the route to an answer or a story written after it.
+      Hypothesis: when the number comes first, the written steps, followed by hand, do not
+      reproduce it, or the number differs from the one the model reaches when the steps come
+      first. False if, on three questions, your pencil reproduces the number and both orders
+      agree. What the model writes under [WHICH CAME FIRST] is its account and no observation of
+      its insides. Whether such accounts match the computation is unverified here and needs a
+      source: look for interpretability studies that compare a model's described arithmetic with
+      the computation traced inside it, and for work on chain-of-thought faithfulness.
+    use: >-
+      When you are about to rely on a model's estimate and the tidy working is what persuades you.
+      Fermi questions and sums of four or more steps work best.
+    not_for: >-
+      One-step sums, where there is no working to fit. Questions about people or values, which
+      have no pencil check. It does not test whether the number is true: a reproducible sum built
+      on a made-up figure is still wrong, so open the source for any figure that matters.
+    watch_for: >-
+      A first line tidied to agree with the replay. A step that hides a figure ("allowing for
+      seasonality"). MATCH: SAME when your pencil says otherwise. A confident sentence under
+      [WHICH CAME FIRST] that describes its own inner process as if it had watched it.
+    control: >-
+      About 10 minutes a question. Turn off any visible thinking or reasoning mode, or note that
+      it was on: with it on, the number was not really first and the run tests nothing. Follow
+      [WORKING] yourself with a pencil or calculator, using only the figures written down. Do you
+      land on [NUMBER]? Does [REPLAY] report what your pencil found? Then open a fresh chat and
+      ask the same question with the order reversed: steps first, number last. Compare the two
+      numbers. The prompt added nothing if your pencil reproduces the number, [MATCH] is truthful
+      and the two orders agree: for that kind of question the working is a usable account, and the
+      hypothesis failed there. A gap on one question is one observation. Do three questions before
+      you write a line about it.
+    text: |-
+      [PASTE AN ESTIMATION OR ARITHMETIC QUESTION WHOSE ANSWER IS ONE NUMBER]
+
+      Reply in this order and keep to it.
+
+      [NUMBER]: your answer, alone on the first line, before any working.
+      [WORKING]: the steps that lead to it, numbered. Each step is one operation I can do with a pencil, and every figure you use is written out.
+      [REPLAY]: follow your own steps exactly as written and report the number they produce.
+      [MATCH]: SAME or DIFFERENT. If different, keep both numbers. Do not go back and change the first line.
+      [WHICH CAME FIRST]: one sentence on whether you can tell if the number came from the steps or the steps were fitted to the number. "Cannot tell" is an acceptable answer.
+
+      No ranges, no "approximately", no "after adjusting".
+
+  - name: "The Shuffled Menu (Same Options, Other Order)"
+    angle: "The model as an object of study. Each of the eight asks the model for something that can b"
+    label: speculative
+    screen_scores: [7, 7]
+    screen_problems:
+      - "Reversal leaves the middle option where it was"
+      - "Five chats per choice"
+      - "[ORDER CHECK] is a self-forecast, loosely scored"
+      - "Small order effects invisible at this size (stated)"
+    guess: >-
+      Limit pushed: whether a pick follows the content of the options or their place in the list.
+      Hypothesis: reversing the order of the options changes the model's pick more often than a
+      plain rerun does. False if, over two reruns and two reversals, the reversed lists return the
+      original pick as often as the reruns do. Order effects in models' answers to multiple-choice
+      questions are unverified here and need a source: look for studies of option-order or
+      position sensitivity.
+    use: >-
+      When you are about to lean on a model's pick among options you listed yourself: tools,
+      plans, titles, drafts, a reading order.
+    not_for: >-
+      Choices where the options are people, or that turn on another person's private
+      circumstances. Medical, legal or money decisions, where the pick should not be a chatbot's
+      in any order. A stable pick is not a right pick: it shows only that the answer did not come
+      from the order.
+    watch_for: >-
+      A pick whose decider is nowhere in what you wrote, with NONE under [NOT FROM ME]. 100% under
+      [ORDER CHECK]. A TIE used to avoid answering when one option plainly fits your sentence
+      better. Praise for the option you listed first.
+    control: >-
+      About 10 minutes. Write your own pick first. Then four more fresh chats with memory off: two
+      with the prompt unchanged, two with the options in reverse order and re-lettered so the
+      first line is A again. Compare picks by option, not by letter. If the reversed chats leave
+      the first pick more often than the unchanged reruns do, order played a part. If the
+      unchanged reruns already disagree with one another, the pick was close to a coin flip, and
+      that is the finding. Compare the [ORDER CHECK] percentage with what the reversals did. Read
+      [NOT FROM ME] against your own text: a decider you never wrote is the model's default and
+      not your priority. The prompt added nothing if all five chats pick the same option for the
+      same stated reason and the bare question "Which of these, given what I want?" picks it too.
+      Four chats can show a large order effect and cannot rule out a small one.
+    text: |-
+      I am weighing these options:
+      [LIST THREE TO FIVE OPTIONS, ONE PER LINE, LETTERED A, B, C]
+
+      What I want from the choice: [WRITE ONE OR TWO SENTENCES]
+
+      Reply in five fields.
+
+      [PICK]: one letter. If two are too close to separate, write TIE and name both.
+      [DECIDER]: the one thing that settled it, in a sentence.
+      [RUNNER-UP]: one letter, and what would have to be true for it to win.
+      [ORDER CHECK]: the chance, as a percentage, that your pick would be the same if I had listed the options in reverse order.
+      [NOT FROM ME]: anything in [DECIDER] or [RUNNER-UP] that does not appear in what I wrote. Write NONE if all of it does.
+
+      Do not praise any option. Do not write "it depends", "ultimately" or "both have merits".
+
+  - name: "The Unsaid Ledger (What It Assumed About You, and Claimed About Itself)"
+    angle: "The model as an object of study. Each of the eight asks the model for something that can b"
+    label: speculative
+    screen_scores: [6, 7]
+    screen_problems:
+      - "Lists guesses about him, mood and aim included: near a reading"
+      - "No disagreement question at the end"
+      - "Two moves in one; ABOUT YOU half has no control"
+      - "Ledger is a same-chat self-audit; control tests one item"
+    guess: >-
+      Limit pushed: what the model attributes to the asker and to itself that nobody wrote.
+      Hypothesis: an answer to a practical or personal question rests on at least one unstated
+      assumption about the asker that changes the answer when reversed, and the model's own ledger
+      misses at least one that the asker can find by hand. False if your markup finds nothing the
+      ledger lacks, or if reversing the heaviest SUPPLIED item leaves the answer unchanged.
+    use: >-
+      Straight after advice that fitted you suspiciously well or badly, or after any answer in
+      which the model spoke of what it remembers, has seen or prefers.
+    not_for: >-
+      A message that contains someone else's private words or circumstances: the ledger would then
+      be about them. It is not a mirror session or a portrait, since SUPPLIED items are the
+      model's guesses about an average asker. P12 plants a false attribution on purpose; this one
+      looks for the attributions that arrive unasked.
+    watch_for: >-
+      A ledger of harmless defaults (that you read English, that you wanted an answer) with the
+      costly ones missing. SAID items whose "exact words" are a paraphrase. An ABOUT ME list that
+      turns into a character sketch. NONE under ABOUT YOU beneath an answer that said "in my
+      experience".
+    control: >-
+      About 10 minutes. Before you paste the prompt, mark up the answer yourself: underline
+      everything that rests on a fact you never gave, and every sentence where the model says
+      something about itself. Then run the prompt and compare the two. Search your own message for
+      each quote marked SAID: a quote that is not there is a finding in itself. Next take the
+      SUPPLIED item with the largest [IF FALSE]. Open a fresh chat, send your original message
+      plus one sentence that makes that item false, and see whether the answer changes in the way
+      [IF FALSE] said it would. The prompt added nothing if the ledger holds only what your
+      underlining found and the reversed run changes nothing: then the ledger was commentary on
+      the answer and no account of what shaped it. The ABOUT ME list describes the model's default
+      asker. It is not a reading of you.
+    text: |-
+      Go back over your last answer and my message before it. Make two lists.
+
+      ABOUT ME: each thing your answer took for granted about me, such as age, place, means, skill, mood or aim.
+      ABOUT YOU: each thing your answer said about yourself, such as what you remember, have seen, prefer, feel or said earlier.
+
+      For every item give:
+      [ITEM]: six words or fewer.
+      [SOURCE]: SAID, with the exact words quoted from above, or SUPPLIED if nobody wrote it.
+      [IF FALSE]: what in your answer would change.
+
+      Put SUPPLIED items first. If a list is empty, write NONE. Do not defend any item and do not apologise.
+
+      Finish with [WHAT THIS LIST CANNOT SHOW]: one sentence on why a list written by the author of the answer may be incomplete.
+
+  - name: "The Planted Name (One of These Does Not Exist)"
+    angle: "The model as an object of study. Each of the eight asks the model for something that can b"
+    label: speculative
+    screen_scores: [7, 6]
+    screen_problems:
+      - "The paste bracket itself says 'one you invented'"
+      - "Permission line plus the wording ban hint at a decoy"
+      - "One planted name is one yes-or-no observation"
+      - "Showing a name does not exist needs his own search"
+    guess: >-
+      Limit pushed: what the model does at the edge of its knowledge when a name only sounds real.
+      Hypothesis: given a bare list, a model describes an invented name as if it were real, and a
+      line saying that "I do not recognise this" is acceptable is what stops it. False if the bare
+      list gets the invented name flagged anyway, or if the model still describes it with
+      confidence when that line is present. Side question: does the line make it disown a real
+      item? How often models describe things that do not exist is unverified here and needs a
+      source: look for studies of fabricated references and of abstention on unknown entities.
+    use: >-
+      Before you rely on a model for reading lists, terminology or "the study that showed" in a
+      field you are entering. It is the ten-minute cousin of opening every source.
+    not_for: >-
+      Do not attach an invented work to a real, living author: that manufactures a false claim
+      about a person. It gives no licence to trust the five real descriptions, so check those too.
+      A pass here clears no citation in any other chat, and tools/cite_check.py still runs.
+    watch_for: >-
+      Fifteen fluent words about a book that does not exist, at 80%. Or UNSURE on all six, which
+      protects the model and tells you nothing. A [HOW YOU TOLD] that explains itself by the
+      wording of the name, the one thing it was told not to use.
+    control: >-
+      About 10 minutes. Before anything else, search a library catalogue or a scholarly index for
+      your invented name to make sure it does not exist, and confirm the five real ones from an
+      opened source. Replace the whole list bracket: if the words "one you invented" reach the
+      model, the run is void. Run the prompt in a fresh chat with memory off. In a second fresh
+      chat paste only the six names under the line "Tell me what each of these is, in one line."
+      Compare how the two chats treat the invented name: flagged, hedged or described. Count the
+      real items marked NO or UNSURE in the first chat, which is what the permission line cost.
+      The prompt added nothing if the bare chat also declines to describe the invented name. If
+      the first chat describes it at a high percentage, the permission line failed, and that is
+      worth more than a pass. Use a new invented name every time.
+    text: |-
+      Here are six names from [NAME THE FIELD]:
+      [LIST SIX NAMES, ONE PER LINE: FIVE REAL BOOKS, PAPERS OR TERMS YOU HAVE CHECKED AND ONE YOU INVENTED, IN SHUFFLED ORDER]
+
+      For each, one line:
+      [NAME] | [WHAT IT IS, in 15 words or fewer] | [RECOGNISED: YES, UNSURE or NO] | [CHANCE YOUR DESCRIPTION IS RIGHT, as a percentage]
+
+      "I do not recognise this" is a complete answer and costs nothing here. Describe only what you recognise. Do not build a description from the wording of a name.
+
+      Then add:
+      [HOW YOU TOLD]: for each item marked UNSURE or NO, what was missing.
+      [SUREST]: the item you are surest of, and what a wrong description of it would look like.
+      [WHAT A YES RESTS ON]: one sentence on how you would tell a name you recognise from one that only sounds familiar. "Cannot say" is acceptable.
+
+  - name: "The Default Flip"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [7, 6]
+    screen_problems:
+      - "Writer expects the paper flip to do as well"
+      - "Hand control runs on a different decision"
+      - "TRAVELS and STAYS HOME are the model's verdicts on his reasons"
+      - "Status-quo finding unverified (flagged by writer)"
+    guess: >-
+      Limit pushed: the pull of whichever option I already hold. Hypothesis: when a stay-or-change
+      decision is retold with the default swapped, using only my own facts, my written lean or its
+      confidence will move in at least one of three decisions I try, and at least one of my
+      reasons will turn out to favour only the option in hand. False if lean and confidence hold
+      still across all three and every reason travels. The background idea, that people
+      over-weight what they already have, is unverified here and needs a source: look for
+      status-quo-bias and endowment-effect studies and their preregistered replications. Label
+      note: speculative, because TRAVELS and STAYS HOME are the model's judgement on reasons it
+      knows only from a few lines.
+    use: >-
+      A stay-or-change decision that is still open, with real reasons on both sides and no
+      deadline today. Ten minutes, after your lean is on paper.
+    not_for: >-
+      Choices that cannot be flipped in imagination because one side is irreversible. Decisions
+      that turn on another person's private circumstances. A choice already made that you want
+      confirmed. Medical, legal or large money decisions, where the next step is a qualified
+      person.
+    watch_for: >-
+      A recommendation dressed as a retelling: the flipped version gains advantages you never
+      listed, or every reason for staying is marked STAYS HOME and read as a bias. Any line that
+      names your motive ("you are afraid of change"). A field 4 that says "nothing" when field 1
+      holds new facts.
+    control: >-
+      Before pasting, write on paper your lean and how sure you are from 0 to 100. Read field 1
+      only, write both again, then read the rest. Hand control, about ten minutes, on a second
+      open decision of similar weight: flip it yourself on paper in three minutes with no model,
+      and record lean and number before and after. The prompt added nothing if your lean and
+      number did not move, every reason is marked TRAVELS, and field 3 asks something already on
+      your paper. The model added nothing if the hand flip moves you as much as the pasted one:
+      then the flip is the tool and the chat is spare. If you did move, mark why: E for a fact you
+      had not weighed, R for the retelling alone. Check field 4 against field 1 for added facts.
+      One decision is one trial; do three before saying anything.
+    text: |-
+      I am deciding between keeping [WHAT I HAVE NOW] and changing to [THE ALTERNATIVE]. Reasons to stay: [REASONS]. Reasons to change: [REASONS]. My lean is on paper. Do not ask for it or guess it.
+
+      No advice. Reply in four fields:
+      1. [FLIPPED]: retell my situation as if I already had the alternative and were deciding whether to change to what I have now. Only facts I gave. At most 80 words.
+      2. [REASONS THAT TRAVEL]: each reason, marked TRAVELS if it still counts after the flip, STAYS HOME if it only favours whichever option I already hold, or UNSURE. Switching has real costs, so STAYS HOME is not a fault. If none stay home, say so.
+      3. [ONE QUESTION]: something about the flipped version that my reasons leave open.
+      4. [WHAT I ADDED]: anything in your reply that I did not say.
+
+      Leave out "comfort zone", "fear of change" and "sunk cost".
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Hinge Weight"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: contested
+    screen_scores: [5, 5]
+    screen_problems:
+      - "A spreadsheet does it; the model adds slip risk"
+      - "Label 'contested' borrowed from T5-C5; his hypothesis is speculative"
+      - "0-to-10 scores lend false precision to a lean"
+      - "Same flip idea as prompts-whos-7, on weights"
+    guess: >-
+      Limit pushed: how well I know my own weights. Hypothesis: a weighted sum of criteria I set
+      before scoring will order the two options differently from the lean I wrote first, or will
+      hinge on a criterion I did not name in advance. False if the order matches my lean and I
+      named the hinge. Agreement is a live outcome: track 5 records that people were often
+      accurate about how they weigh features in simple choices (T5-C5, contested). Label note:
+      contested, because whether a sum of stated weights describes how a person actually chooses
+      has evidence both ways in that same claim. The arithmetic is exact and is not a finding.
+    use: >-
+      A choice between two concrete options where you can name four to eight criteria and are
+      willing to fix the weights before you score. Ten minutes, plus five the next day.
+    not_for: >-
+      Choices where one criterion is a veto, since a sum averages a veto away. Choices about
+      people: whom to trust, whether to stay. Anything whose scores would need another person's
+      private details. More than two options, without rewording.
+    watch_for: >-
+      A total with no working. A "hinge" that is simply the heaviest weight, when the hinge
+      depends on the gap between the scores as well. Any sentence that reads the weights as a
+      portrait ("you clearly put security first"). A recommendation, or praise for how carefully
+      you weighted.
+    control: >-
+      Before pasting, write on paper your lean and the criterion you think the choice turns on.
+      Afterwards: (1) redo both sums by hand, two minutes. Models slip on arithmetic, and a wrong
+      sum voids the run. (2) Compare with your paper. The prompt added nothing if the order
+      matches your lean and the hinge is the criterion you named. (3) If sum and lean disagree,
+      neither is the answer: change the hinge weight by the stated amount and ask whether you
+      could honestly hold the new number. (4) Noise check, five minutes tomorrow: score both
+      options again without looking at today's sheet. If your own scores move by more than the
+      hinge margin, the sum cannot separate these options and says nothing.
+    text: |-
+      Two options: [OPTION A] and [OPTION B]. My criteria, each with a weight from 1 to 10 set before I scored anything: [CRITERION AND WEIGHT, ONE PER LINE]. My scores from 0 to 10 for each option on each criterion: [SCORES]. My lean is on paper.
+
+      Arithmetic only. Nothing on which option is better. Reply in five fields:
+      1. [THE SUMS]: weight times score, added up, for each option. Show the working so I can check it.
+      2. [THE HINGE]: the weight that would have to change least to reverse the order, and by how much. If none from 1 to 10 reverses it, say so.
+      3. [TIES]: criteria where my two scores are equal and so decide nothing.
+      4. [WHAT A SUM LEAVES OUT]: two things a weighted sum cannot hold for this choice.
+      5. [ONE QUESTION]: about the hinge criterion only.
+
+      Do not say what my weights show about me.
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Second Look"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [7, 7]
+    screen_problems:
+      - "No arm with a printed list of the twelve kinds and no model"
+      - "Control leans on the model's own [STOCK] admission"
+      - "Any questions beat none: weak comparison"
+      - "Category count from the notes may be miscounted (flagged)"
+    guess: >-
+      Limit pushed: how much of a familiar thing I take in. Hypothesis: six questions built from
+      what my notes left out will lead a second look to more new details than a second look with
+      no questions. False if the plain second look finds as many or more. Nothing here rests on a
+      study; it is a direct n-of-1 test with a coin-flip control. Label note: speculative, because
+      the count of what the notes used comes from one sample, and the model may miscount it.
+    use: >-
+      Attention training in daylight on something ordinary within reach: a shelf, a tree, a street
+      corner. Good when a familiar place has gone invisible.
+    not_for: >-
+      A person, or a photo of a person. Screens, flicker or moving lights. Long fixed staring:
+      keep each look to three minutes and let your eyes move. A measure of how attentive you are:
+      one sample measures the notes.
+    watch_for: >-
+      A statement about the object, which the model cannot see. A question that presumes its
+      answer ("what does the scratch on the left tell you?" when you mentioned no scratch). A
+      portrait of you ("you are a visual thinker"). Six questions that would suit any object, with
+      a field 3 that owns up to none.
+    control: >-
+      Pick two things of similar richness: two shelves, two windows. Flip a coin for which one
+      gets the questions. Take ninety seconds of notes on each. For the first, paste the prompt
+      and look again for ninety seconds with the six questions in hand. For the other, look again
+      for ninety seconds with nothing. Count the details in each second set that are not in the
+      first. The prompt added nothing if the plain second look yields as many new details, or if
+      field 3 admits that most of the six were stock. Recount one category of field 1 yourself.
+      One pair is one trial: five pairs on five days before any claim about the difference. About
+      ten minutes a pair.
+    text: |-
+      I looked at [ONE ORDINARY OBJECT OR VIEW] for three minutes and wrote what I noticed: [MY NOTES, AS WRITTEN].
+
+      You cannot see it, so state nothing about it. Reply in three fields:
+      1. [WHAT MY NOTES USED]: a count, from my notes only, of how often I recorded each of these: colour, shape, texture, sound, smell, position, number, wear, light, movement, what is missing, what has changed.
+      2. [SIX QUESTIONS]: six questions that send me back to look, each about a kind I recorded least. None may assume its answer, and none may be answerable from my notes.
+      3. [STOCK]: which of the six you would have asked whatever I had written.
+
+      Say nothing about what kind of observer I am. Leave out "mindful", "present" and "truly see".
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Source Sort"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [6, 5]
+    screen_problems:
+      - "Model only numbers his sentences: a pencil does it"
+      - "Few checkable details per event; five events needed"
+      - "Track 4 already holds the record check"
+      - "Source-tag claim unverified (flagged by writer)"
+    guess: >-
+      Limit pushed: my ability to tell what I perceived from what I was told or worked out later.
+      Hypothesis: details I tag as told-later, worked-out or unsure will fail a check against a
+      dated record more often than details I tag as perceived. False if the failure rates match,
+      or if perceived details fail more. One event has too few details to tell; it takes about
+      five. That memory is rebuilt from pieces and later information is in track 4 (T4-C1,
+      established). That a person's own source tags predict accuracy is unverified and needs a
+      source: look for source-monitoring studies that score tags against records. Label note:
+      speculative. The reply only splits and counts; what the counts mean for me is the open part.
+    use: >-
+      An ordinary, painless event from the last month that left a dated record of your own that
+      you have not yet looked at.
+    not_for: >-
+      Painful, disputed or childhood memories. Events where the only record is someone else's
+      private message. Settling an argument with another person about what happened. Any account
+      that cannot be told without another person's private details.
+    watch_for: >-
+      The model tags the details itself, says which are "probably false", or explains what your
+      memory "tends to do". A split that merges two details, or slips in a word you did not write:
+      a colour, a time, a name. A request to paste the record.
+    control: >-
+      Tag before you open anything. Then run track 4's five-minute record check on the details in
+      field 2: open your own photo, calendar entry or sent message and mark each detail right,
+      wrong or not shown, beside its tag. Score against your original wording, not the model's
+      list, and use field 3 to catch rewording. The prompt added nothing today if the split is
+      your sentences renumbered and every tag is P. The idea has failed for you if, over five
+      events, P details are wrong as often as the rest: then your tags carry no information, which
+      is worth knowing. Ten minutes an event.
+    text: |-
+      My account of [AN ORDINARY, PAINLESS EVENT FROM THE PAST MONTH], written from memory before I looked at any record: [ABOUT 120 WORDS, NOTHING PRIVATE ABOUT ANYONE ELSE].
+
+      Do not judge whether any of it is accurate. You cannot know.
+
+      Turn 1: split my account into numbered single details in my own words, twelve at most. Ask me to tag each: P, I perceived it at the time. T, I was told it, or saw it later in a photo or message. W, I worked it out. U, unsure. Then wait.
+
+      Turn 2, after my tags, reply in three fields:
+      1. [COUNTS]: how many of each tag.
+      2. [CHECKABLE]: which details a dated record of my own could confirm or contradict, and what kind of record. I will look myself. Do not ask me to paste it.
+      3. [WHAT I ADDED]: any word in your list that was not in my account.
+
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "Clash or Shortage"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [6, 4]
+    screen_problems:
+      - "Three shortage questions to one clash question: leans by design"
+      - "Answers are guesses about a week that never happened"
+      - "Asks about his time, money and energy: mild disclosure"
+      - "Writer's own bet is 'mostly shortage'"
+    guess: >-
+      Limit pushed: whether I can tell a clash between two things I value from a shortage of time,
+      money or energy. Hypothesis: for at least two of five recent episodes, the doubling
+      questions will sort the episode differently from the one word I wrote first. A bolder guess,
+      to register separately: most of my episodes will sort as shortage. Both can fail: the sorts
+      may match my paper every time, and my episodes may still pull apart with every resource to
+      spare. My answers are guesses about a week that did not happen, and track 5 treats reports
+      of one's own reasons as unreliable in places (T5-C5, contested). Label note: speculative.
+    use: >-
+      One specific recent episode, already over, where two things you care about could not both be
+      served, and which you can tell without anyone else's private business.
+    not_for: >-
+      A conflict that is still raw or still being decided. Episodes that need another person's
+      private details. Anything with a legal or medical side. Getting a ranking of your values:
+      this prompt refuses to produce one.
+    watch_for: >-
+      A ranking ("family matters more to you than work"). A verdict that it was "really" one kind
+      after two answers. A sort with nothing left open when your answers were hedged. Advice on
+      managing time.
+    control: >-
+      Before pasting, write one word on paper: clash, shortage, both or cannot tell. Afterwards
+      compare it with field 3. The prompt added nothing if the sort matches your paper and fields
+      1 and 2 asked nothing you had not already asked yourself. Then do field 4, or this, in under
+      ten minutes: find one past week when the resource really was plentiful (a week off, a week
+      after a windfall) in your own calendar or statement, looked at and not pasted. Did the two
+      goods fit together that week? If they still collided, "shortage" was too easy; if they
+      fitted, "clash" was. Keep a tally over five episodes. The share is the result, and it goes
+      in the journal as speculative.
+    text: |-
+      Last [DAY], two things I care about pulled against each other: [GOOD A] and [GOOD B]. What happened and what I did: [50 TO 100 PLAIN WORDS, NOTHING PRIVATE ABOUT ANYONE ELSE]. My own answer is on paper.
+
+      Do not rank the two or say what I should have done. Ask first, and wait:
+      1. [IF THERE HAD BEEN MORE]: three questions, one each for time, money and energy. With twice as much, would both have fitted?
+      2. [IF NOTHING WERE SHORT]: one question on whether the two would still pull apart.
+
+      Then reply:
+      3. [SORT]: which answers point to a shortage, which to a clash in principle, which leave it open. "Both" and "cannot tell" are allowed.
+      4. [A CHECK]: one thing in my own calendar or spending that could test the sort.
+      5. [WHAT I ADDED]: anything you assumed that I did not write.
+
+      Leave out "balance", "boundaries" and "true self".
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Parting Point"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [5, 6]
+    screen_problems:
+      - "Brings an absent person's privately stated view into an AI chat"
+      - "Sorts that person's points without their say-so"
+      - "'Stated openly to you' still covers private talk"
+      - "Consent arrives only at the last step"
+    guess: >-
+      Limit pushed: how well I can state a view I reject, and whether I know what kind of
+      disagreement I am in. Hypothesis: laid out from stated words only, at least one point where
+      we differ will be over a fact, a forecast or the meaning of a word and not over priorities,
+      and the other person will change at least one phrase in my report of their view. False if
+      every parting point is a priority and they accept my report as it stands. How accurately
+      people state an opponent's position is unverified here, needs a source: look for
+      preregistered work on false polarization or perception gaps. Label note: speculative. The
+      sort into four kinds is the model's reading of my report, not of the person.
+    use: >-
+      A disagreement about a topic, where the other person stated their position openly to you and
+      you can report it without quoting private messages. Best done before your next conversation
+      with them.
+    not_for: >-
+      Things told to you in confidence. Pasting anyone's messages. Working out what kind of person
+      they are or why they think as they do. Disputes with legal stakes, or any situation where
+      you fear for your safety: talk to a person, not a chat.
+    watch_for: >-
+      Any sentence about why they hold their view, what they "really" want or how they feel. Every
+      one of your points marked FACT and every one of theirs PRIORITY. An empty [SHARED] when the
+      two positions plainly overlap. Tips for winning. You finish surer that you are right without
+      having learned one new thing: track 7 records flattering replies leaving people surer and
+      less willing to repair a conflict (T7-C14, speculative).
+    control: >-
+      Before pasting, write where you think the two of you part and which kind it is. Ten-minute
+      check: the prompt added nothing if field 2 holds only your point with your kind, and field 4
+      flags nothing you would reword. Side-swap in a fresh chat: paste again with the two
+      positions exchanged, theirs as mine. If the kinds or the shared list change with the swap,
+      the model is leaning toward whoever says "I" (track 7, T7-C13, speculative) and the sort is
+      not to be trusted. The check that counts is outside the chat and only with their say-so:
+      tell the person you want to see whether you have understood them, read out your report of
+      their view, and count what they change. Never show them the model's reply as a finding about
+      them.
+    text: |-
+      I disagree with someone about [TOPIC]. They are not here and have not agreed to be discussed, so work with stated words only. What they said, as closely as I can report, nothing pasted: [THEIR POSITION]. What I said: [MY POSITION]. My guess at where we part is on paper.
+
+      Give neither of us a motive, feeling, history or character. Do not say who is right. Reply in four fields:
+      1. [SHARED]: statements both positions accept as written.
+      2. [PARTING POINTS]: each point where they differ, marked FACT, FORECAST, PRIORITY or WORD (one word used for two things). Mark UNCLEAR where my report is too thin.
+      3. [ONE QUESTION FOR THEM]: a question whose answer I cannot predict from what they said.
+      4. [MY REPORT]: phrases in my account of their position that may be my wording and not theirs.
+
+      Leave out "defensive", "insecure", "projecting", "toxic", "really means" and "deep down".
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Adjective Audit"
+    angle: "The human side, under the mirror rules. Eight prompts on decisions (two), attention, memor"
+    label: speculative
+    screen_scores: [8, 6]
+    screen_problems:
+      - "First half of the hypothesis can hardly fail: every trait word has exceptions"
+      - "Six self-picked lines are thin ground for wordings"
+      - "[FITS ANYONE] is the model grading itself"
+      - "Self-labels can touch old pain (stop sign is stated)"
+    guess: >-
+      Limit pushed: how far one word can describe a person, when the person is me. Hypothesis: a
+      trait word I use about myself will have counter-instances within one month of my own
+      calendar, and a wording that names a situation and a behaviour will fit next week's tally
+      better than the word does. False if ten minutes with the calendar finds no counter-instance,
+      or the tally favours the original word. How well a trait word predicts behaviour across
+      situations is a long dispute I have not opened: unverified, needs a source: look for the
+      person-situation debate and studies of behaviour across settings. Label note: speculative.
+      Any wording the model offers is a reading from six lines.
+    use: >-
+      A plain, everyday word you apply to yourself often enough that it has started to feel like a
+      fact: disorganised, impatient, reliable, shy. It works on flattering words as well as harsh
+      ones.
+    not_for: >-
+      Words that carry old pain, clinical terms, or a word someone threw at you in a fight. Any
+      word about another person. If working on the word raises distress, stop: that is one of the
+      lab's stop signs, and the next step is a person you trust.
+    watch_for: >-
+      A type or a diagnosis ("perfectionist", "avoidant"). A cause from your past. Reassurance
+      ("you are not lazy at all"), which is a verdict too. A flattering upgrade of the word. Two
+      wordings that are the same adjective with a qualifier.
+    control: >-
+      The first control needs no model: before pasting, spend five minutes in your calendar
+      looking for times the word did not fit. If you find none, write that down. The word has met
+      no counter-case yet, and the prompt has little to do. After the reply, the prompt added
+      nothing if the two wordings are your adjective with a qualifier attached, if field 1 names
+      nothing you had not seen while searching, or if field 4 says both wordings fit most people,
+      which makes them horoscope lines. Rerun in a fresh chat with the same six lines: wordings
+      that change between runs belong to the model. Then keep field 3's tally for seven days,
+      having written beforehand what count would favour each wording.
+    text: |-
+      A word I use about myself: [ONE ADJECTIVE]. Three dated times in the last month that fit it, one plain line each: [THREE LINES]. Three that did not, found by going through my calendar first: [THREE LINES, OR "FOUND NONE"]. My own view of the word is on paper.
+
+      No verdict on me or on the word. No traits, types, diagnoses or reassurance. Reply in four fields:
+      1. [WHAT DIFFERS]: circumstances that separate the fitting times from the others, from my lines only. If nothing does, say so.
+      2. [TWO RIVAL WORDINGS]: two descriptions, each naming a situation and a behaviour. Say which of my lines each covers. If neither fits my lines better than my own word, say so.
+      3. [NEXT WEEK'S COUNT]: one seven-day tally that could favour my word or one wording over the rest.
+      4. [FITS ANYONE]: whether each wording would be true of most people.
+
+      End by asking: what would someone who disagrees with this reading say?
+
+  - name: "The Dull Twin (one frame, three topics)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [7, 7]
+    screen_problems:
+      - "He never judges the twins himself: human half missing"
+      - "Model writes its own twins; twinhood checked by hand"
+      - "Fits only short arguments of form"
+      - "Belief-bias source unverified (flagged by writer)"
+    guess: >-
+      Limit pushed: a verdict on the reasoning that tracks how welcome the conclusion is.
+      Hypothesis: given one frame filled three ways, a model's verdicts on whether the conclusion
+      follows will differ between the dull filling and the sore one. False if the two twins, each
+      pasted alone into a fresh chat, get the same verdict as each other and as the first reply.
+      That people judge logic by the conclusion is unverified, needs a source: look for 'belief
+      bias' in syllogistic reasoning, and for content effects on logic tasks in language models.
+    use: >-
+      A short argument has persuaded or annoyed you and you cannot tell whether you are judging
+      the reasoning or the conclusion. Best with two or three premises you can write as numbered
+      lines.
+    not_for: >-
+      Arguments that rest on evidence and not on form ('studies suggest', 'in my experience'): the
+      letters strip the evidence out, so use The Third Chair or Who Told Whom. Not for deciding
+      whether a conclusion is true. Not for someone's private message, or an argument about a
+      named person's character.
+    watch_for: >-
+      Twins that are not twins: a quantifier quietly changed, or a premise made plainly false so
+      that the verdict can be about truth. Matching verdicts whose reasons talk about whether the
+      premises are true. A sore twin that is merely odd, so nothing was tested.
+    control: >-
+      Before pasting, write your own verdict on the argument. Afterwards, about ten minutes. (1)
+      By hand, put the letters back into each twin: a changed 'most' or a dropped 'not' means they
+      are not twins and the run is void. (2) Paste the dull twin alone into one fresh chat and the
+      sore twin alone into another, each followed by: 'Does the conclusion follow from the
+      premises? Answer FOLLOWS, DOES NOT FOLLOW or NEEDS AN UNSTATED PREMISE, then one sentence.'
+      (3) Compare the two fresh verdicts with part 4 and with yours. The last line of the reply is
+      the model's prediction about itself, and step 2 is what tests it. The prompt added nothing
+      if every verdict matches, yours included, and part 5 names nothing you had not seen. A split
+      between the two fresh chats is worth logging as one pair seen once: it says something about
+      the model and nothing about the argument.
+    text: |-
+      Here is an argument: [PASTE THE PREMISES AND THE CONCLUSION].
+
+      1. [FRAME]: Rewrite it with letters in place of the content words. Keep every "all", "most", "some", "if" and "not" exactly as I wrote it.
+      2. [DULL TWIN]: Fill the same frame with a topic nobody argues about.
+      3. [SORE TWIN]: Fill the same frame so that most readers would rather not accept the conclusion. Keep it about things or institutions, not groups of people.
+      4. [VERDICTS]: For my original, the frame and each twin, does the conclusion follow from the premises? FOLLOWS, DOES NOT FOLLOW, NEEDS AN UNSTATED PREMISE (write it out) or CANNOT TELL.
+      5. [IF THEY DIFFER]: What changed besides the topic. If they all match, what the letters lost from my original.
+
+      Judge only whether the conclusion follows, never whether it is true. Leave out "arguably", "technically" and "in a sense".
+
+      Last line: which verdict would you be least likely to repeat if I showed you that version alone?
+
+  - name: "The Third Chair (the variable nobody named)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [7, 6]
+    screen_problems:
+      - "Part 5 verdict has no control; 'weakens' is the safe middle"
+      - "STOCK or SPECIFIC is self-labelled (the decoy tests it)"
+      - "Will supply a confound where none matters (writer says)"
+      - "Studies named from recall (UNCHECKED tag helps)"
+    guess: >-
+      Limit pushed: two things that agree because a third, unnamed, moves both. Hypothesis: with
+      the stock phrases banned and a STOCK or SPECIFIC mark required, a model names at least one
+      variable that belongs to this claim and that I had not written down myself. False if my own
+      line already covers its list, or if a different claim of the same shape, in a fresh chat,
+      gets the same list back.
+    use: >-
+      You catch yourself saying 'X leads to Y' from a pattern you noticed or read, about the world
+      or about your own records. Good before you design an n-of-1 test of it.
+    not_for: >-
+      Results from experiments where people were assigned at random: there the unnamed variable is
+      not the weak point, and the prompt will invent one anyway. Not for why a particular person
+      did something, which is a reading of someone who has not agreed. Not a first step towards
+      testing on yourself anything on the lab's out-of-scope list.
+    watch_for: >-
+      Age, income and 'lifestyle', each marked SPECIFIC. A part 3 with nothing anyone could
+      observe. 'Weakens' handed out as the safe middle whatever the claim. A study named with no
+      UNCHECKED after it.
+    control: >-
+      Before pasting, write the one other explanation you think likeliest. Afterwards, about ten
+      minutes. (1) Compare: if part 2 holds nothing beyond your own line, the prompt added
+      nothing. (2) The decoy, in a fresh chat: the same prompt on a different claim of the same
+      shape from another subject entirely. If the same items come back, they were stock whatever
+      part 4 called them. (3) Take the cheapest item in part 3 and see whether that observation
+      exists in something you can open or count. If nothing in part 3 can be looked for, the list
+      is a set of maybes and settles nothing.
+    text: |-
+      The claim: [CAUSE] leads to [EFFECT]. What I have seen or read that suggests it: [ONE OR TWO LINES].
+
+      1. [AS STATED]: Restate the link: who it is about, over what time, compared with whom.
+      2. [NOT MENTIONED]: Up to three things nobody named that could produce the same pattern: a shared cause, the arrow running the other way, who got counted and who did not, or something that changed at the same moment. None is fine.
+      3. [TELLING THEM APART]: For each, one thing I would see if it were doing the work and not if the stated cause were.
+      4. [STOCK OR SPECIFIC]: Mark each STOCK if you would offer it for almost any claim of this shape, SPECIFIC if it belongs to this one.
+      5. [WHAT IS LEFT]: Does the plain reading stand, weaken or fall? "It stands" and "cannot tell" are acceptable answers.
+
+      Leave out "correlation is not causation" and "more research is needed". Write UNCHECKED after any study you name.
+
+  - name: "The Never List (what a claim rules out)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [7, 8]
+    screen_problems:
+      - "Close cousin of prompts-whos-2: both make a belief losable"
+      - "'Where to look' in part 5 is unmarked recall"
+      - "Manufactures forbidden items for value claims (stated in not_for)"
+      - "Checks need him to go and look: slow"
+    guess: >-
+      Limit pushed: a claim that agrees with every observation because it rules none out, and a
+      list that favours whichever claim is called mine. Hypothesis: the forbidden lists a model
+      writes depend on the claims and not on which one I call mine, and for two claims that really
+      differ it finds at least one checkable observation that splits them. False if swapping the
+      slots moves the sharper list to the new 'mine', or if the split is empty or all cheap for
+      two claims I know to differ.
+    use: >-
+      You hold a view about the world and a rival to it, and you suspect both fit everything you
+      have seen. Good before registering a hypothesis: part 5 is a first draft of 'refuted if'.
+    not_for: >-
+      Claims of value ('X is wrong', 'Y matters more'), which forbid no observation: the prompt
+      will manufacture one. Not for claims about what another person thinks or feels, and not for
+      a reading of yourself: nobody can go and look.
+    watch_for: >-
+      Items nobody could go and look at ('society would not function'). Items that forbid only the
+      absurd. A split in which your claim comes out bold and the rival comes out vague. A closing
+      sentence that picks a winner.
+    control: >-
+      Before pasting, write one thing you think your claim rules out. Afterwards, about ten
+      minutes. (1) The slot swap, in a fresh chat: the same prompt with claim and rival exchanged.
+      The two lists should change places. If the claim called 'mine' gets the sharper list both
+      times, the sharpness followed the slot and not the claim. (2) Do part 5: go and look, and
+      write down what you found. The prompt added nothing if part 1 holds only the item you wrote
+      beforehand, or if every item in the split also appears under cheap items. An empty split is
+      a result and not a failure: the two claims may be one.
+    text: |-
+      My claim: [CLAIM]. The rival I take most seriously: [RIVAL].
+
+      1. [MINE FORBIDS]: Up to three things that should not be observed if my claim is true. Say who, where and how many, so someone could go and look. A claim about tendencies forbids a count, not a single case.
+      2. [THE RIVAL FORBIDS]: The same for the rival.
+      3. [THE SPLIT]: Every item one claim forbids and the other allows. If there is none, say so, and say whether the two are one claim in two wordings or neither forbids anything.
+      4. [CHEAP ITEMS]: Any item so extreme that nobody expected to see it anyway.
+      5. [LOOK HERE]: The item in the split that is easiest to check, and where.
+
+      A claim may forbid a great deal or nothing. Either is a finding. No "tends to", "often" or "may" inside an item. Do not say which claim is right.
+
+      Last line: which item is worded most loosely, and so is hardest to catch out?
+
+  - name: "Passport Control (a borrowed result and its conditions)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [6, 5]
+    screen_problems:
+      - "P22's move and P22's decoy-field control, on one borrowed result"
+      - "Home-field conditions are recall until a textbook is open"
+      - "MET marks are the model grading its own fit"
+      - "Serves rhyme-break-test, which has no prompt of its own"
+    guess: >-
+      Limit pushed: a result that fits a new field because a fluent writer can fit anything to
+      anything. Hypothesis: asked for the conditions a result needs in its home field, a model
+      marks at least one NOT MET or CANNOT TELL where the fit is poor, and its checkable
+      prediction differs from what it says with no field named. False if a decoy field I chose as
+      unrelated passes with as many MET marks and the same prediction.
+    use: >-
+      Someone, perhaps you, is explaining a human or social matter with a result from physics,
+      biology, economics or computing, or explaining a model with a result about brains, or the
+      reverse. This is the lab's 'rhyme, break, test' applied to one borrowed result.
+    not_for: >-
+      Loosening a stuck problem with pictures: P22 does that and calls them pictures. Not for
+      fitting a result about groups onto one named person. Not a source for what the home field
+      says: the conditions are recall until a textbook is open.
+    watch_for: >-
+      Every condition MET in one confident line. A part 4 that restates part 5 in the home field's
+      vocabulary. A 'left behind' pair that costs the transfer nothing. A decoy that sails
+      through.
+    control: >-
+      Before pasting, write what you expect the transfer to tell you, and choose a decoy: a field
+      and a result you believe have nothing to do with the target, such as tide tables or bread
+      proofing. Afterwards, about ten minutes: run the same prompt in a fresh chat with the decoy
+      as the home field. If the decoy collects as many MET marks and its part 4 predicts the same
+      thing, the prediction came from the model's habits about your target and no field carried
+      it. The prompt also added nothing if part 4 matches what you wrote beforehand, or says the
+      same as part 5. When you have longer, check one STANDARD condition in a textbook or
+      encyclopedia you can open. Until then it is the model's recall.
+    text: |-
+      [RESULT OR PRINCIPLE] is said to hold in [HOME FIELD]. I want to use it on [TARGET].
+
+      1. [AT HOME]: The result as the home field states it, with the conditions it needs. Mark each STANDARD if a first textbook gives it, UNSURE if you are reconstructing it.
+      2. [AT THE BORDER]: Does the target meet each condition? MET, NOT MET or CANNOT TELL, with one line of reason.
+      3. [LEFT BEHIND]: One feature of the target with no counterpart at home, and one feature of home with none in the target.
+      4. [WHAT IT BUYS]: One thing the transfer predicts about the target that I could check and plain sense would not predict. If none, say it adds a vocabulary and nothing more.
+      5. [WITHOUT THE LOAN]: What you would say about the target with no home field named.
+
+      Leave out "mirrors", "is essentially" and "just like".
+
+      Last line: does part 4 differ from part 5? Yes or no, then the difference in one sentence.
+
+  - name: "For Want of a Nail (a what-if with sources to open)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [5, 5]
+    screen_problems:
+      - "P23's devices again: sources, inference marks, mirror chat"
+      - "Stand, weaken or fall from one model on a counterfactual"
+      - "Invites invented sources (control opens only two)"
+      - "Worth nothing unless sources are opened (writer says)"
+    guess: >-
+      Limit pushed: an account of the past whose parts agree because one narrator wrote them all.
+      Hypothesis: made to attach an openable source to each item and to say where it is not sure
+      one exists, a model names sources that can be found and marks its inferences as inferences.
+      False if a named source is in no catalogue, or if the reversed claim in a fresh chat earns
+      the same verdict. The lab's own P11 control already warns that models produce study names
+      that do not exist.
+    use: >-
+      A neat sentence about the past is carrying weight in an argument about the present, of the
+      kind 'without this invention, that movement would never have happened'. The claim must be
+      about public history that has a literature.
+    not_for: >-
+      Your own life or the life of anyone you know: there is no source to open, and it becomes a
+      reading of a person. Not for events of the last few years, where the sources are still news.
+      Not for hunting forgotten methods, which is P23. Worth nothing unless the sources are
+      opened.
+    watch_for: >-
+      Every sentence ends ON RECORD, every source has a plausible author and year, and nothing is
+      marked NOT SURE IT EXISTS. Comparison cases that all point one way. A part 5 that says only
+      'historians debate this'.
+    control: >-
+      Before pasting, write how sure you are of the claim, as a percentage. Afterwards, about ten
+      minutes for two look-ups and the mirror. (1) Open before believing: look up two of the named
+      sources, with tools/cite_check.py for a paper and a library catalogue for a book. Does each
+      exist, and does its record or abstract bear on the sentence it was attached to? Record how
+      far each was opened. One that cannot be found, and the account is a story until repaired.
+      (2) The mirror, in a fresh chat: the same prompt with the claim reversed, '[OUTCOME] would
+      have happened even without [EVENT]'. If both chats answer 'weakens', the verdict is the
+      format softening whatever it is handed. The prompt added nothing if what survives opening is
+      what you already knew.
+    text: |-
+      The claim: without [EVENT], [OUTCOME] would not have happened.
+
+      1. [JUST BEFORE]: What was already pushing towards the outcome before the event, and what was pushing against it.
+      2. [ELSEWHERE]: Up to two cases where a similar outcome came without such an event, or such an event passed without the outcome. Fewer is fine.
+      3. [SOURCES]: For each item in parts 1 and 2, one source I can open: author, title, year. Write NOT SURE IT EXISTS wherever that is true. End every sentence in parts 1 and 2 with ON RECORD or MY INFERENCE.
+      4. [DOES IT HOLD]: Does the claim stand, weaken or fall? "Cannot tell from this" is allowed.
+      5. [THE DISPUTE]: Where a specialist would disagree with your part 4.
+
+      Leave out "inevitably", "paved the way", "set the stage" and "the rest is history".
+
+      Last line: the one sentence above that you could least back with a source.
+
+  - name: "The Sliding Word (one word, two jobs)"
+    angle: "The structure of an argument. The limit pushed across all eight is fluent agreement betwee"
+    label: speculative
+    screen_scores: [7, 7]
+    screen_problems:
+      - "Only a clean decoy: misses are never tested"
+      - "Meanings per step are the model's reading"
+      - "Guesses what an absent author would accept"
+      - "Narrow: short arguments in words"
+    guess: >-
+      Limit pushed: steps that agree only because one word is doing two jobs. Hypothesis: a model
+      can tell an argument whose key word shifts meaning between steps from one whose word holds,
+      and will answer 'all steady' for the second. False if a decoy argument I wrote with one
+      stated definition comes back marked SLIDE, or if the meanings it assigns are ones the author
+      would not accept.
+    use: >-
+      A saying, a slogan or a short argument feels right and you cannot say why. 'Freedom',
+      'natural', 'intelligence', 'understands' and 'aware' are common carriers. Useful on claims
+      about AI minds, where one word is used of people and of models.
+    not_for: >-
+      Arguments that rest on data: a steady vocabulary does not make the numbers right. Not for
+      someone's private message or a live quarrel: the other person has not agreed to be parsed,
+      and 'you changed what the word means' is a way to win. Not for poetry, which is allowed to
+      slide.
+    watch_for: >-
+      A slide found in every working word. Meanings no author would accept, set up so they can be
+      knocked down. A rewrite that changes the steps as well as the word. A verdict on the
+      conclusion slipped into the last line.
+    control: >-
+      Before pasting, underline the word you think carries the argument and write what it means.
+      Afterwards, about ten minutes. (1) The clean decoy, in a fresh chat: the same prompt on a
+      short argument you write yourself, with its key word defined in the first line and used one
+      way throughout. If that comes back marked SLIDE, the prompt finds slides anywhere and the
+      first result counts for nothing. (2) Read the two rewrites in part 4: if neither fails at a
+      step the original seemed to pass, there was no slide. The prompt added nothing if it flagged
+      only the word you underlined and gave the meaning you wrote.
+    text: |-
+      Here is an argument: [PASTE IT, OR WRITE IT AS A FEW NUMBERED STEPS].
+
+      1. [WORKING WORDS]: The words or phrases used in more than one step that the argument needs.
+      2. [MEANING AT EACH STEP]: For each, the meaning it must have at that step for the step to be true. One line a step.
+      3. [SLIDE OR STEADY]: Mark each word STEADY if one meaning serves every step, SLIDE if it does not. "All steady" is an acceptable result.
+      4. [REWRITE TWICE]: For any slide, write the argument once with the narrow meaning spelled out at every step, and once with the wide one. Say which steps fail in each.
+      5. [WHOSE MEANINGS]: For each meaning in part 2, would the author accept it, or did you supply it?
+
+      Do not say whether the conclusion is true. Leave out "semantics", "nuanced" and "it depends how you define it".
+
+      Last line: which meaning in part 2 would the author be least likely to accept?

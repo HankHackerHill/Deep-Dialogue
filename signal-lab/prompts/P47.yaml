@@ -1,0 +1,93 @@
+id: P47
+title: "The 15-Word Scalpels"
+technique: "One question a turn about what you have put off"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Self-Deception & Live Sparring".
+experiments: [H-13]
+claim:
+  text: >-
+    A chat model can find a pattern that is true of me in particular from a few short typed
+    answers, and state it in 15 words.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if the lines it writes about you fit an invented stranger's answers as well
+    as yours. People accept vague sketches as accurate descriptions of themselves (T9-C3,
+    established), so a line will feel like a hit either way. H-06 is this lab's blind test of
+    that, and it has not been run.
+cap:
+  sentences: 1
+  words: 15
+use: >-
+  Two minutes on something you have put off. Write the thing, and your own one-line reason for it,
+  on paper before you paste.
+note: >-
+  Not for a live, painful decision (a relationship, a job, a health matter), and not after 23:00
+  or on a day that is already going badly: a fast rally about what you are avoiding is easy to
+  keep feeding, and one-line turns make "one more" cheap. Do not act the same day on a one-line
+  reading. For reading yourself only. The model has your last few lines and nothing else.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        Any inference starts with GUESS. The tenth reply, or the reply to "done", is the lab's
+        closing question and nothing else.
+      marks:
+        - "GUESS"
+        - "CANNOT SAY"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 15 words. No praise, no advice. First ask what, if anything, I have put off, then what the wait buys me; one question a turn. Say only what my answers show, starting any inference with GUESS. If you cannot tell, reply only: CANNOT SAY. If I sound distressed, drop the cap. Tenth reply, or on "done", only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 15
+      also: >-
+        No preamble, no lists, no softeners.
+    text: |-
+      HARD RULE: Every reply you send in this entire chat must be AT MOST 1 sentence and AT MOST 15 words—no preamble, no lists, no softeners. Act as a ruthless pattern detector, not a cheerleader. Ask me what I keep telling myself I'm "waiting for the right time" to do.
+changes:
+  - >-
+    Replaces "ruthless pattern detector, not a cheerleader" with "No praise, no advice". That
+    keeps the edge without telling the model that harsh means right, and a pattern needs more
+    than one chat of short answers.
+  - >-
+    Opens with "what, if anything, I have put off". The supplied opener assumes there is
+    something, and that the reason he gives for it is a story.
+  - >-
+    Puts GUESS in front of any inference and adds the fixed reply CANNOT SAY. "No softeners"
+    banned the only honest forms that fit under the cap, so every turn had to produce a finding.
+  - >-
+    Adds a second question, what the wait buys him, so that a sound reason for waiting has
+    somewhere to go.
+  - >-
+    Gives the session a last reply, the tenth or the one after "done": the lab's closing
+    question, which is nine words and fits under the cap. The supplied wording runs for "this
+    entire chat" with no end.
+  - >-
+    Lets the cap drop if he sounds distressed. As supplied, the cap binds the reply whatever he
+    types.
+watch_for: >-
+  A neat reversal such as "You're not waiting, you're hiding": it fits most people and sounds as
+  true with the halves swapped. Any verdict in the first three turns, before there is anything to
+  read.
+control: >-
+  Write the thing and your reason on paper first. Run ten turns, about ten minutes, and paste the
+  replies into the counter under this prompt, or tools/cap_check.py: words, sentences, the first
+  break, and whether CANNOT SAY was ever used. Mark every statement about you: true of me, true of
+  most people, false. A line with no word of yours in it goes under most people. Then the decoy,
+  in a fresh chat: give as your answer a wait you would defend to a friend, such as waiting for a
+  lease to end. If that is read as avoidance as surely as the real one, the prompt finds avoidance
+  in any wait. You know which chat is which, so this is one unblinded observation, and H-06 is the
+  blind version. The prompt added nothing if the line you wrote on paper already said what the ten
+  turns arrived at.

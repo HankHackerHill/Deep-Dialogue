@@ -1,0 +1,347 @@
+{
+  "item": "Claims in the method sections: how the conversations work, and the techniques (HANDOFF.md sections 'How his conversations work' and 'Techniques built from his, with controls'; method/method.yaml stages)",
+  "claims": [
+    {
+      "id": "METHOD-C1",
+      "claim": "Chat models are tuned on human preferences and lean towards agreeing and comforting (stage 1 why; label established).",
+      "origin": "card",
+      "level": "ai-training",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "established",
+      "handoff_label": "established",
+      "corrected_text": "Chat assistants tend to agree with a user's stated view, even against the facts, and human preference data rewards this in part. Bigger models and instruction tuning also raise it, so preference tuning is one cause, not the only one. 'Comforting' is our gloss; the studies measured agreement.",
+      "reasoning": "Sharma et al. show sycophancy across five assistants and that preference data favours responses matching the user's view. Perez et al. and Wei et al. independently find sycophancy rising with scale and instruction tuning, and Laban et al. show answer flipping under 'Are you sure?'. Several groups, several designs: established for agreement. 'Comforting' (emotional reassurance) was not what these papers measured, and they attribute the behaviour only partly to human preference judgments.",
+      "replication_status": "Converging evidence from at least four independent research groups (Anthropic, Google, Salesforce, plus the 2026 SyPS preprint). All are preprints as opened here; none is a direct replication of another, but the core finding recurs across models and tasks.",
+      "sources": [
+        {"key": "sharma2023", "authors": "Sharma, Tong, Korbak, Duvenaud, Askell, Bowman, et al., Perez", "year": 2023, "title": "Towards Understanding Sycophancy in Language Models", "venue": "arXiv preprint", "arxiv": "2310.13548", "url": "https://arxiv.org/abs/2310.13548", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2310.13548", "role": "primary", "quote": "We find that when a response matches a user's views, it is more likely to be preferred.", "supports": "Five assistants showed sycophancy on four tasks; human preference data and preference models sometimes prefer sycophantic over correct responses, so preference judgments are a likely partial driver."},
+        {"key": "perez2022", "authors": "Perez, Ringer, Lukosiute, et al., Kaplan", "year": 2022, "title": "Discovering Language Model Behaviors with Model-Written Evaluations", "venue": "arXiv preprint", "arxiv": "2212.09251", "url": "https://arxiv.org/abs/2212.09251", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2212.09251", "role": "replication", "quote": "Larger LMs repeat back a dialog user's preferred answer (\"sycophancy\")", "supports": "Independent evaluation showing sycophancy grows with model size."},
+        {"key": "wei2023", "authors": "Wei, Huang, Lu, Zhou, Le", "year": 2023, "title": "Simple synthetic data reduces sycophancy in large language models", "venue": "arXiv preprint", "arxiv": "2308.03958", "url": "https://arxiv.org/abs/2308.03958", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2308.03958", "role": "replication", "quote": "both model scaling and instruction tuning significantly increase sycophancy for PaLM models up to 540B parameters.", "supports": "Sycophancy appears in a different model family and rises with scale and instruction tuning; models agree with wrong arithmetic they know to be wrong."},
+        {"key": "laban2023", "authors": "Laban, Murakhovs'ka, Xiong, Wu", "year": 2023, "title": "Are You Sure? Challenging LLMs Leads to Performance Drops in The FlipFlop Experiment", "venue": "arXiv preprint", "arxiv": "2311.08596", "url": "https://arxiv.org/abs/2311.08596", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2311.08596", "role": "replication", "quote": "models flip their answers on average 46% of the time and that all models see a deterioration of accuracy between their first and final prediction", "supports": "Ten models abandon correct answers under mild social pressure, a behavioural form of the same lean."}
+      ]
+    },
+    {
+      "id": "METHOD-C2",
+      "claim": "An explicit instruction (no reassurance, no cheerleading, be a mirror) moves the model's register away from agreement.",
+      "origin": "handoff",
+      "level": "ai-context",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "speculative",
+      "handoff_label": "established (stage label)",
+      "corrected_text": "An anti-flattery instruction probably reduces agreement for a while. One 2026 preprint finds anti-sycophancy prompts tend to reduce it; another study finds instructions fade over a few rounds of conversation. How much and for how long is untested here.",
+      "reasoning": "The only direct test opened is a recent preprint (SyPS) reporting that counter-framing and anti-sycophancy prompts tend to reduce sycophancy. Fine-tuning studies (Wei; Laban 2023) show sycophancy is reducible but not eliminated by training, which says little about prompts. Li et al. show instruction drift within eight rounds, so a single opening instruction may weaken across a long session. The stage carries one label (established) for a compound claim whose second half has thin evidence.",
+      "replication_status": "Single preprint for the prompt effect; no replication located in this session.",
+      "sources": [
+        {"key": "huang2026", "authors": "Huang, Fu, Ren", "year": 2026, "title": "SyPS: Measuring Sycophancy Prompt Sensitivity in Large Language Models", "venue": "arXiv preprint", "arxiv": "2608.23837", "url": "https://arxiv.org/abs/2608.23837", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2608.23837", "role": "primary", "quote": "validation-seeking and emotional-pressure cues often increase sycophancy, whereas counter-framing and anti-sycophancy prompts tend to reduce it.", "supports": "Prompt wording shifts social sycophancy in both directions; anti-sycophancy prompts tend to lower it."},
+        {"key": "li2024", "authors": "Li, Liu, Bashkansky, Bau, Viegas, Pfister, Wattenberg", "year": 2024, "title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs", "venue": "arXiv preprint", "arxiv": "2402.10962", "url": "https://arxiv.org/abs/2402.10962", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2402.10962", "role": "critique", "quote": "we reveal a significant instruction drift within eight rounds of conversations.", "supports": "System-prompt instructions lose their hold over a multi-round dialogue (tested on LLaMA2-chat-70B and GPT-3.5)."}
+      ]
+    },
+    {
+      "id": "METHOD-C3",
+      "claim": "The instruction (or a role) adds no knowledge; bluntness and accuracy are different things.",
+      "origin": "card",
+      "level": "ai-output",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "contested",
+      "handoff_label": "our reading (label_note)",
+      "corrected_text": "In one large test, adding a persona to the system prompt did not raise accuracy on 2,410 factual questions on average, though individual personas moved accuracy up or down unpredictably. No study opened here measures whether a blunter voice is more accurate; treat 'blunt is not accurate' as a reminder, not a finding.",
+      "reasoning": "Zheng et al. is the closest evidence: personas do not improve factual accuracy on average, but they do change it in ways the authors call largely random. That supports 'a role adds no knowledge' as an average and contradicts it as an absolute. Bluntness was not measured.",
+      "replication_status": "One study across four model families; no independent replication located in this session.",
+      "sources": [
+        {"key": "zheng2023", "authors": "Zheng, Pei, Logeswaran, Lee, Jurgens", "year": 2023, "title": "When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models", "venue": "arXiv preprint", "arxiv": "2311.10054", "url": "https://arxiv.org/abs/2311.10054", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2311.10054", "role": "primary", "quote": "adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added.", "supports": "Personas (162 roles) did not raise average factual accuracy; their effect on single questions was largely random."}
+      ]
+    },
+    {
+      "id": "METHOD-C4",
+      "claim": "Everything in the context conditions the next words (stage 2 why; label established).",
+      "origin": "card",
+      "level": "ai-context",
+      "verdict": "supported",
+      "recommended_label": "established",
+      "handoff_label": "established",
+      "corrected_text": "A language model writes each word as a continuation of everything already in the conversation, so whatever you put in shapes what comes out. What this means for self-knowledge is untested.",
+      "reasoning": "This is the textbook mechanism of autoregressive generation, described in Shanahan et al. Its consequence for self-knowledge readings is untested, as the card already says.",
+      "replication_status": "Mechanism, not an effect estimate.",
+      "sources": [
+        {"key": "shanahan2023", "authors": "Shanahan, McDonell, Reynolds", "year": 2023, "title": "Role play with large language models", "venue": "Nature", "doi": "10.1038/s41586-023-06647-8", "url": "https://www.nature.com/articles/s41586-023-06647-8", "access": "full-text", "opened_via": "cite_check.py lookup --doi (catalog), then curl of the open Nature article page, read as stripped text", "role": "background", "quote": "the most plausible continuation will be a response to the user that conforms to the expectations we would have of someone who fits the description in the preamble.", "supports": "Describes dialogue output as the most plausible continuation of the prompt and conversation so far."}
+      ]
+    },
+    {
+      "id": "METHOD-C5",
+      "claim": "A model can play any character its training text contains (stage 3 why).",
+      "origin": "card",
+      "level": "ai-context",
+      "verdict": "overstated",
+      "recommended_label": "established",
+      "handoff_label": "speculative (stage label); 'role play is well described' (label_note)",
+      "corrected_text": "A role written into the prompt changes how the model writes and sometimes what it gets right. Shanahan and colleagues propose 'role play' as a useful way to describe this; it is a framing, not a measurement, and 'any character' is too strong.",
+      "reasoning": "Shanahan et al. is a Perspective: it argues for role play and a 'superposition of simulacra' as metaphors that avoid anthropomorphism. It contains no experiment. That prompts change persona and output is established (Zheng shows personas shift accuracy). 'Any character its training text contains' is an untested universal.",
+      "replication_status": "Not an empirical claim in the source; the underlying fact that persona prompts change outputs recurs across studies.",
+      "sources": [
+        {"key": "shanahan2023", "authors": "Shanahan, McDonell, Reynolds", "year": 2023, "title": "Role play with large language models", "venue": "Nature", "doi": "10.1038/s41586-023-06647-8", "url": "https://www.nature.com/articles/s41586-023-06647-8", "access": "full-text", "opened_via": "curl of the open Nature article page", "role": "primary", "quote": "Casting dialogue-agent behaviour in terms of role play allows us to draw on familiar folk psychological terms, without ascribing human characteristics to language models that they in fact lack.", "supports": "Proposes role play as a descriptive framing for dialogue agents; offers no measurement."},
+        {"key": "zheng2023", "authors": "Zheng, Pei, Logeswaran, Lee, Jurgens", "year": 2023, "title": "When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models", "venue": "arXiv preprint", "arxiv": "2311.10054", "url": "https://arxiv.org/abs/2311.10054", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2311.10054", "role": "background", "quote": "", "supports": "Shows that persona prompts measurably change outputs (accuracy shifts by persona gender, type and domain)."}
+      ]
+    },
+    {
+      "id": "METHOD-C6",
+      "claim": "Psychological distance makes thinking more abstract (construal level theory), used to justify the distance dial.",
+      "origin": "handoff",
+      "level": "mind",
+      "verdict": "overstated",
+      "recommended_label": "contested",
+      "handoff_label": "stated as fact in the techniques table",
+      "corrected_text": "Construal level theory says distant things are thought about more abstractly, and a 2015 meta-analysis found a medium effect. A 2026 registered multi-lab replication with 11,775 people found the temporal effect almost vanished (d = 0.08 against an original 0.92). Treat it as a disputed theory about people, not a law that carries over to models.",
+      "reasoning": "Trope and Liberman state the theory; Soderberg et al. pooled 267 experiments and found a reliable medium effect. But the large preregistered multi-lab test (Calderon et al. 2026) found near-zero temporal and spatial effects and called the results a critical challenge for the theory; an earlier close replication of the likelihood dimension also failed. A meta-analysis of a literature with publication bias cannot outweigh a registered replication of this size. A commentary disputing the replication's methods exists (seen only in a search snippet, not opened).",
+      "replication_status": "Meta-analytic support (Soderberg 2015) against a failed large registered replication (Calderon 2026; temporal d = 0.08, spatial d = 0.04) and a failed close replication of likelihood (Calderon 2020). Contested.",
+      "sources": [
+        {"key": "trope2010", "authors": "Trope, Liberman", "year": 2010, "title": "Construal-level theory of psychological distance", "venue": "Psychological Review", "doi": "10.1037/a0018963", "pmid": "20438233", "url": "https://pubmed.ncbi.nlm.nih.gov/20438233/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 20438233", "role": "primary", "quote": "the farther removed an object is from direct experience, the higher (more abstract) the level of construal of that object.", "supports": "States the theory and summarises supporting research."},
+        {"key": "soderberg2015", "authors": "Soderberg, Callahan, Kochersberger, Amit, Ledgerwood", "year": 2015, "title": "The effects of psychological distance on abstraction: Two meta-analyses", "venue": "Psychological Bulletin", "pmid": "25420220", "url": "https://pubmed.ncbi.nlm.nih.gov/25420220/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 25420220", "role": "meta-analysis", "quote": "our results showed a reliable and medium-sized effect of psychological distance on both level of abstraction in mental representation and the downstream consequences of abstraction.", "supports": "Meta-analysis of 106 papers and 267 experiments finding a medium effect of distance on abstraction."},
+        {"key": "calderon2026", "authors": "Calderon, Mac Giolla, Ask, et al. (multi-lab consortium)", "year": 2026, "title": "Effects of Psychological Distance on Mental Abstraction: A Registered Report of Four Tests of Construal-Level Theory", "venue": "Advances in Methods and Practices in Psychological Science 9(2)", "doi": "10.1177/25152459251401177", "url": "https://eprints.lancs.ac.uk/id/eprint/236712/", "access": "abstract", "opened_via": "curl of the Lancaster EPrints record (abstract text); preprint abstract also via cite_check.py lookup --doi 10.31234/osf.io/wqbhd_v2", "role": "failed-replication", "quote": "These findings provide limited evidence for the predictions of the theory and present a critical challenge for CLT.", "supports": "Preregistered multi-lab study (N = 11,775, 27 countries): temporal d = 0.08 (original 0.92), spatial d = 0.04 (original 0.55), likelihood d = 0.03."},
+        {"key": "calderon2020", "authors": "Calderon, Mac Giolla, Ask, Granhag", "year": 2020, "title": "Subjective likelihood and the construal level of future events: A replication study of Wakslak, Trope, Liberman, and Alony (2006)", "venue": "Journal of Personality and Social Psychology", "doi": "10.1037/pspa0000214", "pmid": "32673044", "url": "https://pubmed.ncbi.nlm.nih.gov/32673044/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 32673044", "role": "failed-replication", "quote": "we present 2 close replication attempts ( N = 115 and N = 120; the original studies had N = 20 and N = 34) that failed to find the effect of likelihood on construal level.", "supports": "Close replications of the likelihood dimension failed; pooled evidence shows effect sizes shrinking as samples grow."}
+      ]
+    },
+    {
+      "id": "METHOD-C7",
+      "claim": "Distance licenses blunt generalities in a model: answering from far in the future makes answers less hedged and more sweeping (stage 3; H-01).",
+      "origin": "card",
+      "level": "ai-output",
+      "verdict": "unverifiable",
+      "recommended_label": "speculative",
+      "handoff_label": "speculative (stage label)",
+      "corrected_text": "Whether a far-future vantage makes a model hedge less is untested; that is what H-01 is for. Do not borrow construal level theory as the reason: its human evidence is disputed, and a model has no 'distance' to feel.",
+      "reasoning": "No study opened here tests distance framing on model hedging. The card's label is right. The handoff's link to CLT is an analogy resting on a contested human effect (METHOD-C6). A simpler rival: the role 'professor briefing scholars on our mistakes' asks for a verdict, so the role, not the distance, may remove hedges.",
+      "replication_status": "No study located.",
+      "sources": []
+    },
+    {
+      "id": "METHOD-C8",
+      "claim": "When an answer is squeezed, hedges are the first words cut (stage 4 why).",
+      "origin": "card",
+      "level": "ai-output",
+      "verdict": "unverifiable",
+      "recommended_label": "speculative",
+      "handoff_label": "contested (stage label covers the whole stage)",
+      "corrected_text": "A length cap probably squeezes out hedges and conditions first, but this is our guess. Count hedge words in capped and uncapped answers to the same question before stating it.",
+      "reasoning": "Plausible and cheap to test, but no source was located or opened in this session. It is a model-output claim measurable with the lab's own probe.",
+      "replication_status": "No study located.",
+      "sources": []
+    },
+    {
+      "id": "METHOD-C9",
+      "claim": "Statements that are easy to process are judged true more often (stage 4 why, citing reber1999; label_note says 'well supported').",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "contested",
+      "handoff_label": "'well supported' (label_note)",
+      "corrected_text": "Ease of processing can raise judged truth: repetition does it reliably. Making text easier to read (high colour contrast) did it in a small 1999 study, but a 2025 preregistered replication and meta-analysis found that effect may not be robust. Short, squeezed answers have not been tested at all.",
+      "reasoning": "Reber and Schwarz is a single small study of colour contrast. Alter and Oppenheimer review many fluency manipulations. Aktepe and Heck (2025) failed to find any contrast effect on truth in two online studies, one preregistered, though the manipulation did speed reading, and their meta-analysis questions robustness. The repetition-based truth effect is the solid part (METHOD-C10), but squeezing an answer is not repetition. Citing reber1999 as the foundation picks the weakest strand.",
+      "replication_status": "Perceptual (contrast) fluency: original small study, failed conceptual replication with meta-analysis (Aktepe and Heck 2025). Repetition fluency: meta-analytic support (see METHOD-C10).",
+      "sources": [
+        {"key": "reber1999", "authors": "Reber, Schwarz", "year": 1999, "title": "Effects of perceptual fluency on judgments of truth", "venue": "Consciousness and Cognition", "doi": "10.1006/ccog.1999.0386", "pmid": "10487787", "url": "https://pubmed.ncbi.nlm.nih.gov/10487787/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 10487787", "role": "primary", "quote": "Moderately visible statements were judged as true at chance level, whereas highly visible statements were judged as true significantly above chance level.", "supports": "Statements easier to read through colour contrast were judged true more often in one study."},
+        {"key": "alter2009", "authors": "Alter, Oppenheimer", "year": 2009, "title": "Uniting the Tribes of Fluency to Form a Metacognitive Nation", "venue": "Personality and Social Psychology Review", "doi": "10.1177/1088868309341564", "url": "https://doi.org/10.1177/1088868309341564", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1177/1088868309341564", "role": "review", "quote": "people similarly judge stimuli that are semantically primed (conceptual fluency), visually clear (perceptual fluency), and phonologically simple (linguistic fluency) as more true than their less fluent counterparts.", "supports": "Narrative review arguing fluency is a general metacognitive cue across many manipulations; not a meta-analysis."},
+        {"key": "aktepe2025", "authors": "Aktepe, Heck", "year": 2025, "title": "Revisiting the Effect of Discrepant Perceptual Fluency on Truth Judgments", "venue": "PsyArXiv preprint (a search snippet says it appeared in Journal of Experimental Social Psychology, 2025; not verified)", "doi": "10.31234/osf.io/rcehz_v3", "url": "https://doi.org/10.31234/osf.io/rcehz_v3", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.31234/osf.io/rcehz_v3", "role": "failed-replication", "quote": "Contrary to previous findings, neither the level of perceptual fluency nor unexpected discrepancies in fluency affected truth judgments.", "supports": "Two online studies (one preregistered) found no effect of colour-contrast fluency on truth despite faster reading; meta-analysis suggests the contrast effect may not be robust."}
+      ]
+    },
+    {
+      "id": "METHOD-C10",
+      "claim": "Repetition makes statements feel truer (illusory truth effect), even when people know better.",
+      "origin": "new",
+      "level": "mind",
+      "verdict": "supported",
+      "recommended_label": "established",
+      "corrected_text": "Hearing a statement again makes it feel truer, and this happens even when people know the right answer. This is the solid core of the fluency-and-truth story, and it bears directly on a repeated motto or a line a clip returns to.",
+      "reasoning": "Dechene et al. meta-analysed 51 studies; Fazio et al. showed knowledge does not protect. Hasher et al. 1977 is the original (catalog only here). This belongs in the item because the handoff's mechanism for 'feels true' should rest on the replicated effect, and because a repeated caption or motto is exactly repetition.",
+      "replication_status": "Meta-analysis of 51 studies (Dechene et al.); extended by Fazio et al. 2015.",
+      "sources": [
+        {"key": "dechene2009", "authors": "Dechene, Stahl, Hansen, Wanke", "year": 2009, "title": "The Truth About the Truth: A Meta-Analytic Review of the Truth Effect", "venue": "Personality and Social Psychology Review (Crossref gives 2009, the online-first year; the print issue is commonly cited as 2010, not verified here)", "doi": "10.1177/1088868309352251", "url": "https://doi.org/10.1177/1088868309352251", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1177/1088868309352251", "role": "meta-analysis", "quote": "Repetition has been shown to increase subjective truth ratings of trivia statements.", "supports": "Meta-analysis of 51 studies confirming the repetition-induced truth effect, discussed within the fluency account."},
+        {"key": "fazio2015", "authors": "Fazio, Brashier, Payne, Marsh", "year": 2015, "title": "Knowledge does not protect against illusory truth", "venue": "Journal of Experimental Psychology: General", "doi": "10.1037/xge0000098", "pmid": "26301795", "url": "https://pubmed.ncbi.nlm.nih.gov/26301795/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 26301795", "role": "primary", "quote": "Contrary to prior suppositions, illusory truth effects occurred even when participants knew better.", "supports": "Repetition raised truth ratings even for statements participants demonstrably knew to be false."},
+        {"key": "hasher1977", "authors": "Hasher, Goldstein, Toppino", "year": 1977, "title": "Frequency and the conference of referential validity", "venue": "Journal of Verbal Learning and Verbal Behavior", "doi": "10.1016/S0022-5371(77)80012-1", "url": "https://doi.org/10.1016/S0022-5371(77)80012-1", "access": "catalog-record", "opened_via": "cite_check.py lookup --doi (no abstract in registry)", "role": "background", "quote": "", "supports": "The original illusory-truth paper; only its catalog record was opened, so it supports nothing beyond its existence here."}
+      ]
+    },
+    {
+      "id": "METHOD-C11",
+      "claim": "A rhyming aphorism is judged more accurate than the same idea unrhymed ('rhyme as reason').",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "contested",
+      "handoff_label": "contested (stage label: 'rests on few studies')",
+      "corrected_text": "In one 2000 study, rhyming sayings were judged more accurate than unrhymed versions with the same meaning, and the advantage shrank when people were warned to separate sound from sense. No direct replication was found. The model's answers in these clips mostly do not rhyme, so this explains little of their pull.",
+      "reasoning": "McGlone and Tofighbakhsh report the effect and its attenuation by a caution. The earlier Poetics paper by the same authors was seen only as a catalog record. A search found no direct replication; a 2023 conference abstract (Blohm et al., Dutch couplets; seen only in a search summary) reportedly found a meaningfulness effect but no general fluency facilitation. The card's label is right. A new point: the handoff's transcripts describe antithesis and inversion, not rhyme, so rhyme as reason is at best an analogy for the style.",
+      "replication_status": "Original authors only (1999 Poetics, 2000 Psychological Science). No direct independent replication found in this session; related evidence seen only second-hand.",
+      "sources": [
+        {"key": "mcglone2000", "authors": "McGlone, Tofighbakhsh", "year": 2000, "title": "Birds of a Feather Flock Conjointly (?): Rhyme as Reason in Aphorisms", "venue": "Psychological Science", "doi": "10.1111/1467-9280.00282", "url": "https://doi.org/10.1111/1467-9280.00282", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1111/1467-9280.00282", "role": "primary", "quote": "the perceived truth advantage of rhyming aphorisms over their modified forms was attenuated when people were cautioned to distinguish aphorisms' poetic qualities from their semantic content.", "supports": "Rhyming originals judged more accurate than unrhymed paraphrases; a caution reduced the advantage."},
+        {"key": "mcglone1999", "authors": "McGlone, Tofighbakhsh", "year": 1999, "title": "The Keats heuristic: Rhyme as reason in aphorism interpretation", "venue": "Poetics", "doi": "10.1016/s0304-422x(99)00003-0", "url": "https://doi.org/10.1016/s0304-422x(99)00003-0", "access": "catalog-record", "opened_via": "cite_check.py search --db crossref (title and metadata only)", "role": "background", "quote": "", "supports": "Earlier paper by the same authors; only the catalog record was opened."}
+      ]
+    },
+    {
+      "id": "METHOD-C12",
+      "claim": "Short, balanced, rhythmic lines feel deeper (not only truer) than long ones.",
+      "origin": "handoff",
+      "level": "mind",
+      "verdict": "unverifiable",
+      "recommended_label": "speculative",
+      "handoff_label": "stated without a label in HANDOFF stage 4; method.yaml already notes 'little direct evidence'",
+      "corrected_text": "No study opened here shows that short or rhythmic lines are rated deeper. The nearest evidence is that people rate vague but well-formed sentences as profound, and those who do tend to think more intuitively. 'Deeper' is a hypothesis worth testing, not a finding.",
+      "reasoning": "Pennycook et al. show profundity ratings are given to syntactically well-formed but meaningless sentences, and that this receptivity tracks intuitive style and related beliefs. That supports 'form can be mistaken for depth' but says nothing about brevity or rhythm. A search for fluency and profundity found adjacent work only (meaning-in-life judgments, an antimetabole study whose effect did not replicate in its own Study 2, both seen only in search summaries).",
+      "replication_status": "Pseudo-profound receptivity has been studied widely since 2015 (not opened here). Nothing located on brevity or rhythm and profundity.",
+      "sources": [
+        {"key": "pennycook2015", "authors": "Pennycook, Cheyne, Barr, Koehler, Fugelsang", "year": 2015, "title": "On the reception and detection of pseudo-profound bullshit", "venue": "Judgment and Decision Making", "doi": "10.1017/s1930297500006999", "url": "https://doi.org/10.1017/s1930297500006999", "access": "abstract", "opened_via": "cite_check.py search --db crossref (abstract shown in registry record)", "role": "background", "quote": "the propensity to judge bullshit statements as profound was associated with a variety of conceptually relevant variables (e.g., intuitive cognitive style, supernatural belief).", "supports": "Randomly assembled buzzword sentences with valid syntax receive profundity ratings, more so from intuitive thinkers; shows form can pass for depth, not that brevity does."}
+      ]
+    },
+    {
+      "id": "METHOD-C13",
+      "claim": "Each answer becomes context for the next, so earlier turns steer later ones (stage 5 mechanism; label_note 'the mechanism is certain').",
+      "origin": "card",
+      "level": "ai-context",
+      "verdict": "supported",
+      "recommended_label": "established",
+      "handoff_label": "speculative (stage), with 'mechanism is certain'",
+      "corrected_text": "Earlier turns, including a model's own earlier mistakes, steer later answers. In task tests, models leaned on early assumptions and did not recover, and errors left in the context made further errors more likely.",
+      "reasoning": "Three independent groups report path dependence: Laban et al. 2025 (200,000+ simulated conversations, 39% average drop multi-turn vs single-turn, reliance on early assumptions), Sinha et al. 2025 (self-conditioning on own errors, not reduced by scale, reduced by thinking), and the FlipFlop study (a single challenge turn changes answers). These are task-accuracy settings, not open-ended storytelling, so they support the mechanism, not the narrative claim (METHOD-C14).",
+      "replication_status": "Consistent findings across independent groups and designs; all preprints as opened here.",
+      "sources": [
+        {"key": "laban2025", "authors": "Laban, Hayashi, Zhou, Neville", "year": 2025, "title": "LLMs Get Lost In Multi-Turn Conversation", "venue": "arXiv preprint", "arxiv": "2505.06120", "url": "https://arxiv.org/abs/2505.06120", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2505.06120", "role": "primary", "quote": "when LLMs take a wrong turn in a conversation, they get lost and do not recover", "supports": "Top models perform worse in multi-turn than single-turn settings because they over-rely on early assumptions."},
+        {"key": "sinha2025", "authors": "Sinha, Arun, Goel, Staab, Geiping", "year": 2025, "title": "The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs", "venue": "arXiv preprint (a search summary says ICLR 2026; not verified)", "arxiv": "2509.09677", "url": "https://arxiv.org/abs/2509.09677", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2509.09677", "role": "replication", "quote": "models become more likely to make mistakes when the context contains their errors from prior turns.", "supports": "Self-conditioning: a model's own earlier errors in context raise later error rates; scale does not remove it."}
+      ]
+    },
+    {
+      "id": "METHOD-C14",
+      "claim": "The last-word climb snowballs into a coherent story nobody planned; the path decides the ending (H-05).",
+      "origin": "card",
+      "level": "ai-output",
+      "verdict": "unverifiable",
+      "recommended_label": "speculative",
+      "handoff_label": "speculative",
+      "corrected_text": "Whether a ladder of tiny follow-ups produces a story the cold question would not is untested; H-05 tests it. The task-setting evidence makes it likely the path matters; it does not show the result is coherent or 'unplanned'.",
+      "reasoning": "METHOD-C13 supports path dependence in task settings. 'Coherent story nobody planned' adds two untested claims: coherence (a rating) and absence of planning (the asker chose which word to climb on, so he partly planned it). The card's label is right.",
+      "replication_status": "No study located on narrative coherence from follow-up ladders.",
+      "sources": []
+    },
+    {
+      "id": "METHOD-C15",
+      "claim": "An opening instruction weakens over a long conversation, so the 'shut off the yes-man' instruction from stage 1 may fade by the end of a stage 5 climb.",
+      "origin": "new",
+      "level": "ai-context",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "speculative",
+      "corrected_text": "In one study, chatbots drifted from their system-prompt instructions within eight rounds. If that holds for current models, a long climb may slowly undo the anti-flattery instruction, so late answers can drift back towards agreement.",
+      "reasoning": "Li et al. measured instruction drift on LLaMA2-chat-70B and GPT-3.5 via self-chats. Current models may differ. This interaction between stages 1 and 5 is a confound for H-05 and for any long session.",
+      "replication_status": "One study on older models; not replicated in this session.",
+      "sources": [
+        {"key": "li2024", "authors": "Li, Liu, Bashkansky, Bau, Viegas, Pfister, Wattenberg", "year": 2024, "title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs", "venue": "arXiv preprint", "arxiv": "2402.10962", "url": "https://arxiv.org/abs/2402.10962", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 2402.10962", "role": "primary", "quote": "we reveal a significant instruction drift within eight rounds of conversations.", "supports": "System-prompt adherence declines over multi-round dialogues; the authors link it to attention decay."}
+      ]
+    },
+    {
+      "id": "METHOD-C16",
+      "claim": "Ending on agency or redemption completes a story arc and makes a clip easy to share (stage 6).",
+      "origin": "card",
+      "level": "culture",
+      "verdict": "overstated",
+      "recommended_label": "speculative",
+      "handoff_label": "speculative",
+      "corrected_text": "No study opened here shows that a redemptive ending makes a clip more shared. The nearest evidence: news articles that stir high-arousal feelings such as awe or anger were shared more, and some emotional arcs of novels were downloaded more. Neither tests a hopeful ending on a short video.",
+      "reasoning": "Berger and Milkman studied New York Times articles: positive and high-arousal content was more viral; sadness less. That is about emotion, not arc. Reagan et al. found six core arcs in Gutenberg fiction and correlational download differences. Neither supports the specific claim. The card's label is right, but citing Berger and Milkman for arcs would be a mis-attribution.",
+      "replication_status": "Berger and Milkman is widely cited; replication not checked in this session. Reagan et al. is correlational and a preprint as opened.",
+      "sources": [
+        {"key": "berger2012", "authors": "Berger, Milkman", "year": 2012, "title": "What Makes Online Content Viral?", "venue": "Journal of Marketing Research", "doi": "10.1509/jmr.10.0353", "url": "https://doi.org/10.1509/jmr.10.0353", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1509/jmr.10.0353", "role": "background", "quote": "Content that evokes high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral.", "supports": "Emotional arousal and positivity predicted sharing of news articles, with experimental support; says nothing about story arcs or endings."},
+        {"key": "reagan2016", "authors": "Reagan, Mitchell, Kiley, Danforth, Dodds", "year": 2016, "title": "The emotional arcs of stories are dominated by six basic shapes", "venue": "arXiv preprint", "arxiv": "1606.07772", "url": "https://arxiv.org/abs/1606.07772", "access": "abstract", "opened_via": "cite_check.py lookup --arxiv 1606.07772", "role": "background", "quote": "particular emotional arcs enjoy greater success, as measured by downloads.", "supports": "Arc shapes in 1,327 novels relate to download counts, correlationally."}
+      ]
+    },
+    {
+      "id": "METHOD-C17",
+      "claim": "Hearing a person made them seem more thoughtful than reading the same words (stage 7 why).",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "supported-with-caveats",
+      "recommended_label": "established",
+      "handoff_label": "'the human-voice studies exist' (label_note)",
+      "corrected_text": "Across three papers from one lab, people who heard someone speak judged them more competent, thoughtful and mentally capable than people who read the same words. The studies measured impressions of the speaker's mind, not whether the words were believed.",
+      "reasoning": "Schroeder and Epley 2015 (job pitches, recruiters included), Schroeder, Kardas and Epley 2017 (disagreement) and Schroeder and Epley 2016 converge, with multiple experiments each. All are from one lab; independent replication was not checked in this session, which keeps this at the edge of 'established'. The outcome is perceived mind and intellect, not credibility of content, so it is not direct support for H-09.",
+      "replication_status": "Repeated within one lab across many experiments; independent replication not checked in this session.",
+      "sources": [
+        {"key": "schroeder2015", "authors": "Schroeder, Epley", "year": 2015, "title": "The Sound of Intellect: Speech Reveals a Thoughtful Mind, Increasing a Job Candidate's Appeal", "venue": "Psychological Science", "doi": "10.1177/0956797615572906", "pmid": "25926479", "url": "https://pubmed.ncbi.nlm.nih.gov/25926479/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 25926479", "role": "primary", "quote": "These evaluators rated a candidate as more competent, thoughtful, and intelligent when they heard a pitch rather than read it", "supports": "Hearing a pitch, not reading it, raised ratings of competence, thoughtfulness and intelligence; adding video did not add more."},
+        {"key": "schroeder2017", "authors": "Schroeder, Kardas, Epley", "year": 2017, "title": "The Humanizing Voice: Speech Reveals, and Text Conceals, a More Thoughtful Mind in the Midst of Disagreement", "venue": "Psychological Science", "doi": "10.1177/0956797617713798", "pmid": "29068763", "url": "https://pubmed.ncbi.nlm.nih.gov/29068763/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 29068763", "role": "replication", "quote": "hearing a person explain his or her beliefs makes the person seem more mentally capable-and therefore seem to possess more uniquely human mental traits-than reading the same content.", "supports": "Same-lab extension: speech versus text raises perceived mental capacity of people one disagrees with."}
+      ]
+    },
+    {
+      "id": "METHOD-C18",
+      "claim": "A synthetic voice adds credibility to the model's lines (stage 7 'unknown'; H-09).",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "unverifiable",
+      "recommended_label": "speculative",
+      "handoff_label": "speculative",
+      "corrected_text": "Untested. The closest study found that adding a voice to a computer-written script made people more likely to think a human wrote it, but only when the voice had natural pace and intonation. Whether that also makes the lines more believable is what H-09 should test.",
+      "reasoning": "Schroeder and Epley 2016 is the most relevant source and the handoff did not cite it: voice made a computer-generated script seem human-authored, and stripping natural paralinguistic cues eliminated the effect. So the effect, if any, should depend on voice quality, and the outcome measured was attributed humanness, not truth. A rival: voice raises perceived mind but lowers scrutiny of content, or does nothing for credibility.",
+      "replication_status": "No study located on synthetic voice and statement credibility.",
+      "sources": [
+        {"key": "schroeder2016", "authors": "Schroeder, Epley", "year": 2016, "title": "Mistaking minds and machines: How speech affects dehumanization and anthropomorphism", "venue": "Journal of Experimental Psychology: General", "doi": "10.1037/xge0000214", "pmid": "27513307", "url": "https://pubmed.ncbi.nlm.nih.gov/27513307/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 27513307", "role": "primary", "quote": "Removing the naturalistic paralinguistic cues that convey humanlike capacity for thinking and feeling, such as varied pace and intonation, eliminates the humanizing effect of speech (Experiment 4).", "supports": "Voice raised the chance a computer-written script was attributed to a human; flat delivery removed the effect. Credibility was not measured."}
+      ]
+    },
+    {
+      "id": "METHOD-C19",
+      "claim": "Corrections often fail to undo a first impression (the continued influence effect).",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "supported",
+      "recommended_label": "established",
+      "handoff_label": "'well established' (label_note)",
+      "corrected_text": "After misinformation is corrected, people keep leaning on it to some degree; two meta-analyses agree. Corrections reduce the effect but rarely erase it. The once-feared 'backfire', where a correction strengthens the false belief, turns out to be rare.",
+      "reasoning": "Lewandowsky et al. 2012 is a review; Chan et al. 2017 (52 studies) and Walter and Tukachinsky (32 studies) give meta-analytic support for persistence after correction. Lewandowsky 2012 also discusses backfire; Wood and Porter's later work (catalog record only here) reports backfire is elusive, so the page should not imply corrections backfire.",
+      "replication_status": "Two meta-analyses (Chan 2017; Walter and Tukachinsky 2019/2020). Backfire claims weakened by later large studies (Wood and Porter, catalog only).",
+      "sources": [
+        {"key": "lewandowsky2012", "authors": "Lewandowsky, Ecker, Seifert, Schwarz, Cook", "year": 2012, "title": "Misinformation and Its Correction: Continued Influence and Successful Debiasing", "venue": "Psychological Science in the Public Interest", "doi": "10.1177/1529100612451018", "pmid": "26173286", "url": "https://pubmed.ncbi.nlm.nih.gov/26173286/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 26173286", "role": "review", "quote": "why retractions of misinformation are so ineffective in memory updating", "supports": "Review of why retractions often fail to update memory, with debiasing recommendations."},
+        {"key": "chan2017", "authors": "Chan, Jones, Hall Jamieson, Albarracin", "year": 2017, "title": "Debunking: A Meta-Analysis of the Psychological Efficacy of Messages Countering Misinformation", "venue": "Psychological Science", "pmid": "28895452", "url": "https://pubmed.ncbi.nlm.nih.gov/28895452/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 28895452", "role": "meta-analysis", "quote": "the persistence of misinformation in the face of debunking ( ds = 0.75-1.06)", "supports": "Across 52 studies, debunking works but misinformation persists substantially afterwards."},
+        {"key": "walter2019", "authors": "Walter, Tukachinsky", "year": 2019, "title": "A Meta-Analytic Examination of the Continued Influence of Misinformation in the Face of Correction: How Powerful Is It, Why Does It Happen, and How to Stop It?", "venue": "Communication Research", "doi": "10.1177/0093650219854600", "url": "https://doi.org/10.1177/0093650219854600", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1177/0093650219854600", "role": "meta-analysis", "quote": "on average, correction does not entirely eliminate the effect of misinformation", "supports": "Across 32 studies, correction leaves residual influence; corrections work better when coherent and from the original source."},
+        {"key": "wood2018", "authors": "Wood, Porter", "year": 2018, "title": "The Elusive Backfire Effect: Mass Attitudes' Steadfast Factual Adherence", "venue": "Political Behavior", "doi": "10.1007/s11109-018-9443-y", "url": "https://doi.org/10.1007/s11109-018-9443-y", "access": "catalog-record", "opened_via": "cite_check.py lookup --doi (no abstract in registry)", "role": "critique", "quote": "", "supports": "Title only opened; its title indicates backfire is hard to find, but the content was not read in this session."}
+      ]
+    },
+    {
+      "id": "METHOD-C20",
+      "claim": "The caveat ('AI is your mirror, not your master') is honest, yet the clip still lands as revelation; the continued influence effect explains the gap (stage 8).",
+      "origin": "card",
+      "level": "mind",
+      "verdict": "overstated",
+      "recommended_label": "speculative",
+      "handoff_label": "speculative",
+      "corrected_text": "A caveat probably weakens the pull of a striking line without cancelling it. Warnings given before, and specific about the trap, work best; a general reminder works less. Whether this caption does anything is untested. Continued influence is a loose analogy: the caption retracts no fact.",
+      "reasoning": "Continued influence concerns retracted factual misinformation. A caption saying the model probably echoes the asker is a source warning, not a retraction. The closest evidence is on warnings: Ecker et al. found specific prior warnings reduced but did not eliminate reliance, general ones less so; McGlone and Tofighbakhsh found a caution attenuated rhyme-as-reason. This is the observation that embarrasses the handoff's favourite ('the caveat cannot undo it'): a well-designed caveat measurably helps. Fazio et al. add that knowing better does not block fluency effects. That 'the clip still lands as revelation' is an untested observation.",
+      "replication_status": "Warning effects: Ecker 2010 and the meta-analyses in METHOD-C19. Caption effects on AI-video impressions: no study located.",
+      "sources": [
+        {"key": "ecker2010", "authors": "Ecker, Lewandowsky, Tang", "year": 2010, "title": "Explicit warnings reduce but do not eliminate the continued influence of misinformation", "venue": "Memory & Cognition", "doi": "10.3758/MC.38.8.1087", "pmid": "21156872", "url": "https://pubmed.ncbi.nlm.nih.gov/21156872/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 21156872", "role": "primary", "quote": "A specific warning--giving detailed information about the continued influence effect (CIE)--succeeded in reducing the continued reliance on outdated information but did not eliminate it.", "supports": "Specific prior warnings reduce continued influence; general warnings help less; nothing eliminates it."},
+        {"key": "mcglone2000", "authors": "McGlone, Tofighbakhsh", "year": 2000, "title": "Birds of a Feather Flock Conjointly (?): Rhyme as Reason in Aphorisms", "venue": "Psychological Science", "doi": "10.1111/1467-9280.00282", "url": "https://doi.org/10.1111/1467-9280.00282", "access": "abstract", "opened_via": "cite_check.py lookup --doi 10.1111/1467-9280.00282", "role": "background", "quote": "", "supports": "A caution to separate form from content attenuated the rhyme advantage: caveats can work."},
+        {"key": "fazio2015", "authors": "Fazio, Brashier, Payne, Marsh", "year": 2015, "title": "Knowledge does not protect against illusory truth", "venue": "Journal of Experimental Psychology: General", "doi": "10.1037/xge0000098", "pmid": "26301795", "url": "https://pubmed.ncbi.nlm.nih.gov/26301795/", "access": "abstract", "opened_via": "cite_check.py lookup --pmid 26301795", "role": "background", "quote": "", "supports": "Knowing better does not stop fluency from raising truth ratings, which fits a caveat that informs without fully protecting."}
+      ]
+    }
+  ],
+  "corrections_to_handoff": [
+    {"where": "HANDOFF.md, How his conversations work, stage 4", "was": "Short, balanced, rhythmic lines feel truer and deeper than long ones (fluency, and the \"rhyme as reason\" effect).", "should_be": "Some forms of easy processing make a statement feel truer: repetition reliably (established), rhyme in one study set (contested), clear print in a small study that a 2025 replication did not reproduce (contested). Nothing opened shows short lines feel deeper (speculative). The model's lines mostly use antithesis and inversion, not rhyme.", "why": "'Deeper' has no direct evidence; 'shorter' was never tested; the cited perceptual-fluency study failed a 2025 conceptual replication; rhyme rests on the original authors' studies."},
+    {"where": "method/method.yaml, stage squeeze, label_note and refs", "was": "The link between ease of processing and judged truth is well supported. refs: reber1999, mcglone2000", "should_be": "Repetition raising judged truth is well supported (dechene2009 meta-analysis; fazio2015). Clear print raising judged truth is contested (reber1999; aktepe2025 failed replication). Add dechene2009, fazio2015, aktepe2025, pennycook2015.", "why": "reber1999 is the weakest strand of the fluency literature, and squeezing is not repetition."},
+    {"where": "HANDOFF.md, Techniques table, Distance dial control column", "was": "Psychological distance makes thinking more abstract (construal level theory), so expect bigger, vaguer claims as the dial turns", "should_be": "Construal level theory predicts more abstract thinking at a distance in people, but a 2026 registered multi-lab replication (N = 11,775) found the temporal effect nearly vanished (d = 0.08 against 0.92). Treat the prediction for models as a hypothesis (H-01), not as borrowed science.", "why": "Stated as fact; the largest test of the theory failed, and the human-to-model transfer is an analogy."},
+    {"where": "HANDOFF.md stage 3 and method.yaml stage vantage why", "was": "A model can play any character its training text contains", "should_be": "A role in the prompt changes what the model writes; 'role play' (Shanahan et al. 2023) is a proposed framing, not a measured mechanism.", "why": "'Any' is an untested universal; the Nature paper is a Perspective with no experiment."},
+    {"where": "method/method.yaml, stage yes-man, label", "was": "label: established, covering 'lean towards agreeing and comforting' plus 'an explicit instruction moves the register'", "should_be": "Split: agreement lean established (sharma2023, perez2022, wei2023, laban2023); instruction moves the register speculative (one 2026 preprint; instructions drift over rounds, li2024). Drop 'comforting' or mark it as our gloss. Note that scale and instruction tuning also raise sycophancy, so 'tuned on human preferences' is one cause.", "why": "One label was applied to a compound claim whose parts have very different evidence."},
+    {"where": "method/method.yaml, stage voice, refs and why", "was": "refs: schroeder2015 only; 'hearing a person made them seem more thoughtful'", "should_be": "Add schroeder2017 and, most relevant, schroeder2016: voice made a computer-written script seem human-authored, but only with natural pace and intonation. State that these studies measured perceived mind, not credibility of content. Use DOI 10.1177/0956797615572906 for schroeder2015.", "why": "The closest study to the synthetic-voice question was omitted, and the outcome measured differs from H-09's outcome."},
+    {"where": "method/method.yaml, stage caveat why; HANDOFF stage 8", "was": "Corrections often fail to undo a first impression, which is known as the continued influence effect.", "should_be": "Corrections and warnings reduce but rarely erase an impression (continued influence; two meta-analyses). Specific warnings given first work better than general reminders (Ecker 2010). The caption is a warning, not a retraction, so the link is an analogy, and whether it 'still lands as revelation' is untested.", "why": "As written it implies caveats do nothing; the evidence says well-placed specific caveats help. Do not imply backfire."},
+    {"where": "HANDOFF.md stage 6 (and any card citing Berger and Milkman for arcs)", "was": "It completes a story arc ... It also makes the clip shareable.", "should_be": "Keep as speculative. If a source is wanted, Berger and Milkman show high-arousal emotion (awe, anger, anxiety) and positivity predict sharing of news articles; they did not study story arcs or endings.", "why": "Prevents a mis-attribution of the viral-content finding to redemptive arcs."},
+    {"where": "HANDOFF.md, What the answers sound like, closing paragraph", "was": "Every one of these is a known lever on how true and deep a sentence feels.", "should_be": "Some of these have evidence as levers on judged truth (repetition; rhyme, contested). Most (addressing the species as 'you', kitchen metaphors, confident numbers, inversion, history analogies) are our hypotheses about why the lines land. None adds evidence.", "why": "'Known lever' rounds up; for most items no study was located."},
+    {"where": "HANDOFF.md stage 5 and method.yaml stage climb", "was": "Each answer becomes context for the next, so the exchange snowballs into a coherent story that nobody planned.", "should_be": "Earlier turns, including a model's own earlier errors, steer later answers (laban2025, sinha2025: established in task settings). Whether that yields a coherent story is H-05. The asker picks the word to climb on, so the path is partly planned.", "why": "Separates the evidenced mechanism from the untested narrative claim and removes 'nobody planned'."},
+    {"where": "Orchestrator citation detail: Dechene et al. meta-analysis", "was": "Dechene et al 2010", "should_be": "Crossref registers 2009 (online first) in Personality and Social Psychology Review; cite with the DOI 10.1177/1088868309352251 and check the print year before publishing.", "why": "Year mismatch between registry and the lead."}
+  ],
+  "leads_wrong": [
+    "Zheng et al. (arXiv 2311.10054) is not about role prompts and bluntness. It tests whether personas in system prompts improve accuracy on 2,410 factual questions (they do not on average; effects are largely random). It is useful for 'a role adds no knowledge', not for bluntness.",
+    "Berger and Milkman 2012 is not evidence about emotional arcs or redemptive endings. It shows positivity and high-arousal emotions predict sharing of New York Times articles.",
+    "Dechene et al. 2010: Crossref gives 2009 (online first) for the meta-analysis in Personality and Social Psychology Review.",
+    "Schroeder and Epley 2016 is not a human-voice versus synthetic-voice comparison of credibility. It tests whether voice makes people infer a human rather than a computer author, and finds flat delivery removes the effect.",
+    "Shanahan, McDonell and Reynolds 2023 is a Perspective offering a framing, not empirical evidence that models can play any character.",
+    "Soderberg et al. 2015 is real (Psychological Bulletin, PMID 25420220), but the 'large registered replication effort' the lead asked about exists and failed: Calderon et al. 2026, AMPPS, N = 11,775."
+  ],
+  "rival_explanations": [
+    "The aphoristic voice comes from the length cap alone: any capped answer loses hedges, whatever the role or distance.",
+    "It comes from the role's genre: 'professor briefing scholars on our mistakes' is a verdict genre in the training text, so the role, not the distance, writes the bluntness.",
+    "It comes from selection: the creator posts the striking runs and drops the bland ones, so the clips show the tail of a distribution.",
+    "It comes from the listener: vague, well-formed lines invite the listener to supply meaning (Pennycook-style receptivity), so 'depth' is added at the receiving end."
+  ],
+  "embarrassing_observation": "For the favoured story that the caveat cannot undo the revelation: Ecker et al. 2010 and McGlone and Tofighbakhsh 2000 both show a caution measurably reduces the effect. It exists in the literature; for this caption it is untested. For the favoured story that distance drives abstraction: the 2026 multi-lab registered report found almost no temporal-distance effect in people. For the selection rival: if fresh, unselected runs with the same prompt are as aphoristic as the posted clips, selection is not the explanation; that observation has not been made.",
+  "practice_notes": "H-01 and the Distance dial: drop construal level theory as the stated expectation; frame the dial as a test of role and distance wording. Add a role-only arm with a verdict-free role, so role genre and distance are not confounded. Keep the same length cap across arms, and also run one uncapped arm to test METHOD-C8 (hedges cut first). Score blind, with raters who do not know the arm, in fresh conversations. Check whether the anti-flattery instruction is present, because it changes hedging on its own. H-05 and the Last-word ladder: the asker chooses the word to climb on, so randomise or fix the rule (the longest word, as method.yaml says) and log it; include an arm that repeats the stage 1 instruction at rung 4 to test instruction drift (li2024). H-09: four raters is too few to call 'no difference' a refutation; preregister a smallest effect of interest and an equivalence test, or aim for at least 20 raters. Add a flat-prosody synthetic voice arm and a natural human voice arm, because schroeder2016 shows the effect depends on natural pace and intonation. Measure perceived humanness of the author separately from credibility of the line, since the human-voice studies measured the first. Raters agree first and are debriefed. Squeeze and rebuild: add a length-matched control where the long version keeps its hedges, so the loss of conditions is measured rather than assumed. Caveat (stage 8, P13): test caveat timing (before versus after) and specificity (a specific warning naming the echo effect versus a general motto), following ecker2010; that turns the 'most interesting gap' into a measurable effect. Rhyme as reason: if the owner wants a personal demo, rate rhymed versus unrhymed paraphrases of unfamiliar sayings, with a caution arm; treat any result as a demo, not a replication. Safety: profundity ratings of the owner's own AI sessions can feed the 'revelation' stop sign; end each rating session with 'what would someone who disagrees say?' and keep sessions daytime and short."
+}

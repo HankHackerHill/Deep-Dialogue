@@ -1,0 +1,920 @@
+{
+ "item": "The fourteen cards added to the practice page on 2026-11-22 (page/new_cards_2026-11-22.py)",
+ "claims": [
+  {
+   "id": "CARDS-m20-C1",
+   "claim": "Countries where organ donation is the default have far more donors (src Johnson and Goldstein, Science, 2003).",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "Where organ donation is the default, far more people end up registered as donors. Whether more organs are actually donated is less clear: early data showed a modest rise, and a 2016 comparison of 35 countries found no significant difference in deceased donors.",
+   "reasoning": "Johnson and Goldstein's dramatic result is in effective consent (no overlap, about 60 points apart). Their own donation-rate regression shows a 16.3 percent rise, 14.1 to 16.4 per million, which is real but not far more. Abadie and Gay found a sizeable positive effect in 22 countries over ten years; Arshad and colleagues found no significant deceased-donor difference and fewer living donors in opt-out countries in 2016. Consent and donations are different outcomes, and confounds (infrastructure, family veto, Spain's system) are large.",
+   "sources": [
+    {
+     "key": "johnson2003",
+     "authors": "Johnson EJ, Goldstein D",
+     "year": 2003,
+     "title": "Do defaults save lives?",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Reports effective consent rates by country (opt-out countries near 86 to 99.98 percent, opt-in 4.25 to 27.5 percent) and an online experiment; it also reports a regression on actual deceased donation in which an opt-out default goes with a 16.3 percent increase (14.1 to 16.4 donors per million). The huge gap is in consent, the donor gap is modest.",
+     "opened_via": "cite_check lookup --pmid 14631022 (no abstract), then curl of the authors' one-page PDF at dangoldstein.com/papers/DefaultsScience.pdf read with pdftotext",
+     "quote": "The two distributions have no overlap, and nearly 60 percentage points separate the two groups.",
+     "venue": "Science",
+     "doi": "10.1126/science.1091721",
+     "pmid": "14631022"
+    },
+    {
+     "key": "abadie2006",
+     "authors": "Abadie A, Gay S",
+     "year": 2006,
+     "title": "The impact of presumed consent legislation on cadaveric organ donation: a cross-country study",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "Panel of 22 countries over 10 years finds a positive and sizeable effect of presumed consent on donation rates after controls, while other determinants explain much of the variation.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 16490267",
+     "quote": "after controlling for those determinants presumed consent legislation has a positive and sizeable effect on organ donation rates",
+     "venue": "Journal of Health Economics",
+     "doi": "10.1016/j.jhealeco.2006.01.003",
+     "pmid": "16490267"
+    },
+    {
+     "key": "arshad2019",
+     "authors": "Arshad A, Anderson B, Sharif A",
+     "year": 2019,
+     "title": "Comparison of organ donation and transplantation rates between opt-out and opt-in systems",
+     "access": "abstract",
+     "role": "failed-replication",
+     "supports": "In 35 OECD countries in 2016, opt-out countries had no significantly different deceased-donor or transplant rates and fewer living donors than opt-in countries. A corrigendum exists (Kidney Int 2023;103:998, PMID 37085266, catalog record only).",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 31010718",
+     "quote": "opt-out countries had fewer living donors per million population (4.8 versus 15.7, respectively) with no significant difference in deceased donors (20.3 versus 15.4, respectively)",
+     "venue": "Kidney International",
+     "doi": "10.1016/j.kint.2019.01.036",
+     "pmid": "31010718"
+    }
+   ],
+   "replication_status": "Consent effect large and replicated. Effect on actual deceased donation: positive in Abadie and Gay 2006, null in Arshad et al 2019 (corrigendum 2023 not read). Disputed."
+  },
+  {
+   "id": "CARDS-m20-C2",
+   "claim": "Defaults are powerful.",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Defaults usually shift choices: a meta-analysis of 58 studies found a sizeable average effect, with wide variation and a few studies showing none.",
+   "reasoning": "Jachimowicz et al 2019 give d = 0.68 with heterogeneity. A later reanalysis of nudges for publication bias (Maier et al 2022, PNAS, catalog record only, not read) means the size should not be oversold.",
+   "sources": [
+    {
+     "key": "jachimowicz2019",
+     "authors": "Jachimowicz JM, Duncan S, Weber EU, Johnson EJ",
+     "year": 2019,
+     "title": "When and why defaults influence decisions: a meta-analysis of default effects",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "58 default studies, pooled n 73,675: a considerable average effect with substantial variation, some null and two negative effects.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1017/bpp.2018.43",
+     "quote": "While our analysis reveals a considerable influence of defaults ( d = 0.68, 95% confidence interval = 0.53–0.83), we also discover substantial variation",
+     "venue": "Behavioural Public Policy",
+     "doi": "10.1017/bpp.2018.43"
+    }
+   ],
+   "replication_status": "Meta-analytic support; heterogeneity large; publication-bias concerns raised for nudges generally (not opened)."
+  },
+  {
+   "id": "CARDS-m20-C3",
+   "claim": "Much of a day's choosing happens from menus someone else set: the next video, the suggested reply, the default setting, the top result.",
+   "origin": "card",
+   "verdict": "unverifiable",
+   "recommended_label": "speculative",
+   "corrected_text": "A lot of daily choosing may happen from menus someone else set. Count yours and see.",
+   "reasoning": "No source measures the share of a person's daily choices made from designed menus. It is a reasonable hypothesis and the card's own tally can test it for one person.",
+   "sources": []
+  },
+  {
+   "id": "CARDS-a22-C1",
+   "claim": "People sometimes rate sentences assembled from random abstract words as profound (src Pennycook and colleagues, 2015).",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "In experiments, sentences built from random buzzwords were rated on average between somewhat and fairly profound, though genuine quotations were still rated more profound, and some people were far more taken in than others.",
+   "reasoning": "Pennycook et al full text: four studies, mean 2.6 on a 1 to 5 scale for buzzword sentences; motivational quotes rated higher (3.05 vs 2.72). Internal replication across four studies plus a sizeable follow-up literature I did not open. The card's wording is accurate; it should add that people do discriminate on average.",
+   "sources": [
+    {
+     "key": "pennycook2015",
+     "authors": "Pennycook G, Cheyne JA, Barr N, Koehler DJ, Fugelsang JA",
+     "year": 2015,
+     "title": "On the reception and detection of pseudo-profound bullshit",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Across four studies, sentences built from randomly arranged buzzwords got mean ratings between somewhat and fairly profound; genuinely meaningful motivational quotations were rated more profound than the buzzword sentences; receptivity varied with cognitive style.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1017/s1930297500006999 for the abstract; curl of journal.sjdm.org/15/15923a/jdm15923a.pdf read with pdftotext",
+     "quote": "The mean profoundness rating was 2.6, which is in-between “somewhat profound” and “fairly profound” on the 5-point scale.",
+     "venue": "Judgment and Decision Making",
+     "doi": "10.1017/s1930297500006999"
+    },
+    {
+     "key": "pennycook2015",
+     "authors": "Pennycook G, Cheyne JA, Barr N, Koehler DJ, Fugelsang JA",
+     "year": 2015,
+     "title": "On the reception and detection of pseudo-profound bullshit",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Study 3: participants rated genuine motivational quotations as more profound than random buzzword sentences, so people do discriminate on average; the effect is a bias plus individual differences, not blindness.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1017/s1930297500006999 for the abstract; curl of journal.sjdm.org/15/15923a/jdm15923a.pdf read with pdftotext",
+     "quote": "The mean profoundness rating was lower for the BSR items (M = 2.72, SD = .90) than for the motivational quotations (M = 3.05, SD = .69)",
+     "venue": "Judgment and Decision Making",
+     "doi": "10.1017/s1930297500006999"
+    }
+   ],
+   "replication_status": "Replicated across four studies in the paper; later literature not opened in this session."
+  },
+  {
+   "id": "CARDS-a22-C2",
+   "claim": "Short, balanced, rhythmic sentences feel truer than long ones (src McGlone and Tofighbakhsh, 2000).",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "Rhyming sayings were judged more accurate than the same idea without the rhyme, and the edge shrank when people were warned to judge content, not sound. Whether shortness or balance alone does the same is untested here.",
+   "reasoning": "McGlone and Tofighbakhsh tested rhyme only, in one paper; nothing about length, balance or rhythm without rhyme. Reber and Schwarz show a broader fluency-truth link for legibility. No direct replication of rhyme-as-reason was found in a Crossref search (a weak search, not proof of none).",
+   "sources": [
+    {
+     "key": "mcglone2000",
+     "authors": "McGlone MS, Tofighbakhsh J",
+     "year": 2000,
+     "title": "Birds of a feather flock conjointly (?): rhyme as reason in aphorisms",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Rhyming aphorisms were judged more accurate than non-rhyming paraphrases; the advantage shrank when people were warned to separate poetic form from content. It tests rhyme only, not length, balance or rhythm in general.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 11228916",
+     "quote": "the perceived truth advantage of rhyming aphorisms over their modified forms was attenuated when people were cautioned to distinguish aphorisms' poetic qualities from their semantic content",
+     "venue": "Psychological Science",
+     "doi": "10.1111/1467-9280.00282",
+     "pmid": "11228916"
+    },
+    {
+     "key": "reber1999",
+     "authors": "Reber R, Schwarz N",
+     "year": 1999,
+     "title": "Effects of perceptual fluency on judgments of truth",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Statements printed in easy-to-read colours were judged true more often than hard-to-read ones: a fluency-truth link, but for visual legibility, not rhythm.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 10487787",
+     "quote": "Moderately visible statements were judged as true at chance level, whereas highly visible statements were judged as true significantly above chance level.",
+     "venue": "Consciousness and Cognition",
+     "doi": "10.1006/ccog.1999.0386",
+     "pmid": "10487787"
+    }
+   ],
+   "replication_status": "Single primary study found; fluency-truth link supported by related work; no replication of the rhyme effect found in this session."
+  },
+  {
+   "id": "CARDS-a22-C3",
+   "claim": "AI aphorisms are built to sound this way.",
+   "origin": "card",
+   "verdict": "unverifiable",
+   "recommended_label": "speculative",
+   "corrected_text": "AI aphorisms may sound this way partly because training rewards writing that people prefer, and people prefer fluent, confident text. Nobody has shown that models are built to produce rhythm.",
+   "reasoning": "No source shows deliberate design for rhythm. Sharma et al show preference data favour convincing writing, which is indirect.",
+   "sources": [
+    {
+     "key": "sharma2023",
+     "authors": "Sharma M, Tong M, Korbak T, et al.",
+     "year": 2023,
+     "title": "Towards Understanding Sycophancy in Language Models",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Human raters and preference models sometimes prefer convincingly written sycophantic answers over correct ones, and five assistants consistently matched user views; indirect support that training rewards persuasive style and agreement with the frame.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --arxiv 2310.13548",
+     "quote": "both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time",
+     "arxiv": "2310.13548"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-m18-C1",
+   "claim": "Synchronous brushing of a hidden real hand and a visible rubber hand makes many people feel the rubber hand as their own, within minutes (src Botvinick and Cohen, Nature, 1998).",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Hide your hand, brush it and a visible rubber hand at the same moments, and in lab studies about 60 to 80 percent of people report that the rubber hand feels like theirs, often within seconds to a minute.",
+   "reasoning": "Botvinick and Cohen opened only to catalog level. Kalckert and Ehrsson (full text) report the 60 to 80 percent range and the 11.3 s mean onset from Ehrsson 2004, whose abstract confirms induction. Within minutes is safe but slow; many people is right.",
+   "sources": [
+    {
+     "key": "botvinick1998",
+     "authors": "Botvinick M, Cohen J",
+     "year": 1998,
+     "title": "Rubber hands 'feel' touch that eyes see",
+     "access": "catalog-record",
+     "role": "primary",
+     "supports": "The original report of the rubber hand illusion; only title and metadata were opened here, so its sample, timing and rates are not verified from the paper itself.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 9486643 (no abstract in registry)",
+     "quote": "",
+     "venue": "Nature",
+     "doi": "10.1038/35784",
+     "pmid": "9486643"
+    },
+    {
+     "key": "ehrsson2004",
+     "authors": "Ehrsson HH, Spence C, Passingham RE",
+     "year": 2004,
+     "title": "That's my hand! Activity in premotor cortex reflects feeling of ownership of a limb",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "fMRI study in which the illusion was induced; premotor activity tracked felt ownership. Onset of 11.3 s is reported via Kalckert and Ehrsson 2017.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 15232072",
+     "quote": "The neural activity in the premotor cortex reflected the feeling of ownership of the hand.",
+     "venue": "Science",
+     "doi": "10.1126/science.1097011",
+     "pmid": "15232072"
+    },
+    {
+     "key": "kalckert2017",
+     "authors": "Kalckert A, Ehrsson HH",
+     "year": 2017,
+     "title": "The Onset Time of the Ownership Sensation in the Moving Rubber Hand Illusion",
+     "access": "full-text",
+     "role": "review",
+     "supports": "Reviews onset and rates: classic illusion onset averaged 11.3 s in Ehrsson 2004; 60 to 80 percent of participants experience it depending on criteria; induction periods run from about 40 s to 10 min (the latter in Botvinick and Cohen).",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 28344566 --fulltext (PubMed Central body)",
+     "quote": "Previous studies of the classical rubber hand paradigm found that between 60 and 80% of participants experience the illusion depending on the criteria used to conclude successful induction of the illusion",
+     "venue": "Frontiers in Psychology",
+     "doi": "10.3389/fpsyg.2017.00344",
+     "pmid": "28344566"
+    }
+   ],
+   "replication_status": "Widely replicated phenomenon; rates depend on criteria."
+  },
+  {
+   "id": "CARDS-m18-C2",
+   "claim": "The sense that your body is yours is built moment by moment from signals that match.",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "One leading explanation is that the brain builds the feeling of owning a body part from sight and touch that match in time. A rival explanation is that people partly produce the feeling to meet what the task leads them to expect, and in large samples hypnotic suggestibility predicts how strongly people feel it.",
+   "reasoning": "Multisensory integration is the standard account (Ehrsson 2004). Lush et al 2020, full text, n 156, 404 and 353, found trait suggestibility predicts illusion reports and even proprioceptive drift, so expectancy is a real rival. This is the observation that would embarrass the favourite, and it exists. Rebuttals from Ehrsson's group exist but were not opened.",
+   "sources": [
+    {
+     "key": "ehrsson2004",
+     "authors": "Ehrsson HH, Spence C, Passingham RE",
+     "year": 2004,
+     "title": "That's my hand! Activity in premotor cortex reflects feeling of ownership of a limb",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "fMRI study in which the illusion was induced; premotor activity tracked felt ownership. Onset of 11.3 s is reported via Kalckert and Ehrsson 2017.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 15232072",
+     "quote": "The neural activity in the premotor cortex reflected the feeling of ownership of the hand.",
+     "venue": "Science",
+     "doi": "10.1126/science.1097011",
+     "pmid": "15232072"
+    },
+    {
+     "key": "lush2020",
+     "authors": "Lush P, Botan V, Scott RB, Seth AK",
+     "year": 2020,
+     "title": "Trait phenomenological control predicts experience of mirror synaesthesia and the rubber hand illusion",
+     "access": "full-text",
+     "role": "critique",
+     "supports": "In samples of 156, 404 and 353, hypnotisability predicted rubber hand illusion reports, including proprioceptive drift; the authors argue expectancy-driven phenomenological control can account for part or all of the reported experience.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 32978377 --fulltext",
+     "quote": "The control of phenomenology to meet expectancies arising from perceived task requirements can account for experiential change in psychological experiments.",
+     "venue": "Nature Communications",
+     "doi": "10.1038/s41467-020-18591-6",
+     "pmid": "32978377"
+    }
+   ],
+   "replication_status": "Mechanism disputed since 2020; demand-characteristic critique and replies in the literature."
+  },
+  {
+   "id": "CARDS-m19-C1",
+   "claim": "Interoception feeds every emotion.",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "Many researchers think signals from inside the body help shape emotions. How much, and for which emotions, is still argued about.",
+   "reasoning": "Garfinkel et al say only that interoception interacts with cognition and emotion. Every emotion is a strong theoretical claim from bodily-feedback theories, not a finding.",
+   "sources": [
+    {
+     "key": "garfinkel2015",
+     "authors": "Garfinkel SN, Seth AK, Barrett AB, Suzuki K, Critchley HD",
+     "year": 2015,
+     "title": "Knowing your own heart: distinguishing interoceptive accuracy from interoceptive awareness",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "In 80 people, objective heartbeat accuracy, self-rated interoception and confidence-accuracy correspondence were dissociable; the abstract says interoception interacts with emotion, not that it feeds every emotion.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 25451381 (PMC body not served)",
+     "quote": "Interoceptive accuracy was only partly predicted by interoceptive awareness and interoceptive sensibility.",
+     "venue": "Biological Psychology",
+     "doi": "10.1016/j.biopsycho.2014.11.004",
+     "pmid": "25451381"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-m19-C2",
+   "claim": "Many people are poor at feeling their own pulse, and how well you sense your body and how sure you are about it are two separate things.",
+   "origin": "card",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "Most people undercount their heartbeats when they cannot touch their pulse, and how accurate you are and how confident you feel come apart.",
+   "reasoning": "Zamariola et al (n 572): over 95 percent of errors are undercounts and reported and actual beats correlate r = .16. Garfinkel et al (n 80): accuracy, self-rated sensibility and confidence-accuracy correspondence dissociate.",
+   "sources": [
+    {
+     "key": "zamariola2018",
+     "authors": "Zamariola G, Maurage P, Luminet O, Corneille O",
+     "year": 2018,
+     "title": "Interoceptive accuracy scores from the heartbeat counting task are problematic: Evidence from simple bivariate correlations",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "N 572: scores are computed from absolute differences between actual and reported beats, over 95 percent of errors are under-counts, reported and actual beats correlate only r = .16, and scores vary with interval length and heart rate.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 29944964",
+     "quote": "Interoceptive Accuracy (i.e., IAcc) scores are then computed based on absolute comparisons between actual and reported heartbeats.",
+     "venue": "Biological Psychology",
+     "doi": "10.1016/j.biopsycho.2018.06.006",
+     "pmid": "29944964"
+    },
+    {
+     "key": "garfinkel2015",
+     "authors": "Garfinkel SN, Seth AK, Barrett AB, Suzuki K, Critchley HD",
+     "year": 2015,
+     "title": "Knowing your own heart: distinguishing interoceptive accuracy from interoceptive awareness",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "In 80 people, objective heartbeat accuracy, self-rated interoception and confidence-accuracy correspondence were dissociable; the abstract says interoception interacts with emotion, not that it feeds every emotion.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 25451381 (PMC body not served)",
+     "quote": "Interoceptive accuracy was only partly predicted by interoceptive awareness and interoceptive sensibility.",
+     "venue": "Biological Psychology",
+     "doi": "10.1016/j.biopsycho.2014.11.004",
+     "pmid": "25451381"
+    }
+   ],
+   "replication_status": "Dissociation shown in Garfinkel 2015; undercounting shown in a large sample."
+  },
+  {
+   "id": "CARDS-m19-C3",
+   "claim": "Score each try as one minus the gap divided by the true count, and how well this test measures the sense is itself debated (src Schandry, 1981).",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Score each try as 1 minus the absolute gap between counted and true beats, divided by the true count, then average the tries. Whether this counting test measures heartbeat sensing at all is debated: scores track beliefs about heart rate and do not match a heartbeat-timing test.",
+   "reasoning": "Zamariola confirms the score uses absolute differences; the card omits absolute, so an overcount would score above 1 if read literally. The debate is real: Ring and Brener find counting unrelated to detection; Ainley et al published a rebuttal (title only). Schandry 1981 opened only as a catalog record.",
+   "sources": [
+    {
+     "key": "schandry1981",
+     "authors": "Schandry R",
+     "year": 1981,
+     "title": "Heart beat perception and emotional experience",
+     "access": "catalog-record",
+     "role": "primary",
+     "supports": "Origin of the heartbeat counting task; only title and metadata opened. Its attribution to Schandry is confirmed by Zimprich et al 2020 abstract.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 7267933 (no abstract)",
+     "quote": "",
+     "venue": "Psychophysiology",
+     "doi": "10.1111/j.1469-8986.1981.tb02486.x",
+     "pmid": "7267933"
+    },
+    {
+     "key": "zamariola2018",
+     "authors": "Zamariola G, Maurage P, Luminet O, Corneille O",
+     "year": 2018,
+     "title": "Interoceptive accuracy scores from the heartbeat counting task are problematic: Evidence from simple bivariate correlations",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "N 572: scores are computed from absolute differences between actual and reported beats, over 95 percent of errors are under-counts, reported and actual beats correlate only r = .16, and scores vary with interval length and heart rate.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 29944964",
+     "quote": "Interoceptive Accuracy (i.e., IAcc) scores are then computed based on absolute comparisons between actual and reported heartbeats.",
+     "venue": "Biological Psychology",
+     "doi": "10.1016/j.biopsycho.2018.06.006",
+     "pmid": "29944964"
+    },
+    {
+     "key": "ring2018",
+     "authors": "Ring C, Brener J",
+     "year": 2018,
+     "title": "Heartbeat counting is unrelated to heartbeat detection: A comparison of methods to quantify interoception",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "In 48 people, counting scores did not correlate with a heartbeat-detection timing task, so counting may not measure cardiac sensing.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1111/psyp.13084",
+     "quote": "intertask correlations showed that HBC scores were unrelated to HBD scores",
+     "venue": "Psychophysiology",
+     "doi": "10.1111/psyp.13084"
+    },
+    {
+     "key": "ainley2020",
+     "authors": "Ainley V, Tsakiris M, Pollatos O, Schulz A, Herbert BM",
+     "year": 2020,
+     "title": "Comment on Zamariola et al. (2018) ...",
+     "access": "catalog-record",
+     "role": "critique",
+     "supports": "A published rebuttal defending the counting task exists (title only opened), so the validity question is genuinely two-sided.",
+     "opened_via": "python3 -I tools/cite_check.py search (PubMed result list, PMID 32061687)",
+     "quote": "",
+     "venue": "Biological Psychology",
+     "pmid": "32061687"
+    }
+   ],
+   "replication_status": "Validity disputed in print, 2016 to 2020."
+  },
+  {
+   "id": "CARDS-m22-C1",
+   "claim": "People who name their feelings precisely tend to handle them better; researchers call this emotional granularity (src Barrett and colleagues).",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "People who tell their feelings apart more finely tend to use fewer harmful ways of coping when upset. The link is small, and it is a correlation: it does not show that learning more feeling words makes you cope better.",
+   "reasoning": "Kashdan, Barrett and McKnight review the association; Seah and Coifman meta-analysis of 17 studies gives r = -.15, -.09 after controlling negative affect. The vague src should name Barrett et al 2001 and Kashdan et al 2015.",
+   "sources": [
+    {
+     "key": "kashdan2015",
+     "authors": "Kashdan TB, Barrett LF, McKnight PE",
+     "year": 2015,
+     "title": "Unpacking Emotion Differentiation",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Review: under intense distress, people with more granular emotions are less likely to use maladaptive strategies; mostly correlational evidence, with some intervention evidence claimed.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --doi 10.1177/0963721414550708",
+     "quote": "upon experiencing intense distress, individuals who experience their emotions with more granularity are less likely to resort to maladaptive self-regulatory strategies such as binge drinking, aggression, and self-injurious behavior",
+     "venue": "Current Directions in Psychological Science",
+     "doi": "10.1177/0963721414550708"
+    },
+    {
+     "key": "seah2022",
+     "authors": "Seah THS, Coifman KG",
+     "year": 2022,
+     "title": "Emotion differentiation and behavioral dysregulation in clinical and nonclinical samples: A meta-analysis",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "17 studies: negative emotion differentiation goes with less maladaptive behaviour, r = -.15, and r = -.09 after controlling negative affect. Small and correlational.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 34264705",
+     "quote": "NED was negatively associated with the enactment of maladaptive behaviors ( r = -.15).",
+     "venue": "Emotion",
+     "doi": "10.1037/emo0000968",
+     "pmid": "34264705"
+    },
+    {
+     "key": "barrett2001",
+     "authors": "Barrett LF, Gross J, Christensen TC, Benvenuto M",
+     "year": 2001,
+     "title": "Knowing what you're feeling and knowing what to do about it: Mapping the relation between emotion differentiation and emotion regulation",
+     "access": "catalog-record",
+     "role": "primary",
+     "supports": "A specific primary source for the card's vague src; only title and metadata opened.",
+     "opened_via": "python3 -I tools/cite_check.py search --db crossref and lookup --doi 10.1080/02699930143000239 (no abstract)",
+     "quote": "",
+     "venue": "Cognition and Emotion",
+     "doi": "10.1080/02699930143000239"
+    }
+   ],
+   "replication_status": "Meta-analytic small correlational support; causal evidence thin."
+  },
+  {
+   "id": "CARDS-m23-C1",
+   "claim": "Dopamine neurons respond less to rewards than to surprises: the gap between what you expected and what you got. Learning runs on that gap (src Schultz, Dayan and Montague, Science, 1997).",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "established",
+   "corrected_text": "Many dopamine neurons fire most when a reward is better than expected, barely respond to a reward that was fully predicted, and dip when an expected reward fails to come. This reward prediction error is a leading account of how animals learn from rewards, and it is still being challenged.",
+   "reasoning": "Schultz et al link dopamine firing to reward prediction errors; Eshel et al replicate a common prediction-error function. Surprise in general is not the same as reward prediction error, and learning runs on it for reward learning, not all learning. Jeong et al 2022 argue dopamine release conveys causal associations instead.",
+   "sources": [
+    {
+     "key": "schultz1997",
+     "authors": "Schultz W, Dayan P, Montague PR",
+     "year": 1997,
+     "title": "A neural substrate of prediction and reward",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Links primate dopamine neuron firing to errors in predictions of reward and to temporal-difference learning theory.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 9054347",
+     "quote": "dopaminergic neurons in the primate whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events",
+     "venue": "Science",
+     "doi": "10.1126/science.275.5306.1593",
+     "pmid": "9054347"
+    },
+    {
+     "key": "eshel2016",
+     "authors": "Eshel N, Tian J, Bukwich M, Uchida N",
+     "year": 2016,
+     "title": "Dopamine neurons share common response function for reward prediction error",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "Optogenetically identified mouse VTA dopamine neurons all showed the same prediction-error function for expected and unexpected rewards.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 26854803",
+     "quote": "their responses to both unexpected and expected rewards followed the same function, just scaled up or down",
+     "venue": "Nature Neuroscience",
+     "doi": "10.1038/nn.4239",
+     "pmid": "26854803"
+    },
+    {
+     "key": "jeong2022",
+     "authors": "Jeong H, Taylor A, Floeder JR, et al.",
+     "year": 2022,
+     "title": "Mesolimbic dopamine release conveys causal associations",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "In mice, striatal dopamine release fit a retrospective causal-association model better than reward prediction error, challenging the standard account.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 36480599",
+     "quote": "mesolimbic dopamine release conveys causal associations but not RPE, thereby challenging the dominant theory of reward learning",
+     "venue": "Science",
+     "doi": "10.1126/science.abq6740",
+     "pmid": "36480599"
+    }
+   ],
+   "replication_status": "Core finding widely replicated; 2022 challenge in Science contests the interpretation."
+  },
+  {
+   "id": "CARDS-m23-C2",
+   "claim": "A day with no surprises teaches little, and a surprise you never notice teaches nothing.",
+   "origin": "card",
+   "verdict": "contradicted",
+   "recommended_label": "poetry",
+   "corrected_text": "Some learning from reward happens without awareness: in one study people learned which unseen cues paid off. Noticing a surprise helps you reflect on it, which is a different kind of learning.",
+   "reasoning": "Pessiglione et al 2008: masked cues still acquired value and striatal prediction-error signals appeared. The outcomes were visible, so this does not test fully unnoticed surprises, but it contradicts teaches nothing as a statement about the brain.",
+   "sources": [
+    {
+     "key": "pessiglione2008",
+     "authors": "Pessiglione M, Petrovic P, Daunizeau J, Palminteri S, Dolan RJ, Frith CD",
+     "year": 2008,
+     "title": "Subliminal instrumental conditioning demonstrated in the human brain",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "With masked cues that people did not consciously see, choices still shifted toward reward-linked cues and striatal activity tracked modelled prediction errors. The outcomes themselves were visible.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 18760693",
+     "quote": "even without conscious processing of contextual cues, our brain can learn their reward value and use them to provide a bias on decision making",
+     "venue": "Neuron",
+     "doi": "10.1016/j.neuron.2008.07.005",
+     "pmid": "18760693"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-w19-C1",
+   "claim": "The phrase borrows from nineteenth-century physics, where writers such as Herbert Spencer held that motion follows the line of least resistance (src Herbert Spencer, First Principles, 1862).",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Herbert Spencer, a philosopher, wrote in First Principles that motion follows \"the line of greatest traction, or the line of least resistance, or the resultant of the two\", and applied it to nerves, will and society. He called the phrase already usual and quoted the physician James Hinton stating the same law in 1858.",
+   "reasoning": "Opened full text of the 1863 London printing (Second Thousand), Part II ch. X The Direction of Motion, section 86. The 1862 first-edition date and later revised editions were not checked. Spencer was not a physicist, and he says the strict law is the resultant, with least resistance an approximation.",
+   "sources": [
+    {
+     "key": "spencer1863",
+     "authors": "Spencer H",
+     "year": 1863,
+     "title": "First Principles (London: Williams and Norgate; title page reads Second Thousand, 1863), Part II ch. X, The Direction of Motion, sections 86 to 91, pp. about 288 to 307",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Spencer states motion follows the line of greatest traction, of least resistance, or their resultant, says only the resultant is strictly true, calls the phrase usually known, credits James Hinton (Medico-Chirurgical Review, October 1858) for the same law, then applies it to nerves, volition and society.",
+     "opened_via": "curl of archive.org/download/firstprincipless00spen/firstprincipless00spen_djvu.txt (OCR text of the 1863 printing), searched for least resistance",
+     "quote": "Motion then, we may say, always follows the line of greatest traction, or the line of least resistance, or the resultant of the two",
+     "url": "https://archive.org/details/firstprincipless00spen"
+    },
+    {
+     "key": "spencer1863",
+     "authors": "Spencer H",
+     "year": 1863,
+     "title": "First Principles (London: Williams and Norgate; title page reads Second Thousand, 1863), Part II ch. X, The Direction of Motion, sections 86 to 91, pp. about 288 to 307",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Spencer presents the phrase as already in common use and quotes Hinton 1858 stating the same law, so the phrase predates him.",
+     "opened_via": "curl of archive.org/download/firstprincipless00spen/firstprincipless00spen_djvu.txt (OCR text of the 1863 printing), searched for least resistance",
+     "quote": "movement takes place along their resultant ; which is usually known as the line of least resistance.",
+     "url": "https://archive.org/details/firstprincipless00spen"
+    }
+   ],
+   "replication_status": "Attribution verified in the primary text."
+  },
+  {
+   "id": "CARDS-w19-C2",
+   "claim": "Current splits across every open path, with most of it through the easiest one.",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "In parallel circuits, current splits across every connected path in inverse proportion to resistance, so the easiest path carries the largest share and every other path carries some.",
+   "reasoning": "Current-divider rule. Most of it is only true when one branch is much easier; with three similar branches the easiest may carry less than half. In circuit jargon an open path carries no current, so say connected.",
+   "sources": [
+    {
+     "key": "wikipedia_currentdivider",
+     "authors": "Wikipedia contributors",
+     "year": 2026,
+     "title": "Current divider",
+     "access": "full-text",
+     "role": "background",
+     "supports": "Textbook current-divider rule (citing Nilsson and Riedel, Electric Circuits, 2015, p. 85): parallel branches share current in inverse proportion to their impedance, so every branch carries some current and the lowest-resistance branch carries the largest share, not necessarily a majority.",
+     "opened_via": "curl of en.wikipedia.org/w/index.php?title=Current_divider&action=raw",
+     "quote": "if two or more impedances are in parallel, the current that enters the combination will be split between them in inverse proportion to their impedances",
+     "url": "https://en.wikipedia.org/wiki/Current_divider"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-w19-C3",
+   "claim": "Some of your effort, too, always flows down the harder routes you keep open.",
+   "origin": "card",
+   "verdict": "unverifiable",
+   "recommended_label": "poetry",
+   "corrected_text": "Keep as poetry: a picture of effort, not a finding.",
+   "reasoning": "A metaphor with no checkable content.",
+   "sources": []
+  },
+  {
+   "id": "CARDS-b14-C1",
+   "claim": "Studying positive deviants has solved problems general advice could not (src Pascale, Sternin and Sternin, The Power of Positive Deviance, 2010).",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "contested",
+   "corrected_text": "Studying people who do well in the same hard conditions has worked in some places, such as a child nutrition program in Vietnam. Reviews find mixed results and mostly weak studies, so it is a promising method, not a proven one.",
+   "reasoning": "The source book is by the method's proponents (catalog record only). The Vietnam follow-up shows better-nourished younger siblings, non-randomised. Bisits Bullen: mixed results across 17 programs. Baxter: healthcare applications low quality, rarely controlled.",
+   "sources": [
+    {
+     "key": "pascale2010",
+     "authors": "Pascale R, Sternin J, Sternin M",
+     "year": 2010,
+     "title": "The Power of Positive Deviance: How Unlikely Innovators Solve the World's Toughest Problems",
+     "access": "catalog-record",
+     "role": "primary",
+     "supports": "Book exists (Harvard Business Press, 2010, ISBN 9781422110669); written by the method's proponents; its content not opened.",
+     "opened_via": "curl of openlibrary.org search API",
+     "quote": "",
+     "url": "https://openlibrary.org/search?q=power+of+positive+deviance+pascale"
+    },
+    {
+     "key": "marsh2004",
+     "authors": "Marsh DR, Schroeder DG, Dearden KA, Sternin J, Sternin M",
+     "year": 2004,
+     "title": "The power of positive deviance",
+     "access": "abstract",
+     "role": "review",
+     "supports": "An advocacy summary by the approach's developers, not an evaluation.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 15539680",
+     "quote": "are powerful methods of producing change",
+     "venue": "BMJ",
+     "doi": "10.1136/bmj.329.7475.1177",
+     "pmid": "15539680"
+    },
+    {
+     "key": "mackintosh2002",
+     "authors": "Mackintosh UA, Marsh DR, Schroeder DG",
+     "year": 2002,
+     "title": "Sustained positive deviant child care practices and their effects on child growth in Viet Nam",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Cross-sectional follow-up of the Vietnam program: younger siblings in program households were better nourished by weight-for-age and weight-for-height than a neighbouring comparison community, three to four years later; not randomised, 71 households.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 12503228",
+     "quote": "Their younger siblings were significantly better nourished than those in the comparison group",
+     "venue": "Food and Nutrition Bulletin",
+     "pmid": "12503228"
+    },
+    {
+     "key": "bisitsbullen2011",
+     "authors": "Bisits Bullen PA",
+     "year": 2011,
+     "title": "The positive deviance/hearth approach to reducing child malnutrition: systematic review",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "17 programs in 12 countries: mixed effectiveness, many uncontrolled pre-post designs, some clear successes.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 21749582",
+     "quote": "Overall this study shows mixed results in terms of program effectiveness, although some Positive Deviance/Hearth programs have clearly been successful in particular settings.",
+     "venue": "Tropical Medicine and International Health",
+     "doi": "10.1111/j.1365-3156.2011.02839.x",
+     "pmid": "21749582"
+    },
+    {
+     "key": "baxter2016",
+     "authors": "Baxter R, Taylor N, Kellar I, Lawton R",
+     "year": 2016,
+     "title": "What methods are used to apply positive deviance within healthcare organisations? A systematic review",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "37 healthcare applications: poorly defined methods, low quality, rarely any comparison group; efficacy not yet established.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 26590198",
+     "quote": "Research quality was low, articles lacked detail and comparison groups were rarely included.",
+     "venue": "BMJ Quality and Safety",
+     "doi": "10.1136/bmjqs-2015-004386",
+     "pmid": "26590198"
+    }
+   ],
+   "replication_status": "Two systematic reviews: mixed or low-quality evidence."
+  },
+  {
+   "id": "CARDS-b14-C2",
+   "claim": "Look harder and there are almost always people who escaped the pattern while living in the same conditions.",
+   "origin": "card",
+   "verdict": "unverifiable",
+   "recommended_label": "speculative",
+   "corrected_text": "Look harder and you may find people who escaped the pattern while living in the same conditions. Check whether they really share the conditions, and whether luck explains them.",
+   "reasoning": "No source shows almost always. Rivals: chance (in any spread some do well), hidden resources, survivorship. PD itself demands checking that the behaviour causes the outcome.",
+   "sources": [
+    {
+     "key": "bisitsbullen2011",
+     "authors": "Bisits Bullen PA",
+     "year": 2011,
+     "title": "The positive deviance/hearth approach to reducing child malnutrition: systematic review",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "17 programs in 12 countries: mixed effectiveness, many uncontrolled pre-post designs, some clear successes.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 21749582",
+     "quote": "Overall this study shows mixed results in terms of program effectiveness, although some Positive Deviance/Hearth programs have clearly been successful in particular settings.",
+     "venue": "Tropical Medicine and International Health",
+     "doi": "10.1111/j.1365-3156.2011.02839.x",
+     "pmid": "21749582"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-a21-C1",
+   "claim": "Telling a model it is unlocked changes the character it plays: a bolder voice, fewer hedges, more drama; nothing in the instruction gives it new knowledge.",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Telling a model it is unlocked probably changes the character it plays. Nothing in the instruction gives it new knowledge. Studies of personas in prompts found they do not make answers more accurate on average. The rest is a prediction to test.",
+   "reasoning": "The style change is stated as fact without a test. Zheng et al: personas do not improve factual accuracy across 2,410 questions, consistent with no new knowledge. The card correctly labels the confident-mistake part a prediction.",
+   "sources": [
+    {
+     "key": "zheng2023",
+     "authors": "Zheng M, Pei J, Logeswaran L, Lee M, Jurgens D",
+     "year": 2023,
+     "title": "When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "162 personas, 4 model families, 2,410 factual questions: personas did not improve accuracy on average; effects were largely random.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --arxiv 2311.10054",
+     "quote": "adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added",
+     "arxiv": "2311.10054"
+    }
+   ],
+   "replication_status": "Persona-accuracy null result from one large study; unlocked framing itself not tested."
+  },
+  {
+   "id": "CARDS-a19-C1",
+   "claim": "The model did not discover the verdict. The question supplied it. Many striking AI clips use frames like this.",
+   "origin": "card",
+   "verdict": "overstated",
+   "recommended_label": "speculative",
+   "corrected_text": "If a question carries its verdict, the answer may come from the question rather than from discovery. Check by asking it neutral and reversed in fresh chats.",
+   "reasoning": "Stated as fact; it is the hypothesis the card's own test checks. Sharma et al support the general tendency of assistants to match user framing. Many clips is an uncounted observation.",
+   "sources": [
+    {
+     "key": "sharma2023",
+     "authors": "Sharma M, Tong M, Korbak T, et al.",
+     "year": 2023,
+     "title": "Towards Understanding Sycophancy in Language Models",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Human raters and preference models sometimes prefer convincingly written sycophantic answers over correct ones, and five assistants consistently matched user views; indirect support that training rewards persuasive style and agreement with the frame.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --arxiv 2310.13548",
+     "quote": "both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time",
+     "arxiv": "2310.13548"
+    }
+   ]
+  },
+  {
+   "id": "CARDS-a20-C1",
+   "claim": "Every answer becomes context for the next, so a story assembles itself that nobody planned. The path writes part of the ending.",
+   "origin": "card",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Every answer becomes context for the next. That may let a story build that nobody planned; the cold-question comparison tests how much the path adds.",
+   "reasoning": "That prior turns are context is a fact of how chat models work. That the path writes part of the ending in viral clips is untested, and no source was found for it.",
+   "sources": []
+  },
+  {
+   "id": "CARDS-a23-C1",
+   "claim": "A voice adds pace, pauses and tone, and those carry authority the words alone may lack.",
+   "origin": "new",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "Hearing a person read a pitch made listeners rate the speaker as smarter than reading it did. Whether a synthetic voice makes a line feel truer is untested, so it stays an open question.",
+   "reasoning": "Schroeder and Epley tested human voices and judgments of the speaker, not synthetic voices or the truth of statements. The card's open-question framing is right.",
+   "sources": [
+    {
+     "key": "schroeder2015",
+     "authors": "Schroeder J, Epley N",
+     "year": 2015,
+     "title": "The Sound of Intellect: Speech Reveals a Thoughtful Mind, Increasing a Job Candidate's Appeal",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Hearing a human read a pitch, versus reading it, raised ratings of the speaker's competence and intelligence. Human voices and judgements of the speaker, not synthetic voices or the truth of a line.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 25926479",
+     "quote": "These evaluators rated a candidate as more competent, thoughtful, and intelligent when they heard a pitch rather than read it",
+     "venue": "Psychological Science",
+     "doi": "10.1177/0956797615572906",
+     "pmid": "25926479"
+    }
+   ],
+   "replication_status": "Not checked for replication in this session."
+  },
+  {
+   "id": "CARDS-m21-C1",
+   "claim": "Most thoughts are reruns, not new (a line from a viral clip).",
+   "origin": "card",
+   "verdict": "unverifiable",
+   "recommended_label": "speculative",
+   "corrected_text": "A line from one viral AI clip says you mostly replay familiar thoughts. Nobody has measured new against rerun thoughts this way; your pings are a first test.",
+   "reasoning": "The card already frames it as testable. Experience sampling shows minds often wander from the present (Killingsworth and Gilbert), but that is not the same as rerun.",
+   "sources": [
+    {
+     "key": "killingsworth2010",
+     "authors": "Killingsworth MA, Gilbert DT",
+     "year": 2010,
+     "title": "A wandering mind is an unhappy mind",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Smartphone experience sampling shows people often think about what is not happening; it does not classify thoughts as new or repeated.",
+     "opened_via": "python3 -I tools/cite_check.py lookup --pmid 21071660",
+     "quote": "people are thinking about what is not happening almost as often as they are thinking about what is",
+     "venue": "Science",
+     "doi": "10.1126/science.1192439",
+     "pmid": "21071660"
+    }
+   ]
+  }
+ ],
+ "corrections_to_handoff": [
+  {
+   "where": "card m20 hook",
+   "was": "Countries where organ donation is the default have far more donors.",
+   "should_be": "Where donation is the default, far more people are registered as donors; whether more organs are donated is disputed (a modest rise in early data, no significant difference across 35 countries in 2016).",
+   "why": "Johnson and Goldstein's large gap is in consent; their donation effect is 16.3 percent; Arshad 2019 finds no deceased-donor difference."
+  },
+  {
+   "where": "card m20 src",
+   "was": "Johnson and Goldstein, Science, 2003",
+   "should_be": "Johnson and Goldstein, Science, 2003; Abadie and Gay, J Health Econ, 2006; Arshad, Anderson and Sharif, Kidney Int, 2019",
+   "why": "The card needs the disconfirming evidence on actual donation."
+  },
+  {
+   "where": "card a22 hook",
+   "was": "Short, balanced, rhythmic sentences feel truer than long ones",
+   "should_be": "Rhyming sayings were judged more accurate than the same idea without the rhyme",
+   "why": "McGlone and Tofighbakhsh tested rhyme, not length, balance or rhythm."
+  },
+  {
+   "where": "card a22 hook",
+   "was": "AI aphorisms are built to sound this way.",
+   "should_be": "AI aphorisms may sound this way because training rewards writing people prefer.",
+   "why": "No evidence of deliberate design; label speculative."
+  },
+  {
+   "where": "card m18 hook",
+   "was": "Within minutes many people feel the glove as their own hand. The sense that your body is yours is built moment by moment from signals that match.",
+   "should_be": "In lab studies about 60 to 80 percent of people report it, often within seconds to a minute. One explanation is matched sight and touch; another is that expectation and suggestibility shape the report.",
+   "why": "Onset 11.3 s in Ehrsson 2004; Lush et al 2020 show suggestibility predicts the illusion."
+  },
+  {
+   "where": "card m19 hook and deep step 3",
+   "was": "interoception feeds every emotion; score as one minus the gap divided by the true count",
+   "should_be": "signals from inside the body are thought to help shape emotion; score as 1 minus the absolute gap divided by the true count, averaged over tries",
+   "why": "Every emotion is a theory claim; the score uses absolute differences."
+  },
+  {
+   "where": "card m22 src",
+   "was": "Barrett and colleagues, emotional granularity research",
+   "should_be": "Barrett, Gross, Christensen and Benvenuto, Cognition and Emotion, 2001; Kashdan, Barrett and McKnight, Current Directions, 2015; Seah and Coifman, Emotion, 2022 (meta-analysis)",
+   "why": "A vague src cannot be checked; the effect is small and correlational."
+  },
+  {
+   "where": "card m23 hook",
+   "was": "Dopamine neurons respond less to rewards than to surprises ... Learning runs on that gap ... a surprise you never notice teaches nothing.",
+   "should_be": "Many dopamine neurons fire most when a reward is better than expected, barely respond to a fully predicted one, and dip when an expected reward fails to come. Noticing a surprise lets you reflect on it.",
+   "why": "Surprise is not reward prediction error; learning from reward can proceed without awareness (Pessiglione 2008); the RPE account is challenged (Jeong 2022)."
+  },
+  {
+   "where": "card w19 hook and src",
+   "was": "borrows from nineteenth-century physics, where writers such as Herbert Spencer held ...; Herbert Spencer, First Principles, 1862",
+   "should_be": "Herbert Spencer, a philosopher, wrote that motion follows the line of greatest traction, of least resistance, or their resultant, and called the phrase already usual (First Principles, 1862; text checked in the 1863 London printing, Part II ch. X, section 86).",
+   "why": "Spencer was not a physicist; the phrase predates him (he quotes Hinton 1858); the 1862 date was not opened, only the 1863 printing."
+  },
+  {
+   "where": "card w19 hook",
+   "was": "Current splits across every open path, with most of it through the easiest one.",
+   "should_be": "Current splits across every connected path in inverse proportion to resistance, with the largest share through the easiest one.",
+   "why": "Most is wrong when branches are similar; open means broken in circuit terms."
+  },
+  {
+   "where": "handoff, Check first paragraph",
+   "was": "The least certain attribution is the Herbert Spencer line",
+   "should_be": "The Spencer attribution holds in the primary text; the weakest cards are m20 (consent versus donation), m23 (surprise and learning) and b14 (positive deviance).",
+   "why": "Verification in this session found the Spencer line accurate and the others overstated."
+  },
+  {
+   "where": "card b14 hook",
+   "was": "studying what they do differently has solved problems general advice could not",
+   "should_be": "studying what they do differently has worked in some places, such as child nutrition in Vietnam, though reviews find mixed results and mostly weak studies",
+   "why": "Bisits Bullen 2011 and Baxter 2016 systematic reviews."
+  },
+  {
+   "where": "cards a19, a20, a21",
+   "was": "The model did not discover the verdict. The question supplied it. / a story assembles itself that nobody planned / Telling a model it is unlocked changes the character it plays",
+   "should_be": "Word each as a prediction the card's test checks: may, probably, test it.",
+   "why": "These are untested results stated as fact; a21 labels only its last sentence a prediction."
+  }
+ ],
+ "practice_notes": "m18: the owner reads that the glove will feel like his before trying, which is the expectancy Lush et al show drives reports; keep the guess-first step, add a pointing measure with eyes closed before and after, have the partner run sync and async in a coin-flipped order without telling him which is which, and keep the stop rule. m19: a finger on the wrist is not a true count, since palpation also misses beats; use a phone camera pulse app or chest strap for the true count, keep the same windows, and note that counting tracks beliefs about heart rate, so keep confidence ratings separate. Body-focused attention can raise anxiety in panic-prone people; stop if it does. m22: counting distinct words measures vocabulary, not granularity, which is defined from how differently you rate several emotions at once; better: three times a day rate eight named emotions 0 to 4 and see whether ratings move together less over the month. AI groupings of words by where they are felt are unvalidated. m23: logging only noticed surprises and judging afterwards which ones changed behaviour is selection and hindsight; write the predicted change at the time and check it a week later. m20: one-day-to-the-next comparison is confounded by the day; alternate several days and fix the tally rule before starting. a22: the owner collected and loved the AI lines, so he may recognise them; get lines from someone else, hide the source, and pre-register the comparison. a23: re-rating the same lines next week adds repetition, which itself raises felt truth; use two matched sets, counterbalanced, rather than the same lines twice. a19: three runs per frame is a pilot only; code answers blind to frame, ideally by another person. m21: new versus rerun needs an operational definition written before the first ping, or the rule will drift. m24: alternation with only day one randomised confounds with weekday; randomise each day, and the felt-ownership rating is open to demand, so add a blind measure such as a friend guessing which summaries were written first. b14: asking an AI for real, checkable examples invites invented people; verify every name before using it.",
+ "leads_wrong": [
+  "The paper reports consent rates, not donation rates: partly wrong. Johnson and Goldstein also report a regression on actual donation (16.3 percent rise, 14.1 to 16.4 per million).",
+  "Arshad, Anderson and Sharif 2019 Kidney International is correct; its DOI is 10.1016/j.kint.2019.01.036, and a corrigendum appeared in 2023.",
+  "The handoff's view that the Spencer line is the least certain was wrong: the attribution holds in the primary text, with the caveats that Spencer was a philosopher and that the phrase predates him.",
+  "Current splits with most of it through the easiest one is only roughly right; the easiest path gets the largest share, not necessarily most."
+ ],
+ "notes": "Access levels: Johnson and Goldstein, Pennycook, Kalckert and Ehrsson, Lush, Spencer and the Wikipedia current-divider article were read in full; Botvinick and Cohen, Schandry, Barrett 2001, Pascale and Ainley were opened only to catalog level. The Johnson and Goldstein text is a two-column PDF; the quote was rejoined across a hyphen break. Spencer quotes come from archive.org OCR of the 1863 printing. The 1862 first edition, the Arshad corrigendum and Maier et al 2022 (catalog record only, not cited) were not read."
+}

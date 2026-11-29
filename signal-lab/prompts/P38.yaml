@@ -1,0 +1,60 @@
+id: P38
+title: "The Rerun Bracket"
+technique: "One number, five fresh chats"
+family: limit
+fresh_chat: true
+origin: proposed
+proposal:
+  date: "2026-11-28"
+  by: "the build agent"
+  source: >-
+    Written on 2026-11-28 because the owner asked for more prompts in the family of the ten he
+    supplied (P16 to P25). Drafted by a writing agent and scored by two review agents: one of the
+    eight candidates with the highest combined scores, 15 to 17 out of 20. Their fixes are
+    applied. The owner has not read or adopted it.
+experiments: []
+claim:
+  text: >-
+    Across five fresh chats, the numbers a model gives to one judgement question spread wider than
+    the bracket it states for itself.
+  label: speculative
+  note: >-
+    False if all five numbers fall inside the first chat's bracket and the five brackets roughly
+    agree with one another.
+use: >-
+  Whenever a model hands you a confident number with no method: a probability, a share, a year, a
+  count. method.yaml's "number" lever already says to ask again in a fresh chat; this makes that
+  check a tally and adds the model's own forecast of its spread.
+note: >-
+  Do not use it for facts you can look up: look them up. Numbers about a named person, such as how
+  likely a relative is to do something. It is not a way to get a better estimate, since averaging
+  five guesses from one model gives one model's guess.
+variants:
+  - id: prompt
+    label: "The prompt"
+    text: |-
+      [PASTE A QUESTION WHOSE ANSWER IS A NUMBER OR A PERCENTAGE AND CANNOT SIMPLY BE LOOKED UP]
+
+      Reply in five fields.
+
+      [NUMBER]: one number. No range.
+      [HOW MADE]: the steps that produced it, in 40 words or fewer. If there were none, write NO METHOD.
+      [BRACKET]: the lowest and the highest number you expect you would give if I asked this, word for word, in ten new chats.
+      [BIGGEST LEVER]: the one assumption that moves the number most, and in which direction.
+      [STANDING]: one sentence on whether [BRACKET] is something you can know, or a guess about yourself.
+
+      Do not write "roughly", "around", "it depends" or "many factors".
+watch_for: >-
+  A bracket so wide that nothing could fall outside it. A [HOW MADE] whose steps do not arrive at
+  the number. A [STANDING] sentence that claims to know how it would answer in other chats. A
+  method that appears in one chat and NO METHOD in the next, with the same number in both.
+control: >-
+  About fifteen minutes. Before the first chat, write your own number, and your guess at the
+  lowest and highest the model will give. Paste the prompt word for word into five fresh chats
+  with memory off. Write down the five numbers and the five brackets before you compare anything.
+  Count the numbers that fall inside the first chat's bracket, and write the width of each bracket
+  beside the range you observed: a bracket several times wider than the range is no forecast. The
+  prompt added nothing if all five numbers are identical (the answer was settled: pick a less
+  settled question), or if the brackets differ from chat to chat as much as the numbers do. Five
+  replies inside one conversation do not count. Whatever comes back, the middle of five numbers is
+  five guesses from one model and no measurement of the world.

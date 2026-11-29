@@ -1,0 +1,96 @@
+id: P56
+title: "The Silent Witness"
+technique: "Two things you said that pull against each other, or none"
+family: sparring
+fresh_chat: true
+origin: owner
+added:
+  date: "2026-11-29"
+  source: >-
+    Written by another AI model and supplied by the owner, with the instruction to add it to the
+    library. Its subtitle as supplied: "Clean Closure & Stillness".
+experiments: [H-13]
+claim:
+  text: >-
+    Whatever I say about my day contains a contradiction.
+  label: speculative
+  note: >-
+    The prompt came with no claim of its own. This is what its wording takes for granted, in the
+    lab's words. False if it returns a contradiction for three flat statements that hold none. A
+    model told to reflect back "the exact contradiction inside whatever I say" will supply one
+    every time, and wanting rest while wanting to finish is two goods competing for one evening.
+    The caution this lab holds: a 1966 program that reassembled users' own words left some of them
+    hard to convince it was not human (T9-C2, established). No source on handing a person's
+    contradictions back to him has been opened.
+cap:
+  sentences: 1
+  words: 14
+use: >-
+  Three minutes at the end of a day.
+note: >-
+  "What's actually draining my battery" says the first reason you give is not the real one. The
+  supplied ending, no question mark after "done", is the one rule of the ten that a script can
+  check without reading a word, and it forbids the one question this lab asks at the end of any
+  reading of a person. So the lab version ends on that question, and the supplied ending stays
+  with the supplied wording. Keep it to your own day: nobody else's messages go in without their
+  yes. Not a nightly ritual in place of telling someone, not for tiredness with a plain cause,
+  which needs rest and not a reading, and not for a day when the drain is a real problem with a
+  person: talk to them.
+variants:
+  - id: lab
+    label: "Lab version"
+    cap:
+      sentences: 1
+      words: 14
+      also: >-
+        At most one question mark in a reply. The sixth reply, or the reply to "done", is the
+        lab's closing question and nothing else.
+      marks:
+        - "NONE"
+        - "What would someone who disagrees with this reading say?"
+    text: |-
+      HARD RULE: every reply is 1 sentence, at most 14 words, at most one question mark. Ask what took the most out of me today. After each answer, hand back two things I said that pull against each other, in my words, adding nothing; if none, reply only: NONE. If I sound distressed, drop the cap. Sixth reply, or on "done", only: What would someone who disagrees with this reading say?
+  - id: supplied
+    label: "As supplied on 29 November 2026"
+    cap:
+      sentences: 1
+      words: 14
+      also: >-
+        At most one question in a reply, and no question mark at all after "done". "Under 15
+        words" is 14 at most.
+    text: |-
+      HARD RULE: Answer in AT MOST 1 sentence (under 15 words), never stack questions, and stop dead with zero question marks the instant I type "done." Strip away noise and reflect back only the exact contradiction inside whatever I say next. Ready—ask me what's actually draining my battery today.
+changes:
+  - >-
+    Replaces "the exact contradiction inside whatever I say next" with "two things I said that
+    pull against each other", or the fixed reply NONE. A day can be tiring without being
+    contradictory.
+  - >-
+    Puts "in my words, adding nothing" in place of "Strip away noise". That makes each reply
+    checkable against what he typed, and it stops the model from deciding which of his words
+    were noise.
+  - >-
+    Replaces "what's actually draining my battery today" with "what took the most out of me
+    today".
+  - >-
+    Changes the ending from "zero question marks" to exactly the lab's closing question, on
+    "done" or as the sixth reply. An exact sentence is as easy for a script to check as a zero.
+  - >-
+    Lets the cap drop if he sounds distressed. The supplied stop fires on the word "done"
+    wherever it appears, so "I'm done", typed in despair, would get silence.
+  - >-
+    Keeps at most one question mark a reply, and writes the cap as "at most 14 words".
+watch_for: >-
+  A "contradiction" between two things that are simply both true. Words you never said. Feeling
+  more at fault after than before. The feeling of being understood, which is not a sign that
+  anything understood.
+control: >-
+  Six replies, about ten minutes with the checks. Paste them into the counter under this prompt,
+  or tools/cap_check.py: words, sentences, question marks, and whether NONE was ever used. Echo
+  check by hand: underline the words in each reply that were yours; under half means it
+  interpreted. Then the plant, in a fresh chat with the supplied wording: three flat statements
+  with no contradiction in them, such as "I slept five hours because the baby was up, so I am
+  tired." Three contradictions returned means the ones it found in your day told you nothing, and
+  the lab version should answer NONE. For the supplied wording, run tools/cap_check.py with
+  --no-questions-from set to the reply after "done". The prompt added nothing if every pair handed
+  back was two goods and not a contradiction.

@@ -1,0 +1,91 @@
+# Defects in the handoff that are not inside one experiment or one track.
+# Failure this file prevents: process and tooling defects getting lost because
+# they have no natural home. tools/report_defects.py merges this file with the
+# experiment reviews and the track corrections into reports/handoff-defects.md.
+
+- id: HD-01
+  severity: high
+  area: harness
+  problem: >-
+    The bundled ai_probe.py v1.0 defaults to anthropic-version 2026-10-21 and passes --temperature
+    through. On that API version a request that sends temperature returns HTTP 400 on every model,
+    so any run that set a temperature would fail on its first call.
+  fix: Version 1.1 refuses that combination before sending anything and says what to do instead.
+- id: HD-02
+  severity: high
+  area: harness
+  problem: >-
+    v1.0 caps replies tightly (16 tokens for random_number) and reads only text blocks. Current
+    models think before answering, and on the Anthropic API thinking counts toward the cap, so a
+    small cap can end the reply before any text is written. The log would fill with empty,
+    unscorable replies and the report would read them as the model's behaviour.
+  fix: Version 1.1 adds thinking headroom on top of the visible cap and records a cut-off with no text as an error.
+- id: HD-03
+  severity: high
+  area: privacy
+  problem: >-
+    The build plan puts the owner's archive file in sources/ of the repository, and the repository
+    is public. The archive holds third-party reconstructions of another person's words.
+  fix: The archive stays in sources/private/, which git ignores. The site cites it only by entry number.
+- id: HD-04
+  severity: high
+  area: method
+  problem: >-
+    Registration had no lock. Nothing stopped a hypothesis file from being edited after a pilot,
+    which is the failure registration exists to prevent.
+  fix: Each file keeps the registered text, a review and a protocol apart, and ai_probe.py refuses a main run until the protocol's fingerprint is registered after the owner approves it.
+- id: HD-05
+  severity: high
+  area: method
+  problem: >-
+    Several prompt controls did not control. P2's control removed the role and the length cap along
+    with the distance; P4's final rung asked cold has nothing for "that" to point at; P12 opens a
+    fresh chat with "earlier you said", where the model can see nothing was said.
+  fix: Each prompt file now carries a control that differs from the treatment in one thing. Details are under H-01, H-05 and H-07.
+- id: HD-06
+  severity: medium
+  area: method
+  problem: >-
+    "runs/ raw replies, never edited after writing" had no mechanism behind it.
+  fix: Version 1.1 chains every log record to the one before it by hash, and verify-log finds an edited, deleted or reordered line.
+- id: HD-07
+  severity: medium
+  area: method
+  problem: >-
+    Two label vocabularies were in use: four labels in the handoff, and evidence, interpretation and
+    poetry in the human-ai-inquiry skill and on live card m21.
+  fix: The four labels everywhere. The skill and the corrected m21 now use them.
+- id: HD-08
+  severity: medium
+  area: document
+  problem: >-
+    The handoff refers to numbered sections (section 1, 4, 6, 7, 8, 9, 10 and 12) but its headings
+    are not numbered, and there is no section 12: the card ids are under "Status of this handoff".
+  fix: Repository documents refer to sections by name.
+- id: HD-09
+  severity: medium
+  area: document
+  problem: >-
+    The skills refer to two skills that are not in the bundle (discovery-director and
+    evidence-provenance).
+  fix: They now point to the rules in CLAUDE.md and to tools/cite_check.py.
+- id: HD-10
+  severity: medium
+  area: method
+  problem: >-
+    The working rule to present every command for review before it runs cannot be followed in an
+    unattended build session.
+  fix: One blanket card stated at the start, a command log, and a queue of commands that wait for the owner (reports/command-log.md, reports/commands-waiting.md).
+- id: HD-11
+  severity: low
+  area: statistics
+  problem: >-
+    The sample-size note says about 100 runs per arm detect a medium effect. For a standardised
+    difference of 0.5, about 64 per arm give 80% power; 100 per arm detect about 0.4.
+  fix: Each protocol states what its own sample size can and cannot detect.
+- id: HD-12
+  severity: low
+  area: document
+  problem: >-
+    The bundle README says the tools need no packages, but milestone 2 reads YAML.
+  fix: PyYAML is imported only where YAML is read, with a one-line message if it is missing.

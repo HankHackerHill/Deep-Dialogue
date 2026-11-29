@@ -1,0 +1,841 @@
+{
+ "item": "Track 3, The wandering mind",
+ "claims": [
+  {
+   "id": "T3-C1",
+   "claim": "In studies that ping people at random, minds are off-task roughly half the time.",
+   "origin": "handoff",
+   "level": "mind",
+   "verdict": "overstated",
+   "recommended_label": "established",
+   "corrected_text": "When people are pinged at random through the day, they report thinking about something other than what they are doing in roughly a quarter to a half of pings. The best-known study found 46.9 percent; a similar study found 26.2 percent.",
+   "reasoning": "The frequency is high and robust across experience-sampling studies, so 'often' is established. 'Roughly half' leans on one study: Killingsworth and Gilbert's self-selected iPhone sample (2250 adults, 73.9 percent US) gave 46.9 percent, and the authors themselves say this is higher than typical laboratory rates. Franklin et al. 2013, using a similar smartphone design, found 26.2 percent and cite a 30 to 50 percent range from the wider literature. The exact number depends on probe wording, probe rate and setting (see T3-C2), so the page should give a range, not a single figure.",
+   "replication_status": "The high-frequency finding recurs across daily-life sampling studies (Franklin 2013; Kane et al. 2017, eight prompts a day for a week). The specific 46.9 percent is at the high end; Franklin 2013 reports 26.2 percent with a similar method.",
+   "sources": [
+    {
+     "key": "killingsworth2010",
+     "authors": "Killingsworth, Gilbert",
+     "year": 2010,
+     "title": "A wandering mind is an unhappy mind",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Reports mind wandering in 46.9 percent of samples from 2250 self-selected adults using an iPhone web app, and notes the rate was higher than in lab experiments.",
+     "opened_via": "curl of a university-hosted PDF copy (www.imm.uzh.ch/news/schatzkammer/Science_2010.330.932.pdf) read with pdftotext, plus cite_check.py lookup --pmid 21071660 for the registry record; the online supplement (SOM) was not opened",
+     "quote": "Mind wandering occurred in 46.9% of the samples and in at least 30% of the samples taken during every activity except making love.",
+     "venue": "Science",
+     "doi": "10.1126/science.1192439",
+     "pmid": "21071660"
+    },
+    {
+     "key": "franklin2013",
+     "authors": "Franklin, Mrazek, Anderson, Smallwood, Kingstone, Schooler",
+     "year": 2013,
+     "title": "The silver lining of a mind in the clouds: interesting musings are associated with positive mood while mind-wandering",
+     "access": "full-text",
+     "role": "replication",
+     "supports": "A similar smartphone experience-sampling study (105 participants, 3627 probes) found 26.2 percent off-task, and its introduction gives a 30 to 50 percent range from earlier work.",
+     "opened_via": "cite_check.py lookup --pmid 24009599 --fulltext (PubMed Central body, PMC3755259)",
+     "quote": "Mind-wandering was reported for 26.2% of these responded to probes.",
+     "venue": "Frontiers in Psychology",
+     "doi": "10.3389/fpsyg.2013.00583",
+     "pmid": "24009599"
+    },
+    {
+     "key": "kane2017",
+     "authors": "Kane, Gross, Chun, Smeekens, Meier, Silvia, Kwapil",
+     "year": 2017,
+     "title": "For whom the mind wanders, and when, varies across laboratory and daily-life settings",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "A weeklong daily-life sampling study (N = 274, eight prompts a day) of mind wandering; the abstract does not give the overall rate.",
+     "opened_via": "cite_check.py lookup --pmid 28719760 (PubMed Central served no body)",
+     "quote": "Mind wandering in people's daily environments and TUTs during controlled and artificial laboratory tasks have different correlates (and perhaps causes).",
+     "venue": "Psychological Science",
+     "doi": "10.1177/0956797617706086",
+     "pmid": "28719760"
+    }
+   ]
+  },
+  {
+   "id": "T3-C2",
+   "claim": "How often minds are found wandering depends on how and how often you ask.",
+   "origin": "new",
+   "level": "method",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "The measured rate of mind wandering moves with the method: one study found more wandering reported when probes came further apart, a review counted at least 69 ways of wording the probe, and lab and daily-life wandering have different correlates. 'Mind wandering' itself is a family of states, not one thing.",
+   "reasoning": "Seli et al. 2013 found a positive relation between time between probes and mind-wandering reports in a lab task; this is a single study and the replication record was not checked in this session, so the probe-rate effect is contested rather than established. Weinstein 2018 documents extreme heterogeneity in probe framing, which makes cross-study rates hard to compare. Kane 2017 shows lab and daily-life wandering behave differently. Seli et al. 2018 argue the construct is graded and heterogeneous. For the owner this matters directly: in H-10 the probe schedule and wording must be identical across arms, and the absolute rate is not comparable to the published 46.9 percent.",
+   "replication_status": "Probe-rate effect: single study opened (Seli 2013); later work on probe rate not opened. Probe-wording heterogeneity: systematic review (Weinstein 2018, 145 studies). Lab versus daily-life divergence: Kane 2017.",
+   "sources": [
+    {
+     "key": "seli2013",
+     "authors": "Seli, Carriere, Levene, Smilek",
+     "year": 2013,
+     "title": "How few and far between? Examining the effects of probe rate on self-reported mind wandering",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "In a sustained-attention task, participants with longer gaps between probes reported more mind wandering.",
+     "opened_via": "cite_check.py lookup --pmid 23882239",
+     "quote": "people are more likely to report mind wandering as the time between probes increases",
+     "venue": "Frontiers in Psychology",
+     "doi": "10.3389/fpsyg.2013.00430",
+     "pmid": "23882239"
+    },
+    {
+     "key": "weinstein2018",
+     "authors": "Weinstein",
+     "year": 2018,
+     "title": "Mind-wandering, how do I measure thee with probes? Let me count the ways",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Classifies 145 studies by probe wording and response options and finds dozens of methodological variants.",
+     "opened_via": "cite_check.py lookup --pmid 28643155",
+     "quote": "The review identifies at least 69 different methodological variants",
+     "venue": "Behavior Research Methods",
+     "doi": "10.3758/s13428-017-0891-9",
+     "pmid": "28643155"
+    },
+    {
+     "key": "seli2018",
+     "authors": "Seli, Kane, Smallwood, Schacter, Maillet, Schooler, Smilek",
+     "year": 2018,
+     "title": "Mind-wandering as a natural kind: a family-resemblances view",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "Argues that definitions of mind-wandering differ and that it should be treated as a graded, heterogeneous construct.",
+     "opened_via": "cite_check.py lookup --pmid 29776466",
+     "quote": "mind-wandering is best considered from a family-resemblances perspective, which entails treating it as a graded, heterogeneous construct",
+     "venue": "Trends in Cognitive Sciences",
+     "doi": "10.1016/j.tics.2018.03.010",
+     "pmid": "29776466"
+    },
+    {
+     "key": "kane2017",
+     "authors": "Kane, Gross, Chun, Smeekens, Meier, Silvia, Kwapil",
+     "year": 2017,
+     "title": "For whom the mind wanders, and when, varies across laboratory and daily-life settings",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Executive-control abilities and personality predicted lab and daily-life mind wandering differently.",
+     "opened_via": "cite_check.py lookup --pmid 28719760",
+     "quote": "Thus, mind-wandering theories based solely on lab phenomena may be incomplete.",
+     "venue": "Psychological Science",
+     "doi": "10.1177/0956797617706086",
+     "pmid": "28719760"
+    }
+   ]
+  },
+  {
+   "id": "T3-C3",
+   "claim": "People report lower mood at moments their minds are wandering than when they are on task.",
+   "origin": "handoff",
+   "level": "mind",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "At moments of mind wandering, people on average report lower mood than when on task. The content matters: wandering to pleasant topics was no worse than being on task, wandering to unpleasant topics was much worse, and one study found interesting wandering went with better mood.",
+   "reasoning": "The association is shown in Killingsworth and Gilbert's multilevel regression (b = -8.79 on a 0 to 100 scale) and largely reproduced by Franklin et al. 2013. But it is not uniform: in Killingsworth and Gilbert, pleasant wandering did not differ from on-task, and the overall penalty came from neutral and unpleasant wandering; Franklin found high-interest wandering associated with more positive mood than on-task. So the robust claim is a content-dependent association, not 'wandering is unhappy'.",
+   "replication_status": "Reproduced in a similar design (Franklin 2013) with an important exception for interesting content; Poerio 2013 found wandering predicted worse later mood only when its content was negative.",
+   "sources": [
+    {
+     "key": "killingsworth2010",
+     "authors": "Killingsworth, Gilbert",
+     "year": 2010,
+     "title": "A wandering mind is an unhappy mind",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Multilevel regression: lower happiness when wandering overall; pleasant-topic wandering not different from on-task; neutral and unpleasant topics lower.",
+     "opened_via": "curl of a university-hosted PDF copy (www.imm.uzh.ch/news/schatzkammer/Science_2010.330.932.pdf) read with pdftotext, plus cite_check.py lookup --pmid 21071660 for the registry record; the online supplement (SOM) was not opened",
+     "quote": "people were no happier when thinking about pleasant topics than about their current activity",
+     "venue": "Science",
+     "doi": "10.1126/science.1192439",
+     "pmid": "21071660"
+    },
+    {
+     "key": "franklin2013",
+     "authors": "Franklin, Mrazek, Anderson, Smallwood, Kingstone, Schooler",
+     "year": 2013,
+     "title": "The silver lining of a mind in the clouds: interesting musings are associated with positive mood while mind-wandering",
+     "access": "full-text",
+     "role": "replication",
+     "supports": "Largely conforms to Killingsworth and Gilbert but finds that high-interest off-task episodes go with more positive mood than on-task episodes.",
+     "opened_via": "cite_check.py lookup --pmid 24009599 --fulltext (PubMed Central body, PMC3755259)",
+     "quote": "the high interest episodes are associated with an increase in positive mood compared to all on-task episodes",
+     "venue": "Frontiers in Psychology",
+     "doi": "10.3389/fpsyg.2013.00583",
+     "pmid": "24009599"
+    },
+    {
+     "key": "poerio2013",
+     "authors": "Poerio, Totterdell, Miles",
+     "year": 2013,
+     "title": "Mind-wandering and negative mood: does one thing really lead to another?",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "Seven-day smartphone sampling; wandering predicted feeling worse only when its content was negative.",
+     "opened_via": "cite_check.py lookup --pmid 24149091",
+     "quote": "mind-wandering itself was not associated with later mood and only predicted feeling worse if its content was negative",
+     "venue": "Consciousness and Cognition",
+     "doi": "10.1016/j.concog.2013.09.012",
+     "pmid": "24149091"
+    }
+   ]
+  },
+  {
+   "id": "T3-C4",
+   "claim": "Whether wandering itself makes people unhappier is debated.",
+   "origin": "handoff",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "contested",
+   "corrected_text": "Which comes first is disputed. The famous study's time-lag analysis pointed to wandering causing unhappiness; a later seven-day study found sadness tended to come before wandering, and wandering did not predict later mood unless its content was negative.",
+   "reasoning": "The handoff is right to call this debated. Killingsworth and Gilbert's causal claim rests on time-lag analyses reported in the supplement (not opened here) and on correlational sampling data. Poerio et al. 2013 measured mood before and after and found the opposite ordering for sadness. Both are observational; neither manipulates wandering. Note the cultural afterlife: the title 'a wandering mind is an unhappy mind' is quoted as a finding far more strongly than the data allow.",
+   "replication_status": "Directly contested by Poerio 2013; Franklin 2013 adds a content exception. No experimental manipulation of wandering with mood outcome was opened in this session.",
+   "sources": [
+    {
+     "key": "killingsworth2010",
+     "authors": "Killingsworth, Gilbert",
+     "year": 2010,
+     "title": "A wandering mind is an unhappy mind",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "States the causal reading and cites time-lag analyses in the supplementary material; also concedes negative moods are known to cause mind wandering.",
+     "opened_via": "curl of a university-hosted PDF copy (www.imm.uzh.ch/news/schatzkammer/Science_2010.330.932.pdf) read with pdftotext, plus cite_check.py lookup --pmid 21071660 for the registry record; the online supplement (SOM) was not opened",
+     "quote": "time-lag analyses strongly suggested that mind wandering in our sample was generally the cause, and not merely the consequence, of unhappiness",
+     "venue": "Science",
+     "doi": "10.1126/science.1192439",
+     "pmid": "21071660"
+    },
+    {
+     "key": "poerio2013",
+     "authors": "Poerio, Totterdell, Miles",
+     "year": 2013,
+     "title": "Mind-wandering and negative mood: does one thing really lead to another?",
+     "access": "abstract",
+     "role": "failed-replication",
+     "supports": "Measured mood before and after wandering; sadness tended to precede wandering, and wandering itself did not predict later mood.",
+     "opened_via": "cite_check.py lookup --pmid 24149091",
+     "quote": "While sadness tended to precede mind-wandering, mind-wandering itself was not associated with later mood and only predicted feeling worse if its content was negative.",
+     "venue": "Consciousness and Cognition",
+     "doi": "10.1016/j.concog.2013.09.012",
+     "pmid": "24149091"
+    }
+   ]
+  },
+  {
+   "id": "T3-C5",
+   "claim": "Self-related thought and mind wandering engage the brain's default mode network.",
+   "origin": "handoff",
+   "level": "brain-body",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "A set of brain regions, the default mode network, is more active when people rest or turn inward (remembering, imagining the future, taking another's view), and its activity goes up when people report mind wandering. This is a correlation from brain imaging, not proof that the network produces the wandering.",
+   "reasoning": "Raichle et al. 2001 defined a default mode from consistent decreases during goal-directed tasks. Buckner et al. 2008 synthesise evidence that the network is active in internally focused tasks. Mason et al. 2007 and Christoff et al. 2009 link it to sampled mind wandering, Christoff with an independent behavioural measure. The association is replicated and meta-analysed (Fox 2015), so established. The word 'engages' should not be read as a causal mechanism; most of this is fMRI correlation.",
+   "replication_status": "Replicated across several imaging studies and confirmed in an activation-likelihood meta-analysis of 24 studies (Fox et al. 2015), which also shows the DMN is not the whole story (T3-C6).",
+   "sources": [
+    {
+     "key": "raichle2001",
+     "authors": "Raichle, MacLeod, Snyder, Powers, Gusnard, Shulman",
+     "year": 2001,
+     "title": "A default mode of brain function",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "PET evidence for a baseline state and a group of areas that consistently deactivate during goal-directed tasks.",
+     "opened_via": "cite_check.py lookup --pmid 11209064",
+     "quote": "These decreases suggest the existence of an organized, baseline default mode of brain function that is suspended during specific goal-directed behaviors.",
+     "venue": "PNAS",
+     "doi": "10.1073/pnas.98.2.676",
+     "pmid": "11209064"
+    },
+    {
+     "key": "buckner2008",
+     "authors": "Buckner, Andrews-Hanna, Schacter",
+     "year": 2008,
+     "title": "The brain's default network: anatomy, function, and relevance to disease",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Review: the default network is active during internally focused tasks such as autobiographical memory, imagining the future and taking others' perspectives.",
+     "opened_via": "cite_check.py lookup --pmid 18400922",
+     "quote": "the default network is active when individuals are engaged in internally focused tasks including autobiographical memory retrieval, envisioning the future, and conceiving the perspectives of others",
+     "venue": "Annals of the New York Academy of Sciences",
+     "doi": "10.1196/annals.1440.011",
+     "pmid": "18400922"
+    },
+    {
+     "key": "mason2007",
+     "authors": "Mason, Norton, Van Horn, Wegner, Grafton, Macrae",
+     "year": 2007,
+     "title": "Wandering minds: the default network and stimulus-independent thought",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Combining thought sampling and imaging, mind wandering was associated with default network activity, and individual wandering tendency correlated with it.",
+     "opened_via": "cite_check.py lookup --pmid 17234951",
+     "quote": "mind-wandering is associated with activity in a default network of cortical regions that are active when the brain is \"at rest.\"",
+     "venue": "Science",
+     "doi": "10.1126/science.1131295",
+     "pmid": "17234951"
+    },
+    {
+     "key": "christoff2009",
+     "authors": "Christoff, Gordon, Smallwood, Smith, Schooler",
+     "year": 2009,
+     "title": "Experience sampling during fMRI reveals default network and executive system contributions to mind wandering",
+     "access": "abstract",
+     "role": "replication",
+     "supports": "Default network activation before probes reporting wandering, also tied to performance errors; executive regions recruited too; effects strongest without meta-awareness.",
+     "opened_via": "cite_check.py lookup --pmid 19433790",
+     "quote": "neural recruitment in both default and executive network regions was strongest when subjects were unaware of their own mind wandering",
+     "venue": "PNAS",
+     "doi": "10.1073/pnas.0900234106",
+     "pmid": "19433790"
+    }
+   ]
+  },
+  {
+   "id": "T3-C6",
+   "claim": "Mind wandering is not a default-network-only event: control-network and other regions are recruited just as consistently.",
+   "origin": "new",
+   "level": "brain-body",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "Brain imaging meta-analysis shows mind wandering also recruits frontoparietal control regions and others outside the default network, just as consistently. 'The default network is the wandering network' is a simplification.",
+   "reasoning": "This embarrasses the tidy shorthand in the handoff. Fox et al. 2015 (24 studies, ALE meta-analysis) conclude DMN activation alone is insufficient. Christoff et al. 2009 found executive recruitment during wandering, contrary to the view that the two systems only oppose each other. Andrews-Hanna et al. 2014 emphasise DMN interaction with executive control.",
+   "replication_status": "Meta-analytic (Fox 2015) and consistent with the primary fMRI sampling study (Christoff 2009).",
+   "sources": [
+    {
+     "key": "fox2015",
+     "authors": "Fox, Spreng, Ellamil, Andrews-Hanna, Christoff",
+     "year": 2015,
+     "title": "The wandering brain: meta-analysis of functional neuroimaging studies of mind-wandering and related spontaneous thought processes",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "Across 24 imaging studies, DMN regions and numerous non-DMN regions were consistently recruited during spontaneous thought.",
+     "opened_via": "cite_check.py lookup --pmid 25725466 (a corrigendum exists, PMID 27320028, not opened)",
+     "quote": "DMN activation alone is insufficient to adequately capture the neural basis of spontaneous thought; frontoparietal control network areas, and other non-DMN regions, appear to be equally central.",
+     "venue": "NeuroImage",
+     "doi": "10.1016/j.neuroimage.2015.02.039",
+     "pmid": "25725466"
+    },
+    {
+     "key": "andrewshanna2014",
+     "authors": "Andrews-Hanna, Smallwood, Spreng",
+     "year": 2014,
+     "title": "The default network and self-generated thought: component processes, dynamic control, and clinical relevance",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Review: self-generated thought has component processes in different DMN subsystems and depends on interaction with executive control systems.",
+     "opened_via": "cite_check.py lookup --pmid 24502540",
+     "quote": "we highlight the dynamic nature of the DN, emphasizing its interaction with executive control systems when regulating aspects of internal thought",
+     "venue": "Annals of the New York Academy of Sciences",
+     "doi": "10.1111/nyas.12360",
+     "pmid": "24502540"
+    }
+   ]
+  },
+  {
+   "id": "T3-C7",
+   "claim": "Claims that a phone's mere presence drains thinking have had mixed replications.",
+   "origin": "handoff",
+   "level": "mind",
+   "verdict": "supported",
+   "recommended_label": "contested",
+   "corrected_text": "The 'brain drain' claim, that your own phone sitting nearby lowers working memory and reasoning, has a failed preregistered direct replication. Meta-analyses disagree: one finds only a small working-memory effect and nulls elsewhere, another a significant overall effect that mixes phone use with presence.",
+   "reasoning": "Ward et al. 2017 reported that phone presence lowered working memory capacity and fluid intelligence (read here only through Parry's description; the original could not be opened). Ruiz Pardo and Minda's preregistered direct replication of Ward's second experiment found no location effect. Parry 2023 (k = 56, n = 7093) found one significant pooled effect, working memory d = -0.20, with poor power and heterogeneity. Boettger et al. 2023 report a significant overall negative effect but pool smartphone use with presence and find heterogeneity and country moderation. Hartanto et al. 2024 (four-level meta-analysis) exists but only its catalog record was reached. 'Mixed' is accurate; 'drains thinking' should become 'may slightly lower working-memory scores'.",
+   "replication_status": "Failed preregistered direct replication (Ruiz Pardo and Minda 2022). Meta-analyses: Parry 2023 small WM effect only; Boettger 2023 significant but mixes use and presence; Hartanto 2024 not opened beyond catalog record.",
+   "sources": [
+    {
+     "key": "ward2017",
+     "authors": "Ward, Duke, Gneezy, Bos",
+     "year": 2017,
+     "title": "Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity",
+     "access": "secondary",
+     "role": "primary",
+     "supports": "As described by Parry: presence impaired working memory capacity and fluid intelligence but not sustained attention or response inhibition. Original not opened (publisher and repository copies blocked).",
+     "opened_via": "Crossref record via cite_check.py lookup --doi 10.1086/691462 (no abstract); content read only in Parry 2022 preprint full text",
+     "quote": "",
+     "venue": "Journal of the Association for Consumer Research",
+     "doi": "10.1086/691462"
+    },
+    {
+     "key": "ruizpardo2022",
+     "authors": "Ruiz Pardo, Minda",
+     "year": 2022,
+     "title": "Reexamining the \"brain drain\" effect: a replication of Ward et al. (2017)",
+     "access": "abstract",
+     "role": "failed-replication",
+     "supports": "Preregistered direct replication of Ward's Experiment 2 (location by power, six conditions) found no location effect on OSpan or go/no-go. Abstract read from the 2021 PsyArXiv version; the Acta Psychologica record had no abstract.",
+     "opened_via": "cite_check.py lookup --doi 10.31234/osf.io/5y34g (preprint abstract) and --doi 10.1016/j.actpsy.2022.103717 (journal catalog record)",
+     "quote": "there was no difference between smartphone location conditions on performance on either the o-span task or the go/no-go task",
+     "venue": "Acta Psychologica",
+     "doi": "10.1016/j.actpsy.2022.103717"
+    },
+    {
+     "key": "parry2023",
+     "authors": "Parry",
+     "year": 2023,
+     "title": "Does the mere presence of a smartphone impact cognitive performance? A meta-analysis of the \"brain drain effect\"",
+     "access": "full-text",
+     "role": "meta-analysis",
+     "supports": "Six meta-analyses, k = 56, n = 7093: only working memory showed a significant pooled effect (d = -0.199); sustained attention, inhibition and flexibility null; heterogeneity and low power.",
+     "opened_via": "Media Psychology abstract via Semantic Scholar API; preprint full text downloaded from osf.io/download/tnyda and read with pdftotext (preprint version, may differ from published)",
+     "quote": "the pooled effect (d = -0.199, 95% CI [-0.33, -0.07], p = 0.01) is small but consistent with the direction originally found by Ward et al.",
+     "venue": "Media Psychology",
+     "doi": "10.1080/15213269.2023.2286647"
+    },
+    {
+     "key": "boettger2023",
+     "authors": "Böttger, Poschik, Zierer",
+     "year": 2023,
+     "title": "Does the brain drain effect really exist? A meta-analysis",
+     "access": "abstract",
+     "role": "meta-analysis",
+     "supports": "22 studies, 43 effects: significant overall negative effect of smartphone use and presence combined, heterogeneous, moderated by country.",
+     "opened_via": "cite_check.py lookup --doi 10.3390/bs13090751 (publisher full text blocked)",
+     "quote": "Here we show a significant overall negative effect of smartphone use and presence.",
+     "venue": "Behavioral Sciences",
+     "doi": "10.3390/bs13090751"
+    },
+    {
+     "key": "hartanto2024",
+     "authors": "Hartanto, Lua, Kasturiratna, Koh, Tng, Kaur, Quek, Chia, Majeed",
+     "year": 2024,
+     "title": "The effect of mere presence of smartphone on cognitive functions: a four-level meta-analysis",
+     "access": "catalog-record",
+     "role": "meta-analysis",
+     "supports": "Title and metadata only; its findings were not read in this session and must not be cited for a result.",
+     "opened_via": "cite_check.py search and lookup --doi 10.1037/tmb0000123 (no abstract)",
+     "quote": "",
+     "venue": "Technology, Mind, and Behavior",
+     "doi": "10.1037/tmb0000123"
+    }
+   ]
+  },
+  {
+   "id": "T3-C8",
+   "claim": "Evidence that a phone's presence increases mind wandering specifically.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "unverifiable",
+   "recommended_label": "speculative",
+   "corrected_text": "No study opened here measured whether a nearby phone makes the mind wander more. The brain-drain studies measured working-memory and attention tests, so H-10 asks a new question rather than testing a known effect.",
+   "reasoning": "Parry's meta-analysis covers working memory, sustained attention, inhibition and flexibility, not thought probes. A 2025 preprint (Yildirim and Rummel, not peer reviewed) manipulated phone use during breaks, not presence, and found no change in mind-wandering frequency. So the link from presence to wandering is plausible but has little direct evidence; label speculative. This is useful to the owner: H-10 is genuinely exploratory.",
+   "replication_status": "No direct primary study found in this session; adjacent preprint null.",
+   "sources": [
+    {
+     "key": "yildirim2025",
+     "authors": "Yildirim, Rummel",
+     "year": 2025,
+     "title": "No effect of preceding smartphone usage on mind wandering and cognitive performance",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Within-subjects preprint: smartphone breaks versus quiet breaks did not change mind-wandering frequency or 2-back performance, though mood improved after phone breaks. Manipulates use, not presence.",
+     "opened_via": "cite_check.py lookup --doi 10.21203/rs.3.rs-6680258/v1 (Research Square preprint abstract)",
+     "quote": "The results revealed no significant differences in mind wandering frequency during the two types of breaks.",
+     "venue": "Research Square (preprint)",
+     "doi": "10.21203/rs.3.rs-6680258/v1"
+    },
+    {
+     "key": "parry2023",
+     "authors": "Parry",
+     "year": 2023,
+     "title": "Does the mere presence of a smartphone impact cognitive performance? A meta-analysis of the \"brain drain effect\"",
+     "access": "full-text",
+     "role": "meta-analysis",
+     "supports": "The outcome domains synthesised are cognitive test performance, not self-reported mind wandering.",
+     "opened_via": "preprint full text via osf.io/download/tnyda and pdftotext",
+     "quote": "Across cognitive functions only a single statistically significant pooled effect was found.",
+     "venue": "Media Psychology",
+     "doi": "10.1080/15213269.2023.2286647"
+    }
+   ]
+  },
+  {
+   "id": "T3-C9",
+   "claim": "A phone notification, even unanswered, disrupts an attention-demanding task.",
+   "origin": "new",
+   "level": "mind",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "In one lab study, phone notifications alone, without picking the phone up, disrupted performance on an attention-demanding task about as much as using the phone. Notifications, not mere presence, may be the active ingredient.",
+   "reasoning": "Stothart et al. 2015 is direct experimental evidence, but only one study was opened and its replication record was not checked, so the label stays speculative. It matters for design: both H-10 arms set sound off, which correctly removes the notification channel; if he wants to test the bigger lever, the comparison is notifications on versus off, not phone near versus far.",
+   "replication_status": "Not checked in this session; single study.",
+   "sources": [
+    {
+     "key": "stothart2015",
+     "authors": "Stothart, Mitchum, Yehnert",
+     "year": 2015,
+     "title": "The attentional cost of receiving a cell phone notification",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Notifications alone significantly disrupted performance on an attention-demanding task, comparable to active phone use.",
+     "opened_via": "cite_check.py lookup --pmid 26121498",
+     "quote": "We found that cellular phone notifications alone significantly disrupted performance on an attention-demanding task, even when participants did not directly interact with a mobile device during the task.",
+     "venue": "Journal of Experimental Psychology: Human Perception and Performance",
+     "doi": "10.1037/xhp0000100",
+     "pmid": "26121498"
+    }
+   ]
+  },
+  {
+   "id": "T3-C10",
+   "claim": "The eight-second goldfish attention span has no real source.",
+   "origin": "handoff",
+   "level": "culture",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "The 'eight seconds, less than a goldfish' figure traces to a 2015 Microsoft Canada marketing report, which took it from a website called Statistic Brain. A BBC investigation found no research behind it, and fish researchers say goldfish do not have short memories either.",
+   "reasoning": "'No real source' is slightly off: it has a source chain, just no research at the end of it. The BBC More or Less investigation (Maybin 2017, read in full) traced it to Microsoft Canada citing Statistic Brain, whose listed sources (NCBI, Associated Press) had no record of the research. The Microsoft report itself was not opened here, so its wording is secondary. Bradbury 2016's abstract addresses the related 10 to 15 minute lecture-attention claim and finds the primary data do not support it; its body was not opened, so it cannot be cited for the goldfish figure. Attention researchers quoted by the BBC say a single 'average attention span' is not a meaningful quantity because attention is task-dependent.",
+   "replication_status": "Provenance claim, not an effect: one investigative source opened in full; related lecture-attention myth reviewed by Bradbury 2016 (abstract).",
+   "sources": [
+    {
+     "key": "maybin2017",
+     "authors": "Simon Maybin (BBC News)",
+     "year": 2017,
+     "title": "Busting the attention span myth",
+     "access": "full-text",
+     "role": "critique",
+     "supports": "Traces the eight-second statistic to Microsoft Canada's 2015 report citing Statistic Brain; the cited sources had no record of supporting research; fish researcher says goldfish learning and memory are not poor.",
+     "opened_via": "curl of https://www.bbc.co.uk/news/health-38896790 (page dated 2017-03-10), text extracted locally",
+     "quote": "However, the figure that everyone picked up on - about our shrinking attention spans - did not actually come from Microsoft's research. It appears in the report, but with a citation for another source called Statistic Brain.",
+     "venue": "BBC News",
+     "url": "https://www.bbc.co.uk/news/health-38896790"
+    },
+    {
+     "key": "bradbury2016",
+     "authors": "Bradbury",
+     "year": 2016,
+     "title": "Attention span during lectures: 8 seconds, 10 minutes, or more?",
+     "access": "abstract",
+     "role": "critique",
+     "supports": "Literature review finding the 10 to 15 minute lecture-attention limit unsupported by primary data; abstract does not discuss the goldfish figure.",
+     "opened_via": "cite_check.py lookup --pmid 28145268 (no PMC body; publisher page blocked)",
+     "quote": "the available primary data do not support the concept of a 10- to 15-min attention limit",
+     "venue": "Advances in Physiology Education",
+     "pmid": "28145268"
+    },
+    {
+     "key": "microsoftcanada2015",
+     "authors": "Microsoft Canada Consumer Insights",
+     "year": 2015,
+     "title": "Attention spans (Microsoft Canada consumer insights report, title as described by BBC)",
+     "access": "secondary",
+     "role": "primary",
+     "supports": "The report in which the eight-second figure appeared, citing Statistic Brain. Known here only from the BBC article.",
+     "opened_via": "described in Maybin 2017 (BBC); report not opened",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "id": "T3-C11",
+   "claim": "Experience sampling, pinging people at random to report their state, is a validated method with its origins in Csikszentmihalyi and Larson 1987.",
+   "origin": "new",
+   "level": "method",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "Experience sampling asks people about their thoughts and feelings at random moments in daily life. Csikszentmihalyi and Larson's 1987 paper reviewed its reliability and validity; the method itself predates that paper.",
+   "reasoning": "The 1987 paper is a validity and reliability review, not the origin; the method was in use earlier (earlier papers not opened here). Its validity evidence is correlational (with physiology, one-time tests, behaviour). Self-reports of being 'on task' have some behavioural corroboration: Christoff 2009 found the same medial prefrontal activity with self-reports and with independent performance errors.",
+   "replication_status": "Widely used method; validity evidence reviewed in the 1987 paper (abstract only).",
+   "sources": [
+    {
+     "key": "csikszentmihalyi1987",
+     "authors": "Csikszentmihalyi, Larson",
+     "year": 1987,
+     "title": "Validity and reliability of the Experience-Sampling Method",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Reviews practical issues of ESM and presents reliability and validity evidence, including correlations with physiological, test and behavioural measures.",
+     "opened_via": "cite_check.py lookup --pmid 3655778",
+     "quote": "The Experience-Sampling Method (ESM) is an attempt to provide a valid instrument to describe variations in self-reports of mental processes.",
+     "venue": "Journal of Nervous and Mental Disease",
+     "doi": "10.1097/00005053-198709000-00004",
+     "pmid": "3655778"
+    },
+    {
+     "key": "christoff2009",
+     "authors": "Christoff, Gordon, Smallwood, Smith, Schooler",
+     "year": 2009,
+     "title": "Experience sampling during fMRI reveals default network and executive system contributions to mind wandering",
+     "access": "abstract",
+     "role": "background",
+     "supports": "Self-reported wandering and an independent behavioural measure (task errors) were associated with the same medial prefrontal activation, a partial validity check on self-report.",
+     "opened_via": "cite_check.py lookup --pmid 19433790",
+     "quote": "Activation in medial prefrontal default network regions was observed both in association with subjective self-reports of mind wandering and an independent behavioral measure (performance errors on the concurrent task).",
+     "venue": "PNAS",
+     "doi": "10.1073/pnas.0900234106",
+     "pmid": "19433790"
+    }
+   ]
+  },
+  {
+   "id": "T3-C12",
+   "claim": "Being pinged repeatedly can itself change mood and attention (measurement reactivity).",
+   "origin": "new",
+   "level": "method",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "contested",
+   "corrected_text": "Frequent check-ins usually change little on average, but not for everyone: in one study, people higher in depressive symptoms or neuroticism grew less happy over two weeks of frequent happiness reports, and another found positive affect drifting down across 14 days of sampling.",
+   "reasoning": "Conner and Reid 2011 found little reactivity overall, with moderation by depressive symptoms and neuroticism. Eisele et al. 2023 report habituation, lower positive affect over time and changes in emotional awareness, and call earlier results mixed. This is contested, and it bears on safety: the eight-pings-a-day practice with mood ratings should come with a rule to stop if mood ratings trend down or distress rises.",
+   "replication_status": "Mixed by the authors' own description (Eisele 2023); two studies opened at abstract level.",
+   "sources": [
+    {
+     "key": "conner2011",
+     "authors": "Conner, Reid",
+     "year": 2011,
+     "title": "Effects of intensive mobile happiness reporting in daily life",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Two-week text-message study (n = 162, 1, 3 or 6 reports a day): no overall reactivity; higher depressive symptoms or neuroticism went with declining happiness under more frequent reporting.",
+     "opened_via": "cite_check.py lookup --doi 10.1177/1948550611419677",
+     "quote": "Individuals higher in depressive symptoms or neuroticism showed decreased momentary happiness over time with more frequent reporting",
+     "venue": "Social Psychological and Personality Science",
+     "doi": "10.1177/1948550611419677"
+    },
+    {
+     "key": "eisele2023",
+     "authors": "Eisele, Vachon, Lafit, Tuyaerts, Houben, Kuppens, Myin-Germeys, Viechtbauer",
+     "year": 2023,
+     "title": "A mixed-method investigation into measurement reactivity to the experience sampling method: the role of sampling protocol and individual characteristics",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Randomised sampling protocols over 14 days (N = 151): habituation, decreasing positive affect and changes in emotional awareness over time.",
+     "opened_via": "cite_check.py lookup --pmid 36174163",
+     "quote": "The results suggest that ESM induces changes in within-person variability, completion times, affect, or emotional awareness over time.",
+     "venue": "Psychological Assessment",
+     "doi": "10.1037/pas0001177",
+     "pmid": "36174163"
+    }
+   ]
+  },
+  {
+   "id": "T3-C13",
+   "claim": "A transformer's 'attention' is a weighting over its context, not a spotlight that drifts.",
+   "origin": "handoff",
+   "level": "ai-internals",
+   "verdict": "supported",
+   "recommended_label": "established",
+   "corrected_text": "In a transformer, 'attention' is arithmetic: each position scores every other position in the context and takes a weighted sum. The weights are recomputed for each token; there is no beam that wanders off on its own.",
+   "reasoning": "Vaswani et al. 2017 define attention as mapping a query and key-value pairs to an output computed as a weighted sum of values, with weights from query-key compatibility. That is a textbook mechanism with a primary definition. The handoff's contrast holds; 'spotlight' is a fair caricature of the human metaphor rather than of human attention research.",
+   "replication_status": "Architectural definition; foundation of all transformer models.",
+   "sources": [
+    {
+     "key": "vaswani2017",
+     "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+     "year": 2017,
+     "title": "Attention is all you need",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Defines attention as a weighted sum of value vectors with weights computed from query-key compatibility.",
+     "opened_via": "cite_check.py lookup --arxiv 1706.03762 and arXiv PDF v7 read with pdftotext",
+     "quote": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
+     "venue": "NeurIPS 2017 / arXiv",
+     "arxiv": "1706.03762"
+    }
+   ]
+  },
+  {
+   "id": "T3-C14",
+   "claim": "Nothing in a model wanders between messages, because nothing runs between messages.",
+   "origin": "handoff",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "established",
+   "corrected_text": "A language model computes only while it is producing tokens, each step taking the text so far as input. Between your messages the model itself computes nothing. Products built around a model can still run between messages (memory features, scheduled tasks, agents), so 'nothing runs' is true of the model, not always of the system.",
+   "reasoning": "Vaswani describes autoregressive generation: each step consumes the previously generated symbols. With no input, no forward pass happens. The caveat is real and current: deployed assistants may have background jobs, tool calls or stored memory, and this very lab's environment can schedule tasks. None of that is wandering, but the sentence should say 'the model' rather than 'nothing'.",
+   "replication_status": "Architectural description; product-level caveat from how deployed systems are built.",
+   "sources": [
+    {
+     "key": "vaswani2017",
+     "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+     "year": 2017,
+     "title": "Attention is all you need",
+     "access": "full-text",
+     "role": "primary",
+     "supports": "Describes generation one element at a time, each step consuming previous outputs as input.",
+     "opened_via": "arXiv PDF v7 read with pdftotext",
+     "quote": "At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+     "venue": "NeurIPS 2017 / arXiv",
+     "arxiv": "1706.03762"
+    }
+   ]
+  },
+  {
+   "id": "T3-C15",
+   "claim": "Language models park large amounts of attention on the first tokens of the context even when those tokens carry no meaning (attention sinks).",
+   "origin": "new",
+   "level": "ai-internals",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "Researchers found that language models put strong attention on the first few tokens of a text even when those tokens are not meaningful, a kind of resting place for attention. Removing them breaks long-text performance.",
+   "reasoning": "Xiao et al. 2023 report the effect across Llama-2, MPT, Falcon and Pythia and show a dedicated sink token added in pretraining helps. Opened at abstract level only, and independent replications were not checked in this session, so speculative here, although it is widely discussed. It offers a more honest rhyme with the default mode network than 'drift': both are default places activity goes when nothing task-relevant claims it, but the sink is a fixed learned bias, not self-generated content.",
+   "replication_status": "Reported across four model families in the primary paper; independent replications not checked.",
+   "sources": [
+    {
+     "key": "xiao2023",
+     "authors": "Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, Mike Lewis",
+     "year": 2023,
+     "title": "Efficient streaming language models with attention sinks",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Strong attention scores on initial tokens regardless of semantic importance; keeping them recovers window-attention performance.",
+     "opened_via": "cite_check.py lookup --arxiv 2309.17453",
+     "quote": "the emergence of attention sink is due to the strong attention scores towards initial tokens as a \"sink\" even if they are not semantically important",
+     "arxiv": "2309.17453"
+    }
+   ]
+  },
+  {
+   "id": "T3-C16",
+   "claim": "Language models use information in the middle of a long context worse than information at the start or end.",
+   "origin": "new",
+   "level": "ai-context",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "In tests, language models found relevant facts best when they sat at the start or end of a long input and worst in the middle. This is a weighting failure tied to position, not a mind drifting off.",
+   "reasoning": "Liu et al. 2023 show a position-dependent U-shape on multi-document QA and key-value retrieval. Abstract-level access; newer long-context models may differ and that was not checked, so speculative for current models. It is the nearest model analogue of a lapse: relevant material present but under-weighted. The break is that it depends on position in the text, never on elapsed time.",
+   "replication_status": "Primary paper tests several models; status for 2026 models not checked.",
+   "sources": [
+    {
+     "key": "liu2023",
+     "authors": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+     "year": 2023,
+     "title": "Lost in the middle: how language models use long contexts",
+     "access": "abstract",
+     "role": "primary",
+     "supports": "Performance highest when relevant information is at the beginning or end of the input, degraded in the middle.",
+     "opened_via": "cite_check.py lookup --arxiv 2307.03172",
+     "quote": "performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts",
+     "arxiv": "2307.03172"
+    }
+   ]
+  },
+  {
+   "id": "T3-C17",
+   "claim": "The default network may exist to simulate the future and other minds using past experience.",
+   "origin": "new",
+   "level": "why",
+   "verdict": "supported-with-caveats",
+   "recommended_label": "speculative",
+   "corrected_text": "One proposed reason we wander: the brain uses idle moments to replay the past and rehearse the future and other people's views. This is a hypothesis about function, not a demonstrated purpose.",
+   "reasoning": "Buckner et al. 2008 explicitly frame adaptive roles as possibilities. Baird, Smallwood and Schooler 2011 (catalog record only here) argue wandering often involves autobiographical planning. Functional and evolutionary accounts are hard to test; label speculative. It is a useful counterweight to the 'wandering is unhappy' headline.",
+   "replication_status": "Hypothesis; not testable by the studies opened here.",
+   "sources": [
+    {
+     "key": "buckner2008",
+     "authors": "Buckner, Andrews-Hanna, Schacter",
+     "year": 2008,
+     "title": "The brain's default network: anatomy, function, and relevance to disease",
+     "access": "abstract",
+     "role": "review",
+     "supports": "Proposes, as possibilities, adaptive roles of the default network in planning, social navigation and using idle moments.",
+     "opened_via": "cite_check.py lookup --pmid 18400922",
+     "quote": "possible adaptive roles of the default network for using past experiences to plan for the future, navigate social interactions, and maximize the utility of moments when we are not otherwise engaged by the external world",
+     "venue": "Annals of the New York Academy of Sciences",
+     "doi": "10.1196/annals.1440.011",
+     "pmid": "18400922"
+    },
+    {
+     "key": "baird2011",
+     "authors": "Baird, Smallwood, Schooler",
+     "year": 2011,
+     "title": "Back to the future: autobiographical planning and the functionality of mind-wandering",
+     "access": "catalog-record",
+     "role": "background",
+     "supports": "Title and metadata only; content not read here.",
+     "opened_via": "cite_check.py lookup --doi 10.1016/j.concog.2011.08.007 (no abstract)",
+     "quote": "",
+     "venue": "Consciousness and Cognition",
+     "doi": "10.1016/j.concog.2011.08.007"
+    }
+   ]
+  }
+ ],
+ "levels_human": {
+  "experience": "You are on line three of an email. Then you are back in last Tuesday's argument, rehearsing the line you should have said. You never decided to leave; the ping finds you halfway through the comeback, and only then do you notice you were gone. Asked at random moments, people say they were somewhere else in roughly a quarter to half of pings [T3-C1].",
+  "mind": "The mind is not idling: attention has uncoupled from the task and is running self-generated material, replays and rehearsals. Whether you catch it depends on the net: how often and how you ask changes how much wandering you find [T3-C2]. On average wandering moments come with lower mood, but the content steers it: pleasant or interesting wandering is no worse, unpleasant wandering much worse [T3-C3]. Which comes first, the gloom or the drift, is still disputed [T3-C4].",
+  "brain_body": "Brain scans show a set of midline and parietal regions, the default mode network, more active at rest and during inward thought, and more active just before people report wandering [T3-C5]. But control regions in the front of the brain light up just as reliably, so wandering is a collaboration between systems, not one network switching on [T3-C6]. In one scanner study, the strongest activity came when people had not noticed they were wandering [T3-C5].",
+  "why": "One idea: idle moments are when the brain replays the past and rehearses futures and other people's views, which would make wandering a planning tool, not a fault [T3-C17]. That is a hypothesis about purpose, not a demonstrated function [T3-C17].",
+  "culture": "The headline 'a wandering mind is an unhappy mind' travelled further than its causal evidence [T3-C4]. The eight-second goldfish span spread through newspapers from a marketing report citing a website, with no research behind it [T3-C10]. The phone 'brain drain' story shaped classroom debates while its replication record stayed mixed [T3-C7]. Even the numbers are cultural: the 46.9 percent came from self-selected iPhone users, mostly in the US [T3-C1]."
+ },
+ "levels_ai": {
+  "output": "Ask a model whether its mind wanders and it will answer fluently, in either direction, depending on the framing. That answer is text shaped by the prompt and is material to study, not a measurement of an inner state.",
+  "context": "Within one long input, models find facts best at the start and end and worst in the middle [T3-C16]. The nearest thing to a lapse is relevant text that is present but under-weighted because of where it sits [T3-C16]. Nothing in the context changes because time passed; only the tokens matter [T3-C14].",
+  "training": "The attention weights that decide what each token looks at are learned in training and then fixed [T3-C13]. Pretraining also produces 'sink' behaviour, and adding a dedicated sink token during pretraining changes how attention parks [T3-C15].",
+  "internals": "Attention is a weighted sum: each position scores the others and blends their values [T3-C13]. Models park heavy attention on the first tokens even when they mean nothing, a fixed resting place rather than a drifting one [T3-C15]. The model computes only while generating; between messages it does not run at all [T3-C14]."
+ },
+ "rhyme": "Both systems have a default place where processing goes when the task does not claim it: in people, inward simulation recruiting the default mode network alongside control regions; in models, attention sinks on early tokens and under-use of mid-context material. In both, task-relevant information can be present and still not get processed.",
+ "break_point": "Human wandering is self-generated content that unfolds over time, carries mood, and is often unnoticed until probed. Model 'off-task' behaviour is a deterministic function of the tokens and their positions: it has no content of its own, no mood, no duration, and nothing happens between inputs. A probe to a model ('where was your mind?') creates the answer rather than sampling a state.",
+ "distinguishing_test": "Elapsed-time manipulation with a content control. Humans: a 20-minute reading task with a fixed text; vary only the waiting time before a probe-matched comprehension check (0 versus 5 minutes of blank screen), with thought probes on an identical schedule; prediction: off-task reports and errors rise with idle time. Model: the identical text and question sent with the same seed and temperature 0, once immediately and once after a 5-minute wall-clock delay, in fresh conversations; prediction: identical outputs, so any difference indicates a system feature (caching, memory, routing), not wandering. Second arm for both: move the key fact from start to middle to end of the text. Models should show a position effect with no time effect; people should show a time-on-task effect that position cannot explain. Each model condition needs repeated fresh runs, never repeats inside one conversation.",
+ "rival_explanations": [
+  "Wandering causes lower mood (Killingsworth and Gilbert's time-lag reading).",
+  "Lower mood causes wandering: sadness and unresolved concerns pull attention inward (Poerio 2013: sadness preceded wandering).",
+  "Content, not the act: unpleasant or neutral content drives the mood dip, while pleasant or interesting wandering does not (both Killingsworth and Gilbert and Franklin 2013 show content dependence).",
+  "A third variable drives both: boring, aversive or stressful situations raise wandering and lower mood at once.",
+  "Measurement artefact: the probe asks 'thinking about something other than what you are doing?' and a mood rating in the same breath, in a self-selected app sample; probe rate and wording shift reported rates (Seli 2013, Weinstein 2018)."
+ ],
+ "embarrassing_observation": "For the favoured 'wandering makes you unhappy' account, the embarrassing observation exists: in a seven-day sampling study sadness tended to come before wandering, and wandering did not predict later mood unless its content was negative (Poerio 2013); and interesting wandering went with better mood than being on task (Franklin 2013). Even Killingsworth and Gilbert's own data show pleasant wandering was no worse than being on task.",
+ "corrections_to_handoff": [
+  {
+   "where": "Track 3, Core idea",
+   "was": "minds are off-task roughly half the time",
+   "should_be": "people report being off-task in roughly a quarter to half of random pings, depending on method and sample (46.9 percent in the best-known study, 26.2 percent in a similar one)",
+   "why": "'Half' comes from one self-selected sample that its own authors say runs higher than lab rates; replications are lower and rates move with probe method (T3-C1, T3-C2)."
+  },
+  {
+   "where": "Track 3, Core idea",
+   "was": "self-related thought engages the brain's default mode network",
+   "should_be": "inward thought and reported mind wandering are associated with default mode network activity, alongside control-network regions",
+   "why": "The evidence is correlational fMRI, and a meta-analysis finds non-DMN regions equally central (T3-C5, T3-C6). 'Engages' reads as mechanism."
+  },
+  {
+   "where": "Track 3, Core idea label",
+   "was": "Core idea (established) covering three claims",
+   "should_be": "Label each part: frequency established (as a range); DMN association established; wandering causing unhappiness contested",
+   "why": "A single 'established' tag over a bundle that includes a debated causal claim rounds up."
+  },
+  {
+   "where": "Track 3, Test",
+   "was": "Claims that a phone's mere presence drains thinking have had mixed replications",
+   "should_be": "Keep, and add: the studies measured working-memory and attention tests, not mind wandering; the best meta-analysis finds only a small working-memory effect, and a preregistered direct replication failed",
+   "why": "H-10 extrapolates from test scores to wandering, which no opened study measured (T3-C7, T3-C8)."
+  },
+  {
+   "where": "Track 3, Myth to retire",
+   "was": "It has no real source",
+   "should_be": "It traces to a 2015 Microsoft Canada marketing report that cited the website Statistic Brain; no research has been found behind it, and goldfish memory is not poor either",
+   "why": "It has a source chain, just no study at the end; saying where it came from is more useful and more accurate (T3-C10)."
+  },
+  {
+   "where": "Track 3, AI rhyme",
+   "was": "Nothing in a model wanders between messages, because nothing runs between messages",
+   "should_be": "The model itself computes nothing between messages; products around it can run background tasks or keep memory, but none of that is wandering",
+   "why": "True of the model, not always of the deployed system (T3-C14)."
+  },
+  {
+   "where": "Track 3, Practice",
+   "was": "eight random pings a day for a week; note where your mind was and your mood from 1 to 7",
+   "should_be": "eight pings during waking hours only, never while driving, cycling or crossing a road; at each ping, first write the thought in a few words, then mark on-task or off-task relative to the current activity, then mood; stop if mood ratings trend down over the week or distress rises",
+   "why": "Reactivity of frequent mood reports varies by person (T3-C12); 'where your mind was' without an on-task question is not comparable to the literature; ping safety in traffic is unaddressed."
+  },
+  {
+   "where": "H-10 original design (handoff Experiment library)",
+   "was": "10 days alternating, eight pings a day, pings from the phone, permutation test across days",
+   "should_be": "The amended protocol in experiments/H-10.yaml (pings from a non-phone device, seven randomised pairs, thought note before mark, focus block, working days), plus a rule on whether the phone may be picked up in the near arm and a count of pickups",
+   "why": "The original design made the phone both the treatment and the measuring instrument, and ten alternating days cannot reach p below 0.05. The amended file fixes these; presence versus use is still unresolved."
+  },
+  {
+   "where": "Orchestrator lead (ESM origins)",
+   "was": "Experience sampling method origins: Csikszentmihalyi and Larson 1987",
+   "should_be": "Csikszentmihalyi and Larson 1987 is a validity and reliability review of ESM; the method predates it",
+   "why": "Abstract shows it reviews reliability and validity rather than introducing the method (T3-C11)."
+  }
+ ],
+ "practice_notes": "Safety: pings must never be answered while driving, cycling or crossing a road, and no pings in sleep hours or late evening (late sessions eating sleep is a stop sign). Frequent mood reports lowered happiness over time in people higher in neuroticism or depressive symptoms (T3-C12): add a rule that if the weekly mood mean falls or distress rises, the practice pauses and he talks with someone he trusts. Validity: the amended H-10 fixes the phone-as-instrument problem, the alpha floor and the missing task, but four problems remain. First, presence versus use: in the near arm he can pick the phone up, which is use, not presence; either forbid pickups in both arms and log violations, or count pickups as a secondary outcome. Second, notifications are the stronger lever in the literature (T3-C9); sound-off in both arms is right, but say so, and consider a later experiment on notifications on versus off. Third, a mechanism check: code each thought note for whether it was about the phone; if brain drain works through suppressing phone thoughts, phone-related notes should be higher in the near arm. Fourth, power: the literature's best estimate for any presence effect is small (working memory d about 0.2, T3-C7), and seven pairs reach significance only if six or seven differences point the same way, so the likely honest result is 'undecided'; state that before starting and treat the run as exploratory. Use neutral probe wording that gives on-task and off-task equal emphasis (Weinstein 2018), keep the gap distribution identical across arms because probe rate shifts reported rates (T3-C2), and have a blind coder classify the notes. The absolute on-task share describes a pinged day, not an ordinary one, and is not comparable to the published 46.9 percent. The conversation prompt (how people in 2026 used their attention, good and bad, two sentences each) is balanced; keep it free of the word 'distraction', which would carry a verdict.",
+ "leads_wrong": [
+  "Csikszentmihalyi and Larson 1987 as the origin of experience sampling: the 1987 paper is a validity and reliability review; the method predates it.",
+  "Bradbury 2016 as a debunking of the goldfish figure: its abstract addresses the 10 to 15 minute lecture-attention claim; the body could not be opened, so its treatment of the eight-second figure is unconfirmed, not confirmed.",
+  "Ward et al. 2017: the lead is correct in author, year and venue, but no open copy could be reached (publisher and repository blocked), so its content is known here only through Parry's description.",
+  "Boettger, Poschik and Zierer 2023: correct citation, but the lead implies a pure mere-presence meta-analysis; its abstract pools smartphone use and presence.",
+  "Not wrong but incomplete: a further meta-analysis exists (Hartanto et al. 2024, Technology, Mind, and Behavior), reached only at catalog level."
+ ],
+ "notes": "Killingsworth and Gilbert full text was read from a university-hosted copy of the Science brevia; the time-lag analysis lives in the online supplement, which was not opened. Parry was read in the PsyArXiv preprint version; numbers may differ slightly from the Media Psychology version. The key boettger2023 is an ASCII spelling of Böttger. Author fields carry family names only, as the registries returned them. Leads confirmed: Killingsworth and Gilbert 2010 Science PMID 21071660 and the 46.9 percent figure; Raichle 2001 PNAS; Buckner, Andrews-Hanna and Schacter 2008 Annals NYAS; Mason 2007 Science; Christoff 2009 PNAS; Poerio, Totterdell and Miles 2013 Consciousness and Cognition; Franklin et al. 2013 Frontiers in Psychology; Ruiz Pardo and Minda 2022 Acta Psychologica; Parry 2023 Media Psychology; Microsoft Canada 2015 citing Statistic Brain (via BBC); Vaswani 2017 arXiv 1706.03762."
+}
