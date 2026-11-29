@@ -12,8 +12,11 @@ summary: >-
   supplied ten prompts and a code module for a separate application: the prompts are in the library
   with lab versions beside them, twenty-one more were proposed over three rounds of review, and the
   module was reviewed with the
-  results kept out of this public repository. The branch could not be pushed: GitHub refused write
-  access (HTTP 403).
+  results kept out of this public repository. On 2026-11-29 the owner supplied ten one-line
+  sparring prompts and a sentence saying that hard caps on length "cut verbosity by 74–86%". The
+  prompts are in the library with lab versions; the sentence was checked and no opened source says
+  it; a counter for caps now agrees across a script, the harness and the site; and H-13 was proposed
+  to test the sentence. The branch could not be pushed: GitHub refused write access (HTTP 403).
 
 items:
   - id: rules
@@ -32,9 +35,9 @@ items:
     rung: tested
     evidence: >-
       13 files pass the schema check. Controls that did not control in the handoff (P2, P4, P12) were
-      redesigned and the reasons recorded. Thirty-three more files were added on 2026-11-28 and 29, and each
-      says where it came from: P16 to P25 are the owner's ten, and P14, P15 and P26 to P46 are
-      proposals he has not adopted. A prompt can be withdrawn with three lines in its file: no number
+      redesigned and the reasons recorded. More files were added on 2026-11-28 and 29, and each
+      says where it came from: P16 to P25 and P47 to P56 are the owner's, and P14, P15, P26 to P46
+      and every prompt from P57 are proposals he has not adopted. A prompt can be withdrawn with three lines in its file: no number
       moves and the site leaves it out.
     next: The owner uses them; a control that misleads in practice goes into the defects list.
   - id: experiments
@@ -44,17 +47,19 @@ items:
     evidence: >-
       Each file keeps the registered text, a design review (50 defects across the ten) and a proposed
       protocol apart. All ten pass the schema check. Every protocol is pending the owner's approval. None
-      has been run. H-11 and H-12 are proposals the owner has not registered.
+      has been run. H-11, H-12 and H-13 are proposals the owner has not registered.
     next: The owner reads each review and protocol, sets approval to approved, and the protocol is locked with ai_probe.py register.
   - id: harness
     name: tools/ai_probe.py version 1.1
     milestone: "2"
     rung: tested
     evidence: >-
-      65 tests against a stand-in server with planted effects, plus the v1.0 script test, including
+      69 tests against a stand-in server with planted effects, plus the v1.0 script test, including
       regression tests for four review findings: a key leaking through an error message, redirects
-      carrying the key, an overwrite in merge, and floating-point threshold comparisons. Dry runs of
-      H-01, H-02, H-03, H-05, H-07, H-11 and H-12 print the plan and a cost estimate; H-04 is refused
+      carrying the key, an overwrite in merge, and floating-point threshold comparisons. Two scores
+      added on 2026-11-29, words and over_cap, are tested end to end against a stand-in with a planted
+      cap and against the shared counting fixture. Dry runs of H-01, H-02, H-03, H-05, H-07 and H-11
+      to H-13 print the plan and a cost estimate; H-04 is refused
       with a pointer to its kit. Not run against any real model.
     next: The pilot runs in reports/commands-waiting.md, card 2, once the owner says yes.
   - id: model-runs
@@ -79,7 +84,7 @@ items:
     milestone: "5"
     rung: tested
     evidence: >-
-      165 labelled claims (74 established, 48 contested, 43 speculative). Every established or
+      170 labelled claims (76 established, 50 contested, 44 speculative). Every established or
       contested claim cites a reference that passed the registry check, and every writer spot-checked its
       least certain claims against the abstracts. An independent review then opened about 115 references
       and checked about 75 claims across all ten tracks. It found no unsourced claim, which is the
@@ -87,16 +92,22 @@ items:
       (reports/review-2026-11-24.md). 90 corrections to the handoff's track text are listed in
       reports/handoff-defects.md. Three of the speculative claims (T9-C18 to T9-C20) were added on
       2026-11-28 from papers opened that day, after that review, and no second reader has checked them.
+      Five claims in track 8 (T8-C17 to T8-C21), on caps on reply length, were added on 2026-11-29. A
+      research agent found and opened the sources, and the build agent found each quoted figure in the
+      saved full texts and wrote the claims. No other reader has checked the claims.
     next: An outside reader checks a sample of claims against the sources to reach externally validated.
   - id: references
     name: sources/references.json
     milestone: "5"
     rung: tested
     evidence: >-
-      451 references. 438 resolve in Crossref, PubMed or arXiv with matching title, year and first
-      author; 13 have no machine-checkable identifier. 80 were opened in full text, 342 at the abstract,
+      463 references. 450 resolve in Crossref, PubMed or arXiv with matching title, year and first
+      author; 13 have no machine-checkable identifier. 92 were opened in full text, 342 at the abstract,
       25 at the catalogue record and 4 second-hand. Quotes not found in their abstracts were removed.
-      All 451 were re-checked on 2026-11-28.
+      Of the 450, 15 are flagged by the check: each has no quote, and its abstract was read from a
+      source the check does not query (OpenAlex, Semantic Scholar, Europe PMC or the publisher's
+      page) because the registry holds none. All 451 were re-checked on 2026-11-28, and the twelve
+      added on 2026-11-29, on caps on reply length, pass.
     next: Rerun tools/cite_check.py verify before any public use; registries change.
   - id: cards
     name: Page cards, corrected and new
@@ -119,10 +130,12 @@ items:
     milestone: build plan, plus the owner's request for an app
     rung: tested
     evidence: >-
-      69 logic tests, and 307 headless-browser checks of every route at 320, 390 and 1280 px in light
+      76 logic tests, and 312 headless-browser checks of every route at 320, 390 and 1280 px in light
       and dark that fail on console errors, policy violations, requests to other origins, sideways
       scrolling and low contrast. Nine review findings were fixed, among them an import that could wipe
-      the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. It works opened from disk. Not installed: the owner has not opened it,
+      the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. Every
+      prompt with a cap on length has a counter under it, and the browser test pastes a chat into one
+      and checks what it reports. It works opened from disk. Not installed: the owner has not opened it,
       and the branch could not be pushed.
     next: The owner opens it and uses it for a week.
   - id: cite-check
@@ -194,6 +207,44 @@ items:
       browser test checks that the supplied wording on the page is the wording in the file. None has
       been run on a model by the lab.
     next: The owner reads P17's note, which concerns his own out-of-scope rule, and tries one control.
+  - id: sparring-prompts
+    name: The owner's ten sparring prompts, P47 to P56
+    milestone: after the handoff
+    rung: authored
+    evidence: >-
+      Each file keeps the owner's wording unchanged, checked character for character when it was
+      written, beside a lab version that keeps the hard cap and adds a fixed reply for "nothing found",
+      a last reply, and, in the six that read him, the lab's closing question and a clause that drops
+      the cap if he sounds distressed. Two review agents read the ten independently, one for what each
+      can show and one against the guardrails, and both readings were merged
+      (reports/sparring-prompts-2026-11-29.md). Two supplied wordings, P50 and P51, are kept as
+      specimens. The merged lab versions have been read only by the agent that wrote them. None has
+      been run on a model.
+    next: The owner reads P50, P51 and P54 and counts one chat of his own against its cap (card 11).
+  - id: cap-counter
+    name: A counter for caps on reply length (tools/cap_check.py, site/assets/lib/cap.js, the harness)
+    milestone: after the handoff
+    rung: tested
+    evidence: >-
+      Three counters share one rule for a word and a sentence and are tested against one fixture of
+      cases, in Python and in JavaScript. They name the first reply that breaks a cap, list joins
+      that let two sentences pass as one, count the fixed replies a prompt sets, and compare a twin
+      chat. The content check refuses a fixed reply missing from its prompt or longer than its cap.
+      Counted only on test text: no real chat has been pasted into it.
+    next: The owner pastes one real chat into the counter on the site.
+  - id: cap-claim
+    name: Check of the sentence about caps cutting verbosity by 74 to 86%
+    milestone: after the handoff
+    rung: executed
+    evidence: >-
+      A research agent searched for the sentence and opened what it found. The build agent resolved
+      twelve papers in the arXiv registry with cite_check.py (all pass) and found each quoted figure
+      in the saved full text. The range comes from one single-author preprint, for a hint that held
+      the words "Be concise" and a target of 300 to 400 words, on two models from one vendor, with
+      9.8% and a fall in quality on a third vendor's model and no OpenAI row. Five claims in track 8
+      record what the sources do say. The research agent's reading of three blogs and five vendor
+      guides was not repeated by the build agent.
+    next: H-13's pilot, if the owner wants the sentence tested on his own model (card 11).
   - id: engine-review
     name: Review of a code module the owner supplied for a separate application
     milestone: after the handoff

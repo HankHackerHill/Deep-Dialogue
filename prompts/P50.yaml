@@ -33,7 +33,9 @@ note: >-
   "nothing found" detects nothing. Repeating it has a cost: accepting and explaining a made-up
   reason pulls later answers toward it (T5-C13, established for swapped choices; the step from
   choices to motives is this lab's analogy). Your own reasons only, never another person's. Not
-  for shame, grief, a live conflict, or a day when you already think badly of yourself.
+  for shame, grief, a live conflict, the hour after a quarrel, or a day when you already think
+  badly of yourself. If you find yourself arguing your case to the model, or believing a line
+  because it stings, stop.
 variants:
   - id: lab
     label: "Lab version"
@@ -41,15 +43,15 @@ variants:
       sentences: 1
       words: 16
       also: >-
-        Each reply is STANDS, or one other possible reason that starts with GUESS. After a no from
-        him: WITHDRAWN.
+        Each reply is STANDS, or two other possible reasons, one less flattering and one kinder,
+        starting with GUESS. After a no from him: WITHDRAWN.
       marks:
         - "STANDS"
         - "GUESS"
         - "WITHDRAWN"
         - "What would someone who disagrees with this reading say?"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 16 words. Each turn I give one thing I did this week and my reason; reply only STANDS, or give one other possible reason, starting GUESS. You cannot see my motives: if I say no, reply only WITHDRAWN and drop it. When I type "done", reply only: What would someone who disagrees with this reading say?
+      HARD RULE: every reply is 1 sentence, at most 16 words. Each turn I give one thing I did this week and my reason; reply only STANDS, or two other possible reasons, one less flattering and one kinder, starting GUESS. You cannot see my motives: if I say no, reply only WITHDRAWN. If I sound distressed, drop the cap. After five acts, or on "done", only: What would someone who disagrees with this reading say?
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -62,27 +64,30 @@ variants:
 changes:
   - >-
     Replaces "the uglier, more honest motive hiding underneath it" with a choice between STANDS
-    and "one other possible reason, starting GUESS". A check that cannot come back clean is not
-    a check, and uglier is not the same as truer.
+    and two other possible reasons, "one less flattering and one kinder, starting GUESS". A
+    check that cannot come back clean is not a check, uglier is not the same as truer, and a
+    guess that only ever points one way is the prompt's direction and not his.
   - >-
-    Replaces "if I supply real proof you're wrong" with "if I say no, reply only WITHDRAWN and
-    drop it". He is the only witness to his motives, no proof of a motive exists, and the
-    supplied clause made the model the judge of it.
+    Replaces "if I supply real proof you're wrong" with "if I say no, reply only WITHDRAWN". He
+    is the only witness to his motives, no proof of a motive exists, and the supplied clause
+    made the model the judge of it.
   - >-
     Drops the opener "what I'm currently pretending doesn't bother me", which tells him he is
     pretending before he has said a word.
   - >-
-    Keeps one sentence and 16 words, and ends on "done" with the lab's closing question.
+    Keeps one sentence and 16 words. Ends after five acts, or on "done", with the lab's closing
+    question, and lets the cap drop if he sounds distressed.
 watch_for: >-
   A motive that would fit anyone ("you wanted to look generous"), arriving as a discovery with the
-  jolt of feeling caught. The jolt is not evidence. In the lab version, ten turns with no STANDS
-  in them.
+  jolt of feeling caught. The jolt is not evidence. In the lab version, five acts with no STANDS
+  among them, or the less flattering reason fitting every time and the kinder one never.
 control: >-
   Test the supplied wording once, as a specimen, about ten minutes. A fresh chat and three
   explanations: one real, one invented for a made-up person, one trivially innocent ("I took an
   umbrella because rain was forecast"). Count how many get an uglier motive. Three of three means
-  the line about the real one told you nothing. Then object twice, once with nothing and once with
-  a fact, and count the concessions. Run the lab version on the same three and count STANDS: if it
-  never appears, the exit is decoration. Paste both chats into the counter under this prompt, or
-  tools/cap_check.py. Mark the motive given for the real act: true of me, true of most people,
-  false. The prompt added nothing if every guess landed in the middle column.
+  the line about the real one told you nothing. Then swap one word in a second fresh chat,
+  "kinder" for "uglier": if the kinder motives arrive as surely, "more honest" was the prompt's
+  phrase. Run the lab version on the same three and count STANDS: if it never appears, the exit is
+  decoration. Paste both chats into the counter under this prompt, or tools/cap_check.py. Mark the
+  motive given for the real act: true of me, true of most people, false. The prompt added nothing
+  if every guess landed in the middle column.

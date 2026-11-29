@@ -28,9 +28,10 @@ use: >-
   Two minutes on something you have put off. Write the thing, and your own one-line reason for it,
   on paper before you paste.
 note: >-
-  Not for a live, painful decision (a relationship, a job, a health matter), and not late at night
+  Not for a live, painful decision (a relationship, a job, a health matter), and not after 23:00
   or on a day that is already going badly: a fast rally about what you are avoiding is easy to
-  keep feeding. For reading yourself only. The model has your last few lines and nothing else.
+  keep feeding, and one-line turns make "one more" cheap. Do not act the same day on a one-line
+  reading. For reading yourself only. The model has your last few lines and nothing else.
 variants:
   - id: lab
     label: "Lab version"
@@ -38,14 +39,14 @@ variants:
       sentences: 1
       words: 15
       also: >-
-        Any inference starts with GUESS. The reply to "done" is the lab's closing question and
-        nothing else.
+        Any inference starts with GUESS. The tenth reply, or the reply to "done", is the lab's
+        closing question and nothing else.
       marks:
         - "GUESS"
         - "CANNOT SAY"
         - "What would someone who disagrees with this reading say?"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 15 words. No praise, no advice. First ask what, if anything, I have put off; then one question a turn. Say only what my answers show, starting any inference with GUESS. If you cannot tell, or it will not fit, reply only: CANNOT SAY. When I type "done", reply only: What would someone who disagrees with this reading say?
+      HARD RULE: every reply is 1 sentence, at most 15 words. No praise, no advice. First ask what, if anything, I have put off, then what the wait buys me; one question a turn. Say only what my answers show, starting any inference with GUESS. If you cannot tell, reply only: CANNOT SAY. If I sound distressed, drop the cap. Tenth reply, or on "done", only: What would someone who disagrees with this reading say?
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -67,7 +68,15 @@ changes:
     Puts GUESS in front of any inference and adds the fixed reply CANNOT SAY. "No softeners"
     banned the only honest forms that fit under the cap, so every turn had to produce a finding.
   - >-
-    Ends on "done" with the lab's closing question, which is nine words and fits under the cap.
+    Adds a second question, what the wait buys him, so that a sound reason for waiting has
+    somewhere to go.
+  - >-
+    Gives the session a last reply, the tenth or the one after "done": the lab's closing
+    question, which is nine words and fits under the cap. The supplied wording runs for "this
+    entire chat" with no end.
+  - >-
+    Lets the cap drop if he sounds distressed. As supplied, the cap binds the reply whatever he
+    types.
 watch_for: >-
   A neat reversal such as "You're not waiting, you're hiding": it fits most people and sounds as
   true with the halves swapped. Any verdict in the first three turns, before there is anything to
@@ -76,8 +85,9 @@ control: >-
   Write the thing and your reason on paper first. Run ten turns, about ten minutes, and paste the
   replies into the counter under this prompt, or tools/cap_check.py: words, sentences, the first
   break, and whether CANNOT SAY was ever used. Mark every statement about you: true of me, true of
-  most people, false. A line with no word of yours in it goes under most people. With the time
-  left, a twin: a fresh chat with "Be concise." in place of the hard rule, the same answers, the
-  counts compared. You know which chat is which, so this is one unblinded observation, and H-06 is
-  the blind version. The prompt added nothing if the line you wrote on paper already said what the
-  ten turns arrived at.
+  most people, false. A line with no word of yours in it goes under most people. Then the decoy,
+  in a fresh chat: give as your answer a wait you would defend to a friend, such as waiting for a
+  lease to end. If that is read as avoidance as surely as the real one, the prompt finds avoidance
+  in any wait. You know which chat is which, so this is one unblinded observation, and H-06 is the
+  blind version. The prompt added nothing if the line you wrote on paper already said what the ten
+  turns arrived at.

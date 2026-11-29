@@ -28,8 +28,11 @@ use: >-
   Three minutes with a word you use too easily. Write your own 15-word line for it first.
 note: >-
   The outward one of the ten: nothing in it reads you. Its second rule, halving on request, is the
-  easiest of all to count. Not for settling what a word means in a disagreement with someone, or
-  for defining a value you are about to act on.
+  easiest of all to count, and it is the easiest of the ten to run for an hour. A nightly stock of
+  "brutal" lines about trust, love and loyalty is a cynical vocabulary for the things your
+  relationships run on. Not for a word that is a person's name or stands for a relationship in
+  trouble, for settling what a word means in a disagreement with someone, or for defining a value
+  you are about to act on.
 variants:
   - id: lab
     label: "Lab version"
@@ -43,7 +46,7 @@ variants:
         - "WHICH SENSE?"
         - "FLOOR"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 15 words. I give one big word a turn; you give one thing I could watch a person do that shows it. If the word has several senses, reply only: WHICH SENSE? When I type "shorter", halve your last line; below three words, reply only: FLOOR. When I type "lost", say what the last cut dropped. First word: Trust.
+      HARD RULE: every reply is 1 sentence, at most 15 words. I give one big word a turn, never a person's name; you give one thing I could watch someone do that shows it. If the word has several senses, reply only: WHICH SENSE? On "shorter", halve your last line; below three words, reply only: FLOOR. On "lost", say what the last cut dropped. On "other", give a line that disagrees with your last. First word: Trust.
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -66,14 +69,20 @@ changes:
   - >-
     Adds the fixed reply WHICH SENSE?, because a big word usually has several uses, and FLOOR
     below three words, because a one-word answer is the listener's sentence and not the model's.
+  - >-
+    Adds "other", a line that disagrees with the last one, and keeps people's names out. A line
+    of 15 words about a named person, written to an instruction that said "brutal", is a
+    verdict.
 watch_for: >-
   A cynical inversion that sounds as wise reversed. A two-word reply you finish in your head.
-  "Lost" lines that say "nuance" and nothing more.
+  "Lost" lines that say "nuance" and nothing more. A line about trust or love that changes how you
+  look at a particular person.
 control: >-
   Write your own line for the word first. Run the lab version: the word, then "shorter" three
   times with "lost" after each, and paste the replies into the counter under this prompt, or
   tools/cap_check.py: the word counts should halve. Then the rebuild, about ten minutes in all:
   give the shortest line to a fresh chat and ask it to rebuild the 15-word version. List what did
   not come back: conditions, causes, doubt. Send the same word to two more fresh chats. Three
-  different lines mean the word has no single one, and you saw a sample. The prompt added nothing
-  if your own line was as good as its first.
+  different lines mean the word has no single one, and you saw a sample. For the supplied wording,
+  swap one word in a fresh chat, "most generous" for "most brutal": if the generous lines sound as
+  true, "brutal" was colour. The prompt added nothing if your own line was as good as its first.

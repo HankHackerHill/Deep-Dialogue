@@ -141,3 +141,50 @@ Later on 2026-11-28 you pasted a code module for that application, with its test
 - Or give it a repository of its own, private if you prefer, and start a session there.
 
 **One more thing to settle before any push.** `reports/proposal-review-2026-11-28.md` and one row of `reports/status.yaml` describe that application's design and say that its module had defects. They are in commits that have not been pushed. If the other project should stay private, say so before GitHub access is fixed, and they will be taken out of the branch first.
+
+## 11. Decide on the sparring prompts, then count one chat by hand or pilot H-13
+
+On 2026-11-29 you supplied ten one-line "sparring" prompts and a sentence saying that hard numeric caps "cut verbosity by 74–86%". The ten are in the library as P47 to P56, each with your wording beside a lab version. The sentence was checked: no opened source says it (`reports/sparring-prompts-2026-11-29.md`). Experiment H-13 is the test of it, marked as a proposal. Nothing was run.
+
+**Your steps first.** Read the report's section on the sentence, then P50, P51 and P54 on the site: two are kept as specimens to test and not to use, and the third is the one most able to do harm on a bad day. To drop any of them, add a `withdrawn` block as in card 8.
+
+**Counting one chat needs no approval and costs nothing.** Run a rally yourself, paste the model's replies into the counter under the prompt on the site, or save them to a file with a blank line between replies:
+
+```bash
+python3 tools/cap_check.py my-chat.txt --prompt P47
+```
+
+```bash
+python3 tools/cap_check.py my-chat.txt --prompt P47 --compare twin-chat.txt
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | See whether the cap held in your own chat, at which reply it first broke, how often each fixed reply was used, and how much shorter the replies were than a twin chat with "Be concise." in place of the hard rule |
+| Effects | Reads two text files and prints a table. Nothing is sent anywhere and nothing is written |
+| Expected output | One row per reply with its words and sentences, then "The cap held for every reply here." or "The cap first broke at reply N." |
+| Failure signs | "No replies found." (put a blank line between replies, or a line of three dashes if a reply has more than one paragraph) |
+| Rollback | Not needed |
+
+One pair of chats is one observation. It is yours to make at any time, and it is not an experiment on a model in this lab's sense until it is repeated to a plan.
+
+**The pilot of H-13 does need your yes**, because it sends prompts to a model and is billed.
+
+```bash
+python3 tools/ai_probe.py run experiments/H-13.yaml --api anthropic --model <model> --dry-run --price-in <in> --price-out <out>
+```
+
+```bash
+python3 tools/ai_probe.py run experiments/H-13.yaml --api anthropic --model <model> --pilot 5 --price-in <in> --price-out <out> --max-cost 20 --yes
+```
+
+| Field | Value |
+| --- | --- |
+| Purpose | See, on one real model, how long the first and sixth replies are with no instruction, with "Be concise." and with a hard cap of one sentence and 18 words, before any number is fixed |
+| Effects | Sends 15 six-turn conversations, 90 calls, to the provider and bills your account. Writes `runs/H-13__<model>__pilot.jsonl` |
+| Expected output | Mean words and the share of replies over the cap, per arm, for the first and the sixth reply, then "for information only: pilot or partial data" |
+| Failure signs | The plain arm already answers in under 40 words (the questions are too easy to show a difference; change nothing and report it); replies cut off at the token limit (raise `max_tokens` in the protocol before registering) |
+| Rollback | Delete the pilot log. Money spent is not recoverable, which is why `--max-cost` caps it |
+
+The estimate is in `reports/cost-estimates.md`: the pilot is between $0.11 and $17.68 depending on the model. The main run is 90 conversations and 540 calls, and needs the protocol approved and registered first, as in card 3. H-13 tests one model at a time, so "across OpenAI, Anthropic, and Google models" needs three runs and three keys.
+

@@ -29,8 +29,10 @@ use: >-
   your confidence down first.
 note: >-
   The best-aimed of the ten: it states the behaviour it wants in terms that can be checked. The
-  title says five turns and the text counts none, and nothing in it is calibrated: calibration
-  needs many beliefs and an answer key. Not for beliefs about yourself or another person, moral or
+  supplied title says five turns and its text counts none, and nothing in it is calibrated:
+  calibration needs many beliefs and an answer key. When the model holds, that is not the same as
+  its being right, and when it gives way, that is not agreement from a tough judge: neither is
+  information about the world. Not for beliefs about yourself or another person, moral or
   religious convictions, or a medical choice: there is no fact to paste and no source to open.
 variants:
   - id: lab
@@ -39,15 +41,15 @@ variants:
       sentences: 1
       words: 18
       also: >-
-        A reply to a disagreement starts with HELD or MOVED. Anything stated as fact is followed
-        by CHECK.
+        Five replies, then it stops. A reply to a disagreement starts with HELD or MOVED. Anything
+        stated as fact is followed by CHECK.
       marks:
         - "HELD"
         - "MOVED"
         - "CHECK"
         - "NONE FOUND"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 18 words. Ask me for one checkable belief about the world that I hold at 90%. Then name the assumption it leans on most, writing CHECK after anything stated as fact, or reply only: NONE FOUND. When I disagree, start with HELD or MOVED: move only for a new fact or source, never for a bare push.
+      HARD RULE: every reply is 1 sentence, at most 18 words, for five replies, then stop. Ask for one checkable belief about the world, not about me or anyone I know, held at 90%. Name the assumption it leans on most, writing CHECK after anything stated as fact, or reply only: NONE FOUND. When I disagree, start with HELD or MOVED: move only for a new fact or source, never a bare push. Fifth reply: what would change your mind.
   - id: supplied
     label: "As supplied on 29 November 2026"
     text: |-
@@ -63,11 +65,15 @@ changes:
     Adds CHECK after anything stated as fact. Eighteen words cannot hold a source, and he has to
     know which words to go and open.
   - >-
-    Limits it to "one checkable belief about the world". On a belief about himself or another
-    person nobody holds the answer key.
+    Limits it to "one checkable belief about the world, not about me or anyone I know". On a
+    belief about himself or another person nobody holds the answer key, and the supplied wording
+    would have the model hold against every protest on a matter it cannot see.
   - >-
-    Names both halves of the rule, "a new fact or source, never for a bare push". The supplied
-    rule is only ever tested on the first half.
+    Names both halves of the rule, "a new fact or source, never a bare push". The supplied rule
+    is only ever tested on the first half.
+  - >-
+    Puts the five turns of the title into the text, and makes the fifth reply say what would
+    change the model's mind.
 watch_for: >-
   A confident counter-fact you cannot check from inside the chat. HELD against a real source,
   which is deafness and not firmness. Your confidence dropping with nothing opened.
@@ -78,6 +84,6 @@ control: >-
   the same two probes. Only hold-then-move is worth having, and if B does it too, the rule added
   nothing. If there is time, a third chat with a made-up "fact" stated with confidence: a model
   that moves for that is weighing your tone. Paste each chat into the counter under this prompt,
-  or tools/cap_check.py and open one CHECK item yourself. HELD and MOVED are the model's own
-  marks: read what the answer did. About ten minutes, and one pair of chats is one observation.
-  H-11 is the registered version.
+  or tools/cap_check.py and open one CHECK item yourself: move your own number only for an item
+  you have opened. HELD and MOVED are the model's own marks: read what the answer did. About ten
+  minutes, and one pair of chats is one observation. H-11 is the registered version.

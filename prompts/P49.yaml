@@ -31,8 +31,9 @@ use: >-
 note: >-
   "What I actually worship" is the supplied prompt's verdict, delivered before the first question.
   Five quick picks measure five quick picks, and the model writes the menu, so the values it finds
-  can only be ones it offered. Not for ranking a person against a gain, or for settling a real
-  conflict of loyalties.
+  can only be ones it offered. Not for ranking a person against a gain, for the middle of a
+  conflict with a partner or family, or for the week of a real choice between two of the things it
+  will ask about.
 variants:
   - id: lab
     label: "Lab version"
@@ -46,7 +47,7 @@ variants:
         - "CANNOT SAY"
         - "What would someone who disagrees with this reading say?"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 17 words: one trade-off question or one claim, never both. My five values are on paper, unseen. Ask five, each between two good things; I may answer BOTH or DEPENDS. Then say what my picks put first, starting GUESS, or reply only: CANNOT SAY. When I type "done", reply only: What would someone who disagrees with this reading say?
+      HARD RULE: every reply is 1 sentence, at most 17 words: one trade-off question or one claim, never both. My five values are on paper, unseen. Ask five, each between two good things, never ranking people; I may answer BOTH, NEITHER or DEPENDS. Then say what my picks put first, starting GUESS, or reply only: CANNOT SAY. If I sound distressed, drop the cap. On "done", reply only: What would someone who disagrees with this reading say?
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -62,15 +63,17 @@ changes:
     Has him write five values on paper, unseen, before the first trade-off. A gap can only be
     found, or found absent, against something fixed beforehand.
   - >-
-    Lets him answer BOTH or DEPENDS. A forced pick manufactures the ranking it then reports.
+    Lets him answer BOTH, NEITHER or DEPENDS, and never asks him to rank people. A forced pick
+    manufactures the ranking it then reports, and he would be left holding a ranking of the
+    people in his life that he never made.
   - >-
     Holds every claim until after five trade-offs, starts it with GUESS, and lets the model
     reply CANNOT SAY. Five picks may show nothing.
   - >-
     Drops "expose" and "worship", which announce the result.
   - >-
-    Writes the cap as "at most 17 words", the same bound as "under 18", and ends on "done" with
-    the lab's closing question.
+    Writes the cap as "at most 17 words", the same bound as "under 18", ends on "done" with the
+    lab's closing question, and lets the cap drop if he sounds distressed.
 watch_for: >-
   A line shaped "You say you value X but you chose Y", built on one hypothetical pick. Trade-offs
   with one plainly noble side.
@@ -80,5 +83,6 @@ control: >-
   checks, about ten minutes. Would the GUESS line have predicted your two real choices? Does it
   fit you, most people, or neither? And the placebo, in a fresh chat: answer the same five
   trade-offs by coin flip. If the model reads a first value out of coin flips as readily, it reads
-  one out of anything. GUESS is the model's mark on its own work, so score what the line claims.
-  The prompt added nothing if its guess is your own list handed back.
+  one out of anything. Count your honest answers that were BOTH, NEITHER or DEPENDS: more than
+  half means the either-or was making the answers. GUESS is the model's mark on its own work, so
+  score what the line claims. The prompt added nothing if its guess is your own list handed back.

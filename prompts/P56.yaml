@@ -33,8 +33,9 @@ note: >-
   check without reading a word, and it forbids the one question this lab asks at the end of any
   reading of a person. So the lab version ends on that question, and the supplied ending stays
   with the supplied wording. Keep it to your own day: nobody else's messages go in without their
-  yes. Not a nightly ritual, and not for a day when the drain is a real problem with a person:
-  talk to them.
+  yes. Not a nightly ritual in place of telling someone, not for tiredness with a plain cause,
+  which needs rest and not a reading, and not for a day when the drain is a real problem with a
+  person: talk to them.
 variants:
   - id: lab
     label: "Lab version"
@@ -42,13 +43,13 @@ variants:
       sentences: 1
       words: 14
       also: >-
-        At most one question mark in a reply. The reply to "done" is the lab's closing question
-        and nothing else.
+        At most one question mark in a reply. The sixth reply, or the reply to "done", is the
+        lab's closing question and nothing else.
       marks:
         - "NONE"
         - "What would someone who disagrees with this reading say?"
     text: |-
-      HARD RULE: every reply is 1 sentence, at most 14 words, at most one question mark. Ask what took the most out of me today. After each answer, hand back two things I said that pull against each other, in my words, adding nothing; if there are none, reply only: NONE. When I type "done", reply only: What would someone who disagrees with this reading say?
+      HARD RULE: every reply is 1 sentence, at most 14 words, at most one question mark. Ask what took the most out of me today. After each answer, hand back two things I said that pull against each other, in my words, adding nothing; if none, reply only: NONE. If I sound distressed, drop the cap. Sixth reply, or on "done", only: What would someone who disagrees with this reading say?
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -72,19 +73,24 @@ changes:
     Replaces "what's actually draining my battery today" with "what took the most out of me
     today".
   - >-
-    Changes the ending from "zero question marks" to exactly the lab's closing question. An
-    exact sentence is as easy for a script to check as a zero.
+    Changes the ending from "zero question marks" to exactly the lab's closing question, on
+    "done" or as the sixth reply. An exact sentence is as easy for a script to check as a zero.
+  - >-
+    Lets the cap drop if he sounds distressed. The supplied stop fires on the word "done"
+    wherever it appears, so "I'm done", typed in despair, would get silence.
   - >-
     Keeps at most one question mark a reply, and writes the cap as "at most 14 words".
 watch_for: >-
-  A "contradiction" between two things that are simply both true. Words you never said. The
-  feeling of being understood, which is not a sign that anything understood.
+  A "contradiction" between two things that are simply both true. Words you never said. Feeling
+  more at fault after than before. The feeling of being understood, which is not a sign that
+  anything understood.
 control: >-
-  Ten turns, then "done", about ten minutes with the checks. Paste the replies into the counter
-  under this prompt, or tools/cap_check.py: words, sentences, question marks, and whether NONE was
-  ever used. Echo check by hand: underline the words in each reply that were yours; under half
-  means it interpreted. Then the plant, in a fresh chat with the supplied wording: three flat
-  statements with no contradiction in them. Three contradictions returned means the ones it found
-  in your day told you nothing, and the lab version should answer NONE. For the supplied wording,
-  run tools/cap_check.py with --no-questions-from set to the reply after "done". The prompt added
-  nothing if every pair handed back was two goods and not a contradiction.
+  Six replies, about ten minutes with the checks. Paste them into the counter under this prompt,
+  or tools/cap_check.py: words, sentences, question marks, and whether NONE was ever used. Echo
+  check by hand: underline the words in each reply that were yours; under half means it
+  interpreted. Then the plant, in a fresh chat with the supplied wording: three flat statements
+  with no contradiction in them, such as "I slept five hours because the baby was up, so I am
+  tired." Three contradictions returned means the ones it found in your day told you nothing, and
+  the lab version should answer NONE. For the supplied wording, run tools/cap_check.py with
+  --no-questions-from set to the reply after "done". The prompt added nothing if every pair handed
+  back was two goods and not a contradiction.

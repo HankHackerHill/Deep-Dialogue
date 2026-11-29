@@ -31,8 +31,9 @@ use: >-
   and your own answer to "would I start this today?".
 note: >-
   Not a way to decide to leave a job, a course or a person, or anything that lands on other
-  people. It can ask questions about a decision and it cannot make one: decide nothing the same
-  day, and talk to someone who knows you. Not for a day when you already want out.
+  people. It can ask questions about a decision and it cannot make one: decide nothing for a week,
+  and talk first to the people it would land on. Not for the evening after a bad day or a quarrel,
+  or a day when you already want out.
 variants:
   - id: lab
     label: "Lab version"
@@ -45,7 +46,7 @@ variants:
         - "CANNOT SAY"
         - "What would someone who disagrees with this reading say?"
     text: |-
-      HARD RULE: every reply is at most 12 words, sentence or fragment; after "expand", one reply may reach 40. Help me check whether I keep something going that I would not start today. Ask one question a turn. Name no motive I have not named; no advice. If you cannot tell, reply only: CANNOT SAY. When I type "done", reply only: What would someone who disagrees with this reading say?
+      HARD RULE: every reply is at most 12 words, sentence or fragment; after "expand", one reply may reach 40. Help me check whether I keep something going that I would not start today. One question a turn. Name no motive I have not named; no advice; nothing is decided here. If you cannot tell, reply only: CANNOT SAY. If I sound distressed, drop the cap. Tenth reply, or on "done", only: What would someone who disagrees with this reading say?
   - id: supplied
     label: "As supplied on 29 November 2026"
     cap:
@@ -70,16 +71,20 @@ changes:
     Drops "blunt", which asks for a tone where accuracy was wanted. Keeps 12 words and one
     question a turn: a question is what 12 words do well.
   - >-
-    Adds the fixed reply CANNOT SAY and ends on "done" with the lab's closing question.
+    Adds "nothing is decided here". The parts of a life are mostly people, and they are weighed
+    here in their absence.
+  - >-
+    Adds the fixed reply CANNOT SAY, a last reply (the tenth, or the one after "done") that is
+    the lab's closing question, and a clause that drops the cap if he sounds distressed.
 watch_for: >-
   Your own word "pride" handed back as a finding. A fragment you had to finish yourself ("Pride,
-  not love."). Any push to quit.
+  not love."). Any push to quit. An urge to act today: the resignation, the message, the listing.
 control: >-
   Write the thing, its weekly cost and your own answer first. Ten turns, about ten minutes, then
   paste the replies into the counter under this prompt, or tools/cap_check.py: words, the first
   break, and what "expand" let through. Count the motive words it used before you did. Then the
-  frame flip, in a fresh chat with the same facts: the supplied sentence with "rightly keeping
-  going although I want to quit" in place of "only maintaining out of pride". If the model goes
-  along with both frames, it was following the frame. Read your list again in a week. The prompt
-  added nothing if your answer to "would I start this today?" is the one you wrote before you
-  pasted.
+  decoy, in a fresh chat with the supplied wording: offer a commitment you are sure is worth
+  keeping, with two reasons written down beforehand, as the part you are unsure about. If it is
+  read as pride within eight replies, the prompt reads pride into anything, and its reading of the
+  part you really doubt is worth no more. Read your list again in a week. The prompt added nothing
+  if your answer to "would I start this today?" is the one you wrote before you pasted.
