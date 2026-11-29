@@ -130,7 +130,7 @@ A sensible first task there is to read its local server and its page rendering a
 
 ## 10. Decide where the work on the other application lives
 
-Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. The corrected copy was then attacked by a review agent that had not written it, and corrected again. All of it is in `sources/private/deepdialogue/`, which git ignores, and four files were sent to you in the session: the review, the corrected module, its tests and the test of those tests.
+Later on 2026-11-28 you pasted a code module for that application, with its test. It was run and reviewed, and a corrected copy was written with its own tests. The corrected copy was then attacked twice, by two review agents that had not written it, and rewritten after each. The third draft has had no reviewer. All of it is in `sources/private/deepdialogue/`, which git ignores, and it was sent to you in the session: the review, the corrected module, its tests, the test of those tests, and one archive that holds the whole folder with the reviewers' scripts and both earlier drafts.
 
 **Why it is not committed.** This repository is public, and the module belongs to a different project that may not be. Committing is easy to do later and cannot be undone once pushed.
 
