@@ -1,0 +1,43 @@
+# Secrets. The server reads its settings from environment variables
+# (DDL_LLM_API_KEY, DDL_MODEL, DDL_LLM_BASE_URL, DDL_PORT). Keep any file
+# that sets them out of the repository: this repository is public.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+coverage/
+
+# Logs and local scratch
+*.log
+logs/
+tmp/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# signal-lab/ keeps its own .gitignore for its private folders
+# (journal/, runs/private/, sources/private/).
