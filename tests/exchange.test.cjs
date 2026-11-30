@@ -173,6 +173,72 @@ test('framed rooms cannot collect credentials or dispatch model requests',async(
   assert.match(root.innerHTML,/<button class="solid" disabled>Send to AI<\/button>/);
 });
 
+test('a page that is or becomes framed cannot start or finish authorization, or send to a ready model',async()=>{
+  // Each guard in app/rooms.js is reached on its own: framed before connecting, framed while an
+  // authorization is pending, framed before a local model is ready, and framed after it was ready.
+  // A real window does not change its top; the switch here stands in for a page loaded in a frame.
+  const run=(href,framed)=>{
+    const calls=[], localCalls=[], notices=[], channels=[], nodes=new Map(), location=new URL(href);
+    const root={
+      innerHTML:'',
+      querySelector(name){
+        if(!nodes.has(name))nodes.set(name,{value:'',addEventListener(type,fn){this[type]=fn;}});
+        return nodes.get(name);
+      },
+      querySelectorAll(){return [];}
+    };
+    class BroadcastChannel{constructor(name){this.name=name;channels.push(this);}close(){this.closed=true;}postMessage(){}}
+    const X={get:masters.find,configured:masters.render,route:p=>'#exchange/'+p.id,settings:()=>'',bindSettings(){},btn:()=>'',intro:()=>'',link:()=>''};
+    const DDL={exchange:X,masters,escape:String,data:{mask:String},notify:message=>notices.push(message),
+      localFetch:async(...args)=>{localCalls.push(args);return {ok:true,json:async()=>({reply:'synthetic reply'})};}};
+    const browser=browserWindow({DDL,isSecureContext:true},framed);
+    const env={
+      window:browser,document:{getElementById:()=>root},location,BroadcastChannel,crypto:webcrypto,btoa,TextEncoder,URL,URLSearchParams,
+      AbortController,AbortSignal,setTimeout:()=>1,clearTimeout(){},fetch:async(...args)=>{calls.push(args);return {ok:true,json:async()=>({key:'sk-or-synthetic-key-0000'})};}
+    };
+    vm.runInNewContext(readFileSync(file('app/rooms.js'),'utf8'),env);
+    return {calls,localCalls,notices,channels,nodes,root,rooms:DDL.rooms,frame(){browser.top={};}};
+  };
+
+  // Framed before connecting: no authorization channel is ever opened.
+  let t=run('https://example.org/lab/#connections',true);
+  t.rooms.connections(t.root);
+  await t.nodes.get('[data-act=connect]').click({currentTarget:{}});
+  assert.equal(t.channels.length,0);assert.equal(t.calls.length,0);
+
+  // Framed while an authorization is pending: the returned code is never exchanged for a key.
+  t=run('https://example.org/lab/#connections',false);
+  t.rooms.connections(t.root);
+  await t.nodes.get('[data-act=connect]').click({currentTarget:{}});
+  assert.equal(t.channels.length,1);
+  const state=/state=([\w-]{43})/.exec(t.root.innerHTML)?.[1];
+  assert.ok(state,'the authorization link carries its state');
+  t.frame();
+  await t.channels[0].onmessage({data:{state,code:'synthetic-code'}});
+  assert.equal(t.calls.length,0);assert.match(t.root.innerHTML,/top-level tab before connecting/);
+
+  // Framed with a local model chosen: the send button stays disabled and nothing is sent.
+  t=run('http://127.0.0.1:8765/#room/last-translator',true);
+  t.rooms.room(t.root,'last-translator');
+  const provider=t.root.querySelector('[data-provider]');provider.value='Local model';provider.onchange();
+  assert.match(t.root.innerHTML,/<button class="solid" disabled>Send to AI<\/button>/);
+  let field=t.nodes.get('textarea[name=message]');field.value='Disclose this text.';field.oninput();
+  t.nodes.get('[data-message-form]').onsubmit({preventDefault(){}});
+  await new Promise(setImmediate);
+  assert.equal(t.localCalls.length,0);assert.equal(t.calls.length,0);
+
+  // Ready at the top level, then framed before sending: still nothing is sent.
+  t=run('http://127.0.0.1:8765/#room/last-translator',false);
+  t.rooms.room(t.root,'last-translator');
+  const ready=t.root.querySelector('[data-provider]');ready.value='Local model';ready.onchange();
+  assert.doesNotMatch(t.root.innerHTML,/<button class="solid" disabled>Send to AI<\/button>/);
+  t.frame();
+  field=t.nodes.get('textarea[name=message]');field.value='Disclose this text.';field.oninput();
+  t.nodes.get('[data-message-form]').onsubmit({preventDefault(){}});
+  await new Promise(setImmediate);
+  assert.equal(t.localCalls.length,0);assert.equal(t.calls.length,0);
+});
+
 test('a prompt feed matches only source metadata and keeps the source in the next contribution',async()=>{
   const nodes=new Map();
   function element(selector){
