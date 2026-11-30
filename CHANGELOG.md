@@ -6,12 +6,16 @@ Changes since the release of 23 November 2026 (`cad211b`, "Release 570 prompts a
 
 These need GitHub settings, which only the owner can change:
 
-1. **Publish the fixed site.** Settings, Pages, Build and deployment, Source: **GitHub Actions**. Then Actions, **Deploy site**, **Run workflow**. Until then the live site is the build of 23 November: it has none of the security fixes below and also serves `server.py` and the tests.
+1. **Publish the fixed site.** Settings, Pages, Build and deployment: keep Source on **Deploy from a branch**, choose `main` and `/ (root)`, and press **Save** to start a fresh build. Pages last built on 23 November, so the live site lacks every fix below until it builds again.
 2. **Turn on secret scanning with push protection**, and **private vulnerability reporting** (which `SECURITY.md` points to).
 3. **Protect `main`** against force-pushes, and decide whether changes must come through pull requests.
 4. **Choose a licence**, if others may reuse the code.
 5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
+
+## 30 November 2026: no GitHub workflows
+
+- **The deploy and manual-checks workflows are removed**, at the owner's request: nothing runs on GitHub. GitHub Pages publishes `main` as it is, and `.nojekyll` makes it serve the files unprocessed. Run the checks under Verification in the README before pushing.
 
 ## 30 November 2026: ready for a free public beta
 
@@ -34,9 +38,9 @@ These need GitHub settings, which only the owner can change:
 
 ### Added
 
-- **A hand-started deploy workflow** (`.github/workflows/deploy-site.yml`). It publishes `index.html` and `app/` only, after the secret scan, the stamp check and the tests pass, using GitHub's two Pages actions pinned to exact commits. ([7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
+- **A hand-started deploy workflow** (`.github/workflows/deploy-site.yml`, removed later that day). It publishes `index.html` and `app/` only, after the secret scan, the stamp check and the tests pass, using GitHub's two Pages actions pinned to exact commits. ([7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
 - **A secret scan with a pre-commit hook** (`scripts/scan_secrets.py`, `.githooks/pre-commit`). It checks staged changes, every file or the whole history, and lets through only the test values listed in `.secret-scan-allow`. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
-- **A manual checks workflow** (`.github/workflows/manual-checks.yml`), which runs the secret scan, every test suite and the browser check, and only when started by hand. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814), [7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
+- **A manual checks workflow** (`.github/workflows/manual-checks.yml`, removed later that day), which runs the secret scan, every test suite and the browser check, and only when started by hand. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814), [7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
 - **`SECURITY.md`**, **`.env.example`** and **`.gitattributes`**. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
 - **`scripts/restamp.py`**, which keeps each `?v=` stamp in `index.html` equal to its file's hash, so browsers never keep a stale copy. ([31d9a01](https://github.com/HankHackerHill/Deep-Dialogue/commit/31d9a01))
 
@@ -50,7 +54,7 @@ These need GitHub settings, which only the owner can change:
   - the app working inside another site's frame.
 
   ([c8899a3](https://github.com/HankHackerHill/Deep-Dialogue/commit/c8899a3), [45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
-- **Checks that need no browser**, so the deploy gate covers them: the frame guard and its CSS rule (`tests/frame-guard.test.cjs`), both security policies (`tests/test_page_policy.py`), and the stamps (`tests/test_stamps.py`). ([45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
+- **Checks that need no browser**, so they run anywhere: the frame guard and its CSS rule (`tests/frame-guard.test.cjs`), both security policies (`tests/test_page_policy.py`), and the stamps (`tests/test_stamps.py`). ([45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
 - **The secret scanner** has its own tests (`tests/test_scan_secrets.py`). ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
 
 An independent review found gaps in the first version of these tests. Each was fixed and then checked by breaking the protection on purpose. ([45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))

@@ -27,7 +27,7 @@ Reports are most useful against these assumptions. The README describes them in 
 - The local model endpoint must be a literal loopback address over HTTP with a `/v1` path.
 - Keys and settings come from environment variables and are never written to disk by the server.
 - The local server refuses to be framed: it sends `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and refuses cross-site requests. On a static host that cannot send those headers, such as GitHub Pages, `app/frame-guard.js` hides the whole page inside another site's frame, and the app refuses keys, authorization and model requests there.
-- Once the repository's Pages source is set to **GitHub Actions**, the published site is `index.html` and `app/` only, deployed by hand with the **Deploy site** workflow. Until then the live site is an older build of the whole repository, made on 23 November 2026 before the security fixes.
+- GitHub Pages publishes the `main` branch as it is, so every file in the repository can also be opened on the site. Nothing in it is secret: the repository is public.
 
 ## Secrets
 

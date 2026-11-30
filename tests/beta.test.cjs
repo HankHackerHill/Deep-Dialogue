@@ -1,6 +1,6 @@
 'use strict';
-// The free beta's safety and feedback pieces, checked without a browser so the deploy workflow's
-// own checks cover them. tests/e2e/browser_check.cjs checks the same things in a real page.
+// The free beta's safety and feedback pieces, checked without a browser so they run anywhere.
+// tests/e2e/browser_check.cjs checks the same things in a real page.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync, readdirSync} = require('node:fs');

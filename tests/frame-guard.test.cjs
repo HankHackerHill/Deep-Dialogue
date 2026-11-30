@@ -1,5 +1,5 @@
 'use strict';
-// Tests for app/frame-guard.js without a browser, so the deploy workflow's own checks cover it.
+// Tests for app/frame-guard.js without a browser, so they run anywhere.
 // Inside another site's frame it must mark the page so studio.css hides everything, and show one
 // note whose link carries no query string (the local access code must never travel in a link).
 const test = require('node:test');
