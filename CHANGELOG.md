@@ -14,6 +14,38 @@ These need GitHub settings, which only the owner can change:
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
 7. **Finish the Supabase setup** in its dashboard, as listed in [`supabase/README.md`](supabase/README.md): set the Site URL and redirect URLs, and either connect an email provider or turn off **Confirm email**. Then switch accounts on in `app/cloud.js`.
 8. **Decide how long to keep usage counts**, and have [`PRIVACY.md`](PRIVACY.md) checked before the official launch. It is written plainly for testers and is not legal advice.
+9. **Check the six prompt-study summaries against Seggy Said's originals** (the Prompt studies page links each one) before showing them to him. Nothing records who read the captions and essays they summarize.
+
+## 30 November 2026: fixes from a four-part audit
+
+Four independent read-only reviews covered the app, the visitor-facing text, the server and backend, and the practice site. These are the confirmed problems they found, now fixed.
+
+- **Leaving the launch list ignored mixed case.** "Alice@Example.com" stayed on the list when "alice@example.com" asked to leave, while the app said it was done. Fixed in the live database and in `supabase/migrations/`, and tested against it.
+- **The database is stricter.** Visitors can no longer backdate a usage event or put an `@` in one. Nobody but the owner can truncate a table. The migration files now carry the versions the live project recorded, and `supabase/config.toml` keeps the account function's settings for the CLI.
+- **The account-deletion function** answers with CORS headers even when a network call fails, so the browser can show the message.
+- **The secret scanner** reads staged files from the index, so unusual file names and diff settings cannot hide a key. It now knows Supabase keys, JSON web tokens, and names such as `DDL_LLM_API_KEY`, `x-api-key` and `Authorization: Bearer`. It also refuses `.envrc` and `.netrc`.
+- **The app:**
+  - "Skip to workspace" stays on the page.
+  - Links in the beta note stay inside their sentences.
+  - The first-visit box waits while someone is typing and no longer takes focus by itself.
+  - Fields are 16px on phones, so iPhones do not zoom in.
+  - The page behind the open mobile menu cannot take focus.
+  - AI replies are announced to screen readers, and focus returns after a reply, after **Show more** and after saving a judgment.
+  - A vault change in another tab no longer wipes what you are typing.
+  - The prompt library loads on Safari before 16.4.
+  - The toast is announced.
+  - An offline token refresh no longer signs you out.
+- **The local server** serves scripts with fixed media types on every system, and accepts a full conversation in any script.
+- **`restamp.py`** handles subfolders and names a missing file instead of crashing.
+- **The practice site:**
+  - It names Seggy Said in its method note and says he is not involved.
+  - Claims that rest on the unverified archive now say so.
+  - The reading count is no longer rounded up.
+  - The levers sentence carries a label.
+  - "Why it works" is now "Why it might work".
+  - Four experiment titles became questions; their registered hypotheses are unchanged.
+  - The status counts are current.
+  - The coverage ledger records the 30 November look-up of his Substack About page.
 
 ## 30 November 2026: clearer credit for Seggy Said's work
 

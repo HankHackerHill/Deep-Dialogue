@@ -97,7 +97,7 @@
   // A page name and an id from the address bar: letters, digits, dashes and one slash. Free text never fits.
   const cleanPage = value => { const s = String(value || '').toLowerCase().replace(/[^a-z0-9/-]/g, '').slice(0, 80); return s || null; };
   // A detail is one token chosen by the code, such as act:copy. Spaces are dropped too, so a sentence never fits.
-  const cleanDetail = value => { const s = String(value || '').replace(/[^A-Za-z0-9_.:@/-]/g, '').slice(0, 60); return s || null; };
+  const cleanDetail = value => { const s = String(value || '').replace(/[^A-Za-z0-9_.:/-]/g, '').slice(0, 60); return s || null; };
   const currentPage = () => cleanPage(location.hash.slice(1).split('/').slice(0, 2).join('/')) || 'exchange';
   function browserFamily(ua) {
     ua = String(ua || '');
@@ -156,7 +156,7 @@
     if (!s) return null;
     if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
     const res = await call('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } });
-    if (!res.ok) { store.remove(SESSION); return null; }
+    if (!res.ok) { if (res.status >= 400 && res.status < 500) store.remove(SESSION); return null; }
     return keep(res.data, s.email)?.access_token || null;
   }
   const authError = data => {
@@ -194,7 +194,7 @@
     if (!t) return { ok: false, error: 'Sign in again first.' };
     let envelope = null;
     try { envelope = D.data?.vaultEnvelope?.(); } catch (_) { return { ok: false, error: 'The vault in this browser looks damaged, so it was not backed up.' }; }
-    if (!envelope) return { ok: false, error: 'Create a vault below first. Only the encrypted vault is backed up.' };
+    if (!envelope) return { ok: false, error: 'Create a vault above first. Only the encrypted vault is backed up.' };
     const res = await call('/rest/v1/vaults?on_conflict=user_id', { token: t, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: session()?.user_id, envelope } });
     if (!res.ok) return { ok: false, error: 'The backup did not go through. Try again later.' };
     return { ok: true };
@@ -272,7 +272,7 @@
     document.body.append(dialog);
     dialog.showModal();
     // On a phone, focusing the field would open the keyboard before the visitor chose anything.
-    if (window.matchMedia?.('(pointer: fine)').matches) email.focus();
+    if (source !== 'popup' && window.matchMedia?.('(pointer: fine)').matches) email.focus();
     return dialog;
   }
 
@@ -309,7 +309,7 @@
       const s = session();
       host.append(el('h2', '', 'Account and encrypted sync (optional)'));
       if (!s && !ACCOUNTS_OPEN) {
-        host.append(el('p', 'rec-copy', 'Accounts open soon. They will keep an encrypted copy of your vault, so you can restore it on another device, and nobody else can read it. Until then, your vault stays in this browser only.'));
+        host.append(el('p', 'rec-copy', 'Accounts open soon. They will keep an encrypted copy of your vault, so you can restore it on another device, and nobody else can read it. Until then, your vault stays in this browser only.'), status);
         return;
       }
       if (!s) {
@@ -375,9 +375,16 @@
       const name = t.dataset.go ? 'go:' + t.dataset.go : t.dataset.act ? 'act:' + t.dataset.act : t.dataset.journey !== undefined ? 'journey:' + t.dataset.journey : 'daily';
       track('action', currentPage(), name);
     }, true);
-    window.addEventListener('error', e => track('error', currentPage(), (e.error?.name || 'Error') + '@' + String(e.filename || '').split('/').pop().split('?')[0]));
+    window.addEventListener('error', e => track('error', currentPage(), (e.error?.name || 'Error') + ':' + String(e.filename || '').split('/').pop().split('?')[0]));
     window.addEventListener('pagehide', () => flush(true));
     document.getElementById('notify-link')?.addEventListener('click', () => launchBox('footer'));
-    if (!store.get(WELCOMED)) setTimeout(() => { if (!document.querySelector('dialog[open]')) launchBox('popup'); }, 700);
+    // Wait until the visitor is not typing, so the box never takes keystrokes meant for another field.
+    const typing = () => document.activeElement?.matches?.('input, textarea, select, [contenteditable]');
+    const offer = () => {
+      if (store.get(WELCOMED) || document.querySelector('dialog[open]')) return;
+      if (typing()) { document.activeElement.addEventListener('blur', () => setTimeout(offer, 400), { once: true }); return; }
+      launchBox('popup');
+    };
+    if (!store.get(WELCOMED)) setTimeout(offer, 700);
   });
 })();

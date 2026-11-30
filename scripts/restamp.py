@@ -15,11 +15,17 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
-STAMP = re.compile(r'(\./(app/[A-Za-z0-9_.-]+))\?v=([0-9a-f]+)')
+# Files in app/ and its subfolders. A ".." segment is refused below rather than matched here.
+STAMP = re.compile(r'(\./(app/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*))\?v=([0-9a-f]+)')
 
 
 def stamp_of(relative):
-    with open(os.path.join(ROOT, relative), "rb") as handle:
+    if ".." in relative.split("/"):
+        sys.exit(f"restamp: {relative} leaves app/; index.html should not point there")
+    full = os.path.join(ROOT, relative)
+    if not os.path.isfile(full):
+        sys.exit(f"restamp: index.html points at {relative}, which does not exist")
+    with open(full, "rb") as handle:
         return hashlib.sha256(handle.read()).hexdigest()[:10]
 
 

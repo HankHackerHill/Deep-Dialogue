@@ -81,7 +81,7 @@ test('with consent, events carry only the allowed fields, cleaned to what the da
     assert.deepEqual(Object.keys(event).sort(), allowed);
     assert.match(event.session_id, /^[0-9a-f-]{36}$/);
     if (event.page !== null) assert.match(event.page, /^[a-z0-9/-]{1,80}$/);
-    if (event.detail !== null) assert.match(event.detail, /^[A-Za-z0-9_.:@/-]{1,60}$/);
+    if (event.detail !== null) assert.match(event.detail, /^[A-Za-z0-9_.:/-]{1,60}$/);
   }
   const [visit, action] = body;
   assert.equal(visit.name, 'visit');
@@ -111,7 +111,8 @@ test('the page and detail cleaners and the browser family', () => {
   assert.equal(cleanPage('<img src=x>'), 'imgsrcx');
   assert.equal(cleanPage(''), null);
   assert.equal(cleanPage('a'.repeat(200)).length, 80);
-  assert.equal(cleanDetail('Error@cloud.js'), 'Error@cloud.js');
+  assert.equal(cleanDetail('TypeError:cloud.js'), 'TypeError:cloud.js');
+  assert.equal(cleanDetail('someone@example.org'), 'someoneexample.org', 'an @ never reaches the database, which refuses it');
   assert.equal(cleanDetail('a\nb c'), 'abc');
   assert.equal(browserFamily('Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/130 Safari/537.36 Edg/130'), 'edge');
   assert.equal(browserFamily('Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0'), 'firefox');

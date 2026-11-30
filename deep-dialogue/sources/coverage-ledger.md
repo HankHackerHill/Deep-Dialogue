@@ -25,6 +25,8 @@ The lab's conversation style was inspired by the creator Seggy Said. Everything 
 | His free roles page | Five role prompts | Read by a research pass on 2026-11-21 | Second-hand |
 | Short-video platforms | The videos | Not accessed. The pages refuse automated readers | |
 | Paid posts and guides | Full prompts and courses | Not accessed | |
+| His Substack About page | The publication's description, its paid tiers and his profile line | Read once on 2026-11-30, at the owner's request, to find contact routes. Nothing from it is used on the site | Yes, for what was read |
+| Search results for his Instagram, TikTok and Threads accounts | Follower counts and profile lines in search snippets | Catalog record only, 2026-11-30. The profiles were not opened | No |
 
 ## Where the archive file lives
 

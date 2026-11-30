@@ -108,7 +108,7 @@
       root.querySelector('.mx-grid').innerHTML=visible.map(card).join('')||'<p>No prompts match these filters.</p>';
       const more=root.querySelector('[data-more]');
       more.innerHTML=visible.length<matches.length?btn('Show more prompts','more','filter'):'';
-      if(more.firstElementChild)more.firstElementChild.onclick=()=>{state.limit+=24;update();};
+      if(more.firstElementChild)more.firstElementChild.onclick=()=>{const first=state.limit;state.limit+=24;update();const next=root.querySelector('.mx-grid').children[first];(next?.matches('a,button')?next:next?.querySelector('a,button'))?.focus();};
     };
     for(const [selector,key] of [['input','term'],['[data-topic]','topic'],['[data-size]','size']]){
       const input=root.querySelector(selector);

@@ -33,12 +33,17 @@ PATTERNS = {
     "Stripe live key": r"\b[rs]k_live_[0-9A-Za-z]{16,}",
     "private key block": r"-----BEGIN (RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY",
     "password in a URL": r"\b[a-z][a-z0-9+.\-]*://[^/\s:@'\"<>]+:[^/\s:@'\"<>]{3,}@[^\s'\"<>]+",
-    "secret assigned in code": r"(?i)(?<![\w-])(api[_-]?key|secret|token|passw(or)?d|bearer)\b['\"]?\s*[:=]\s*['\"](?=[A-Za-z0-9_\-.+/=]*\d)[A-Za-z0-9_\-.+/=]{16,}['\"]",
+    "Supabase secret key": r"\bsb_secret_[A-Za-z0-9_\-]{20,}",
+    "Supabase access token": r"\bsbp_[0-9a-f]{40}\b",
+    "JSON web token": r"\beyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}",
+    # A name such as API_KEY, DDL_LLM_API_KEY, x-api-key, client_secret or Authorization, then a value
+    # of 16+ characters with a digit in it, quoted or not, optionally after "Bearer".
+    "secret assigned in code": r"(?i)\b(?:[a-z0-9]+[_-])*(api[_-]?key|secret|token|passw(?:or)?d|auth(?:orization)?)\b['\"]?\s*[:=]\s*['\"]?(?:bearer\s+)?(?=[A-Za-z0-9_\-.+/=]*\d)[A-Za-z0-9_\-.+/=]{16,}",
 }
 COMPILED = [(name, re.compile(rx)) for name, rx in PATTERNS.items()]
 
 # Files that should never be committed, whatever they hold.
-FORBIDDEN = re.compile(r"(^|/)(\.env(\.[^/]*)?|id_(rsa|dsa|ecdsa|ed25519)|[^/]+\.(pem|key|p12|pfx))$")
+FORBIDDEN = re.compile(r"(^|/)(\.env(\.[^/]*)?|\.envrc|\.netrc|id_(rsa|dsa|ecdsa|ed25519)|[^/]+\.(pem|key|p12|pfx))$")
 FORBIDDEN_OK = re.compile(r"(^|/)\.env\.example$")
 
 
@@ -78,22 +83,16 @@ def is_binary(data):
 
 
 def scan_staged(allow):
+    # Scan each staged file whole, as the index holds it. Reading a diff instead would depend on
+    # settings such as diff.noprefix and on how git quotes unusual file names.
     found = []
     names = [n for n in git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").split("\0") if n]
     for name in names:
         if forbidden_name(name):
             found.append((name, 0, "file that should never be committed", name.rsplit("/", 1)[-1]))
-    diff = git("diff", "--cached", "-U0", "--no-color", "--diff-filter=ACMR", "--no-ext-diff")
-    path, number = None, 0
-    for line in diff.split("\n"):
-        if line.startswith("+++ "):
-            path = line[6:] if line.startswith("+++ b/") else None
-        elif line.startswith("@@"):
-            m = re.search(r"\+(\d+)", line)
-            number = int(m.group(1)) if m else 0
-        elif line.startswith("+") and path:
-            found += scan_text(path, line[1:], allow, first_line=number)
-            number += 1
+        data = git("cat-file", "blob", ":" + name, binary=True)
+        if not is_binary(data):
+            found += scan_text(name, data.decode("utf-8", "replace"), allow)
     return found
 
 

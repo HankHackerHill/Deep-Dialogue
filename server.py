@@ -20,7 +20,16 @@ TYPES = {
     ".css", ".js", ".svg", ".png", ".jpeg", ".jpg", ".webp", ".avif",
     ".ico", ".woff", ".woff2", ".ttf",
 }
-MAX_BODY = 96 * 1024
+# Fixed media types: the system's own table (the Windows registry, /etc/mime.types) can map .js
+# to text/plain, which nosniff would then refuse to run.
+MEDIA = {
+    ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png",
+    ".jpeg": "image/jpeg", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif",
+    ".ico": "image/x-icon", ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf",
+    ".html": "text/html",
+}
+# Twelve turns of 3,000 characters can reach about 110 KB in non-Latin scripts.
+MAX_BODY = 256 * 1024
 MAX_UPSTREAM = 192 * 1024
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "
@@ -405,7 +414,7 @@ class Handler(BaseHTTPRequestHandler):
             asset = checked_asset(self.path)
             if not asset:
                 raise ServiceError(404, "Resource not found.")
-            media = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
+            media = MEDIA.get(asset.suffix.lower()) or mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
             if asset.suffix in {".js", ".css", ".html"}:
                 media += "; charset=utf-8"
             self.send_content(200, media, asset.read_bytes())

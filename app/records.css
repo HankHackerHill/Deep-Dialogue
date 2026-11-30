@@ -101,3 +101,5 @@
 .launch-what summary { cursor: pointer; font-weight: 600; width: fit-content; }
 .launch-what p { margin: 6px 0 0; font-size: .88rem; }
 .launch-close { flex: none; font-size: 20px; line-height: 1; }
+/* Links inside running text stay in the sentence (.text-link is a flex row elsewhere). */
+.rec-copy .text-link { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 2px; }

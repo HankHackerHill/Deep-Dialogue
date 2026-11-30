@@ -3,14 +3,16 @@
 # and which control keeps it honest. Source: HANDOFF.md, "How his conversations work" and
 # "Techniques built from his, with controls", corrected where a control did not work.
 
-note: 'Our reading of a creator''s conversation style, turned into moves that each carry a check. These
-  are our adaptations. They are not his method, and they are not validated psychology. No video was watched:
-  the reading rests on seven third-party transcripts, 62 titles and about 14 free written posts.'
+note: 'Our reading of the conversation style of the creator Seggy Said (The Human Prompt), turned into
+  moves that each carry a check. These are our adaptations. They are not his method, and they are not validated
+  psychology. He is not involved with this lab and has not reviewed it. No video was watched: the reading rests
+  on seven unverified third-party transcripts, 62 titles, about 12 post titles and subtitles, and two free post
+  previews.'
 coverage:
   videos_watched: 0
   transcripts_as_text: 7
   titles_only: 62
-  free_posts_read: 14
+  free_posts_read: two free previews; about 12 titles and subtitles
   transcripts_note: Third-party reconstructions compiled by another AI tool. Two near-complete, one partial,
     two short, one back-translated, one with only its last word. Unverified.
   paid_material: Not accessed, and never reproduced.
@@ -146,7 +148,8 @@ stages:
 - id: voice
   n: 7
   name: Give it a voice
-  what: The model's lines are spoken by a synthetic voice while the creator appears on camera.
+  what: As the owner's unverified archive describes the videos, the model's lines are spoken by a synthetic
+    voice while the creator appears on camera.
   why: Unknown for a synthetic voice. Across three papers from one lab, people who heard someone speak
     judged them more thoughtful and capable than people who read the same words, and a computer-written
     script read aloud by a natural-sounding voice was more often taken as human.
@@ -164,8 +167,8 @@ stages:
 - id: caveat
   n: 8
   name: Add the caveat
-  what: The captions say the model is probably echoing the asker's own thoughts. The motto is that AI
-    is a mirror, not a master.
+  what: As the owner's unverified archive describes them, the captions say the model is probably echoing
+    the asker's own thoughts, and the motto is that AI is a mirror, not a master.
   why: The caveat is honest, and the clip still lands as revelation. After misinformation is corrected,
     people keep leaning on it to some degree; warnings given before, and specific about the trap, work
     best.
@@ -325,7 +328,7 @@ techniques:
   minutes: 20
 - id: mirror-not-master
   name: Mirror, not master
-  built_from: The creator's own motto
+  built_from: A motto attributed to the creator (unverified)
   how: Before any AI reading of you, write your own in one line.
   control: Afterwards, mark each line of the AI's reading as new to you or an echo of what you said.
   prompt: P8

@@ -1,0 +1,7 @@
+# Settings the Supabase CLI reads when it deploys from this folder.
+project_id = "deep-dialogue"
+
+# The function checks the caller's token itself (see its header comment). Leaving JWT
+# verification on would make the gateway refuse the browser's CORS preflight.
+[functions.delete-account]
+verify_jwt = false

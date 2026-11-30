@@ -47,14 +47,19 @@ Deno.serve(async (req: Request) => {
   const key = adminKey();
   if (!url || !key) return reply(500, { error: "The service is not configured." });
 
-  // The auth server rejects expired, revoked or forged tokens here.
-  const who = await fetch(`${url}/auth/v1/user`, { headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? key, Authorization: auth } });
-  if (!who.ok) return reply(401, { error: "Sign in again, then try once more." });
-  const user = await who.json().catch(() => null);
-  const id = typeof user?.id === "string" ? user.id : "";
-  if (!/^[0-9a-f-]{36}$/.test(id)) return reply(401, { error: "Sign in again, then try once more." });
+  try {
+    // The auth server rejects expired, revoked or forged tokens here.
+    const who = await fetch(`${url}/auth/v1/user`, { headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? key, Authorization: auth } });
+    if (!who.ok) return reply(401, { error: "Sign in again, then try once more." });
+    const user = await who.json().catch(() => null);
+    const id = typeof user?.id === "string" ? user.id : "";
+    if (!/^[0-9a-f-]{36}$/.test(id)) return reply(401, { error: "Sign in again, then try once more." });
 
-  const gone = await fetch(`${url}/auth/v1/admin/users/${id}`, { method: "DELETE", headers: keyHeaders(key) });
-  if (!gone.ok) return reply(502, { error: "The account could not be deleted. Try again later." });
-  return reply(200, { deleted: true });
+    const gone = await fetch(`${url}/auth/v1/admin/users/${id}`, { method: "DELETE", headers: keyHeaders(key) });
+    if (!gone.ok) return reply(502, { error: "The account could not be deleted. Try again later." });
+    return reply(200, { deleted: true });
+  } catch {
+    // A network failure still answers with CORS headers, so the browser can show the message.
+    return reply(502, { error: "The account service could not be reached. Try again later." });
+  }
 });

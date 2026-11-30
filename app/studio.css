@@ -12,3 +12,5 @@ html{min-width:290px}body{margin:0;color:var(--ink);background:var(--paper);font
 .beta-tag{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font:600 11px/1.6 var(--sans);font-style:normal;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}.foot-link{color:inherit;text-decoration:underline;margin-left:12px}.dg-help{margin-top:8px}
 /* Inside another site's frame, show only the note from app/frame-guard.js. */
 html.ddl-framed body>:not(#frame-note){display:none!important}#frame-note{max-width:32rem;margin:3rem auto;padding:1.5rem}
+/* iPhone Safari zooms into any field with text smaller than 16px; keep fields at 16px on phones. */
+@media(max-width:700px){input,select,textarea{font-size:16px!important}}

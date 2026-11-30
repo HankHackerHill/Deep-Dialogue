@@ -60,7 +60,7 @@
         const id=(size==='long'||levels.length===1)?idea.id:idea.id+'-'+size;
         const script=idea[size];
         const entry=saved?{...saved}:{id,title:idea.title,topic,script,
-          question:script.split(/(?<=[?!.])\s/)[0],method:'Conversation prompt'};
+          question:(script.match(/^[\s\S]*?[?!.](?=\s|$)/)||[script])[0],method:'Conversation prompt'};
         return {...entry,size,family:idea.id,sources:idea.sources||[],fiction:topic==='Fiction & storytelling'};
       });
       families.set(idea.id,family);

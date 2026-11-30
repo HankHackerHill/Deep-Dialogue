@@ -24,13 +24,27 @@ FAKES = {
     "private key block": "-----BEGIN " + "RSA PRIVATE KEY-----",
     "password in a URL": "https://" + "bob:" + "hunter22" + "@example.com/x",
     "secret assigned in code": "api_key = \"" + "abc123" * 4 + "\"",
+    "Supabase secret key": "sb_" + "secret_" + "a1" * 12,
+    "Supabase access token": "sb" + "p_" + "0a" * 20,
+    "JSON web token": "ey" + "JhbGciOiJIUzI1NiJ9." + "ey" + "Jyb2xlIjoic2VydmljZSJ9." + "abcdefghijklmnop",
 }
+# Names the generic rule used to miss: a prefix, a header, an unquoted value, a Bearer value.
+PREFIXED = [
+    "DDL_LLM_" + "API_KEY = \"" + "abcd1234" * 3 + "\"",
+    "client_" + "secret: '" + "a1b2c3d4" * 3 + "'",
+    "\"x-" + "api-key\": \"" + "a1b2c3d4" * 3 + "\"",
+    "Authori" + "zation: 'Bearer " + "a1b2c3d4" * 3 + "'",
+    "api_" + "key: " + "a1b2c3d4" * 3,
+]
 HARMLESS = [
     "pass.autocomplete=creating?'new-password':'current-password';",
     "const key='sk-or-synthetic-for-testing';",
     "token: 'short'",
     "Paste an OpenRouter key beginning with sk-or-.",
     "http://127.0.0.1:11434/v1",
+    "access_token: data.access_token,",
+    "const t = await token();",
+    "const PUBLISHABLE = 'sb_publishable_" + "example';",
 ]
 
 
@@ -47,6 +61,10 @@ class Patterns(unittest.TestCase):
                 self.assertTrue(found, kind)
                 self.assertEqual(found[0][1], 2, "the line number is reported")
                 self.assertNotIn(text[10:], found[0][3], "the output does not repeat the whole secret")
+
+    def test_prefixed_header_and_unquoted_names_are_found(self):
+        for text in PREFIXED:
+            self.assertTrue(scan_secrets.scan_text("f", text, []), text[:12])
 
     def test_ordinary_code_is_not_reported(self):
         for text in HARMLESS:
@@ -113,7 +131,18 @@ class StagedAndHook(unittest.TestCase):
         accepted = git(self.repo, "commit", "-q", "-m", "add notes", check=False)
         self.assertEqual(accepted.returncode, 0, accepted.stderr)
 
-    def test_only_added_lines_are_checked(self):
+    def test_unusual_names_and_diff_settings_do_not_hide_a_key(self):
+        # The staged scan reads files from the index, so none of these can slip a key past it.
+        git(self.repo, "config", "diff.noprefix", "true")
+        git(self.repo, "config", "diff.mnemonicPrefix", "true")
+        self.write("notes-\u00e9.txt", "fine\n" + FAKES["AWS access key"] + "\n")
+        out = self.staged()
+        self.assertEqual(out.returncode, 1, out.stdout)
+        git(self.repo, "rm", "-q", "--cached", "notes-\u00e9.txt")
+        self.write("plus.txt", "++ looks like a header\n" + FAKES["AWS access key"] + "\n")
+        self.assertEqual(self.staged().returncode, 1)
+
+    def test_a_modified_clean_file_passes(self):
         self.write("a.txt", "line one\n")
         git(self.repo, "commit", "-q", "--no-verify", "-m", "start")
         self.write("a.txt", "line one\nline two\n")

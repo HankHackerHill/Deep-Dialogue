@@ -1416,7 +1416,7 @@
       dl([
         ['Conversations available as text', cov.transcripts_as_text !== undefined ? String(cov.transcripts_as_text) : ''],
         ['Videos known by title only', cov.titles_only !== undefined ? String(cov.titles_only) : ''],
-        ['Free written posts read', cov.free_posts_read !== undefined ? 'about ' + cov.free_posts_read : ''],
+        ['Free written posts read', cov.free_posts_read !== undefined ? String(cov.free_posts_read) : ''],
         ['About the transcripts', cov.transcripts_note],
         ['Paid material', cov.paid_material]
       ])));
@@ -1426,7 +1426,7 @@
         return h('article', { class: 'stage', 'aria-labelledby': 'stage-' + s.id },
           h('h3', { id: 'stage-' + s.id }, (s.n ? s.n + '. ' : '') + s.name),
           h('p', { class: 'meta' }, ui.badge(s.label), s.label_note ? ' ' + s.label_note : ''),
-          dl([['What', s.what], ['Why it works', s.why], ['The catch', s.catch]]),
+          dl([['What', s.what], ['Why it might work', s.why], ['The catch', s.catch]]),
           list(s.prompts).length || list(s.experiments).length ? h('p', { class: 'links' },
             list(s.prompts).length ? ['Prompts: ', inlineList(list(s.prompts).map(promptLink)), '. '] : null,
             list(s.experiments).length ? ['Experiments: ', inlineList(list(s.experiments).map(experimentLink)), '.'] : null) : null,
@@ -1434,7 +1434,7 @@
             list(s.refs).map(function (k) { return refs[k] ? refView(refs[k]) : h('p', { class: 'hint' }, 'Reference ' + k + ' is not in sources/references.json yet, so it has not been shown to be opened.'); })) : null);
       })));
     add(el, h('section', { 'aria-labelledby': 'levers-h' }, h('h2', { id: 'levers-h' }, 'The eight levers, and the check for each'),
-      para('Each is a known lever on how true or deep a sentence feels. None adds evidence.', 'hint'),
+      h('p', { class: 'hint' }, ui.badge('speculative'), ' Each may make a sentence feel truer or deeper. Most of these effects were measured in other settings and have not been tested on these clips. None adds evidence.'),
       list(m.levers).map(function (l) {
         return h('article', { class: 'lever' }, h('h3', null, l.name), para(l.effect), h('p', null, h('strong', null, 'Check: '), l.check));
       })));

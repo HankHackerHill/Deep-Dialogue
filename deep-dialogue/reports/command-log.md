@@ -107,3 +107,13 @@ The owner asked for the fixes before contacting the creator. His Substack About 
 | When (UTC, 2026-11-30) | Command class | Purpose | Effect | Rollback |
 | --- | --- | --- | --- | --- |
 | End | `git commit` and `git push origin main` in the repository root | Publish the credit and no-endorsement wording, the accounts switch, the launch-list message fix and this README's paraphrased credit | One commit on `main`, served by GitHub Pages | `git revert` the commit and push |
+
+## 30 November 2026, later: fixes from the four-part audit
+
+At the owner's request ("fix any other issues"). Four read-only sub-agent audits ran first; none ran a model, called a paid API or fetched a creator page. A link check of the creator's own YouTube and Substack links was refused by the session's permission check and not retried.
+
+| When (UTC, 2026-11-30) | Command class | Purpose | Effect | Rollback |
+| --- | --- | --- | --- | --- |
+| 21:33 | Supabase migration `case_insensitive_leave_and_tighter_grants` on project `deep-dialogue` | Make leaving the launch list ignore letter case; stop backdated events and `@` in event details; revoke TRUNCATE, REFERENCES and TRIGGER | Live database changed; verified through the public API; test rows deleted | Re-apply the earlier function body and grants from `supabase/migrations/20261130061932_…` |
+| Then | Redeploy of the `delete-account` edge function (version 2, `verify_jwt` off as before) | Answer with CORS headers when a network call fails | Function replaced; preflight and refusals re-tested | Redeploy version 1's source from git history |
+| End | `git commit` and `git push origin main` | Publish the audit fixes | One commit on `main` | `git revert` the commit and push |

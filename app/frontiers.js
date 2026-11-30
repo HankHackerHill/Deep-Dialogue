@@ -103,7 +103,7 @@
     const notes=root.querySelector('form.fb-notes');
     notes.onsubmit=async e=>{
       e.preventDefault();const fd=new FormData(notes),btn=notes.querySelector('button');btn.disabled=true;
-      try {const r=await D.data.recordResearch(c.id,visible?'revision':'prior',{note:fd.get('note'),confidence:fd.get('confidence')});seen.add(c.id);D.notify(r.persistent?'Judgment saved to vault.':'Judgment saved in this tab.');rerender();}
+      try {const r=await D.data.recordResearch(c.id,visible?'revision':'prior',{note:fd.get('note'),confidence:fd.get('confidence')});seen.add(c.id);D.notify(r.persistent?'Judgment saved to vault.':'Judgment saved in this tab.');rerender();document.querySelector('#workspace form.fb-notes textarea')?.focus();}
       catch(err){D.notify(err.message);btn.disabled=false;}
     };
     if(!visible){root.querySelector('[data-reveal]').onclick=()=>{seen.add(c.id);rerender();};return;}
@@ -121,7 +121,10 @@
   window.addEventListener('storage',event=>{
     if(event.key===null||event.key==='deepdialogue.vault.v1'){
       seen.clear();
-      if(location.hash.startsWith('#frontiers')) window.dispatchEvent(new HashChangeEvent('hashchange'));
+      if(!location.hash.startsWith('#frontiers')) return;
+      const ws=document.getElementById('workspace');
+      if(ws&&D.typing?.(ws)) D.notify?.('The vault changed in another tab. Finish what you are typing, then reload this page.');
+      else window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
   });
   D.frontiers={render,promptPair};

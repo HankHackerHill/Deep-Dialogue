@@ -534,7 +534,9 @@
   window.addEventListener('storage',e=>{
     if(e.storageArea!==localStorage || (e.key!==VAULT && e.key!==null))return;
     invalidateKey(); changed();
-    if(viewIdentity?.content.isConnected) render(viewIdentity.id,viewIdentity.root);
+    if(!viewIdentity?.content.isConnected) return;
+    if(DDL.typing?.(viewIdentity.content)) notify('The vault changed in another tab. Finish what you are typing, then reload this page.');
+    else render(viewIdentity.id,viewIdentity.root);
   });
   DDL.data={researchEvents,recordResearch,saveSession,sessions,mask,sources,render,experimentCondition,vaultState,vaultEnvelope,restoreEnvelope,isUnlocked:()=>Boolean(activeKey)};
 })();

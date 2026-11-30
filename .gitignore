@@ -2,6 +2,8 @@
 # (DDL_LLM_API_KEY, DDL_MODEL, DDL_LLM_BASE_URL, DDL_PORT). Keep any file
 # that sets them out of the repository: this repository is public.
 .env
+.envrc
+.netrc
 .env.*
 !.env.example
 *.key

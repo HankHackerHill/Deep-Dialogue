@@ -13,6 +13,7 @@ Please check this list before you report a problem. Anything here is already kno
 - **A lost vault passphrase cannot be recovered**, and neither can what the vault holds.
 - **Masking of personal details covers common formats only** (email addresses, US phone numbers, formatted US Social Security numbers). Do not rely on it to remove anything else.
 - **Community posts are public** on GitHub under your account.
+- **This app and the Deep Dialogue practice site share one web address** (hankhackerhill.github.io), so a browser stores their data side by side. Neither reads the other's data.
 
 ## The launch email, accounts and usage counts
 
@@ -28,6 +29,7 @@ Please check this list before you report a problem. Anything here is already kno
 - **The local model works only when you run the app yourself** with `python3 server.py`. It is not available on the website.
 - **Reading the commons can hit GitHub's limit** for signed-out reads. The app then says "GitHub has temporarily limited public reads". Wait a while and try again.
 - **Posting to the commons needs a free GitHub account.**
+- **The local server can be tied up by another program on your own computer** that holds connections open. Restart it with Ctrl+C and `python3 server.py`.
 
 ## Browsers and access
 

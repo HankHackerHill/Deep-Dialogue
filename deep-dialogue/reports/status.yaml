@@ -124,7 +124,7 @@ items:
     milestone: "7"
     rung: tested
     evidence: >-
-      83 tests. The weekly review matches a hand-computed fixture week exactly, and the site's review
+      84 tests. The weekly review matches a hand-computed fixture week exactly, and the site's review
       gives the same numbers on the same week. No real week of entries exists yet.
     next: One real week of entries produces a weekly summary, which is the milestone's done condition.
   - id: site
@@ -132,7 +132,7 @@ items:
     milestone: build plan, plus the owner's request for an app
     rung: tested
     evidence: >-
-      76 logic tests, and 312 headless-browser checks of every route at 320, 390 and 1280 px in light
+      79 logic tests, and 312 headless-browser checks of every route at 320, 390 and 1280 px in light
       and dark that fail on console errors, policy violations, requests to other origins, sideways
       scrolling and low contrast. Nine review findings were fixed, among them an import that could wipe
       the journal, the late-night note missing outside Today, and keyboard and high-contrast gaps. Every

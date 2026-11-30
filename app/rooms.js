@@ -94,7 +94,7 @@
       '<section class="fb-panel mx-room"><h2>Connection</h2>'+
       (isLocal()?'<label>Inference provider<select data-provider '+(pending?'disabled':'')+'><option>OpenRouter</option><option '+(local?'selected':'')+'>Local model</option></select></label>':'')+
       (local?'<p>Sending uses the model configured on your computer with DDL_MODEL.</p>':connectionMarkup()+'<p role="status">'+esc(authNote)+'</p><label>OpenRouter model ID<input data-model maxlength="160" value="'+esc(s.model)+'" '+(pending?'disabled':'')+'></label><p>Send shares this prompt and up to 12 recent messages with OpenRouter and its inference provider. Custom models can cost credits.</p>')+sizeSelect+'</section>'+X.settings()+
-      '<section class="fb-panel mx-room"><h2>Conversation</h2><div data-history>'+s.turns.map((t,i)=>'<blockquote><small>'+esc(t.role==='user'?'You':t.model||'AI')+'</small><pre>'+esc(t.content)+'</pre><label><span><input type="checkbox" data-select="'+i+'" '+(t.selected?'checked':'')+'> Include in excerpt</span></label></blockquote>').join('')+'</div>'+
+      '<section class="fb-panel mx-room"><h2>Conversation</h2><div data-history aria-live="polite">'+s.turns.map((t,i)=>'<blockquote><small>'+esc(t.role==='user'?'You':t.model||'AI')+'</small><pre>'+esc(t.content)+'</pre><label><span><input type="checkbox" data-select="'+i+'" '+(t.selected?'checked':'')+'> Include in excerpt</span></label></blockquote>').join('')+'</div>'+
       '<form data-message-form><label>Your message<textarea name="message" maxlength="3000" rows="3" placeholder="Give your answer, ask a question, or ask the AI to begin."></textarea></label><div class="mx-actions"><button class="solid" '+(!ready||pending?'disabled':'')+'>'+(pending?'Waiting for reply…':'Send to AI')+'</button>'+(!s.turns.length&&ready&&!pending?X.btn('Ask AI to begin','begin','filter'):'')+'</div></form><p role="status">'+esc(s.error)+'</p>'+
       (s.turns.length?X.btn('Review selected excerpt','share','filter'):'')+'</section>';
     bindConnection(root);X.bindSettings(root);
@@ -136,7 +136,7 @@
         s.turns.push(user,{role:'assistant',content:answer.slice(0,12000),model:String(data.model||s.model).slice(0,180)});
         if(s.draft.trim()===message.trim())s.draft='';
       }catch(err){s.error=controller.signal.aborted?'Request interrupted. Your draft is available to retry.':err.message;}
-      finally{clearTimeout(timer);s.controller=null;if(location.hash==='#room/'+id)refresh();}
+      finally{clearTimeout(timer);s.controller=null;if(location.hash==='#room/'+id){refresh();document.getElementById('workspace')?.querySelector?.('[data-message-form] textarea')?.focus?.();}}
     }
     root.querySelector('[data-message-form]').onsubmit=e=>{e.preventDefault();send(s.draft);};
     root.querySelector('[data-act=begin]')?.addEventListener('click',()=>send('Start our conversation using this prompt and my selected preferences.'));

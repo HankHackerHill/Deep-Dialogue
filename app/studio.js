@@ -85,12 +85,15 @@
   let selectedJourney=null, setupTrigger=null, currentView="", toastTimer, dayTimer;
 
   function notice(message) {
-    const el=byId("toast"); el.textContent=message; el.hidden=false;
-    clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.hidden=true;},4200);
+    const el=byId("toast"); el.hidden=false; el.textContent="";
+    clearTimeout(toastTimer); requestAnimationFrame(()=>{el.textContent=message;}); toastTimer=setTimeout(()=>{el.hidden=true;},4200);
   }
   DDL.notify=notice;
+  // True when someone is typing in this part of the page, so a background refresh would lose their words.
+  DDL.typing=root=>{const a=document.activeElement;if(a&&root.contains(a)&&a.matches('input,textarea,select'))return true;
+    return [...root.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])')].some(f=>!f.disabled&&!f.readOnly&&f.value.trim()&&f.value!==f.defaultValue);};
   function closeRail() {
-    document.body.classList.remove("menu-open"); byId("scrim").hidden=true;
+    document.body.classList.remove("menu-open"); byId("scrim").hidden=true; byId("workspace").inert=false; document.querySelector(".app-foot").inert=false;
     byId("mobile-nav").setAttribute("aria-expanded","false");
   }
   function dateText() {
@@ -193,9 +196,10 @@
     byId("crumb-icon").innerHTML=DDL.icon("panel",16);byId("help-icon").innerHTML=DDL.icon("help",18);byId("mobile-nav").innerHTML=DDL.icon("menu");
     DDL.rooms?.readCallback();
     dateText(); dayTimer=setInterval(dateText,60000);
-    byId("mobile-nav").onclick=()=>{const open=document.body.classList.toggle("menu-open");byId("scrim").hidden=!open;byId("mobile-nav").setAttribute("aria-expanded",String(open));if(open)byId("rail").querySelector(".nav-link")?.focus();};
+    byId("mobile-nav").onclick=()=>{const open=document.body.classList.toggle("menu-open");byId("scrim").hidden=!open;byId("workspace").inert=open;document.querySelector(".app-foot").inert=open;byId("mobile-nav").setAttribute("aria-expanded",String(open));if(open)byId("rail").querySelector(".nav-link")?.focus();};
     byId("scrim").onclick=closeRail;
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){closeRail();byId("mobile-nav").focus();}});
+    document.querySelector(".skip")?.addEventListener("click",e=>{e.preventDefault();byId("workspace").focus();});
     document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)DDL.navigate(b.dataset.go);if(e.target.closest(".nav-link,.brand"))closeRail();});
     window.addEventListener("ddl:data-changed",refreshNav);
     window.addEventListener("hashchange",()=>renderPage()); renderPage(false);
