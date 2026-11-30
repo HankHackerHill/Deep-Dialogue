@@ -9,7 +9,7 @@ Please check this list before you report a problem. Anything here is already kno
 
 ## Your data
 
-- **Nothing is synced on its own.** Your journal and notes live in the browser you used. Clearing site data deletes them. With an optional account you can back up the encrypted vault and restore it elsewhere, but only when you press the button: there is one copy, the latest, and restoring replaces the vault in that browser rather than merging the two.
+- **Nothing is synced on its own.** Your journal and notes live in the browser you used. Clearing site data deletes them. Once accounts open, an optional account will let you back up the encrypted vault and restore it elsewhere, but only when you press the button: there is one copy, the latest, and restoring replaces the vault in that browser rather than merging the two.
 - **A lost vault passphrase cannot be recovered**, and neither can what the vault holds.
 - **Masking of personal details covers common formats only** (email addresses, US phone numbers, formatted US Social Security numbers). Do not rely on it to remove anything else.
 - **Community posts are public** on GitHub under your account.

@@ -15,13 +15,15 @@ These need GitHub settings, which only the owner can change:
 7. **Finish the Supabase setup** in its dashboard, as listed in [`supabase/README.md`](supabase/README.md): set the Site URL and redirect URLs, and either connect an email provider or turn off **Confirm email**. Then switch accounts on in `app/cloud.js`.
 8. **Decide how long to keep usage counts**, and have [`PRIVACY.md`](PRIVACY.md) checked before the official launch. It is written plainly for testers and is not legal advice.
 
-## 30 November 2026: ready to show to Seggy Said
+## 30 November 2026: clearer credit for Seggy Said's work
 
-- **His work is credited and clearly not endorsed.** The studies section is now **Prompt studies**. It names Seggy Said, links every original, and says he is not involved with DeepDialogue Lab and has not reviewed or endorsed it. His name is spelled as he writes it, "Seggy Said", across the app and READMEs. A motto that was quoted from an unverified source is now paraphrased.
+- **His work is credited and clearly not endorsed.** The studies section is now **Prompt studies**. It names Seggy Said, links every original, and says he is not involved with DeepDialogue Lab and has not reviewed or endorsed it. His name is spelled as he writes it, "Seggy Said", across the app and READMEs. A motto quoted from an unverified source is removed.
 - **The README says how the app was made:** with AI coding tools, with AI-written commits marked in the history.
 - **Accounts stay closed until confirmation emails work.** The Privacy page says "Accounts open soon" instead of offering a sign-up that would fail. One line in `app/cloud.js` opens them.
 - **Fixed:** joining the launch list from the Privacy page said "That address is off the list." It now says "You are on the list."
 - **Phones:** the launch box no longer opens the keyboard by itself. A check of every page on an emulated iPhone 13 and Pixel 7 found no sideways scrolling.
+
+([835cc11](https://github.com/HankHackerHill/Deep-Dialogue/commit/835cc11))
 
 ## 30 November 2026: launch email, accounts and usage counts, all optional
 
@@ -35,6 +37,8 @@ These need GitHub settings, which only the owner can change:
   - `tests/cloud.test.cjs` covers consent, field cleaning, the list request, the backup request, and the frame case.
   - The browser check fails if any page reaches Supabase before the visitor acts. Its new step walks the launch box, consent and the account. It checks that typed text never appears in the counts, and that a backup is only the encrypted vault.
 
+([410a634](https://github.com/HankHackerHill/Deep-Dialogue/commit/410a634))
+
 ## 30 November 2026: one name, and a new README
 
 - **The practice is now called Deep Dialogue everywhere, and lives in `deep-dialogue/`.** The rename covers its folder, documents, site, tools and tests, and the history of the moved files is kept.
@@ -45,9 +49,11 @@ These need GitHub settings, which only the owner can change:
   - Only those compatibility lines, and their tests, keep the old identifiers.
 - **The README is rewritten:** what is in the repository, how to use and run the app, privacy and safety, the practice, development checks, status and limits, and credits.
 
+([7f57bf4](https://github.com/HankHackerHill/Deep-Dialogue/commit/7f57bf4) for the rename, [736b62a](https://github.com/HankHackerHill/Deep-Dialogue/commit/736b62a) for the README.)
+
 ## 30 November 2026: no GitHub workflows
 
-- **The deploy and manual-checks workflows are removed**, at the owner's request: nothing runs on GitHub. GitHub Pages publishes `main` as it is, and `.nojekyll` makes it serve the files unprocessed. Run the checks under Verification in the README before pushing.
+- **The deploy and manual-checks workflows are removed**, at the owner's request: nothing runs on GitHub. GitHub Pages publishes `main` as it is, and `.nojekyll` makes it serve the files unprocessed. Run the checks under Development in the README before pushing. ([0cbdbe0](https://github.com/HankHackerHill/Deep-Dialogue/commit/0cbdbe0))
 
 ## 30 November 2026: ready for a free public beta
 
@@ -58,7 +64,7 @@ These need GitHub settings, which only the owner can change:
 - **`docs/beta-test-checklist.md`** gives a fifteen-minute manual check for Firefox, Safari and phones, which have not been tested yet.
 - **Tests**: `tests/beta.test.cjs` checks all of the above without a browser, and the browser check now walks a journey to the safety pause and checks the helpline link.
 
-([bc06690](https://github.com/HankHackerHill/Deep-Dialogue/commit/bc06690) for the app, the forms and the documents in the commit after it.)
+([bc06690](https://github.com/HankHackerHill/Deep-Dialogue/commit/bc06690) for the app, [31081ca](https://github.com/HankHackerHill/Deep-Dialogue/commit/31081ca) for the forms and the documents.)
 
 ## 30 November 2026: security fixes and checks
 

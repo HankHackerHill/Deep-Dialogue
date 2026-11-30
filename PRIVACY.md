@@ -1,10 +1,10 @@
 # Privacy in the DeepDialogue Lab beta
 
-DeepDialogue Lab works without telling us anything. Each of the three things below is optional, off until you choose it, and can be undone from **Privacy & support** in the app.
+DeepDialogue Lab works without telling us anything. Each of the three things below is optional, off until you choose it, and can be undone from **Privacy & support** in the app. Accounts are not open yet.
 
 ## What stays in your browser
 
-Your journal, casebook notes, watchlist, source imports and conversations stay on your device. Without a vault they last until the tab closes. With a vault they are encrypted in this browser with your passphrase (AES-256-GCM, with a key derived by PBKDF2-SHA-256 over 600,000 iterations). We never see them.
+Your journal, casebook notes, watchlist, source imports and saved journeys stay on your device. Messages you send to OpenRouter and posts you make on GitHub go to them (see below). Without a vault they last until the tab closes. With a vault they are encrypted in this browser with your passphrase (AES-256-GCM, with a key derived by PBKDF2-SHA-256 over 600,000 iterations). We never see them.
 
 The app also keeps a few small settings in your browser's storage:
 
@@ -29,20 +29,20 @@ They are stored with [Supabase](https://supabase.com), in its US East region (AW
 
 They are off unless you tick the box. When they are on, the app counts:
 
-- each visit and each page you open, such as `exchange` or `privacy`;
+- each visit and each page you open, by its name in the address bar, such as `privacy` or `exchange/last-translator` for one prompt;
 - which buttons you use, by their name in the code, such as `act:copy`;
 - errors, as the error type and the file name only;
 - your browser family (Chrome, Edge, Firefox, Safari or other), device type (desktop, tablet or mobile), language setting, and the site that linked you here (its name only, never the page).
 
-Each event carries a random id that is made new for every visit and is never linked to your email or account.
+Each event carries a random id that is made new for every visit. Counts never include your email address, and joining the launch list or using an account sends no count, so the two cannot be matched up.
 
 **Never counted:** anything you type, your journal, prompts, replies, keys, your email address, or the full address of any page. The database refuses any value that does not fit these shapes.
 
 Turning counts off stops them at once. Counts already sent cannot be found again, because nothing links them to you, so they cannot be deleted one by one.
 
-### 3. An account, for an encrypted copy of your vault
+### 3. An account, for an encrypted copy of your vault (not open yet)
 
-- **What we keep:** your email address and password. Supabase stores the password as a one-way hash. We also keep the dates your account was created and last signed in.
+- **What we keep:** your email address and a one-way hash of your password; the password itself is never stored. We also keep the dates your account was created and last signed in.
 - **Your backup:** the vault exactly as your browser stores it, encrypted with your vault passphrase, plus the time of the last backup. The passphrase never leaves your browser, so we cannot read the backup and cannot recover it if you forget the passphrase. Use a different password for the account than your vault passphrase.
 - **How to leave:** **Delete account** on the Privacy page removes the account and its backup at once. The vault in your browser stays.
 

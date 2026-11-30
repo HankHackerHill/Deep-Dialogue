@@ -1,4 +1,4 @@
-# Meaning of Life: Deep Dialogue
+# Deep Dialogue
 
 A lab where a person and AI push each other toward clearer thinking about minds: your own, other people's, and the machine's. Every idea comes with three things: a practice you can do in 5 to 20 minutes, a conversation to have with an AI, and an experiment with a control, so a striking answer gets tested before it gets believed.
 
@@ -18,7 +18,7 @@ Then open http://localhost:8000. Your journal and experiment data stay in that b
 | --- | --- |
 | **Today** | One card a day, in a 5, 20 or 45 minute version. You write your own take before the AI prompt appears |
 | **Ten deep tracks** | The predicting brain, the body that feels, the wandering mind, memory, the self as a story, habit and reward, the social mind, the AI mind from the inside, where the two minds meet, and perception. Each goes from what it feels like down to mechanism, and every claim carries a label and an opened source |
-| **Prompts P1 to P13** | Original prompts, each with the control that keeps it honest. Later prompts say where they came from: added by the owner, with his wording kept beside a lab version, or proposed by an agent and not yet adopted. Some are rallies of one-line turns under a hard cap on words, and each of those has a counter that checks a pasted chat against its cap |
+| **Prompts** | Original prompts, each with the control that keeps it honest. Later prompts say where they came from: added by the owner, with his wording kept beside a lab version, or proposed by an agent and not yet adopted. Some are rallies of one-line turns under a hard cap on words, and each of those has a counter that checks a pasted chat against its cap |
 | **Experiments H-01 to H-10** | Registered hypotheses, kept apart from the design review that found their flaws and from the protocol that will actually run. H-11 to H-13 are proposals the owner has not registered |
 | **Kits** | Step-by-step sheets for experiments at the kitchen table, with consent and debrief scripts, and interactive tools that randomise, time and score them |
 | **Journal and weekly review** | Measures growth instead of assuming it: how often you think before asking an AI, how precisely you name feelings, and how well calibrated your predictions are |
@@ -52,4 +52,4 @@ Model experiments run with `tools/ai_probe.py`. A run needs an API key in an env
 
 ## Credit
 
-The conversation style that started this lab was inspired by the creator [Seggy Said](https://seggysaid.substack.com), who encourages people to use AI as a mirror rather than a master. The techniques here are our adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this lab and has not reviewed it.
+The conversation style that started this lab was inspired by the public videos and newsletter (*The Human Prompt*) of the creator [Seggy Said](https://seggysaid.substack.com). The techniques here are our adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this lab and has not reviewed it.

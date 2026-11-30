@@ -324,7 +324,7 @@
     root.append(node('div','rec-section-title',h('h2','','Sources and excerpts'),h('span','rec-pill',list.length)));
     list.forEach(s => root.append(sourceCard(s)));
     const form = h('form','rec-form');
-    const origin = h('select'); ['Deep Dialogue','Seggy Said archive','Personal observation','Other source'].forEach(n => origin.append(h('option','',n)));
+    const origin = h('select'); ['Deep Dialogue','A creator’s public video or essay','Personal observation','Other source'].forEach(n => origin.append(h('option','',n)));
     const title = h('input'); title.required = true; title.maxLength = 120; title.placeholder = 'A short, identifiable title';
     const excerpt = h('textarea'); excerpt.required = true; excerpt.maxLength = 16000; excerpt.rows = 5; excerpt.placeholder = 'Paste a transcript excerpt or observation';
     const file = h('input'); file.type = 'file'; file.accept = '.txt,.md,text/plain,text/markdown';
@@ -415,7 +415,7 @@
     const item = (...parts) => node('li', '', ...parts);
     const list = node('ul', 'rec-copy',
       item('AI replies can be wrong, one-sided or made up. Check anything that matters with a person or a source you trust.'),
-      item('Your journal and notes stay in this browser. Nothing you write is stored on a server unless you create an account below, and then only as an encrypted vault that we cannot read. Clearing site data, or losing a vault passphrase, deletes them for good.'),
+      item('Your journal and notes stay in this browser. Clearing site data, or losing a vault passphrase, deletes them for good. Accounts are not open yet; when they open, an account will keep only an encrypted copy of your vault, which we cannot read.'),
       item('The launch email and the anonymous usage counts are optional, and each can be turned off below. ', link('How we handle your data', 'https://github.com/HankHackerHill/Deep-Dialogue/blob/main/PRIVACY.md'), '.'),
       item('Community posts are public on GitHub under your account.'),
       item('If you connect OpenRouter, what you send goes to OpenRouter and the model provider you choose.'),
@@ -425,7 +425,7 @@
     return box('About this beta', 'DeepDialogue Lab is a free beta. Pages, prompts and features can change or break, and it is provided as-is, with no guarantee.', list);
   }
   function privacy(root) {
-    root.append(header('Workspace controls','Privacy & storage','Choose where this browser keeps your notebook and who can read it.'));
+    root.append(header('Workspace controls','Privacy & support','Choose where this browser keeps your notebook and who can read it.'));
     root.append(betaNote());
     const state=vaultState();
     const status=h('p','rec-status'); status.setAttribute('role','status');

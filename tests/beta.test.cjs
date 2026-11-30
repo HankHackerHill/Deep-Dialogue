@@ -37,7 +37,7 @@ test('the beta note is built from page nodes and links to help, feedback and kno
   assert.doesNotMatch(note, /innerHTML|insertAdjacentHTML/);
   for (const href of [HELP, FEEDBACK, `https://github.com/${REPO}/blob/main/KNOWN-ISSUES.md`]) assert.ok(note.includes(`'${href}'`), href);
   assert.match(note, /a\.rel = 'noopener noreferrer'/);
-  assert.match(js, /root\.append\(header\('Workspace controls','Privacy & storage'[^\n]*\n\s*root\.append\(betaNote\(\)\);/, 'it comes first on the page');
+  assert.match(js, /root\.append\(header\('Workspace controls','Privacy & support'[^\n]*\n\s*root\.append\(betaNote\(\)\);/, 'it comes first on the page');
 });
 
 test('feedback forms cannot be mistaken for community posts, and community posting still works', () => {

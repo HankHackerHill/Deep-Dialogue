@@ -25,7 +25,7 @@
   }
   function examplePanel(c) {
     const ex=c.example, [title,url,format,note]=book.references[c.refs[0]];
-    return '<section class="fb-panel"><div class="fb-tags">'+badge(ex.archive)+badge(format)+'</div>'+
+    return '<section class="fb-panel"><div class="fb-tags">'+badge(format)+'</div>'+
       '<h2>The original exchange</h2><p>'+esc(ex.account)+'</p><p class="fb-credit">'+esc(note)+' '+link(url,title)+'</p>'+
       '<h3>DeepDialogue exercise</h3><p>'+esc(ex.opening)+'</p><button class="solid" data-study>Try this exercise</button></section>';
   }

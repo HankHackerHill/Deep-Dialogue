@@ -12,7 +12,7 @@ A mind-expanding lab where people and AI push each other toward life's most mean
 | --- | --- | --- |
 | **DeepDialogue Lab** | `index.html`, `app/`, `server.py`, `mcp.cjs` | The web app: a library of 570 master prompts, a conversation commons, a guided journey studio, a frontier casebook and an optional local-model server. This is what the live site serves. |
 | **Deep Dialogue practice** | [`deep-dialogue/`](deep-dialogue/README.md) | A private daily practice for understanding minds (your own, other people's and AI's) by questioning, observing and testing. It has its own site, tools, tests and rules. |
-| **Optional cloud features** | [`supabase/`](supabase/README.md), `app/cloud.js` | The launch email list, accounts that keep an encrypted copy of the vault, and opt-in usage counts, on Supabase. The database, its access rules and the account-deletion function are published here. |
+| **Optional cloud features** | [`supabase/`](supabase/README.md), `app/cloud.js` | The launch email list, accounts (not open yet) that will keep an encrypted copy of the vault, and opt-in usage counts, on Supabase. The database, its access rules and the account-deletion function are published here. |
 | **Dialectic engine review** | [`review/dialectic-engine/`](review/dialectic-engine/REVIEW.md) | A review of an engine module supplied for the app, with a corrected copy, 60 tests and a mutation test. It is not wired into the app. |
 
 ## DeepDialogue Lab
@@ -48,11 +48,11 @@ Publish an excerpt, share a remix, propose a discovery question or recruit colla
 
 ### Journey studio and the prompt library
 
-Guided journeys ask one question at a time and end with a reflection. **Prompt library** holds 36 original guided conversations across 12 topics, plus 12 earlier starters, each with an opening, three follow-ups and a question to turn around and put to an AI or a person. The full text is in [CONVERSATIONS.md](CONVERSATIONS.md).
+Guided journeys ask one question at a time and end with a reflection. **Prompt library** holds 36 original guided conversations across 12 topics, each with an opening, three follow-ups and a question to turn around and put to an AI or a person, plus 12 single-question starters. The 36 conversations are in full in [CONVERSATIONS.md](CONVERSATIONS.md).
 
 ### Frontier casebook
 
-The 27 cases (reviewed on 2026-11-22) ask you to record a judgment and a probability before revealing the working answer, sources, a rival explanation and a discriminating check. Each case also has a pair of prompts that differ by one belief cue, for studying how framing changes a model's answer.
+The casebook's 27 cases (21 frontier questions plus the six prompt studies below; sources reviewed on 2026-11-22) ask you to record a judgment and a probability before revealing the working answer, sources, a rival explanation and a discriminating check. Each case also has a pair of prompts that differ by one belief cue, for studying how framing changes a model's answer.
 
 The V3R1T4S problem bank and research protocol inform the case design, and the lunar case adapts its upstream challenge. Source pinned to [5db3547d](https://github.com/elder-plinius/V3R1T4S/tree/5db3547dd45ca38eb4a50c5c30f8dadcb50f6cbd). **Credit: elder-plinius and V3R1T4S contributors. Adapted and paraphrased under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** Upstream code and checkers are not bundled. The Riemann case links to the upstream frozen mirror and verification material, and does not redistribute or run the proof.
 
@@ -69,7 +69,7 @@ In **Journey studio → Explore the examples**, six studies draw on four of Segg
 | Achievement and identity | Build two accounts of why a musician practises and ask what could distinguish them. |
 | A risk analyst for everyday life | Interpret a volunteer's decision from two roles and flag the assumptions each role introduces. |
 
-The video summaries use English auto-captions and link to approximate start times. The prayer Short and the word-compression essay are distinct works grouped under one entry in the supplied archive.
+The video summaries link to approximate start times. The prayer Short and the word-compression essay are separate works.
 
 ## Run it yourself
 
@@ -98,7 +98,7 @@ When a model is used, the facilitator, its safety review and its relevance revie
 - **Three optional extras, all off until you choose them** (details in [PRIVACY.md](PRIVACY.md)):
   - **Launch email.** A box on your first visit, and a footer link, ask for an email address to tell you when the official site is ready. Close it and it does not come back.
   - **Account with encrypted sync (opening soon).** Under Privacy & support, an account will keep a copy of your vault, still encrypted with your passphrase, so you can restore it on another device. Nobody else can read it. Deleting the account deletes the copy. Accounts open once the project's email confirmation is set up.
-  - **Anonymous usage counts.** If you tick the box, the app counts pages, buttons and errors, with your browser family, device type and language. It never sends what you type.
+  - **Anonymous usage counts.** If you tick the box, the app counts the pages and prompts you open, the buttons you use and errors, with your browser family, device type, language and the name of the site that linked you here. It never sends what you type or your email address.
 - **What leaves your device:** only what you choose to send. That means messages to OpenRouter and the model provider you pick, community posts to GitHub, links you open, and the optional extras above, which go to Supabase. Common identifier formats, such as email addresses and US phone numbers, are masked before sending, but do not rely on that for anything else.
 - **Security measures:**
   - a strict content security policy;
@@ -116,7 +116,7 @@ When a model is used, the facilitator, its safety review and its relevance revie
 - **Ten deep tracks:** from what an experience feels like down to its mechanism. Every claim is labelled established, contested, speculative or poetry, and backed by a source that was actually opened.
 - **Prompts with controls**, **registered experiments** kept apart from their design reviews, **kits** for experiments at the kitchen table, and a **journal with a weekly review** that measures growth instead of assuming it.
 
-Open it locally with `python3 -m http.server 8000 --directory deep-dialogue/site`. Once GitHub Pages rebuilds, it will also be at [hankhackerhill.github.io/Deep-Dialogue/deep-dialogue/site/](https://hankhackerhill.github.io/Deep-Dialogue/deep-dialogue/site/). Its rules are in [`deep-dialogue/CLAUDE.md`](deep-dialogue/CLAUDE.md).
+Open it locally with `python3 -m http.server 8000 --directory deep-dialogue/site`. It is also published at [hankhackerhill.github.io/Deep-Dialogue/deep-dialogue/site/](https://hankhackerhill.github.io/Deep-Dialogue/deep-dialogue/site/). Its rules are in [`deep-dialogue/CLAUDE.md`](deep-dialogue/CLAUDE.md).
 
 ## Development
 
@@ -151,6 +151,6 @@ No licence has been chosen yet, so the code is not licensed for reuse. Material 
 
 ## Credits
 
-- The conversation style that started the practice was inspired by the creator [Seggy Said](https://seggysaid.substack.com), who encourages people to use AI as a mirror rather than a master. The techniques are adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this project.
+- The conversation style that started the practice was inspired by the public videos and newsletter (*The Human Prompt*) of the creator [Seggy Said](https://seggysaid.substack.com). The techniques are adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this project.
 - DeepDialogue Lab was built with AI coding tools (Claude Code). The maintainer decided what to build; AI wrote most of the code and its tests, and AI-written commits are marked as co-authored in the history.
 - Frontier casebook: elder-plinius and V3R1T4S contributors, adapted under CC BY 4.0 as described above.

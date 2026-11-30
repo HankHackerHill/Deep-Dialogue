@@ -67,7 +67,7 @@
     const address = validEmail(email);
     if (!address) return { ok: false, error: 'Enter an email address such as name@example.com.' };
     const res = await call('/rest/v1/rpc/join_launch_list', { body: { p_email: address, p_source: source } });
-    if (res.ok) { track('signup', null, source); return { ok: true }; }
+    if (res.ok) return { ok: true };
     return { ok: false, error: res.status === 0 ? 'The list could not be reached. Check your connection and try again.' : 'That address was not accepted. Check it and try again.' };
   }
 
@@ -174,7 +174,6 @@
     if (String(password).length < 10) return { ok: false, error: 'Use a password of at least 10 characters.' };
     const res = await call('/auth/v1/signup', { body: { email: address, password } });
     if (!res.ok) return { ok: false, error: res.status === 0 ? 'The account service could not be reached.' : authError(res.data) };
-    track('account', null, 'signup');
     if (keep(res.data, address)) return { ok: true, signedIn: true };
     return { ok: true, signedIn: false, message: 'Check your email and confirm your address, then sign in.' };
   }
@@ -183,14 +182,12 @@
     if (!address || !password) return { ok: false, error: 'Enter your email and password.' };
     const res = await call('/auth/v1/token?grant_type=password', { body: { email: address, password } });
     if (!res.ok || !keep(res.data, address)) return { ok: false, error: res.status === 0 ? 'The account service could not be reached.' : authError(res.data) };
-    track('account', null, 'signin');
     return { ok: true };
   }
   async function signOut() {
     const t = session()?.access_token;
     store.remove(SESSION);
     if (t) await call('/auth/v1/logout', { token: t });
-    track('account', null, 'signout');
   }
   async function backup() {
     const t = await token();
@@ -200,7 +197,6 @@
     if (!envelope) return { ok: false, error: 'Create a vault below first. Only the encrypted vault is backed up.' };
     const res = await call('/rest/v1/vaults?on_conflict=user_id', { token: t, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: session()?.user_id, envelope } });
     if (!res.ok) return { ok: false, error: 'The backup did not go through. Try again later.' };
-    track('account', null, 'backup');
     return { ok: true };
   }
   async function lastBackup() {
@@ -216,7 +212,6 @@
     const envelope = res.ok && Array.isArray(res.data) && res.data[0] ? res.data[0].envelope : null;
     if (!envelope) return { ok: false, error: res.ok ? 'There is no backup in your account yet.' : 'Your backup could not be fetched. Try again later.' };
     try { await D.data.restoreEnvelope(envelope); } catch (err) { return { ok: false, error: err?.message || 'The backup could not be restored.' }; }
-    track('account', null, 'restore');
     return { ok: true };
   }
   async function deleteAccount() {
@@ -225,7 +220,6 @@
     const res = await call('/functions/v1/delete-account', { token: t });
     if (!res.ok) return { ok: false, error: res.data?.error || 'The account could not be deleted. Try again later.' };
     store.remove(SESSION);
-    track('account', null, 'delete');
     return { ok: true };
   }
 
@@ -249,7 +243,7 @@
     const counts = el('input'); counts.type = 'checkbox'; counts.id = 'launch-counts'; counts.checked = consented();
     const countsLabel = kids(el('label', 'launch-check'), counts, el('span', '', ' Also share anonymous usage counts to help improve the beta'));
     const what = kids(el('details', 'launch-what'), el('summary', '', 'What is counted?'),
-      el('p', 'rec-copy', 'Pages you visit, buttons you use, errors, your browser type, device type and language. Never anything you type, your journal, prompts or keys, and nothing that identifies you. You can turn it off any time in Privacy & support.'));
+      el('p', 'rec-copy', 'The pages and prompts you open, the buttons you use, errors, your browser type, device type and language, and the name of the site that linked you here, with a random id that changes every visit. Never anything you type, your journal, the text of prompts or replies, keys, or your email address. You can turn it off any time in Privacy & support.'));
     const status = el('p', 'rec-status'); status.setAttribute('role', 'status');
     const submit = el('button', 'rec-btn', 'Notify me'); submit.type = 'submit';
     // A tick is a choice, so it counts whichever button closes the box. Closing with × or Escape changes nothing.
@@ -293,7 +287,7 @@
     box.addEventListener('change', () => { setConsent(box.checked); status.textContent = box.checked ? 'Thank you. Usage counts are on.' : 'Usage counts are off. Nothing more is sent.'; });
     const status = el('p', 'rec-status'); status.setAttribute('role', 'status');
     return section('Usage counts (optional)',
-      'If you agree, the app counts which pages you visit, which buttons you use, errors, and your browser type, device type and language, with a random id that changes for every visit. It never sends what you type, your journal, prompts or keys.',
+      'If you agree, the app counts the pages and prompts you open, the buttons you use, errors, your browser type, device type and language, and the name of the site that linked you here, with a random id that changes for every visit. It never sends what you type, your journal, the text of prompts or replies, keys, or your email address.',
       kids(el('label', 'launch-check'), box, el('span', '', ' Share anonymous usage counts')), status,
       kids(el('p', 'rec-copy'), link('How we handle your data', PRIVACY)));
   }
@@ -315,7 +309,7 @@
       const s = session();
       host.append(el('h2', '', 'Account and encrypted sync (optional)'));
       if (!s && !ACCOUNTS_OPEN) {
-        host.append(el('p', 'rec-copy', 'Accounts open soon. They will keep an encrypted copy of your vault, so you can restore it on another device, and nobody else can read it. Until then, your vault stays in this browser only. Leave your email under Launch email to hear when accounts open.'));
+        host.append(el('p', 'rec-copy', 'Accounts open soon. They will keep an encrypted copy of your vault, so you can restore it on another device, and nobody else can read it. Until then, your vault stays in this browser only.'));
         return;
       }
       if (!s) {
