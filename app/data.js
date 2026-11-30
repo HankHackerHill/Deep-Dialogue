@@ -409,8 +409,23 @@
     });
     root.append(box('Observed outcomes','Includes completed journeys assigned to this experiment. Self-selected dropout, small samples and different topics limit interpretation.',table(['Condition','Journeys','Question turns','Average rating'],rows)));
   }
+  // What a beta tester should know before trusting the app with anything. Built from nodes, not HTML.
+  function betaNote() {
+    const link = (label, href) => { const a = h('a', 'text-link', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+    const item = (...parts) => node('li', '', ...parts);
+    const list = node('ul', 'rec-copy',
+      item('AI replies can be wrong, one-sided or made up. Check anything that matters with a person or a source you trust.'),
+      item('Your journal and notes stay in this browser. Nothing is stored on a server. Clearing site data, or losing a vault passphrase, deletes them for good.'),
+      item('Community posts are public on GitHub under your account.'),
+      item('If you connect OpenRouter, what you send goes to OpenRouter and the model provider you choose.'),
+      item('Struggling? Free, confidential support in 130+ countries: ', link('find a helpline near you', 'https://findahelpline.com'), '. In immediate danger, contact local emergency services.'),
+      item('Found a problem or have an idea? ', link('Send feedback on GitHub', 'https://github.com/HankHackerHill/Deep-Dialogue/issues/new/choose'), ' (a free GitHub account is needed, and feedback is public, so leave out keys and anything personal). ', link('Known issues', 'https://github.com/HankHackerHill/Deep-Dialogue/blob/main/KNOWN-ISSUES.md'), '.')
+    );
+    return box('About this beta', 'DeepDialogue Lab is a free beta. Pages, prompts and features can change or break, and it is provided as-is, with no guarantee.', list);
+  }
   function privacy(root) {
     root.append(header('Workspace controls','Privacy & storage','Choose where this browser keeps your notebook and who can read it.'));
+    root.append(betaNote());
     const state=vaultState();
     const status=h('p','rec-status'); status.setAttribute('role','status');
     const controls=h('div','rec-form');

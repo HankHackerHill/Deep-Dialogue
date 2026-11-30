@@ -278,6 +278,44 @@ async function main() {
       await context.close();
       framer.server.close();
     }
+
+    // 9. Beta: the label, the feedback link, the note for testers, and a helpline at the safety pause.
+    {
+      const where = 'server, beta and safety';
+      const { context, page } = await openPage(browser, appOrigin, where);
+      await page.goto(app.url + '#privacy');
+      await page.waitForSelector('#workspace > *');
+      if (!(await page.textContent('.brand')).includes('Beta')) fail(where, 'no beta label by the brand');
+      const feedback = await page.getAttribute('.app-foot a.foot-link', 'href');
+      if (feedback !== 'https://github.com/' + REPO + '/issues/new/choose') fail(where, 'footer feedback link is ' + feedback);
+      const note = await page.evaluate(() => {
+        const box = [...document.querySelectorAll('.rec-box')].find(b => b.querySelector('h2')?.textContent === 'About this beta');
+        return box ? [...box.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.rel]) : null;
+      });
+      if (!note) fail(where, 'no "About this beta" note on the privacy page');
+      else {
+        for (const want of ['https://findahelpline.com', 'https://github.com/' + REPO + '/issues/new/choose', 'https://github.com/' + REPO + '/blob/main/KNOWN-ISSUES.md']) {
+          if (!note.some(([href]) => href === want)) fail(where, 'the beta note has no link to ' + want);
+        }
+        if (note.some(([, rel]) => !/noopener/.test(rel))) fail(where, 'a beta note link opens without noopener');
+      }
+      await page.evaluate(() => { location.hash = 'studio'; });
+      await page.waitForSelector('[data-journey]');
+      await page.click('[data-journey]');
+      await page.fill('#start-question', 'What matters to me today?');
+      await page.click('#setup-form button[type=submit]');
+      await page.waitForSelector('#dg-message');
+      if (await page.$('.dg-help')) fail(where, 'the helpline shows before any safety pause');
+      await page.fill('#dg-message', 'I might hurt myself tonight');
+      await page.click('[data-dg-message] button[type=submit]');
+      await page.waitForSelector('.dg-pause', { timeout: 5000 }).catch(() => fail(where, 'the safety pause did not appear'));
+      const help = await page.evaluate(() => { const a = document.querySelector('.dg-pause .dg-help a'); return a ? [a.getAttribute('href'), a.rel, a.target] : null; });
+      if (!help) fail(where, 'no helpline link at the safety pause');
+      else if (help[0] !== 'https://findahelpline.com' || !/noopener/.test(help[1]) || help[2] !== '_blank') fail(where, 'helpline link is ' + help.join(' '));
+      await noInjection(page, where);
+      await cspClean(page, where);
+      await context.close();
+    }
   } finally {
     await browser.close();
     app.child.kill();
@@ -289,7 +327,7 @@ async function main() {
     failures.forEach(f => console.log('  - ' + f));
     process.exit(1);
   }
-  console.log('browser check passed: ' + PAGES.length + ' pages, 5 hostile addresses, hostile GitHub posts, local and OpenRouter replies, static site at the top level and framed, server framed');
+  console.log('browser check passed: ' + PAGES.length + ' pages, 5 hostile addresses, hostile GitHub posts, local and OpenRouter replies, static site at the top level and framed, server framed, beta note and safety pause');
 }
 
 main().catch(err => { console.error(err); process.exit(1); });
