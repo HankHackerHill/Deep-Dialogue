@@ -13,7 +13,18 @@ These need GitHub settings, which only the owner can change:
 5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
 
-## 30 November 2026
+## 30 November 2026: ready for a free public beta
+
+- **A beta label and a note for testers.** **Beta** shows by the name, and the footer says "free beta" and links to feedback. **About this beta**, at the top of Privacy & support, covers what to expect: AI can be wrong, data stays in the browser, community posts are public, and the beta is provided as-is.
+- **A helpline link** sits beside the existing emergency wording: in the facilitator note, in the beta note, and at the pause that follows words about acting on self-harm. It links to findahelpline.com (more than 130 countries) and gives 988 for the US.
+- **Feedback forms**: a Beta bug report and a Beta idea form. They warn that issues are public and ask testers to remove keys and personal text first. Blank issues stay on, because community posts use them.
+- **`KNOWN-ISSUES.md`** lists what is already known, including that the safety pause is not a crisis detector.
+- **`docs/beta-test-checklist.md`** gives a fifteen-minute manual check for Firefox, Safari and phones, which have not been tested yet.
+- **Tests**: `tests/beta.test.cjs` checks all of the above without a browser, and the browser check now walks a journey to the safety pause and checks the helpline link.
+
+([bc06690](https://github.com/HankHackerHill/Deep-Dialogue/commit/bc06690) for the app, the forms and the documents in the commit after it.)
+
+## 30 November 2026: security fixes and checks
 
 ### Security fixes
 

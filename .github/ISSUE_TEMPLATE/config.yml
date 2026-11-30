@@ -1,0 +1,9 @@
+# Blank issues stay allowed: the app's community posts open a new issue with their own title and text.
+blank_issues_enabled: true
+contact_links:
+  - name: Known issues
+    url: https://github.com/HankHackerHill/Deep-Dialogue/blob/main/KNOWN-ISSUES.md
+    about: Check here before reporting. These are already known.
+  - name: Report a security problem privately
+    url: https://github.com/HankHackerHill/Deep-Dialogue/blob/main/SECURITY.md
+    about: Please do not report security problems in a public issue.

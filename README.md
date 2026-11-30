@@ -5,6 +5,15 @@ A full mind expanding lab that has AI and humans pushing each other to lifes mos
 
 [Open the live master prompt library](https://hankhackerhill.github.io/Deep-Dialogue/)
 
+### Free beta
+
+DeepDialogue Lab is a free beta: try it, and tell us what breaks. It is provided as-is, with no guarantee, and pages and features can change.
+
+- **Send feedback** with the [Beta bug report or Beta idea forms](https://github.com/HankHackerHill/Deep-Dialogue/issues/new/choose). They are public, so leave out keys, passphrases and anything personal. Security problems go to [SECURITY.md](SECURITY.md).
+- **Before you report**, check the [known issues](KNOWN-ISSUES.md).
+- **Testing in Firefox, Safari or on a phone?** The [beta test checklist](docs/beta-test-checklist.md) takes about fifteen minutes. Those browsers have not been tested yet.
+- **If you are struggling**, free and confidential support is at [findahelpline.com](https://findahelpline.com), in more than 130 countries. In the US, call or text 988. The app cannot monitor anyone's safety.
+
 DeepDialogue Lab is a master prompt library and conversation commons. Browse 540 conversation prompts and 30 creative writing prompts, copy one into your preferred AI, remix it in the workshop, or open an in-site model conversation. The guided studio and private journal are available separately.
 
 ### Master prompts and community

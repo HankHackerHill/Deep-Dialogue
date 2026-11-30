@@ -1,0 +1,26 @@
+name: Beta idea or suggestion
+description: Something that would make DeepDialogue Lab better.
+title: "[Beta idea] "
+labels: ["beta", "idea"]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is **public**. Leave out API keys, passphrases and anything personal.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you change or add, and what would it let you do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What happened that made you think of it?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have left out API keys, passphrases and personal text.
+          required: true

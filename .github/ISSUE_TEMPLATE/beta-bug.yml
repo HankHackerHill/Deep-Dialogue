@@ -1,0 +1,57 @@
+name: Beta bug report
+description: Something in the free beta did not work as expected.
+title: "[Beta bug] "
+labels: ["beta", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing DeepDialogue Lab. This issue is **public**. Leave out API keys, passphrases, and anything from your journal or conversations that you would not post publicly.
+        Security problems go to SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, including any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open Journey studio
+        2. Choose Quick reflection
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The part of the app, or the address after the #, for example #studio.
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: [Chrome, Edge, Firefox, Safari, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Computer, Phone, Tablet]
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have removed API keys, passphrases and personal text from this report.
+          required: true
