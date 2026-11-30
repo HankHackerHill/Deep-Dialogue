@@ -2,7 +2,7 @@
 
 The corrected copy was revised twice on 2026-11-29, after two independent reviews: one of its first draft and one of its second. Both reviews, and what each changed, have their own sections below. The third draft is the one in `corrected/`, and it has not been reviewed by anyone but its author.
 
-This folder was kept out of the Signal Lab repository, which is a separate project, and was added here, beside the application it belongs to, on 2026-11-29. Nothing in it is wired into the application: `app/` and `tests/` are unchanged.
+This folder was first kept apart from the practice project now in `deep-dialogue/`, and was added here, beside the application it belongs to, on 2026-11-29. Nothing in it is wired into the application: `app/` and `tests/` are unchanged.
 
 ## What was reviewed
 

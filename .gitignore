@@ -39,5 +39,5 @@ Thumbs.db
 *.swp
 *~
 
-# signal-lab/ keeps its own .gitignore for its private folders
+# deep-dialogue/ keeps its own .gitignore for its private folders
 # (journal/, runs/private/, sources/private/).

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deep Dialogue">
+  <rect width="64" height="64" rx="12" fill="#f6f7f4"/>
+  <path d="M15 6v52" stroke="#bfaedc" stroke-width="2"/>
+  <path d="M10 21h46M10 32h46M10 43h46" stroke="#cdd7de" stroke-width="1.5"/>
+  <path d="M20 38c4 0 4.5-13 9-13s5 13 9.5 13 5-13 9.5-13" fill="none" stroke="#573b8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

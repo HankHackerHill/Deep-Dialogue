@@ -15,7 +15,7 @@ The `main` branch, which is the only supported version:
 
 - `server.py`, the local server
 - `app/`, `index.html` and `mcp.cjs`
-- `signal-lab/`, a separate project kept in this repository. It has its own rules in `signal-lab/CLAUDE.md`.
+- `deep-dialogue/`, a separate project kept in this repository. It has its own rules in `deep-dialogue/CLAUDE.md`.
 
 `review/dialectic-engine/` holds review material and is not part of the running application.
 

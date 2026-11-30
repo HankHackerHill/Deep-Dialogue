@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1f27" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A private daily practice for understanding minds. Runs in this browser only.">
+<title>Deep Dialogue</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" id="skip" href="#main">Skip to the page</a>
+<header class="masthead">
+  <a class="brand" href="#/today"><span class="brand-mark" aria-hidden="true"></span>Deep Dialogue</a>
+  <a class="masthead-link" href="#/guardrails">Guardrails</a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+</header>
+<div class="late-note" id="late-note" role="status" hidden></div>
+<div class="layout">
+  <nav class="site-nav" id="site-nav" aria-label="Sections">
+    <p class="nav-group" id="nav-practice">Practice</p>
+    <ul aria-labelledby="nav-practice">
+      <li><a href="#/today">Today</a></li>
+      <li><a href="#/journal">Journal</a></li>
+      <li><a href="#/review">Weekly review</a></li>
+    </ul>
+    <p class="nav-group" id="nav-learn">Learn</p>
+    <ul aria-labelledby="nav-learn">
+      <li><a href="#/tracks">Tracks</a></li>
+      <li><a href="#/cards">Cards</a></li>
+      <li><a href="#/prompts">Prompts</a></li>
+      <li><a href="#/method">Method</a></li>
+    </ul>
+    <p class="nav-group" id="nav-test">Test</p>
+    <ul aria-labelledby="nav-test">
+      <li><a href="#/experiments">Experiments</a></li>
+      <li><a href="#/kits">Kits</a></li>
+    </ul>
+    <p class="nav-group" id="nav-record">Record</p>
+    <ul aria-labelledby="nav-record">
+      <li><a href="#/sources">Sources</a></li>
+      <li><a href="#/status">Status</a></li>
+      <li><a href="#/guardrails">Guardrails</a></li>
+      <li><a href="#/settings">Settings</a></li>
+    </ul>
+  </nav>
+  <main class="sheet" id="main" tabindex="-1">
+    <noscript><h1>Deep Dialogue needs JavaScript</h1><p>It runs entirely in this browser and sends nothing anywhere. Turn JavaScript on for this page to use it.</p></noscript>
+  </main>
+</div>
+<footer class="colophon">
+  <p>Your practice data stays in this browser. Nothing is sent anywhere. <a href="#/guardrails">Guardrails and stop signs</a></p>
+  <p class="quiet" id="content-version"></p>
+  <p id="update-note"></p>
+</footer>
+<div class="visually-hidden" id="announcer" aria-live="polite"></div>
+<script src="data/content.js"></script>
+<script src="assets/lib/stats.js"></script>
+<script src="assets/lib/cap.js"></script>
+<script src="assets/lib/random.js"></script>
+<script src="assets/lib/generator.js"></script>
+<script src="assets/lib/review.js"></script>
+<script src="assets/lib/decide.js"></script>
+<script src="assets/lib/shapes.js"></script>
+<script src="assets/lib/store.js"></script>
+<script src="assets/lib/dom.js"></script>
+<script src="assets/lib/ui.js"></script>
+<script src="assets/tools/pings.js"></script>
+<script src="assets/tools/paired-days.js"></script>
+<script src="assets/tools/forced-choice.js"></script>
+<script src="assets/tools/blind-lines.js"></script>
+<script src="assets/tools/voice-text.js"></script>
+<script src="assets/tools/rounds.js"></script>
+<script src="assets/tools/heartbeat.js"></script>
+<script src="assets/tools/word-list.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
