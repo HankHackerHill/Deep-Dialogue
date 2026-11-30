@@ -1,0 +1,56 @@
+# Changelog
+
+Changes since the release of 23 November 2026 (`cad211b`, "Release 570 prompts and custom-model conversation support"). Newest first. Every entry links its commit.
+
+## Still to do by the repository owner
+
+These need GitHub settings, which only the owner can change:
+
+1. **Publish the fixed site.** Settings, Pages, Build and deployment, Source: **GitHub Actions**. Then Actions, **Deploy site**, **Run workflow**. Until then the live site is the build of 23 November: it has none of the security fixes below and also serves `server.py` and the tests.
+2. **Turn on secret scanning with push protection**, and **private vulnerability reporting** (which `SECURITY.md` points to).
+3. **Protect `main`** against force-pushes, and decide whether changes must come through pull requests.
+4. **Choose a licence**, if others may reuse the code.
+5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
+6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
+
+## 30 November 2026
+
+### Security fixes
+
+- **The app hides itself inside other sites' frames.** GitHub Pages cannot send the headers that stop framing, so `app/frame-guard.js` now loads first. Inside a frame it hides the whole page and shows only a link to open it in its own tab, and the guards in `app/rooms.js` stay as a second layer. ([31d9a01](https://github.com/HankHackerHill/Deep-Dialogue/commit/31d9a01))
+- **The community panel loads again.** It asked the GitHub API for the repository's old name, which now answers with a redirect that the app refuses. It, the MCP hint and the README now use `HankHackerHill/Deep-Dialogue`. ([31d9a01](https://github.com/HankHackerHill/Deep-Dialogue/commit/31d9a01))
+- **Stricter security policy.** `'unsafe-inline'` is removed from `style-src` in the server's policy and in the page's own copy, because no inline style is used. ([31d9a01](https://github.com/HankHackerHill/Deep-Dialogue/commit/31d9a01))
+
+### Added
+
+- **A hand-started deploy workflow** (`.github/workflows/deploy-site.yml`). It publishes `index.html` and `app/` only, after the secret scan, the stamp check and the tests pass, using GitHub's two Pages actions pinned to exact commits. ([7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
+- **A secret scan with a pre-commit hook** (`scripts/scan_secrets.py`, `.githooks/pre-commit`). It checks staged changes, every file or the whole history, and lets through only the test values listed in `.secret-scan-allow`. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
+- **A manual checks workflow** (`.github/workflows/manual-checks.yml`), which runs the secret scan, every test suite and the browser check, and only when started by hand. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814), [7039be9](https://github.com/HankHackerHill/Deep-Dialogue/commit/7039be9))
+- **`SECURITY.md`**, **`.env.example`** and **`.gitattributes`**. ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
+- **`scripts/restamp.py`**, which keeps each `?v=` stamp in `index.html` equal to its file's hash, so browsers never keep a stale copy. ([31d9a01](https://github.com/HankHackerHill/Deep-Dialogue/commit/31d9a01))
+
+### Tests
+
+- **Every frame guard in `app/rooms.js` is now covered.** Removing any one of the six, or making the frame check always pass, fails a test. This builds on the fix to the same test in #3. ([69b39f2](https://github.com/HankHackerHill/Deep-Dialogue/commit/69b39f2))
+- **`app/studio.js` is tested** (`tests/studio.test.cjs`): the shared escape function, the icon helper, and the per-launch access code. The code is kept for the session, removed from the address bar, refused when malformed or repeated, and sent only to this site's own `/api/` paths. ([c8899a3](https://github.com/HankHackerHill/Deep-Dialogue/commit/c8899a3))
+- **A browser check** (`tests/e2e/browser_check.cjs`) opens every page in headless Chromium, on the local server and as a static site. It fails on any of:
+  - a console error, a security-policy violation, or a request to an unexpected site;
+  - hostile text from the address bar, GitHub, a local model or OpenRouter turning into markup;
+  - the app working inside another site's frame.
+
+  ([c8899a3](https://github.com/HankHackerHill/Deep-Dialogue/commit/c8899a3), [45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
+- **Checks that need no browser**, so the deploy gate covers them: the frame guard and its CSS rule (`tests/frame-guard.test.cjs`), both security policies (`tests/test_page_policy.py`), and the stamps (`tests/test_stamps.py`). ([45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
+- **The secret scanner** has its own tests (`tests/test_scan_secrets.py`). ([a2e2814](https://github.com/HankHackerHill/Deep-Dialogue/commit/a2e2814))
+
+An independent review found gaps in the first version of these tests. Each was fixed and then checked by breaking the protection on purpose. ([45f82e5](https://github.com/HankHackerHill/Deep-Dialogue/commit/45f82e5))
+
+### From the owner's pull requests
+
+- **#3** fixed the framed-room test, which had crashed before checking anything, and added a check that no key field or connect button renders in a frame. ([3f81e1e](https://github.com/HankHackerHill/Deep-Dialogue/commit/3f81e1e))
+
+## 29 November 2026
+
+- **`.gitignore`** for secrets, caches and editor files. ([b3c4637](https://github.com/HankHackerHill/Deep-Dialogue/commit/b3c4637))
+- **Signal Lab moved into `signal-lab/`**, with its full history. It is a separate project with its own site, tools, tests and rules. ([ee3588b](https://github.com/HankHackerHill/Deep-Dialogue/commit/ee3588b), [e28d23b](https://github.com/HankHackerHill/Deep-Dialogue/commit/e28d23b))
+- **A review of the dialectic engine** in `review/dialectic-engine/`. It holds the module as received, 18 findings, a corrected copy with 60 tests, and a mutation test that catches 193 of 193 deliberate breaks. ([7e47429](https://github.com/HankHackerHill/Deep-Dialogue/commit/7e47429))
+- **#1 and #2**, two security fixes from automated pull requests. They added framing protections to `app/rooms.js` and per-launch access-code handling to `app/studio.js` and `server.py`. ([26b07c6](https://github.com/HankHackerHill/Deep-Dialogue/commit/26b07c6), [b10a74d](https://github.com/HankHackerHill/Deep-Dialogue/commit/b10a74d))
