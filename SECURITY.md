@@ -26,7 +26,8 @@ Reports are most useful against these assumptions. The README describes them in 
 - The server listens on `127.0.0.1` only. It prints a per-launch URL that carries an unguessable capability, and only a browser tab holding it may use the local model.
 - The local model endpoint must be a literal loopback address over HTTP with a `/v1` path.
 - Keys and settings come from environment variables and are never written to disk by the server.
-- Model connections and sending are disabled when the page is loaded inside a frame.
+- The local server refuses to be framed: it sends `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and refuses cross-site requests. On a static host that cannot send those headers, such as GitHub Pages, `app/frame-guard.js` hides the whole page inside another site's frame, and the app refuses keys, authorization and model requests there.
+- The published site is `index.html` and `app/` only, deployed by hand with the **Deploy site** workflow.
 
 ## Secrets
 

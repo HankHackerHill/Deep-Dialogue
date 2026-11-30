@@ -1,6 +1,7 @@
 # Runs only when someone starts it by hand: Actions tab, "Manual checks", "Run workflow".
 # It has no push, pull_request or schedule trigger, so nothing here runs on its own.
 # It uses no third-party actions: the code is fetched with plain git, and the job can only read.
+# Its last step installs Playwright at a pinned version for the browser check.
 name: Manual checks
 
 on:
@@ -27,6 +28,7 @@ jobs:
 
       - name: Application tests
         run: |
+          python3 scripts/restamp.py --check
           python3 -B -m unittest discover -s tests
           node --test tests/*.test.cjs
 
@@ -42,3 +44,11 @@ jobs:
           /tmp/venv/bin/python tools/build_site.py --check
           /tmp/venv/bin/python -m pytest -q
           node --test tests/js/
+
+      # The one step that downloads code from outside: Playwright at a pinned version, with its
+      # install scripts turned off, and the Chromium build that version expects.
+      - name: Browser check of the app
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.63.0
+          npx --no-install playwright install --with-deps chromium
+          node tests/e2e/browser_check.cjs

@@ -1,9 +1,9 @@
-# Meaning-Of-Life
+# Deep-Dialogue
 A full mind expanding lab that has AI and humans pushing each other to lifes most meaningful and thought provoking thoughts, questions and theories.
 
 ## DeepDialogue Lab
 
-[Open the live master prompt library](https://hackytacky.github.io/Meaning-Of-Life/)
+[Open the live master prompt library](https://hankhackerhill.github.io/Deep-Dialogue/)
 
 DeepDialogue Lab is a master prompt library and conversation commons. Browse 540 conversation prompts and 30 creative writing prompts, copy one into your preferred AI, remix it in the workshop, or open an in-site model conversation. The guided studio and private journal are available separately.
 
@@ -30,7 +30,7 @@ The app opens a public post for review only after you select the content and app
   "mcpServers": {
     "deepdialogue": {
       "command": "node",
-      "args": ["/absolute/path/to/Meaning-Of-Life/mcp.cjs"]
+      "args": ["/absolute/path/to/Deep-Dialogue/mcp.cjs"]
     }
   }
 }
@@ -48,7 +48,7 @@ From the extracted project folder, start the included Python 3.10+ standard-libr
 python3 server.py
 ```
 
-Open the complete URL printed by the server for the master prompts, then navigate to **Frontier casebook** or **Journey studio** as needed. The URL contains a per-launch local access capability; do not share it. It is removed from the address bar and retained only for that browser tab. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory only when every HTML response includes `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`; a meta policy cannot enforce frame ancestry. Verify those response headers before publishing. The app also disables model credentials and inference inside a frame. Use HTTPS for the optional encrypted vault on a remote host.
+Open the complete URL printed by the server for the master prompts, then navigate to **Frontier casebook** or **Journey studio** as needed. The URL contains a per-launch local access capability; do not share it. It is removed from the address bar and retained only for that browser tab. Stop the server with Ctrl+C. A static host can serve `index.html` with the adjacent `app/` directory. The safest host sends `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY` with every HTML response; a meta policy cannot enforce frame ancestry. GitHub Pages cannot send those headers, so `app/frame-guard.js` loads first and, inside another site's frame, hides the whole page and shows only a link to open it in its own tab. The app also refuses keys, authorization and model requests inside a frame. Use HTTPS for the optional encrypted vault on a remote host. To publish on GitHub Pages, set Settings, Pages, Source to "GitHub Actions" once, then run the **Deploy site** workflow from the Actions tab; it publishes `index.html` and `app/` only, after the secret scan and the tests pass.
 
 ### Conversation prompts
 
@@ -94,6 +94,8 @@ Without a vault, entries stay in the current tab until refresh or close. The opt
 ```sh
 python3 -B -m unittest discover -s tests
 node --test tests/*.test.cjs
+python3 scripts/restamp.py --check
+node tests/e2e/browser_check.cjs   # needs Playwright
 ```
 
 Backend tests use synthetic data and a mock inference endpoint. The casebook suite checks references, experiment controls, research record handling, and vault compatibility. Session counters and confidence ratings describe user activity and judgments. They have no validated psychological interpretation.
@@ -102,7 +104,9 @@ Backend tests use synthetic data and a mock inference endpoint. The casebook sui
 
 - **Settings.** Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git and refused by the secret scan, so a key in it stays on your machine.
 - **Secret scan before each commit.** Turn it on once per clone with `git config core.hooksPath .githooks`. Run it on everything with `python3 scripts/scan_secrets.py --all`, or on every past version with `--history`.
-- **Manual checks.** `.github/workflows/manual-checks.yml` runs the secret scan and every test suite on GitHub, but only when started by hand from the Actions tab. Nothing runs on push.
+- **Manual checks.** `.github/workflows/manual-checks.yml` runs the secret scan, every test suite and the browser check on GitHub, but only when started by hand from the Actions tab. `.github/workflows/deploy-site.yml` publishes the site the same way. Nothing runs on push.
+- **Version stamps.** After editing anything in `app/`, run `python3 scripts/restamp.py`, so browsers fetch the new file instead of a cached old one. `tests/test_stamps.py` fails until you do.
+- **Browser check.** `node tests/e2e/browser_check.cjs` (needs Playwright) opens every page in headless Chromium and fails on a console error, a security-policy violation, a request to an unexpected site, hostile text that turns into markup, or the app working inside another site's frame.
 - **Reporting a vulnerability.** See `SECURITY.md`.
 
 ## Also in this repository
