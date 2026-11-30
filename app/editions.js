@@ -1388,7 +1388,7 @@
       "sources": [
         {
           "label": "Apollo 11 Preliminary Science Report",
-          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf"
+          "url": "https://ntrs.nasa.gov/citations/19700000726"
         },
         {
           "label": "NASA Goddard lunar reflector ranging study",
@@ -1477,7 +1477,7 @@
         },
         {
           "label": "Apollo 11 Preliminary Science Report",
-          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf"
+          "url": "https://ntrs.nasa.gov/citations/19700000726"
         }
       ]
     },
@@ -1569,7 +1569,7 @@
       "sources": [
         {
           "label": "Apollo 11 Preliminary Science Report",
-          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf"
+          "url": "https://ntrs.nasa.gov/citations/19700000726"
         },
         {
           "label": "NASA Goddard lunar reflector ranging study",

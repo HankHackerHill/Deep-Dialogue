@@ -60,3 +60,23 @@ class FrameGuardLoading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkPreview(unittest.TestCase):
+    """A shared link shows a title, a description and a picture that exists in the repository."""
+
+    def test_the_preview_tags_point_at_files_that_exist(self):
+        html = page()
+        tags = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[a-z:_]+)" content="([^"]*)"', html))
+        for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
+            self.assertTrue(tags.get(key), key + " is missing")
+        site = "https://hankhackerhill.github.io/Deep-Dialogue/"
+        self.assertEqual(tags["og:url"], site)
+        self.assertTrue(tags["og:image"].startswith(site), "the preview image must be an absolute address on the site")
+        image = os.path.join(ROOT, tags["og:image"][len(site):])
+        self.assertTrue(os.path.isfile(image), image + " does not exist")
+        with open(image, "rb") as handle:
+            self.assertEqual(handle.read(3), b"\xff\xd8\xff", "the preview image should be a JPEG, which every app shows")
+        icon = re.search(r'<link rel="apple-touch-icon" href="\./([^"]+)"', html)
+        self.assertIsNotNone(icon)
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, icon.group(1))))
