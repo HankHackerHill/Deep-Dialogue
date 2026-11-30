@@ -158,8 +158,10 @@ test('framed rooms cannot collect credentials or dispatch model requests',async(
   vm.runInNewContext(readFileSync(file('app/rooms.js'),'utf8'),env);
   DDL.rooms.connections(root);
   assert.match(root.innerHTML,/top-level tab before connecting/);
+  assert.doesNotMatch(root.innerHTML,/data-api-key|data-act=["']?(?:connect|use-key)\b/);
   await nodes.get('[data-act=connect]').click({currentTarget:{}});
-  const key=nodes.get('[data-api-key]');key.value='sk-or-synthetic-for-testing';
+  const key=root.querySelector('[data-api-key]');
+  key.value='sk-or-synthetic-for-testing';
   nodes.get('[data-act=use-key]').click();
   assert.equal(key.value,'');assert.equal(calls.length,0);assert.match(notices[0],/top-level tab/);
   location.hash='room/last-translator';
