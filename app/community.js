@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const D=window.DDL, X=D.exchange, esc=D.escape;
-  const repo='hackytacky/Meaning-Of-Life', web='https://github.com/'+repo, api='https://api.github.com';
+  const repo='HankHackerHill/Deep-Dialogue', web='https://github.com/'+repo, api='https://api.github.com';
   const kinds=['Conversation','Original prompt','Prompt remix','Discovery question','Build together','I built something from this','Personal experience','Model comparison'];
   const sharesPrompt=kind=>kind==='Original prompt'||kind==='Prompt remix';
   const prefix='[DeepDialogue] ', marker='DeepDialogue community · v1';
