@@ -56,9 +56,9 @@ The 27 cases (reviewed on 2026-11-22) ask you to record a judgment and a probabi
 
 The V3R1T4S problem bank and research protocol inform the case design, and the lunar case adapts its upstream challenge. Source pinned to [5db3547d](https://github.com/elder-plinius/V3R1T4S/tree/5db3547dd45ca38eb4a50c5c30f8dadcb50f6cbd). **Credit: elder-plinius and V3R1T4S contributors. Adapted and paraphrased under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** Upstream code and checkers are not bundled. The Riemann case links to the upstream frozen mirror and verification material, and does not redistribute or run the proof.
 
-### SeggySaid prompt studies
+### Prompt studies from Seggy Said's public work
 
-In **Journey studio → Explore the examples**, six studies draw on four SeggySaid Shorts and two essays from *The Human Prompt*. Each links to the original, summarises the published exchange, and opens a new guided exercise. The exercises and interpretations are written for DeepDialogue Lab.
+In **Journey studio → Explore the examples**, six studies draw on four of Seggy Said's Shorts and two essays from his newsletter, *The Human Prompt*. Each links to the original, summarises the published exchange, and opens a new guided exercise. The exercises and interpretations are written for DeepDialogue Lab. Seggy Said is not involved with this project and has not reviewed or endorsed it.
 
 | Source example | Original DeepDialogue exercise |
 | --- | --- |
@@ -97,7 +97,7 @@ When a model is used, the facilitator, its safety review and its relevance revie
 - **Your data stays in your browser.** Without a vault, entries last until the tab closes. The optional vault encrypts journal entries, evidence imports, research notes and watchlist events with AES-256-GCM and PBKDF2-SHA256 (600,000 iterations). A lost passphrase cannot be recovered.
 - **Three optional extras, all off until you choose them** (details in [PRIVACY.md](PRIVACY.md)):
   - **Launch email.** A box on your first visit, and a footer link, ask for an email address to tell you when the official site is ready. Close it and it does not come back.
-  - **Account with encrypted sync.** Under Privacy & support, an account keeps a copy of your vault, still encrypted with your passphrase, so you can restore it on another device. Nobody else can read it. Deleting the account deletes the copy.
+  - **Account with encrypted sync (opening soon).** Under Privacy & support, an account will keep a copy of your vault, still encrypted with your passphrase, so you can restore it on another device. Nobody else can read it. Deleting the account deletes the copy. Accounts open once the project's email confirmation is set up.
   - **Anonymous usage counts.** If you tick the box, the app counts pages, buttons and errors, with your browser family, device type and language. It never sends what you type.
 - **What leaves your device:** only what you choose to send. That means messages to OpenRouter and the model provider you pick, community posts to GitHub, links you open, and the optional extras above, which go to Supabase. Common identifier formats, such as email addresses and US phone numbers, are masked before sending, but do not rely on that for anything else.
 - **Security measures:**
@@ -151,5 +151,6 @@ No licence has been chosen yet, so the code is not licensed for reuse. Material 
 
 ## Credits
 
-- The conversation style that started the practice was inspired by the creator Seggy Said ("AI is your mirror, not your master"). The techniques are adaptations with controls added. They are not his method, and they are not validated psychology.
+- The conversation style that started the practice was inspired by the creator [Seggy Said](https://seggysaid.substack.com), who encourages people to use AI as a mirror rather than a master. The techniques are adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this project.
+- DeepDialogue Lab was built with AI coding tools (Claude Code). The maintainer decided what to build; AI wrote most of the code and its tests, and AI-written commits are marked as co-authored in the history.
 - Frontier casebook: elder-plinius and V3R1T4S contributors, adapted under CC BY 4.0 as described above.

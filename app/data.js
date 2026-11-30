@@ -324,7 +324,7 @@
     root.append(node('div','rec-section-title',h('h2','','Sources and excerpts'),h('span','rec-pill',list.length)));
     list.forEach(s => root.append(sourceCard(s)));
     const form = h('form','rec-form');
-    const origin = h('select'); ['Deep Dialogue','SeggySaid archive','Personal observation','Other source'].forEach(n => origin.append(h('option','',n)));
+    const origin = h('select'); ['Deep Dialogue','Seggy Said archive','Personal observation','Other source'].forEach(n => origin.append(h('option','',n)));
     const title = h('input'); title.required = true; title.maxLength = 120; title.placeholder = 'A short, identifiable title';
     const excerpt = h('textarea'); excerpt.required = true; excerpt.maxLength = 16000; excerpt.rows = 5; excerpt.placeholder = 'Paste a transcript excerpt or observation';
     const file = h('input'); file.type = 'file'; file.accept = '.txt,.md,text/plain,text/markdown';

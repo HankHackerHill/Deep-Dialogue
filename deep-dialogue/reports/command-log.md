@@ -99,3 +99,11 @@ In the fourth session no model was given any of the lab's prompts as a test, no 
 | Then | In the clone of `HankHackerHill/Deep-Dialogue`: `git checkout -B main origin/main`, `git merge --no-ff claude/dialectic-engine-review`, then `git merge -s ours --no-commit --allow-unrelated-histories` and `git read-tree --prefix=deep-dialogue/ -u` to bring this repository in with its history, a short section at the end of the application's README, and this row | The owner said "all into main". A subfolder keeps the two projects' READMEs, tests and rules apart | Three local commits on `main`. Both projects' tests were run from their new places before the push | `git revert -m 1 <merge commit>` for each merge |
 | End | `git push origin main` | Publish the merged `main` | See the status file | As above. The repository is public, so a copy may already have been made |
 
+
+## 30 November 2026: preparing to show the project to Seggy Said
+
+The owner asked for the fixes before contacting the creator. His Substack About page was fetched once, at the owner's request, to find contact routes; a fetch of his YouTube About page was refused by the session's permission check and not retried. No model was run and no paid API was called.
+
+| When (UTC, 2026-11-30) | Command class | Purpose | Effect | Rollback |
+| --- | --- | --- | --- | --- |
+| End | `git commit` and `git push origin main` in the repository root | Publish the credit and no-endorsement wording, the accounts switch, the launch-list message fix and this README's paraphrased credit | One commit on `main`, served by GitHub Pages | `git revert` the commit and push |

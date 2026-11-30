@@ -6,14 +6,22 @@ Changes since the release of 23 November 2026 (`cad211b`, "Release 570 prompts a
 
 These need GitHub settings, which only the owner can change:
 
-1. **Publish the fixed site.** Settings, Pages, Build and deployment: keep Source on **Deploy from a branch**, choose `main` and `/ (root)`, and press **Save** to start a fresh build. Pages last built on 23 November, so the live site lacks every fix below until it builds again.
+1. ~~Publish the fixed site.~~ Done: Pages builds from `main` again, and the live site matched `main` on 30 November.
 2. **Turn on secret scanning with push protection**, and **private vulnerability reporting** (which `SECURITY.md` points to).
 3. **Protect `main`** against force-pushes, and decide whether changes must come through pull requests.
 4. **Choose a licence**, if others may reuse the code.
 5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
-7. **Finish the Supabase setup** in its dashboard, as listed in [`supabase/README.md`](supabase/README.md): set the Site URL and redirect URLs, and either connect an email provider or turn off **Confirm email**. Until then, new accounts cannot be confirmed.
+7. **Finish the Supabase setup** in its dashboard, as listed in [`supabase/README.md`](supabase/README.md): set the Site URL and redirect URLs, and either connect an email provider or turn off **Confirm email**. Then switch accounts on in `app/cloud.js`.
 8. **Decide how long to keep usage counts**, and have [`PRIVACY.md`](PRIVACY.md) checked before the official launch. It is written plainly for testers and is not legal advice.
+
+## 30 November 2026: ready to show to Seggy Said
+
+- **His work is credited and clearly not endorsed.** The studies section is now **Prompt studies**. It names Seggy Said, links every original, and says he is not involved with DeepDialogue Lab and has not reviewed or endorsed it. His name is spelled as he writes it, "Seggy Said", across the app and READMEs. A motto that was quoted from an unverified source is now paraphrased.
+- **The README says how the app was made:** with AI coding tools, with AI-written commits marked in the history.
+- **Accounts stay closed until confirmation emails work.** The Privacy page says "Accounts open soon" instead of offering a sign-up that would fail. One line in `app/cloud.js` opens them.
+- **Fixed:** joining the launch list from the Privacy page said "That address is off the list." It now says "You are on the list."
+- **Phones:** the launch box no longer opens the keyboard by itself. A check of every page on an emulated iPhone 13 and Pixel 7 found no sideways scrolling.
 
 ## 30 November 2026: launch email, accounts and usage counts, all optional
 

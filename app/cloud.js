@@ -20,6 +20,9 @@
   const SESSION = 'deepdialogue.account.v1';         // the signed-in session, if any
   const VISIT = 'deepdialogue.visit.v1';             // a random id for this tab's visit
   const PRIVACY = 'https://github.com/HankHackerHill/Deep-Dialogue/blob/main/PRIVACY.md';
+  // New accounts stay closed until the project's email confirmation works (supabase/README.md, step 2).
+  // While closed, the account panel says so instead of offering a form that would fail.
+  const ACCOUNTS_OPEN = false;
   const framed = (() => { try { return window.top !== window.self; } catch (_) { return true; } })();
 
   // ---- small helpers --------------------------------------------------------
@@ -274,7 +277,8 @@
     kids(dialog, form);
     document.body.append(dialog);
     dialog.showModal();
-    email.focus();
+    // On a phone, focusing the field would open the keyboard before the visitor chose anything.
+    if (window.matchMedia?.('(pointer: fine)').matches) email.focus();
     return dialog;
   }
 
@@ -297,10 +301,10 @@
   function launchPanel() {
     const email = el('input'); email.type = 'email'; email.autocomplete = 'email'; email.maxLength = 254;
     const status = el('p', 'rec-status'); status.setAttribute('role', 'status');
-    const act = fn => async () => { status.textContent = 'Working…'; const out = await fn(email.value); status.textContent = out.ok ? (fn === joinList ? 'You are on the list.' : 'That address is off the list.') : out.error; };
+    const act = (fn, done) => async () => { status.textContent = 'Working…'; const out = await fn(email.value); status.textContent = out.ok ? done : out.error; };
     return section('Launch email (optional)', 'We will write once, when the official site is ready. You can take your address off the list here at any time.',
       kids(el('label', 'rec-field'), el('span', '', 'Email'), email),
-      kids(el('div', 'launch-actions'), button('Notify me', 'rec-btn', act(e => joinList(e, 'account'))), button('Take me off the list', 'rec-btn secondary', act(leaveList))), status);
+      kids(el('div', 'launch-actions'), button('Notify me', 'rec-btn', act(e => joinList(e, 'account'), 'You are on the list.')), button('Take me off the list', 'rec-btn secondary', act(leaveList, 'That address is off the list.'))), status);
   }
 
   function accountPanel() {
@@ -310,6 +314,10 @@
       host.replaceChildren();
       const s = session();
       host.append(el('h2', '', 'Account and encrypted sync (optional)'));
+      if (!s && !ACCOUNTS_OPEN) {
+        host.append(el('p', 'rec-copy', 'Accounts open soon. They will keep an encrypted copy of your vault, so you can restore it on another device, and nobody else can read it. Until then, your vault stays in this browser only. Leave your email under Launch email to hear when accounts open.'));
+        return;
+      }
       if (!s) {
         host.append(el('p', 'rec-copy', 'Create a free account to keep an encrypted copy of your vault and restore it on another device. Your vault passphrase never leaves this browser, so nobody else can read your journal, and nobody can recover it if you forget the passphrase.'));
         const email = el('input'); email.type = 'email'; email.autocomplete = 'email'; email.maxLength = 254;
@@ -359,6 +367,7 @@
     signUp, signIn, signOut, backup, restore, deleteAccount, session,
     panels: () => framed ? [] : [accountPanel(), launchPanel(), usagePanel()],
     openLaunchBox: () => framed ? null : launchBox('footer'),
+    accountsOpen: ACCOUNTS_OPEN,
     _test: { cleanPage, cleanDetail, browserFamily, validEmail, queue, CONSENT, WELCOMED, SESSION }
   };
 

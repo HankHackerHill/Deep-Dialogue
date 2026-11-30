@@ -16,7 +16,7 @@ Please check this list before you report a problem. Anything here is already kno
 
 ## The launch email, accounts and usage counts
 
-- **Creating an account may not work yet.** Until the maintainer finishes setting up email, confirmation messages can fail to arrive. The launch email list works either way.
+- **Accounts are not open yet.** The Privacy page says "Accounts open soon" until the maintainer finishes setting up confirmation emails. The launch email list works now.
 - **The sign-in session is kept in your browser's storage**, as in most web apps. Someone with access to your browser profile, or a malicious extension, could use it until you sign out. Signing out ends it.
 - **The launch list does not confirm addresses.** Anyone can add or remove an address without proving it is theirs, so that nobody needs an account to leave. The launch email will say how to leave the list.
 - **Anyone can send made-up usage counts**, because the key the site uses is public. Treat the counts as rough.

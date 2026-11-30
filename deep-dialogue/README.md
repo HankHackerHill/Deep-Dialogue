@@ -52,4 +52,4 @@ Model experiments run with `tools/ai_probe.py`. A run needs an API key in an env
 
 ## Credit
 
-The conversation style that started this lab was inspired by the creator Seggy Said ("AI is your mirror, not your master"). The techniques here are our adaptations with controls added. They are not his method, and they are not validated psychology.
+The conversation style that started this lab was inspired by the creator [Seggy Said](https://seggysaid.substack.com), who encourages people to use AI as a mirror rather than a master. The techniques here are our adaptations with controls added. They are not his method, and they are not validated psychology. He is not involved with this lab and has not reviewed it.

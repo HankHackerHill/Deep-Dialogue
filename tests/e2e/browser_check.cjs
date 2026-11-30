@@ -99,6 +99,12 @@ async function openPage(browser, origin, where, opts = {}) {
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin === origin || (opts.extraOrigin && url.origin === opts.extraOrigin)) {
+      if (opts.accountsOpen && url.pathname.endsWith('/app/cloud.js')) {
+        // Serve a copy with accounts switched on, so the account flow is tested while the real switch is off.
+        const response = await route.fetch();
+        const body = (await response.text()).replace('const ACCOUNTS_OPEN = false;', 'const ACCOUNTS_OPEN = true;');
+        return route.fulfill({ response, body });
+      }
       if (opts.localReply && url.pathname === '/api/conversation') {
         return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: opts.localReply }) });
       }
@@ -324,6 +330,12 @@ async function main() {
         }
         if (note.some(([, rel]) => !/noopener/.test(rel))) fail(where, 'a beta note link opens without noopener');
       }
+      // While accounts are switched off, the panel says so and offers no form that would fail.
+      const accountsOpen = /const ACCOUNTS_OPEN = true;/.test(fs.readFileSync(path.join(ROOT, 'app', 'cloud.js'), 'utf8'));
+      const account = await page.evaluate(() => { const b = document.querySelector('.account-box'); return b ? [b.textContent, b.querySelectorAll('input').length] : null; });
+      if (!account) fail(where, 'no account panel on the privacy page');
+      else if (!accountsOpen && (!/Accounts open soon/.test(account[0]) || account[1])) fail(where, 'accounts are switched off but the panel offers a form');
+      else if (accountsOpen && account[1] < 2) fail(where, 'accounts are switched on but the panel has no form');
       await page.evaluate(() => { location.hash = 'studio'; });
       await page.waitForSelector('[data-journey]');
       await page.click('[data-journey]');
@@ -345,7 +357,7 @@ async function main() {
     {
       const where = 'static, launch box and account';
       const PRIVATE = 'PRIVATE-NOTE-7731';
-      const { context, page, supabase } = await openPage(browser, new URL(site.url).origin, where, { firstVisit: true, supabase: true });
+      const { context, page, supabase } = await openPage(browser, new URL(site.url).origin, where, { firstVisit: true, supabase: true, accountsOpen: true });
       page.on('dialog', d => d.accept());
       await page.goto(site.url);
       await page.waitForSelector('#launch-box[open]', { timeout: 5000 }).catch(() => fail(where, 'the launch box did not open on a first visit'));
@@ -441,6 +453,14 @@ async function main() {
       const del = supabase.find(r => r.path === '/functions/v1/delete-account');
       if (!del || del.headers.authorization !== 'Bearer test-access') fail(where, 'the delete request did not carry the account token');
       if (await page.evaluate(() => localStorage.getItem('deepdialogue.account.v1'))) fail(where, 'the session stayed after deleting the account');
+
+      // The launch email panel on the Privacy page joins and confirms in words that match.
+      const launchPanel = '.rec-box:has(h2:text("Launch email (optional)"))';
+      await page.fill(launchPanel + ' input[type=email]', 'second@example.org');
+      await page.click(launchPanel + ' >> text=Notify me');
+      await page.waitForFunction(sel => document.querySelector(sel)?.querySelector('.rec-status')?.textContent === 'You are on the list.', '.account-box ~ .rec-box', { timeout: 5000 })
+        .catch(() => fail(where, 'joining from the Privacy page did not say "You are on the list."'));
+      if (!supabase.some(r => r.path === '/rest/v1/rpc/join_launch_list' && JSON.parse(r.body).p_source === 'account')) fail(where, 'joining from the Privacy page sent no request marked "account"');
 
       // Turning counts off stops them.
       await page.uncheck('#usage-counts');

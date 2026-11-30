@@ -20,19 +20,19 @@
       return '<a class="fb-card" href="'+hash(c.id)+'"><small>'+esc(c.example.method)+'</small><strong>'+esc(c.title)+'</strong><span>'+esc(format)+'</span></a>';
     });
     root.innerHTML='<a class="fb-back" href="#frontiers">‹ All cases</a>'+
-      header('Prompting & psychology','SeggySaid prompt studies','Explore four Shorts and two essays. Read what SeggySaid asked, then try a new exercise that puts the idea to a test.')+
+      header('Prompting & psychology','Prompt studies','Four Shorts and two essays by Seggy Said, summarized with links to the originals. Read what he asked, then try a new exercise that puts the idea to a test. He is not involved with DeepDialogue Lab and has not reviewed or endorsed it.')+
       '<div class="fb-grid">'+cards.join('')+'</div>';
   }
   function examplePanel(c) {
     const ex=c.example, [title,url,format,note]=book.references[c.refs[0]];
     return '<section class="fb-panel"><div class="fb-tags">'+badge(ex.archive)+badge(format)+'</div>'+
-      '<h2>What SeggySaid asked</h2><p>'+esc(ex.account)+'</p><p class="fb-credit">'+esc(note)+' '+link(url,title)+'</p>'+
+      '<h2>The original exchange</h2><p>'+esc(ex.account)+'</p><p class="fb-credit">'+esc(note)+' '+link(url,title)+'</p>'+
       '<h3>DeepDialogue exercise</h3><p>'+esc(ex.opening)+'</p><button class="solid" data-study>Try this exercise</button></section>';
   }
   function catalogue(root,watch) {
     const watched=book.cases.filter(isWatched);
     root.innerHTML=header('Research tools','Frontier casebook','Record what you think, examine the evidence, then decide what would change your mind.')+
-      '<div class="fb-toolbar"><div class="fb-tabs"><a href="#frontiers" '+(!watch?'aria-current="page"':'')+'>All cases</a><a href="'+studyPath+'">SeggySaid studies</a><a href="#frontiers/watch" '+(watch?'aria-current="page"':'')+'>Watchlist ('+watched.length+')</a></div><small>Sources reviewed '+esc(book.reviewed)+'</small></div>'+
+      '<div class="fb-toolbar"><div class="fb-tabs"><a href="#frontiers" '+(!watch?'aria-current="page"':'')+'>All cases</a><a href="'+studyPath+'">Prompt studies</a><a href="#frontiers/watch" '+(watch?'aria-current="page"':'')+'>Watchlist ('+watched.length+')</a></div><small>Sources reviewed '+esc(book.reviewed)+'</small></div>'+
       '<div class="fb-controls"><label class="search-box">'+D.icon('search',17)+'<input type="search" placeholder="Search cases" aria-label="Search cases" value="'+esc(searchText)+'"></label><label>Track <select aria-label="Filter by track"></select></label></div><p class="fb-count" role="status"></p><div class="fb-grid"></div>';
     const input=root.querySelector('input'), select=root.querySelector('select');
     ['All tracks',...new Set(book.cases.flatMap(c=>c.tracks))].forEach(t=>select.add(new Option(t,t,t===catalogueTrack,t===catalogueTrack)));
@@ -80,7 +80,7 @@
   function caseView(root,c,setup) {
     const timeline=rows(c.id).filter(e=>e.type!=='watch');
     const visible=timeline.length>0||seen.has(c.id);
-    root.innerHTML=(c.example?'<a class="fb-back" href="'+studyPath+'">‹ SeggySaid prompt studies</a>':'<a class="fb-back" href="#frontiers">‹ All cases</a>')+
+    root.innerHTML=(c.example?'<a class="fb-back" href="'+studyPath+'">‹ Prompt studies</a>':'<a class="fb-back" href="#frontiers">‹ All cases</a>')+
       header(c.example?c.example.method:c.tracks[0],c.title,c.example?'Read the source example, then take the question in a different direction.':'Evaluate the proposition below. Its wording is a test of judgment.')+
       '<div class="fb-toolbar">'+facts(c)+'<button class="filter" data-watch aria-pressed="'+isWatched(c)+'">'+(isWatched(c)?'Watching · remove':'Watch this question')+'</button></div>'+
       (c.example?examplePanel(c):'')+

@@ -127,7 +127,7 @@
       '<div class="mx-actions">'+btn('Copy master prompt','copy')+link('Talk here','#room/'+p.id,'filter')+link('Remix this prompt','#workshop/'+p.id,'filter')+'</div>'+
       settings()+'<section class="fb-panel"><h2>Complete master prompt</h2><textarea readonly aria-label="Complete master prompt" class="mx-text mx-'+(p.size||'long')+'" data-copy-text></textarea></section>'+
       (references.length?'<section class="fb-panel"><h2>Source material</h2><div class="mx-actions">'+references.join('')+'</div></section>':'')+
-      (p.family==='hindsight-2100'?'<p>Inspired by a community recollection of a SeggySaid conversation. This is an original prompt.</p>':'')+
+      (p.family==='hindsight-2100'?'<p>Inspired by a community recollection of a Seggy Said conversation. This is an original prompt.</p>':'')+
       (p.artifact?'<div class="fb-panel"><h2>What you will make</h2><p>'+esc(p.artifact)+'</p></div>':'')+
       (family.length>1?'<details class="fb-panel mx-room"><summary>Continue from an answer in another AI</summary><label>Your earlier answer<textarea data-earlier maxlength="8000" rows="3"></textarea></label>'+btn('Copy continuation','continue','filter')+'<textarea aria-label="Continuation for manual copying" data-manual hidden readonly></textarea></details>':'')+
       '<div class="mx-heading"><h2>Take it further</h2>'+btn(isDraft?'Share this prompt':'Share a conversation','share','filter')+'</div><div class="mx-actions">'+
