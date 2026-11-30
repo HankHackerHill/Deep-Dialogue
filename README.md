@@ -104,7 +104,7 @@ Backend tests use synthetic data and a mock inference endpoint. The casebook sui
 
 - **Settings.** Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git and refused by the secret scan, so a key in it stays on your machine.
 - **Secret scan before each commit.** Turn it on once per clone with `git config core.hooksPath .githooks`. Run it on everything with `python3 scripts/scan_secrets.py --all`, or on every past version with `--history`.
-- **Manual checks.** `.github/workflows/manual-checks.yml` runs the secret scan, every test suite and the browser check on GitHub, but only when started by hand from the Actions tab. `.github/workflows/deploy-site.yml` publishes the site the same way. Nothing runs on push.
+- **Manual checks.** `.github/workflows/manual-checks.yml` runs the secret scan, every test suite and the browser check on GitHub, but only when started by hand from the Actions tab. `.github/workflows/deploy-site.yml` publishes the site the same way. Neither runs on push. The live site only changes once the Pages source is set to **GitHub Actions** and **Deploy site** is run; until then it is an older build of the whole repository.
 - **Version stamps.** After editing anything in `app/`, run `python3 scripts/restamp.py`, so browsers fetch the new file instead of a cached old one. `tests/test_stamps.py` fails until you do.
 - **Browser check.** `node tests/e2e/browser_check.cjs` (needs Playwright) opens every page in headless Chromium and fails on a console error, a security-policy violation, a request to an unexpected site, hostile text that turns into markup, or the app working inside another site's frame.
 - **Reporting a vulnerability.** See `SECURITY.md`.

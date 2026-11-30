@@ -48,16 +48,23 @@ function startServer(port) {
 function startStatic(port) {
   // A plain file server sends none of the app's security headers, as GitHub Pages does not.
   const child = spawn('python3', ['-B', '-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', ROOT], { stdio: 'ignore' });
-  return new Promise(res => setTimeout(() => res({ url: `http://127.0.0.1:${port}/`, child }), 800));
+  const url = `http://127.0.0.1:${port}/`;
+  const started = Date.now();
+  return new Promise((res, rej) => {
+    const poll = () => http.get(url, r => { r.resume(); res({ url, child }); })
+      .on('error', () => Date.now() - started > 15000 ? rej(Error('static server did not start')) : setTimeout(poll, 100));
+    poll();
+  });
 }
 
-function startFramer(port, target) {
-  // Another origin (localhost, not 127.0.0.1) that puts the app in a frame.
+function startFramer(port, target, host = 'localhost') {
+  // Another origin that puts the app in a frame: 'localhost' is another site, '127.0.0.1' on another
+  // port is the same site but another origin.
   const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(`<!doctype html><title>other site</title><iframe id="victim" src="${target}" width="900" height="700"></iframe>`);
   });
-  return new Promise(res => server.listen(port, '127.0.0.1', () => res({ url: `http://localhost:${port}/`, server })));
+  return new Promise(res => server.listen(port, '127.0.0.1', () => res({ url: `http://${host}:${port}/`, server })));
 }
 
 // Community posts written with the app's own format, so they pass its checks, then filled with markup.
@@ -228,10 +235,13 @@ async function main() {
       await context.close();
     }
 
-    // 7. As a static site, inside another site's frame: only the note shows.
+    // 7. As a static site, inside another site's frame: only the note shows. The framed address carries
+    //    an access code. studio.js removes it from the address bar before the note is drawn, so this
+    //    checks the two together; tests/frame-guard.test.cjs checks that the guard alone never copies
+    //    the query string into its link.
     {
       const where = 'static site, framed';
-      const framer = await startFramer(framerPort, site.url + '#connections');
+      const framer = await startFramer(framerPort, site.url + '?ddl_access=' + 'Z'.repeat(43) + '#connections');
       const { context, page } = await openPage(browser, new URL(framer.url).origin, where, { extraOrigin: new URL(site.url).origin });
       await page.goto(framer.url);
       const frame = await (await page.waitForSelector('#victim')).contentFrame();
@@ -240,11 +250,12 @@ async function main() {
         shell: getComputedStyle(document.querySelector('.app-shell')).display,
         note: getComputedStyle(document.getElementById('frame-note') || document.body).display,
         link: document.querySelector('#frame-note a')?.getAttribute('href') || '',
-        keyVisible: [...document.querySelectorAll('[data-api-key]')].some(e => e.offsetParent !== null)
+        clickable: [...document.querySelectorAll('a, button, input, textarea, select, summary, [tabindex]')]
+          .filter(e => e.offsetParent !== null && !e.closest('#frame-note')).map(e => e.outerHTML.slice(0, 60))
       }));
       if (state.shell !== 'none') fail(where, 'the app is visible inside the frame');
       if (state.note === 'none') fail(where, 'the frame note is hidden');
-      if (state.keyVisible) fail(where, 'a key field is visible inside the frame');
+      if (state.clickable.length) fail(where, 'clickable parts of the app show inside the frame: ' + state.clickable.slice(0, 3).join(' | '));
       if (state.link !== site.url) fail(where, 'the note links to ' + state.link);
       await context.close();
       framer.server.close();
@@ -252,8 +263,11 @@ async function main() {
 
     // 8. The local server refuses to be framed at all.
     {
-      const where = 'server, framed';
-      const framer = await startFramer(framerPort2, app.url);
+      // The framing page is on the same site (127.0.0.1, another port), so the server's refusal of
+      // cross-site requests does not apply and only its frame-ancestors and X-Frame-Options headers
+      // can stop it.
+      const where = 'server, framed by the same site';
+      const framer = await startFramer(framerPort2, app.url, '127.0.0.1');
       const { context, page } = await openPage(browser, new URL(framer.url).origin, where, { extraOrigin: appOrigin });
       page.removeAllListeners('console'); // the browser logs the refusal itself, which is expected
       await page.goto(framer.url);
