@@ -2,7 +2,7 @@
 
 A mind-expanding lab where people and AI push each other toward life's most meaningful questions, ideas and theories, and test what they find before believing it.
 
-**[Open the live app](https://hankhackerhill.github.io/Deep-Dialogue/)** · [Send feedback](https://github.com/HankHackerHill/Deep-Dialogue/issues/new/choose) · [Known issues](KNOWN-ISSUES.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+**[Open the live app](https://hankhackerhill.github.io/Deep-Dialogue/)** · [Send feedback](https://github.com/HankHackerHill/Deep-Dialogue/issues/new/choose) · [Known issues](KNOWN-ISSUES.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 > **Free beta.** Try it and tell us what breaks. It is provided as-is, with no guarantee, and pages and features can change. If you are struggling, free and confidential support is at [findahelpline.com](https://findahelpline.com) in more than 130 countries; in the US, call or text 988. The app cannot monitor anyone's safety.
 
@@ -12,6 +12,7 @@ A mind-expanding lab where people and AI push each other toward life's most mean
 | --- | --- | --- |
 | **DeepDialogue Lab** | `index.html`, `app/`, `server.py`, `mcp.cjs` | The web app: a library of 570 master prompts, a conversation commons, a guided journey studio, a frontier casebook and an optional local-model server. This is what the live site serves. |
 | **Deep Dialogue practice** | [`deep-dialogue/`](deep-dialogue/README.md) | A private daily practice for understanding minds (your own, other people's and AI's) by questioning, observing and testing. It has its own site, tools, tests and rules. |
+| **Optional cloud features** | [`supabase/`](supabase/README.md), `app/cloud.js` | The launch email list, accounts that keep an encrypted copy of the vault, and opt-in usage counts, on Supabase. The database, its access rules and the account-deletion function are published here. |
 | **Dialectic engine review** | [`review/dialectic-engine/`](review/dialectic-engine/REVIEW.md) | A review of an engine module supplied for the app, with a corrected copy, 60 tests and a mutation test. It is not wired into the app. |
 
 ## DeepDialogue Lab
@@ -93,8 +94,12 @@ When a model is used, the facilitator, its safety review and its relevance revie
 
 ## Privacy and safety
 
-- **Your data stays in your browser.** There are no accounts and no server-side storage. Without a vault, entries last until the tab closes. The optional vault encrypts journal entries, evidence imports, research notes and watchlist events with AES-256-GCM and PBKDF2-SHA256 (600,000 iterations). A lost passphrase cannot be recovered.
-- **What leaves your device:** only what you choose to send. That means messages to OpenRouter and the model provider you pick, community posts to GitHub, and links you open. Common identifier formats, such as email addresses and US phone numbers, are masked before sending, but do not rely on that for anything else.
+- **Your data stays in your browser.** Without a vault, entries last until the tab closes. The optional vault encrypts journal entries, evidence imports, research notes and watchlist events with AES-256-GCM and PBKDF2-SHA256 (600,000 iterations). A lost passphrase cannot be recovered.
+- **Three optional extras, all off until you choose them** (details in [PRIVACY.md](PRIVACY.md)):
+  - **Launch email.** A box on your first visit, and a footer link, ask for an email address to tell you when the official site is ready. Close it and it does not come back.
+  - **Account with encrypted sync.** Under Privacy & support, an account keeps a copy of your vault, still encrypted with your passphrase, so you can restore it on another device. Nobody else can read it. Deleting the account deletes the copy.
+  - **Anonymous usage counts.** If you tick the box, the app counts pages, buttons and errors, with your browser family, device type and language. It never sends what you type.
+- **What leaves your device:** only what you choose to send. That means messages to OpenRouter and the model provider you pick, community posts to GitHub, links you open, and the optional extras above, which go to Supabase. Common identifier formats, such as email addresses and US phone numbers, are masked before sending, but do not rely on that for anything else.
 - **Security measures:**
   - a strict content security policy;
   - the local server answers only on `127.0.0.1` and refuses cross-site requests;
@@ -135,7 +140,8 @@ node tests/e2e/site_check.js            # needs Playwright
 
 - **Secret scan before every commit:** turn it on once per clone with `git config core.hooksPath .githooks`.
 - **Version stamps:** after editing anything in `app/`, run `python3 scripts/restamp.py`, so browsers fetch the new file instead of a cached copy.
-- **The browser check** opens every page in headless Chromium. It fails on a console error, a security-policy violation, a request to an unexpected site, hostile text that turns into markup, a missing helpline at the safety pause, or the app working inside another site's frame.
+- **The browser check** opens every page in headless Chromium. It fails on a console error, a security-policy violation, a request to an unexpected site, hostile text that turns into markup, a missing helpline at the safety pause, or the app working inside another site's frame. It also fails if anything reaches Supabase before a visitor acts, if usage counts carry typed text, or if an account backup is anything but the encrypted vault.
+- **The Supabase database** is described by the files in `supabase/migrations/`. Apply a change there first, then to the project, so the published rules always match the live ones.
 
 ## Status and limits
 

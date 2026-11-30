@@ -8,8 +8,11 @@
 //
 // What it checks, against the app served by server.py and as a plain static site (like GitHub Pages):
 //   - every page renders with no console error, no security-policy violation, and no request to a
-//     site other than the two the app is meant to reach (api.github.com, openrouter.ai), which are
-//     answered here with test data and never reached;
+//     site other than the three the app is meant to reach (api.github.com, openrouter.ai and its
+//     Supabase project), which are answered here with test data and never reached;
+//   - nothing goes to Supabase until a visitor acts: the launch box shows once, usage counts start
+//     only after the box is ticked and never carry what was typed, and an account backup holds the
+//     encrypted vault only;
 //   - hostile text from every untrusted source (the address bar, GitHub posts and comments, a local
 //     model's reply, an OpenRouter reply) is shown as text and never becomes markup;
 //   - the community panel asks GitHub about this repository under its current name;
@@ -25,6 +28,7 @@ const fs = require('node:fs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const REPO = 'HankHackerHill/Deep-Dialogue';
+const SUPABASE = 'fwhujqvpehgscpwzomah.supabase.co';
 const PAGES = ['exchange', 'fiction', 'workshop', 'community', 'connections', 'studio', 'prompts', 'journal',
   'frontiers', 'evidence', 'insights', 'experiments', 'privacy'];
 const INJECTED = '#pwn, #pwn2, #pwn3, #pwn4, #pwn5, #pwn6, #pwn7, img[src="x"], [onerror]';
@@ -83,11 +87,15 @@ function hostileIssue() {
 async function openPage(browser, origin, where, opts = {}) {
   const context = await browser.newContext();
   const page = await context.newPage();
-  await context.addInitScript(() => {
+  await context.addInitScript(welcomed => {
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || '')));
-  });
+    // Every step but the launch-box step starts as a returning visitor, so the box stays closed.
+    if (welcomed) try { localStorage.setItem('deepdialogue.welcome.v1', '1'); } catch (_) {}
+  }, !opts.firstVisit);
   const searches = [];
+  const supabase = [];
+  let backup = null;
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin === origin || (opts.extraOrigin && url.origin === opts.extraOrigin)) {
@@ -110,12 +118,29 @@ async function openPage(browser, origin, where, opts = {}) {
     if (url.hostname === 'openrouter.ai' && url.pathname === '/api/v1/chat/completions') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ model: '<img src=x id=pwn5>', choices: [{ message: { content: opts.remoteReply || 'ok' } }] }) });
     }
+    if (url.hostname === SUPABASE) {
+      const request = route.request();
+      const body = request.postData() || '';
+      supabase.push({ path: url.pathname + url.search, method: request.method(), headers: request.headers(), body });
+      if (!opts.supabase) fail(where, 'a request to Supabase although the visitor did nothing: ' + url.pathname);
+      const json = (status, value) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: value === undefined ? '' : JSON.stringify(value) });
+      if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'GET, POST' } });
+      const session = { access_token: 'test-access', refresh_token: 'test-refresh', expires_in: 3600, user: { id: '00000000-0000-4000-8000-000000000001', email: 'reader@example.org' } };
+      if (url.pathname.startsWith('/rest/v1/rpc/')) return json(204);
+      if (url.pathname === '/rest/v1/events') return json(201);
+      if (url.pathname === '/auth/v1/signup' || url.pathname === '/auth/v1/token') return json(200, session);
+      if (url.pathname === '/auth/v1/logout') return json(204);
+      if (url.pathname === '/rest/v1/vaults' && request.method() === 'POST') { backup = JSON.parse(body).envelope; return json(201); }
+      if (url.pathname === '/rest/v1/vaults') return json(200, backup ? [{ envelope: backup, updated_at: '2026-11-30T12:00:00Z' }] : []);
+      if (url.pathname === '/functions/v1/delete-account') { backup = null; return json(200, { deleted: true }); }
+      return json(404, {});
+    }
     fail(where, 'request to another site: ' + url.href);
     return route.abort();
   });
   page.on('console', m => { if (m.type() === 'error') fail(where, 'console error: ' + m.text()); });
   page.on('pageerror', e => fail(where, 'page error: ' + e.message));
-  return { context, page, searches };
+  return { context, page, searches, supabase };
 }
 
 async function noInjection(page, where) {
@@ -316,6 +341,119 @@ async function main() {
       await cspClean(page, where);
       await context.close();
     }
+    // 10. The launch box, usage counts and the optional account, on the static site (as on GitHub Pages).
+    {
+      const where = 'static, launch box and account';
+      const PRIVATE = 'PRIVATE-NOTE-7731';
+      const { context, page, supabase } = await openPage(browser, new URL(site.url).origin, where, { firstVisit: true, supabase: true });
+      page.on('dialog', d => d.accept());
+      await page.goto(site.url);
+      await page.waitForSelector('#launch-box[open]', { timeout: 5000 }).catch(() => fail(where, 'the launch box did not open on a first visit'));
+      if (supabase.length) fail(where, 'Supabase was contacted before the visitor chose anything');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(300);
+      if (await page.$('#launch-box')) fail(where, 'Escape did not close the launch box');
+      await page.reload();
+      await page.waitForSelector('#workspace > *');
+      await page.waitForTimeout(1200);
+      if (await page.$('#launch-box')) fail(where, 'the launch box opened again after it was dismissed');
+      await page.evaluate(() => DDL.cloud.flush());
+      await page.waitForTimeout(300);
+      if (supabase.length) fail(where, 'dismissing the box sent something: ' + supabase.map(r => r.path).join(', '));
+
+      // The footer reopens it. Join the list and tick usage counts.
+      await page.click('#notify-link');
+      await page.waitForSelector('#launch-box[open]');
+      await page.fill('#launch-email', 'reader@example.org');
+      await page.check('#launch-counts');
+      await page.click('#launch-box button[type=submit]');
+      await page.waitForFunction(() => /on the list/.test(document.querySelector('#launch-box .rec-status')?.textContent || ''), null, { timeout: 5000 })
+        .catch(() => fail(where, 'joining the list did not confirm'));
+      // The box closes itself after the thank-you; until then the page behind it is inert.
+      await page.waitForSelector('#launch-box', { state: 'detached', timeout: 5000 }).catch(() => fail(where, 'the launch box did not close after joining'));
+      const join =supabase.find(r => r.path === '/rest/v1/rpc/join_launch_list');
+      if (!join) fail(where, 'joining the list sent no request');
+      else {
+        if (JSON.stringify(JSON.parse(join.body)) !== JSON.stringify({ p_email: 'reader@example.org', p_source: 'footer' })) fail(where, 'the list was sent ' + join.body);
+        if (join.headers.authorization) fail(where, 'the list request carried an Authorization header');
+        if (!/^sb_publishable_/.test(join.headers.apikey || '')) fail(where, 'the list request did not use the public key');
+      }
+
+      // Type something private, use the app, and send the counts.
+      await page.evaluate(() => { location.hash = 'workshop'; });
+      await page.waitForSelector('#workspace textarea, #workspace input[type=text]');
+      await page.fill('#workspace textarea, #workspace input[type=text] >> nth=0', PRIVATE + ' reader@example.org');
+      await page.evaluate(() => { location.hash = 'privacy'; });
+      await page.waitForSelector('.account-box');
+      await page.evaluate(() => DDL.cloud.flush());
+      await page.waitForTimeout(500);
+      const events = supabase.filter(r => r.path === '/rest/v1/events').flatMap(r => JSON.parse(r.body));
+      if (!events.some(e => e.name === 'visit')) fail(where, 'no visit was counted after consent');
+      if (!events.some(e => e.name === 'page' && e.page === 'privacy')) fail(where, 'no page view was counted after consent');
+      const allowed = 'browser,detail,device,lang,name,page,referrer,session_id';
+      for (const e of events) if (Object.keys(e).sort().join() !== allowed) fail(where, 'an event has other fields: ' + Object.keys(e).join());
+      const sent = supabase.filter(r => r.path === '/rest/v1/events').map(r => r.body).join('\n');
+      if (sent.includes(PRIVATE) || sent.includes('reader@example.org')) fail(where, 'usage counts carried typed text or the email address');
+
+      // An account: create a vault holding a private note, back it up, restore it, delete the account.
+      await page.evaluate(async secret => {
+        await DDL.data.recordResearch(DDL.casebook.cases[0].id, 'prior', { confidence: 40, note: secret });
+      }, PRIVATE);
+      const visit = async view => {
+        await page.evaluate(v => { location.hash = v; }, view);
+        await page.waitForFunction(v => document.querySelector('#workspace')?.dataset.view === v && document.querySelector('#workspace').children.length, view);
+      };
+      await visit('journal');
+      await visit('privacy');
+      await page.waitForSelector('.account-box');
+      const passes = await page.$$('form.rec-form input[type=password]');
+      if (passes.length < 2) fail(where, 'no vault form on the privacy page');
+      else {
+        await passes[0].fill('vault passphrase for testing');
+        await passes[1].fill('vault passphrase for testing');
+        await page.click('form.rec-form button[type=submit]');
+        await page.waitForFunction(() => DDL.data.vaultState() === 'unlocked', null, { timeout: 15000 }).catch(async () => fail(where, 'the vault was not created: ' + JSON.stringify(await page.evaluate(() => [DDL.data.vaultState(), !!document.querySelector('dialog[open]'), ...[...document.querySelectorAll('.rec-status')].map(e => e.textContent)]))));
+      }
+      await page.waitForSelector('.account-box input[type=email]');
+      await page.fill('.account-box input[type=email]', 'reader@example.org');
+      await page.fill('.account-box input[type=password]', 'account password 123');
+      await page.click('.account-box >> text=Create account');
+      await page.waitForSelector('.account-box >> text=Back up vault now', { timeout: 5000 }).catch(() => fail(where, 'creating an account did not sign in'));
+      await page.click('.account-box >> text=Back up vault now');
+      await page.waitForFunction(() => /backed up/.test(document.querySelector('.account-box .rec-status')?.textContent || ''), null, { timeout: 5000 })
+        .catch(() => fail(where, 'the backup did not confirm'));
+      const up = supabase.find(r => r.path.startsWith('/rest/v1/vaults?on_conflict') && r.method === 'POST');
+      if (!up) fail(where, 'no backup request');
+      else {
+        const env = JSON.parse(up.body).envelope;
+        if (!env.startsWith('{"v":1,') || up.body.includes(PRIVATE)) fail(where, 'the backup is not the encrypted vault');
+        if (up.headers.authorization !== 'Bearer test-access') fail(where, 'the backup did not carry the account token');
+        const local = await page.evaluate(() => localStorage.getItem('deepdialogue.vault.v1'));
+        if (env !== local) fail(where, 'the backup differs from the vault in the browser');
+      }
+      await page.evaluate(() => localStorage.setItem('deepdialogue.vault.v1', '{"v":1,"salt":"x"}'));
+      await page.click('.account-box >> text=Restore from account');
+      await page.waitForFunction(() => DDL.data.vaultState() === 'locked' && localStorage.getItem('deepdialogue.vault.v1').length > 60, null, { timeout: 5000 })
+        .catch(() => fail(where, 'restoring did not bring back a locked vault'));
+      await page.waitForSelector('.account-box >> text=Delete account');
+      await page.click('.account-box >> text=Delete account');
+      await page.waitForSelector('.account-box >> text=Create account', { timeout: 5000 }).catch(() => fail(where, 'deleting the account did not sign out'));
+      const del = supabase.find(r => r.path === '/functions/v1/delete-account');
+      if (!del || del.headers.authorization !== 'Bearer test-access') fail(where, 'the delete request did not carry the account token');
+      if (await page.evaluate(() => localStorage.getItem('deepdialogue.account.v1'))) fail(where, 'the session stayed after deleting the account');
+
+      // Turning counts off stops them.
+      await page.uncheck('#usage-counts');
+      const before = supabase.filter(r => r.path === '/rest/v1/events').length;
+      await page.evaluate(() => { location.hash = 'journal'; });
+      await page.waitForTimeout(200);
+      await page.evaluate(() => DDL.cloud.flush());
+      await page.waitForTimeout(300);
+      if (supabase.filter(r => r.path === '/rest/v1/events').length !== before) fail(where, 'usage counts were sent after they were turned off');
+      await noInjection(page, where);
+      await cspClean(page, where);
+      await context.close();
+    }
   } finally {
     await browser.close();
     app.child.kill();
@@ -327,7 +465,7 @@ async function main() {
     failures.forEach(f => console.log('  - ' + f));
     process.exit(1);
   }
-  console.log('browser check passed: ' + PAGES.length + ' pages, 5 hostile addresses, hostile GitHub posts, local and OpenRouter replies, static site at the top level and framed, server framed, beta note and safety pause');
+  console.log('browser check passed: ' + PAGES.length + ' pages, 5 hostile addresses, hostile GitHub posts, local and OpenRouter replies, static site at the top level and framed, server framed, beta note and safety pause, launch box, usage counts and account sync');
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

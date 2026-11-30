@@ -415,7 +415,8 @@
     const item = (...parts) => node('li', '', ...parts);
     const list = node('ul', 'rec-copy',
       item('AI replies can be wrong, one-sided or made up. Check anything that matters with a person or a source you trust.'),
-      item('Your journal and notes stay in this browser. Nothing is stored on a server. Clearing site data, or losing a vault passphrase, deletes them for good.'),
+      item('Your journal and notes stay in this browser. Nothing you write is stored on a server unless you create an account below, and then only as an encrypted vault that we cannot read. Clearing site data, or losing a vault passphrase, deletes them for good.'),
+      item('The launch email and the anonymous usage counts are optional, and each can be turned off below. ', link('How we handle your data', 'https://github.com/HankHackerHill/Deep-Dialogue/blob/main/PRIVACY.md'), '.'),
       item('Community posts are public on GitHub under your account.'),
       item('If you connect OpenRouter, what you send goes to OpenRouter and the model provider you choose.'),
       item('Struggling? Free, confidential support in 130+ countries: ', link('find a helpline near you', 'https://findahelpline.com'), '. In immediate danger, contact local emergency services.'),
@@ -500,6 +501,26 @@
       },storageAccessible?'Notebook data erased from this browser.':'Tab data cleared. Browser storage could not be accessed.',erase)();
     },true);
     root.append(box('Erase this notebook','Deletes the saved vault on this browser origin, clears the current tab and closes its active journey. Previously exported files and data in other tabs’ memory are outside this action.',erase));
+    // The optional account, launch email and usage counts (app/cloud.js). Absent inside a frame.
+    for (const panel of DDL.cloud?.panels?.() || []) root.append(panel);
+  }
+  // For the optional account: the encrypted vault exactly as stored, or null. It is never decrypted here.
+  function vaultEnvelope() {
+    const raw = readEnvelope();
+    if (!raw) return null;
+    parseEnvelope(raw);
+    return raw;
+  }
+  // Replace this browser's vault with a backup from the account. It stays locked until its passphrase is entered.
+  async function restoreEnvelope(raw) {
+    if (typeof raw !== 'string' || raw.length > 6000000) throw new Error('The backup is not a vault.');
+    try { parseEnvelope(raw); } catch { throw new Error('The backup is damaged, so it was not restored.'); }
+    if (!hasCrypto()) throw new Error('Restoring needs HTTPS or localhost and a browser supporting Web Locks.');
+    if (activeOperations) throw new Error('Wait for the current vault operation to finish.');
+    activeOperations++;
+    try { await transact(() => { localStorage.setItem(VAULT, raw); }); }
+    finally { activeOperations--; }
+    invalidateKey(); temporary = empty(); DDL.dialogue?.reset?.(); changed();
   }
   const views={journal,evidence,insights,experiments,privacy};
   function render(view,root) {
@@ -515,5 +536,5 @@
     invalidateKey(); changed();
     if(viewIdentity?.content.isConnected) render(viewIdentity.id,viewIdentity.root);
   });
-  DDL.data={researchEvents,recordResearch,saveSession,sessions,mask,sources,render,experimentCondition,vaultState,isUnlocked:()=>Boolean(activeKey)};
+  DDL.data={researchEvents,recordResearch,saveSession,sessions,mask,sources,render,experimentCondition,vaultState,vaultEnvelope,restoreEnvelope,isUnlocked:()=>Boolean(activeKey)};
 })();

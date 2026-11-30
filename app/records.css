@@ -89,3 +89,15 @@
   .rec-expand { font-size: 0; }
   .rec-expand::after { font-size: 1.2rem; }
 }
+/* The launch box (app/cloud.js) is a dialog outside .records-view, so it carries the same palette. */
+.launch-box,.account-box { --rec-ink: #24332b; --rec-dim: #52645a; --rec-line: #d7dfd7; --rec-soft: #f5f6ee; --rec-strong: #234e3d; }
+.launch-box h2 { font-size: 30px; margin: 4px 0 12px; }
+.launch-box form { display: grid; gap: 12px; }
+.launch-box .rec-copy { margin: 0; font-size: .95rem; }
+.launch-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 4px; }
+.launch-check { display: flex; gap: .55rem; align-items: flex-start; font-size: .93rem; line-height: 1.45; color: var(--rec-ink); }
+.launch-check input { margin-top: .2em; width: 1.05rem; height: 1.05rem; flex: none; accent-color: var(--rec-strong); }
+.launch-what { font-size: .88rem; color: var(--rec-dim); }
+.launch-what summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.launch-what p { margin: 6px 0 0; font-size: .88rem; }
+.launch-close { flex: none; font-size: 20px; line-height: 1; }

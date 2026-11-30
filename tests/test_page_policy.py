@@ -36,7 +36,7 @@ class Policies(unittest.TestCase):
         self.assertEqual(d.get("form-action"), ["'none'"], where)
         self.assertNotIn("'unsafe-inline'", policy, where)
         self.assertNotIn("'unsafe-eval'", policy, where)
-        self.assertEqual(sorted(d.get("connect-src", [])), sorted(["'self'", "https://api.github.com", "https://openrouter.ai"]), where)
+        self.assertEqual(sorted(d.get("connect-src", [])), sorted(["'self'", "https://api.github.com", "https://openrouter.ai", "https://fwhujqvpehgscpwzomah.supabase.co"]), where)
 
     def test_the_server_policy(self):
         self.check(server.CSP, "server.py")

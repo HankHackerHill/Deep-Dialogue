@@ -12,6 +12,20 @@ These need GitHub settings, which only the owner can change:
 4. **Choose a licence**, if others may reuse the code.
 5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
+7. **Finish the Supabase setup** in its dashboard, as listed in [`supabase/README.md`](supabase/README.md): set the Site URL and redirect URLs, and either connect an email provider or turn off **Confirm email**. Until then, new accounts cannot be confirmed.
+8. **Decide how long to keep usage counts**, and have [`PRIVACY.md`](PRIVACY.md) checked before the official launch. It is written plainly for testers and is not legal advice.
+
+## 30 November 2026: launch email, accounts and usage counts, all optional
+
+- **A launch box on the first visit** asks for an email address, to say when the official site is ready. It opens once and closes with ×, Escape or **No thanks**. **Get launch news** in the footer opens it again.
+- **Accounts with encrypted sync**, under Privacy & support. An account keeps a copy of the browser's vault exactly as stored, still encrypted with the passphrase, which never leaves the browser. **Back up**, **Restore**, **Sign out** and **Delete account** are on the same page. Deleting removes the account and its copy.
+- **Anonymous usage counts, only after opting in**, from a box in the launch box or on the Privacy page. They cover pages, button names, errors, browser family, device type, language and the referring site's name, with a random id per visit. They never include typed text. The database refuses any value of another shape.
+- **Everything runs on Supabase**, in US East. `supabase/` publishes the tables, access rules and the account-deletion function. The site's key can join or leave the list without reading it, add events without reading them, and reach only the signed-in user's own vault. The security policy now allows that one host.
+- **Inside another site's frame**, none of this appears, and nothing is sent.
+- **`PRIVACY.md`** says what is kept, where, for how long, and how to remove it.
+- **Tests:**
+  - `tests/cloud.test.cjs` covers consent, field cleaning, the list request, the backup request, and the frame case.
+  - The browser check fails if any page reaches Supabase before the visitor acts. Its new step walks the launch box, consent and the account. It checks that typed text never appears in the counts, and that a backup is only the encrypted vault.
 
 ## 30 November 2026: one name, and a new README
 

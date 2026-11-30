@@ -9,10 +9,18 @@ Please check this list before you report a problem. Anything here is already kno
 
 ## Your data
 
-- **Nothing is synced.** Your journal and notes live in the browser you used, on that device only. Clearing site data deletes them.
+- **Nothing is synced on its own.** Your journal and notes live in the browser you used. Clearing site data deletes them. With an optional account you can back up the encrypted vault and restore it elsewhere, but only when you press the button: there is one copy, the latest, and restoring replaces the vault in that browser rather than merging the two.
 - **A lost vault passphrase cannot be recovered**, and neither can what the vault holds.
 - **Masking of personal details covers common formats only** (email addresses, US phone numbers, formatted US Social Security numbers). Do not rely on it to remove anything else.
 - **Community posts are public** on GitHub under your account.
+
+## The launch email, accounts and usage counts
+
+- **Creating an account may not work yet.** Until the maintainer finishes setting up email, confirmation messages can fail to arrive. The launch email list works either way.
+- **The sign-in session is kept in your browser's storage**, as in most web apps. Someone with access to your browser profile, or a malicious extension, could use it until you sign out. Signing out ends it.
+- **The launch list does not confirm addresses.** Anyone can add or remove an address without proving it is theirs, so that nobody needs an account to leave. The launch email will say how to leave the list.
+- **Anyone can send made-up usage counts**, because the key the site uses is public. Treat the counts as rough.
+- **Usage counts are not deleted automatically yet.** See [PRIVACY.md](PRIVACY.md) for what they contain.
 
 ## Connections
 
