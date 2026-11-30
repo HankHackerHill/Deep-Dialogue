@@ -13,6 +13,16 @@ These need GitHub settings, which only the owner can change:
 5. **Delete the merged branches**: `claude/amazing-pasteur-s0xth5`, `claude/dialectic-engine-review`, both `codex-security/…` branches and `fix/daybreak-framing-regression`.
 6. **Turn on the secret check in each clone**: `git config core.hooksPath .githooks`.
 
+## 30 November 2026: one name, and a new README
+
+- **The practice is now called Deep Dialogue everywhere, and lives in `deep-dialogue/`.** The rename covers its folder, documents, site, tools and tests, and the history of the moved files is kept.
+- **Nothing saved under the old name is lost.**
+  - On first load, a browser moves its saved settings, journal and tool records to the new storage keys. Anything already under a new key is never overwritten.
+  - Files exported under the old format names still import, in the browser and with `tools/journal.py`.
+  - Caches under the old prefix are cleared.
+  - Only those compatibility lines, and their tests, keep the old identifiers.
+- **The README is rewritten:** what is in the repository, how to use and run the app, privacy and safety, the practice, development checks, status and limits, and credits.
+
 ## 30 November 2026: no GitHub workflows
 
 - **The deploy and manual-checks workflows are removed**, at the owner's request: nothing runs on GitHub. GitHub Pages publishes `main` as it is, and `.nojekyll` makes it serve the files unprocessed. Run the checks under Verification in the README before pushing.
@@ -66,6 +76,6 @@ An independent review found gaps in the first version of these tests. Each was f
 ## 29 November 2026
 
 - **`.gitignore`** for secrets, caches and editor files. ([b3c4637](https://github.com/HankHackerHill/Deep-Dialogue/commit/b3c4637))
-- **Signal Lab moved into `signal-lab/`**, with its full history. It is a separate project with its own site, tools, tests and rules. ([ee3588b](https://github.com/HankHackerHill/Deep-Dialogue/commit/ee3588b), [e28d23b](https://github.com/HankHackerHill/Deep-Dialogue/commit/e28d23b))
+- **Deep Dialogue moved into `deep-dialogue/`**, with its full history. It is a separate project with its own site, tools, tests and rules. ([ee3588b](https://github.com/HankHackerHill/Deep-Dialogue/commit/ee3588b), [e28d23b](https://github.com/HankHackerHill/Deep-Dialogue/commit/e28d23b))
 - **A review of the dialectic engine** in `review/dialectic-engine/`. It holds the module as received, 18 findings, a corrected copy with 60 tests, and a mutation test that catches 193 of 193 deliberate breaks. ([7e47429](https://github.com/HankHackerHill/Deep-Dialogue/commit/7e47429))
 - **#1 and #2**, two security fixes from automated pull requests. They added framing protections to `app/rooms.js` and per-launch access-code handling to `app/studio.js` and `server.py`. ([26b07c6](https://github.com/HankHackerHill/Deep-Dialogue/commit/26b07c6), [b10a74d](https://github.com/HankHackerHill/Deep-Dialogue/commit/b10a74d))
