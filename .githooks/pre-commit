@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuses a commit that adds something that looks like a key, a token or a private-key file.
+# Turn it on once in each clone:   git config core.hooksPath .githooks
+# Skipping it for one commit (git commit --no-verify) skips the check: do that only for a
+# value you have checked by eye.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/scan_secrets.py" --staged

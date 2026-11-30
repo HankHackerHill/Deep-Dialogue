@@ -98,6 +98,13 @@ node --test tests/*.test.cjs
 
 Backend tests use synthetic data and a mock inference endpoint. The casebook suite checks references, experiment controls, research record handling, and vault compatibility. Session counters and confidence ratings describe user activity and judgments. They have no validated psychological interpretation.
 
+## Security and checks
+
+- **Settings.** Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git and refused by the secret scan, so a key in it stays on your machine.
+- **Secret scan before each commit.** Turn it on once per clone with `git config core.hooksPath .githooks`. Run it on everything with `python3 scripts/scan_secrets.py --all`, or on every past version with `--history`.
+- **Manual checks.** `.github/workflows/manual-checks.yml` runs the secret scan and every test suite on GitHub, but only when started by hand from the Actions tab. Nothing runs on push.
+- **Reporting a vulnerability.** See `SECURITY.md`.
+
 ## Also in this repository
 
 - **`signal-lab/`**: Signal Lab, a daily practice for understanding minds (your own, other people's and AI's) by questioning, observing and testing. It is a separate project with its own site, tools, tests and rules: start with `signal-lab/README.md` and `signal-lab/CLAUDE.md`, and run its commands from that folder.
